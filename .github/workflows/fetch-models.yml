@@ -1,0 +1,65 @@
+name: 下載 3D 模型（Kenney CC0）
+
+# 從 kenney.nl 下載免費（CC0 公眾領域）的 3D 模型包，只留 GLB 檔，存進 models/kenney/<包名>/。
+# 手動執行：Actions → 下載 3D 模型 → Run workflow。
+
+on:
+  workflow_dispatch:
+    inputs:
+      kits:
+        description: '要下載的模型包（kenney.nl/assets/ 後面的名字，逗號分隔）'
+        required: false
+        default: 'food-kit,furniture-kit,toy-car-kit,holiday-kit'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 下載並整理
+        env:
+          KITS: ${{ github.event.inputs.kits }}
+        run: |
+          set -u
+          npm i -g obj2gltf@3 >/dev/null 2>&1 || true
+          mkdir -p models/kenney
+          LOG=models/kenney/_fetch.log; : > $LOG
+          for kit in $(echo "${KITS:-food-kit,furniture-kit,toy-car-kit,holiday-kit}" | tr ',，' '  '); do
+            echo "== $kit" | tee -a $LOG
+            page=$(curl -sL --max-time 60 "https://kenney.nl/assets/$kit" || true)
+            url=$(echo "$page" | grep -oE 'https://kenney\.nl/media/pages/assets/[^"'"'"' ]+\.zip' | head -1)
+            [ -z "$url" ] && url="https://opengameart.org/sites/default/files/kenney_${kit}.zip"
+            echo "url: $url" | tee -a $LOG
+            rm -rf /tmp/k && mkdir -p /tmp/k
+            if ! curl -sfL --max-time 300 "$url" -o /tmp/k/kit.zip; then echo "下載失敗" | tee -a $LOG; continue; fi
+            (cd /tmp/k && unzip -q kit.zip) || { echo "解壓失敗" | tee -a $LOG; continue; }
+            out=models/kenney/$kit; rm -rf "$out"; mkdir -p "$out"
+            n=$(find /tmp/k -iname '*.glb' | wc -l)
+            if [ "$n" -gt 0 ]; then
+              find /tmp/k -iname '*.glb' -exec cp {} "$out"/ \;
+            else
+              # 舊的包只有 OBJ：轉成 GLB
+              find /tmp/k -iname '*.obj' | while read f; do obj2gltf -i "$f" -o "$out/$(basename "${f%.*}").glb" --binary >/dev/null 2>&1 || true; done
+            fi
+            find /tmp/k -iname 'license*.txt' | head -1 | xargs -r -I{} cp {} "$out/License.txt"
+            ls "$out" | grep -i '\.glb$' | sed 's/\.glb$//I' | sort > "$out/_list.txt"
+            echo "GLB: $(wc -l < "$out/_list.txt") 個，$(du -sh "$out" | cut -f1)" | tee -a $LOG
+          done
+
+      - name: 存回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -m "下載 Kenney 3D 模型（CC0）"
+          git pull --rebase origin main || true
+          git push
