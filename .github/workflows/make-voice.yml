@@ -46,12 +46,12 @@ jobs:
           python -m pip install --upgrade pip wheel "setuptools<70"
           mkdir -p ../repo/voice
           pip install torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3 | tee ../repo/voice/_build.log
-          grep -v -E '^(--extra-index-url|deepspeed|onnxruntime-gpu|torch==|torchaudio==|gradio|fastapi|tensorboard|lightning)' requirements.txt > req-cpu.txt
+          grep -v -E '^(--extra-index-url|deepspeed|onnxruntime-gpu|torch==|torchaudio==|gradio|fastapi)' requirements.txt > req-cpu.txt
           echo "onnxruntime==1.16.0" >> req-cpu.txt
           # openai-whisper 舊版 setup.py 需要 pkg_resources：關掉隔離建置，用上面裝好的舊版 setuptools
           pip install --no-build-isolation "openai-whisper==20231117" "wget==3.2" 2>&1 | tail -3 | tee -a ../repo/voice/_build.log
           # 新版套件和 BreezyVoice 不相容：固定版本
-          printf 'ruamel.yaml==0.17.40\ntransformers==4.44.2\nhuggingface-hub==0.26.5\npython-dateutil==2.9.0.post0\n' > cons.txt
+          printf 'torch==2.3.1\ntorchaudio==2.3.1\nruamel.yaml==0.17.40\ntransformers==4.44.2\nhuggingface-hub==0.26.5\npython-dateutil==2.9.0.post0\n' > cons.txt
           pip install -r req-cpu.txt -c cons.txt 2>&1 | tail -40 | tee -a ../repo/voice/_build.log
 
       - name: 產生語音
