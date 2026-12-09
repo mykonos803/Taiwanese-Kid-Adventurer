@@ -39,7 +39,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 <style>
 #app{max-width:780px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:10px;min-height:56px;margin-bottom:12px}
-.top h1{flex:1;font-size:24px;margin:0;font-weight:800;text-wrap:balance}
+.top h1{flex:1;font-size:clamp(18px,5vw,24px);margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:440px){.top{gap:6px}.top .pill{padding-left:6px;padding-right:10px}.tm{min-width:96px}.tm span{font-size:20px}.back{width:50px;height:50px}}
 .back{width:56px;height:56px;border-radius:18px;background:var(--card);font-size:26px;box-shadow:var(--shadow);flex:none}
 .pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px 6px 8px;font:700 20px "Fredoka",sans-serif;box-shadow:var(--shadow);flex:none}
 .pill i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--star);color:#3a2600;font-style:normal;font-size:16px}
@@ -112,6 +113,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .opt .mk{position:absolute;right:8px;top:6px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
 .opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
 .next{width:100%;margin-top:18px}
+.help{width:48px;height:48px;font:800 24px "Fredoka",sans-serif;flex:none}
+.intro{display:grid;justify-items:center;text-align:center;gap:14px;padding:26px 18px;border-top:10px solid var(--hc)}
+.iic{font-size:84px;line-height:1}.irule{margin:0;font-size:24px;font-weight:800;line-height:1.45;text-wrap:balance;max-width:28ch}
+.iex{background:var(--bg);border-radius:16px;padding:8px 18px;font-size:22px}.iex small{display:block;font-size:13px;color:var(--soft)}
+.itarget{display:flex;align-items:center;gap:20px}
+.ihole{width:130px;height:110px;border-radius:50% 50% 26px 26px;background:#ffd88a;box-shadow:inset 0 -16px 0 #e8b34f;display:grid;place-items:center;animation:bob 1.2s ease-in-out infinite}
+.ihole span{font-size:68px;font-weight:900;color:#3a2a10}@keyframes bob{50%{transform:translateY(-10px)}}
+.itarget small{display:block;font-size:16px;color:var(--soft)}.itarget b{display:block;font-size:72px;line-height:1;color:var(--zy)}.itarget em{font-style:normal;font-size:20px}
+.cd{position:fixed;inset:0;display:grid;place-items:center;z-index:15;pointer-events:none}.cd b{font:700 140px "Fredoka",sans-serif;color:var(--zy);text-shadow:0 6px 0 var(--card);animation:pop .8s}
 .again{position:absolute;left:12px;top:12px;background:#fff1c4;color:#7a4a00;border-radius:12px;padding:4px 12px;font-size:15px;font-weight:800}
 </style>
 
@@ -307,8 +317,8 @@ function gate(ok){const a=3+rnd(7),b=12+rnd(8);let v='';
 
 /* ---- 時間 ---- */
 let timer=null,writer=null,animT=null;
-function stopAll(){clearInterval(timer);timer=null;clearTimeout(animT);writer=null;stopClip();try{speechSynthesis.cancel()}catch(e){}}
-const PLAYV=['play','mole','write','anim','trace'];
+function stopAll(){clearInterval(timer);clearTimeout(timer);timer=null;document.querySelectorAll('.cd').forEach(x=>x.remove());clearTimeout(animT);writer=null;stopClip();try{speechSynthesis.cancel()}catch(e){}}
+const PLAYV=['intro','play','mole','write','anim','trace'];
 const limitSec=()=>S.set.limit?(S.set.limit+day().bonus)*60:Infinity;
 const timeUp=()=>P()&&day().app>=limitSec();
 /* 計時方式：all＝全部畫面都算；nohome＝首頁和選遊戲畫面不算；play＝只算遊戲中 */
@@ -324,7 +334,7 @@ function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.roun
  S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,s:G.subj,r:G.right,n:G.total||ROUND,e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
 
 const mmss=t=>`${pad(Math.floor(t/60))}:${pad(Math.floor(t%60))}`;
-const top=(title,back,game)=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回">←</button>`:''}<h1>${title}</h1>${p&&S.set.limit&&cur!=='parent'?`<div class="pill tm ${limitSec()-day().app<=120?'low':''}" id="tm" aria-label="剩下時間"><b style="transform:scaleX(${Math.max(0,limitSec()-day().app)/limitSec()})"></b><span>${mmss(Math.max(0,limitSec()-day().app))}</span></div>`:''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}</div>`};
+const top=(title,back,game)=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回">←</button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&cur!=='parent'?`<div class="pill tm ${limitSec()-day().app<=120?'low':''}" id="tm" aria-label="剩下時間"><b style="transform:scaleX(${Math.max(0,limitSec()-day().app)/limitSec()})"></b><span>${mmss(Math.max(0,limitSec()-day().app))}</span></div>`:''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}</div>`};
 
 /* ========== 畫面 ========== */
 const V={};
@@ -434,8 +444,45 @@ V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
 
 /* ---- 一般題目引擎 ---- */
 const ROUND=5;let G=null;
+/* ---- 每個遊戲的玩法說明：前 3 次先看說明（可跳過）；打地鼠每次都先介紹要打的符號 ---- */
+const RULES={
+ z3:['仔細聽團團說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
+ tr:['用手指把灰色的注音塗滿，塗滿就完成！','塗到字外面太多會重來喔'],
+ z1:['看圖片和字，選出正確的注音。','🍎 蘋果 → ㄆㄧㄥˊ ㄍㄨㄛˇ'],
+ z2:['這個詞的第一個音是什麼？選出開頭的注音。','🐟 魚 → ㄩ'],
+ mole:['看到要打的注音從洞裡跳出來，就趕快打它！打錯不扣分，20 秒內打越多越好。',''],
+ m0:['數一數有幾個，點出正確的數字。','🍎🍎🍎 → 3'],
+ m3:['比比看，哪一個比較大或比較小，點它！','●●●●● 比 ●● 大'],
+ m1:['把兩邊合起來，一共有幾個？','🍓🍓 + 🍊 = 3'],
+ m2:['拿走一些之後，還剩下幾個？','5 − 2 = 3'],
+ e2:['聽英文，點出對的圖片。','聽到 apple 就點 🍎'],
+ e1:['看圖片，選出正確的英文單字。','🐱 → cat'],
+ e3:['這個英文字是哪一個字母開頭的？','🍎 _pple → A a'],
+ l1:['看看排列的規律，下一個應該是什麼？','🔴🔵🔴🔵 → 🔴'],
+ l2:['有一個跟大家不一樣，把它找出來！','🐶🐱🐰🚗 → 🚗'],
+ l3:['數字每次多多少？找出下一個數字。','2，4，6，8 → 10'],
+ ha:['看團團寫字，一筆一筆跟著看，看完按「下一個字」。',''],
+ h1:['照著灰色的字一筆一筆寫，寫錯兩次會出現提示。',''],
+ h3:['聽聲音、看注音，選出正確的字。','ㄕㄢ → 山'],
+ h2:['讀讀句子，空格裡要填哪一個字？','我去爬＿ → 山']};
+const zySay=t=>ZYEX[t]?`${t}，${ZYEX[t]}的${t}`:t;
 function startGame(id){const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0};
- if(g.custom)return show(g.custom);nextQ()}
+ if(id==='mole')G.target=pick(BPMF.slice(0,21));
+ const p=P();p.seen=p.seen||{};
+ if(id==='mole'||(p.seen[id]||0)<3)return show('intro');
+ begin()}
+function begin(){const p=P();p.seen=p.seen||{};p.seen[G.g.id]=(p.seen[G.g.id]||0)+1;save();G.last=Date.now();
+ if(G.g.custom)return show(G.g.custom);nextQ()}
+function introSay(){const r=RULES[G.g.id]||['',''];return G.g.id==='mole'?[[`這次要打的是：${zySay(G.target)}。`],[`看到${G.target}從洞裡跳出來，就趕快打它！打錯不會扣分。`]]:[[`${G.g.n}。${r[0]}`]]}
+V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole=g.id==='mole';
+ return `${top(g.n,'subj',0)}
+ <div class="card intro" style="--hc:${s.c}">
+  ${mole?`<div class="itarget"><div class="ihole"><span>${G.target}</span></div><div><small>這次要打</small><b>${G.target}</b>${ZYEX[G.target]?`<em>${ZYEX[G.target]}的 ${G.target}</em>`:''}</div></div>`:`<div class="iic">${g.ic}</div>`}
+  <p class="irule">${esc(r[0])}</p>${r[1]?`<div class="iex"><small>例如</small>${esc(r[1])}</div>`:''}
+  <button class="spk2" data-isay aria-label="再聽一次">🔊</button>
+ </div>
+ <div class="row" style="margin-top:16px"><button class="btn" data-begin style="flex:2;min-height:68px;font-size:24px">▶ 開始玩</button><button class="btn ghost" data-begin style="flex:1">跳過說明 ⏭</button></div>`};
+
 function nextQ(){G.seen=G.seen||new Set();
  if(G.i>=ROUND){const r=(G.retry||[]).shift();if(!r)return finish();const o=r.opts.map((x,i)=>[x,i]);const sh=shuffle(o);G.q=Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),tried:false,retry:true})}
  else{let q;for(let k=0;k<12;k++){q=G.g.gen();if(!G.seen.has(q.item))break}G.seen.add(q.item);G.q=q;G.q.tried=false}
@@ -464,14 +511,16 @@ V.result=()=>{const tot=G.total||ROUND,all=G.right===tot&&!G.g.custom;
  <div class="row" style="justify-content:center;width:100%"><button class="btn" data-game="${G.g.id}" style="flex:1">🔁 再玩一次</button><button class="btn ghost" data-go="subj" style="flex:1">換一個</button></div></div>`};
 
 /* ---- 注音打地鼠 ---- */
-V.mole=()=>{G.target=pick(BPMF.slice(0,21));G.left=20;G.right=0;G.total=0;return `${top('注音打地鼠','subj',1)}
- <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="font-size:22px;font-weight:800">只打 <span style="font-size:56px;color:var(--zy)">${G.target}</span></div><div style="font:700 22px Fredoka">⏱ <span id="tl">20</span>　🎯 <span id="sc">0</span></div></div>
+V.mole=()=>{G.target=G.target||pick(BPMF.slice(0,21));G.left=20;G.right=0;G.total=0;return `${top('注音打地鼠','subj',1)}
+ <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px">只打 <span style="font-size:56px;color:var(--zy)">${G.target}</span><button class="spk2" data-msay aria-label="聽要打的注音" style="width:46px;height:46px;font-size:20px">🔊</button></div><div style="font:700 22px Fredoka">⏱ <span id="tl">20</span>　🎯 <span id="sc">0</span></div></div>
  <div class="mole">${[...Array(9)].map((_,i)=>`<button data-hole="${i}" aria-label="洞 ${i+1}"></button>`).join('')}</div>`};
-function moleRun(){say([['看到這個符號就打它！']]);const holes=[...app.querySelectorAll('[data-hole]')];let tick=0;
- timer=setInterval(()=>{tick++;holes.forEach(h=>{if(h.dataset.t&&+h.dataset.t<=tick){h.className='';h.textContent='';delete h.dataset.t}});
+function moleRun(){const holes=[...app.querySelectorAll('[data-hole]')];let tick=0;const g0=G;
+ let n=3;const cd=document.createElement('div');cd.className='cd';document.body.appendChild(cd);
+ const step=()=>{if(G!==g0||cur!=='mole'){cd.remove();return}if(n>0){cd.innerHTML=`<b>${n}</b>`;say([[['','一','二','三'][n]]]);n--;timer=setTimeout(step,900)}else{cd.innerHTML='<b>開始！</b>';say([['開始！']]);setTimeout(()=>cd.remove(),700);G.last=Date.now();go()}};step();
+ const go=()=>{timer=setInterval(()=>{tick++;holes.forEach(h=>{if(h.dataset.t&&+h.dataset.t<=tick){h.className='';h.textContent='';delete h.dataset.t}});
   const free=holes.filter(h=>!h.dataset.t);if(free.length){const h=pick(free);h.textContent=Math.random()<.45?G.target:pick(BPMF.filter(b=>b!==G.target));h.className='up';h.dataset.t=tick+3}
-  if(tick%2===0){G.left--;const t=document.getElementById('tl');if(t)t.textContent=G.left;if(G.left<=0){clearInterval(timer);G.earned=Math.floor(G.right/3);P().stars+=G.earned;logItem('打地鼠 '+G.target,G.right>=3);const g0=G;endRound();setTimeout(()=>{if(G===g0&&cur==='mole')show('result')},400)}}},500)}
-function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent===G.target){G.right++;h.className='hit';sfx(true);document.getElementById('sc').textContent=G.right}else{h.classList.add('shake');sfx(false)}h.dataset.t=0}
+  if(tick%2===0){G.left--;const t=document.getElementById('tl');if(t)t.textContent=G.left;if(G.left<=0){clearInterval(timer);G.earned=Math.floor(G.right/3);P().stars+=G.earned;logItem('打地鼠 '+G.target,G.right>=3);endRound();setTimeout(()=>{if(G===g0&&cur==='mole')show('result')},400)}}},500)}}
+function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent===G.target){G.right++;h.className='hit';sfx(true);document.getElementById('sc').textContent=G.right}else{h.classList.add('shake');sfx(false);const n=Date.now();if(!G.remind||n-G.remind>4000){G.remind=n;say([[`那是${h.textContent}，要打${G.target}喔`]])}}h.dataset.t=0}
 
 /* ---- 寫字練筆順（大班以上） ---- */
 const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,charDataLoader:(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(ok).catch(err)});
@@ -614,6 +663,7 @@ let cur='who';
 function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
  stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
  if(v==='play')say(G.q.say);
+ if(v==='intro')say(introSay());
  if(v==='who')setTimeout(greet,300);
  if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun()}
 
@@ -622,7 +672,7 @@ let lpT=null;
 app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress]');if(!t)return;t.classList.add('hold');lpT=setTimeout(()=>{t.classList.remove('hold');lpT='fired';gate(()=>{ptab='today';show('parent')})},1500)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(lpT&&lpT!=='fired')clearTimeout(lpT);app.querySelectorAll('.elock.hold').forEach(b=>b.classList.remove('hold'))}));
 app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockpress]')){lpT=null;return}const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
- if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G)endRound();return show(d.go)}
+ if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G&&cur!=='intro')endRound();return show(d.go)}
  if(d.leave!==undefined){return dialog(`<div class="big">🤔</div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),say([['要離開這一關嗎？']])}
  if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='today';show('parent')}})}
  if(d.pick){S.cur=d.pick;save();show('home');return playClip('nm-'+S.cur,[[`嗨，${P().name}`]])}
@@ -664,6 +714,10 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
  if(d.backup!==undefined){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`台灣小孩冒險家-備份-${dkey()}.json`;document.body.appendChild(a);a.click();a.remove();return toast('備份檔已下載')}
+ if(d.begin!==undefined){act();return begin()}
+ if(d.isay!==undefined)return say(introSay());
+ if(d.msay!==undefined)return say([[`要打的是${zySay(G.target)}`]]);
+ if(d.help!==undefined){const r=RULES[G.g.id];say([[r[0]]]);return dialog(`<div class="big">${G.g.ic}</div><h2>${esc(G.g.n)}怎麼玩</h2><p style="margin:0;font-size:20px">${esc(r[0])}</p>${r[1]?`<div class="iex" style="margin:0 auto"><small>例如</small>${esc(r[1])}</div>`:''}<div class="row"><button class="btn ghost" data-dlg="s">🔊 再聽一次</button><button class="btn" data-dlg="x">知道了</button></div>`,{x:closeDlg,s:()=>say([[r[0]]])})}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.rec){return recToggle(d.rec)}
  if(d.play){return playClip(d.play,[['還沒有錄音']])}
