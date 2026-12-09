@@ -169,6 +169,7 @@ window.PET3D = (function () {
   };
   Stage.prototype.doAct = function (a) {
     if (a === 'feed') return this.go('eat', 3.2);
+    if (a === 'beg') { this.go('sit', 4); return; }
     if (this.B.name === 'sleep' && this.o.mood !== 'sleep') this.go('idle', 1.2);
     this.act = a; this.actT = 0;
   };
@@ -240,5 +241,18 @@ window.PET3D = (function () {
       return cache[key] = url;
     } catch (e) { return null; }
   }
-  return { mount, unmount, act, snapshot, KIND, ok: true };
+  function snapItem(emoji, size) {
+    size = size || 160; const key = 'item|' + emoji + '|' + size; if (cache[key]) return cache[key];
+    try {
+      if (!SR) { SR = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); SR.outputEncoding = T.sRGBEncoding; SR.shadowMap.enabled = true; }
+      SR.setPixelRatio(1); SR.setSize(size, size, false);
+      const scene = new T.Scene(); lights(scene); const toy = makeToy(emoji); if (toy.userData.kite) toy.userData.kite.position.set(0, 0.5, 0); toy.rotation.y = -0.4; scene.add(toy);
+      const cam = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.set(0, 1.3, 2.6); cam.lookAt(0, 0.42, 0); cam.updateProjectionMatrix(); SR.render(scene, cam);
+      const url = SR.domElement.toDataURL('image/png'); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+      return cache[key] = url;
+    } catch (e) { return null; }
+  }
+  function previewWear(e) { if (active) setWear(active.pet, e); }
+  function previewToy(e) { if (active) active.setToy(e); }
+  return { mount, unmount, act, snapshot, snapItem, previewWear, previewToy, KIND, ok: true };
 })();

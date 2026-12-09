@@ -150,6 +150,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 </style>
 
 <style>
+.house{grid-template-columns:1fr!important;text-align:center;min-height:0;padding:8px}
+.hbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:2px 0 4px}
+.stabs{margin-top:16px}.stabs button{min-height:54px;font-size:19px;flex:1}
+.item{position:relative;border:4px solid transparent}.item.sel{border-color:var(--pri)}.item.poor{opacity:.72}
+.item .th{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:56px;overflow:hidden}
+.item .badge{font:700 15px "Fredoka",var(--font);color:var(--star)}.item .badge.own{color:var(--ok)}.item .badge.on{color:#fff;background:var(--ok);border-radius:10px;padding:0 8px}
+.item .gl{position:absolute;left:6px;top:6px;font-size:12px;background:var(--star);color:#3a2600;border-radius:8px;padding:0 6px}
+.actbar{position:sticky;bottom:0;z-index:3;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 26%)}
+.actbar .btn{min-height:66px;min-width:190px;font-size:22px}
+.ahint,.aq{margin:0;font-size:20px;font-weight:800;width:100%;text-align:center}.aq b{color:var(--star);font-family:"Fredoka"}
+.chips2{display:flex;flex-direction:column;gap:8px;margin:4px 0 12px}
+.chipx{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border-radius:14px;padding:6px 12px;font-size:16px;font-weight:800;background:rgba(255,255,255,.75);color:#3b3222}
+[data-skin=space] .chipx{background:rgba(255,255,255,.14);color:#f3f0ff}
+.chipx.hungry{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 5px rgba(255,191,31,.55)}}
+.gb{display:inline-block;width:80px;height:10px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden}.gb b{display:block;height:100%;background:var(--star)}
+.chipx.ready{background:var(--star);color:#3a2600}
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .item{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px 8px;display:grid;justify-items:center;gap:2px;color:var(--ink)}
 .item .e{font-size:52px;line-height:1.1}.item b{font-size:16px}.item .price{font:700 18px "Fredoka";color:var(--star)}
@@ -398,7 +414,7 @@ V.home=()=>{const p=P();return `${top(`<span class="me" style="--hc:${p.color||C
  <div class="room">${petHTML(p)}
   <div><h2>${esc(p.petName)}</h2><div style="opacity:.85">Lv.${1+Math.floor(p.love/5)} 好朋友</div><div class="pstat" id="pstat"></div>
   <div class="love" aria-label="親密度">${'❤️'.repeat(p.love%5)}${'🤍'.repeat(5-p.love%5)}</div>
-  <div class="row"><button class="btn" data-go="pet">🍎 照顧牠</button><button class="btn ghost" data-go="shop">🛍️ 商店</button></div></div>
+  ${homeChips(p)}<div class="row"><button class="btn" data-house>🏠 ${esc(p.petName)}的小屋</button></div></div>
  </div>
  <div class="tiles">${SUBJ.map(s=>`<button class="tile" style="background:${s.c}" data-subj="${s.id}" aria-label="${s.n}"><span class="sym">${s.sym}</span><b>${s.n}</b></button>`).join('')}</div>
  <div class="foot"><button class="btn ghost" data-swap>🔄 換人</button><button class="btn ghost" data-parent="parent">👪 家長</button></div>`};
@@ -594,14 +610,50 @@ async function traceRun(){const s=G.list[G.i],ex=ZYEX[s];say([[ex?`${s}，${ex}�
 function nextTrace(){P().tr=((P().tr||0)+1)%BPMF.length;G.i++;save();if(G.i>=G.total){endRound();return show('result')}app.innerHTML=tHTML();traceRun()}
 
 /* ---- 寵物 & 商店 ---- */
-V.pet=()=>{const p=P(),inv=p.inv;
- const sec=(t,k,act)=>{const items=Object.entries(inv[k]).filter(([,n])=>n>0);return `<h3>${t}</h3>${items.length?`<div class="shopgrid">${items.map(([e,n])=>`<button class="item ${p[k]===e?'on':''}" data-use="${k}" data-e="${e}"><span class="e">${e}</span><b>${act}${k==='food'?` ×${n}`:p[k]===e?' ✓':''}</b></button>`).join('')}</div>`:`<p class="muted">還沒有，去商店看看吧！</p>`}`};
- return `${top(`照顧 ${esc(p.petName)}`,'home')}
- <div class="room" style="grid-template-columns:1fr;text-align:center;min-height:0;padding:8px">${petHTML(p,1)}<div><span class="pstat" id="pstat"></span>　陪伴次數 ${p.love}</div></div>
- ${sec('🍎 餵食','food','餵牠')}${sec('👕 換衣服','wear','穿上')}${sec('🧸 玩具','toy','一起玩')}`};
-V.shop=()=>{const p=P();const sec=(t,k)=>`<h3>${t}</h3><div class="shopgrid">${SHOP[k].map(([e,n,pr])=>{const own=k!=='food'&&p.inv[k][e];return `<button class="item" data-buy="${k}" data-e="${e}" data-n="${n}" data-pr="${pr}" ${own?'disabled':''}><span class="e">${e}</span><b>${n}</b><span class="price">${own?'已擁有':'★ '+pr}</span></button>`}).join('')}</div>`;
- return `${top('商店','home')}${sec('🍎 食物','food')}${sec('👕 衣服','wear')}${sec('🧸 玩具','toy')}`};
-
+/* ---- 寵物小屋：商店＋照顧合在一起。點商品就試穿，底部一顆大按鈕決定下一步 ---- */
+let shop={tab:'food',sel:null,confirm:false};
+const TABS=[['food','🍎 點心'],['wear','👕 衣櫃'],['toy','🧸 玩具']];
+const itemOf=(k,e)=>SHOP[k].find(x=>x[0]===e);
+const owned=(p,k,e)=>k==='food'?(p.inv.food[e]||0):!!p.inv[k][e];
+const hungry=p=>p.fed!==dkey();
+function homeChips(p){let h='';
+ if(hungry(p))h+=`<button class="chipx hungry" data-house="food">🍎 ${esc(p.petName)}肚子餓了</button>`;
+ if(p.goal){const it=SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);if(it){const ok=p.stars>=it[2];h+=`<button class="chipx goal ${ok?'ready':''}" data-house="${SHOP.wear.includes(it)?'wear':'toy'}" data-sel="${it[0]}"><span>目標 ${it[0]} ${esc(it[1])}</span><i class="gb"><b style="width:${Math.min(100,p.stars/it[2]*100)}%"></b></i><span>${ok?'可以買了！':`${p.stars}/${it[2]} ★`}</span></button>`}}
+ return h?`<div class="chips2">${h}</div>`:''}
+function thumb(p,k,e){if(k==='wear')return face(p.pet,e,160);if(k==='toy'){const u=window.PET3D&&PET3D.snapItem(e,160);return u?`<img class="pf" src="${u}" alt="">`:e}return e}
+function cardHTML2(p,k,[e,n,pr]){const own=owned(p,k,e),on=k!=='food'&&p[k]===e,sel=shop.sel===e,poor=!own&&p.stars<pr;
+ return `<button class="item ${sel?'sel':''} ${poor?'poor':''}" data-si="${e}" aria-label="${n}"><span class="th">${thumb(p,k,e)}</span><b>${n}</b>
+ <span class="badge ${on?'on':own?'own':''}">${on?(k==='wear'?'穿著中':'玩著中'):own?(k==='food'?`有 ${own} 個`:'✓ 我的'):`★ ${pr}`}</span>${p.goal===e?'<span class="gl">⭐ 目標</span>':''}</button>`}
+function actHTML(p){const k=shop.tab;if(!shop.sel)return `<p class="ahint">👆 點一個看看${k==='wear'?'，可以先試穿':k==='toy'?'，會放到地上':''}</p>`;
+ const [e,n,pr]=itemOf(k,shop.sel),own=owned(p,k,e),on=k!=='food'&&p[k]===e;
+ if(shop.confirm)return `<p class="aq">要用 <b>★ ${pr}</b> ${k==='food'?'買':'買下'}${esc(n)}嗎？</p><button class="btn" data-sact="yes">✓ 要</button><button class="btn ghost" data-sact="no">✗ 不要</button>`;
+ if(k==='food')return own?`<button class="btn" data-sact="eat">🍽️ 餵牠吃${esc(n)}（有 ${own} 個）</button>`:p.stars>=pr?`<button class="btn" data-sact="buy">★ ${pr} 餵牠吃${esc(n)}</button>`:needHTML(p,pr,null);
+ if(own)return on?`<button class="btn ghost" data-sact="off">${k==='wear'?'👕 脫下來':'📦 收起來'}</button>`:`<button class="btn" data-sact="on">${k==='wear'?'👕 穿上':'🧸 拿出來玩'}</button>`;
+ return p.stars>=pr?`<button class="btn" data-sact="buy">★ ${pr} 買下來</button>`:needHTML(p,pr,e)}
+function needHTML(p,pr,e){return `<p class="aq">還差 <b>★ ${pr-p.stars}</b>，去學習賺星星吧！</p>${e?(p.goal===e?'<span class="chipx goal ready" style="pointer-events:none">⭐ 已經是你的目標</span>':`<button class="btn" data-sact="goal">⭐ 設成我的目標</button>`):''}`}
+V.pet=()=>{const p=P();return `${top(`${esc(p.petName)}的小屋`,'home')}
+ <div class="room house">${petHTML(p,1)}<div class="hbar"><span class="pstat" id="pstat"></span><span class="pstat">❤️ 陪伴 ${p.love}</span></div></div>
+ <div class="tabs stabs">${TABS.map(([k,n])=>`<button class="${shop.tab===k?'on':''}" data-stab="${k}">${n}</button>`).join('')}</div>
+ <div class="shopgrid" id="sgrid">${SHOP[shop.tab].map(it=>cardHTML2(p,shop.tab,it)).join('')}</div>
+ <div class="actbar" id="abar">${actHTML(p)}</div>`};
+function shopRefresh(){const p=P();const g=document.getElementById('sgrid'),a=document.getElementById('abar');if(!g)return;
+ g.innerHTML=SHOP[shop.tab].map(it=>cardHTML2(p,shop.tab,it)).join('');a.innerHTML=actHTML(p);
+ app.querySelectorAll('.top .pill:not(.tm)').forEach(x=>x.innerHTML=`<i>★</i>${p.stars}`);
+ app.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('on',b.dataset.stab===shop.tab))}
+function previewReset(){const p=P();if(!window.PET3D)return;PET3D.previewWear(p.wear);PET3D.previewToy(p.toy)}
+function feed(p,e){p.fed=dkey();p.love++;save();if(window.PET3D)PET3D.act('feed');say([[`好好吃！謝謝你`]]);toast('好好吃！❤️+1');levelUp(p)}
+function levelUp(p){if(p.love&&p.love%5===0){setTimeout(()=>{confetti();sfx(true);toast(`${p.petName} 升到 Lv.${1+p.love/5} 了！`,2200);say([[`${p.petName}升級了！`]])},1200)}}
+function shopAct(a){const p=P(),k=shop.tab,[e,n,pr]=itemOf(k,shop.sel)||[];if(!e)return;act();
+ if(a==='buy'){shop.confirm=true;shopRefresh();return say([[`要用${pr}顆星星買${n}嗎？`]])}
+ if(a==='no'){shop.confirm=false;shopRefresh();return}
+ if(a==='yes'){if(p.stars<pr)return;p.stars-=pr;shop.confirm=false;sfx(true);
+  if(k==='food'){feed(p,e);shopRefresh();return}
+  p.inv[k][e]=1;p[k]=e;p.love++;if(p.goal===e)p.goal=null;save();confetti();toast(`買到${n}了！`);
+  if(window.PET3D){k==='wear'?PET3D.previewWear(e):PET3D.previewToy(e);PET3D.act('jump')}say([[`謝謝你！我好喜歡${n}`]]);shopRefresh();levelUp(p);return}
+ if(a==='eat'){p.inv.food[e]--;if(!p.inv.food[e])delete p.inv.food[e];feed(p,e);shopRefresh();return}
+ if(a==='on'){p[k]=e;save();if(window.PET3D){k==='wear'?PET3D.previewWear(e):PET3D.previewToy(e);PET3D.act('jump')}say([[k==='wear'?`穿上${n}`:`來玩${n}`]]);shopRefresh();return}
+ if(a==='off'){p[k]=null;save();previewReset();say([[k==='wear'?'脫下來了':'收起來了']]);shopRefresh();return}
+ if(a==='goal'){p.goal=e;save();toast('設成目標了！學習賺星星吧',2000);say([[`好！我們一起存星星買${n}`]]);shopRefresh();return}}
 /* ---- 時間到 ---- */
 V.lock=()=>{const p=P(),d=day();say([[`今天的學習時間結束囉，${p.petName}陪你休息一下`]]);
  const items=Object.keys(d.items).slice(-8);
@@ -721,9 +773,12 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.tclear!==undefined)return G.clear&&G.clear();
  if(d.tsay!==undefined){const s=G.list[G.i],ex=ZYEX[s];return say([[ex?`${s}，${ex}的${s}`:s]])}
  if(d.tskip!==undefined){logItem('描 '+G.list[G.i],false);return nextTrace()}
- if(d.buy){const p=P(),pr=+d.pr;if(p.stars<pr){t.classList.add('shake');say([['星星還不夠喔']]);return toast('星星還不夠喔')}
-  say([[`要買${d.n}嗎？`]]);return dialog(`<div class="big">${d.e}</div><h2>要買${esc(d.n)}嗎？</h2><div style="font:700 26px Fredoka;color:var(--star)">★ ${pr}</div><div class="row"><button class="btn" data-dlg="y">✓ 要</button><button class="btn ghost" data-dlg="n">✗ 不要</button></div>`,{n:closeDlg,y:()=>{p.stars-=pr;const inv=p.inv[d.buy];inv[d.e]=(inv[d.e]||0)+1;save();sfx(true);toast('買到了！');show('shop')}})}
- if(d.use){const p=P();if(d.use==='food'){p.inv.food[d.e]--;if(!p.inv.food[d.e])delete p.inv.food[d.e];p.love++;say([['好好吃']]);toast('好好吃！❤️+1')}else{p[d.use]=p[d.use]===d.e?null:d.e;if(p[d.use])p.love++}save();show('pet');if(window.PET3D)PET3D.act(d.use==='food'?'feed':'jump');if(p.love&&p.love%5===0&&(d.use==='food'||p[d.use])){confetti();sfx(true);toast(`${p.petName} 升到 Lv.${1+p.love/5} 了！`,2200);say([[`${p.petName}升級了！`]])}return}
+ if(d.house!==undefined){shop={tab:(d.house&&TABS.some(x=>x[0]===d.house))?d.house:(hungry(P())?'food':'wear'),sel:d.sel||null,confirm:false};show('pet');if(shop.sel&&window.PET3D){shop.tab==='wear'?PET3D.previewWear(shop.sel):PET3D.previewToy(shop.sel)}return}
+ if(d.stab){shop.tab=d.stab;shop.sel=null;shop.confirm=false;previewReset();shopRefresh();return}
+ if(d.si){const p=P(),k=shop.tab,it=itemOf(k,d.si);shop.sel=shop.sel===d.si&&k!=='food'?null:d.si;shop.confirm=false;
+  if(window.PET3D){previewReset();if(shop.sel){if(k==='wear')PET3D.previewWear(d.si);else if(k==='toy')PET3D.previewToy(d.si);else PET3D.act('beg')}}
+  if(shop.sel){const own=owned(p,k,d.si);say([[own&&k!=='food'?`這是你的${it[1]}`:`${it[1]}，${it[2]}顆星星`]])}shopRefresh();return}
+ if(d.sact)return shopAct(d.sact);
  if(d.newp!==undefined){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};return show('new')}
  if(d.pp){ppid=d.pp;return show('parent')}
  if(d.ptab){ptab=d.ptab;return show('parent')}
