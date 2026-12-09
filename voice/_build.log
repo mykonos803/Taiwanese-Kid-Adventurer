@@ -4,7 +4,6 @@ Successfully installed MarkupSafe-3.0.3 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.
 Installing collected packages: wget, urllib3, triton, tqdm, regex, numpy, more-itertools, llvmlite, idna, charset_normalizer, certifi, requests, numba, tiktoken, openai-whisper
 
 Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.21 llvmlite-0.50.0 more-itertools-11.1.0 numba-0.68.1 numpy-2.2.6 openai-whisper-20231117 regex-2026.9.29 requests-2.34.2 tiktoken-0.14.0 tqdm-4.70.1 triton-2.3.1 urllib3-2.8.0 wget-3.2
-Downloading typeguard-4.7.0-py3-none-any.whl (38 kB)
 Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
 Downloading soupsieve-2.10-py3-none-any.whl (38 kB)
 Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
@@ -14,26 +13,23 @@ Downloading importlib_metadata-9.0.1-py3-none-any.whl (27 kB)
 Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
 Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
 Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 104.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 205.1 MB/s  0:00:00
 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
 Downloading pycparser-3.11-py3-none-any.whl (51 kB)
 Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
-Downloading transformers-5.20.2-py3-none-any.whl (12.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 108.4 MB/s  0:00:00
-Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 124.7 MB/s  0:00:00
-Downloading typer-0.24.2-py3-none-any.whl (55 kB)
-Downloading annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
-Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading transformers-4.44.2-py3-none-any.whl (9.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 213.5 MB/s  0:00:00
+Downloading tokenizers-0.19.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 209.9 MB/s  0:00:00
 Downloading xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (459 kB)
 Building wheels for collected packages: antlr4-python3-runtime
   Building wheel for antlr4-python3-runtime (pyproject.toml): started
   Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
-  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=b23082c96654d691e202ad8214738047c86e3323e2ef54a4baf1a9e3ea9dcdf1
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=3252946f17ab3262c00aded7478c052eb7e454440b54167851b27940b220da71
   Stored in directory: /home/runner/.cache/pip/wheels/12/93/dd/1f6a127edc45659556564c5730f6d4e300888f4bca2d4c5a88
 Successfully built antlr4-python3-runtime
-Installing collected packages: ttsfrd-dependency, pytz, opencc-python-reimplemented, flatbuffers, antlr4-python3-runtime, zipp, xxhash, tzdata, typeguard, ttsfrd, truststore, tomli, threadpoolctl, soupsieve, six, shellingham, safetensors, ruamel.yaml, PyYAML, python-dotenv, PySocks, pyparsing, pygments, pydantic-core, pycparser, pyarrow, protobuf, platformdirs, Pillow, numpy, networkx, msgpack, mdurl, lazy-loader, kiwisolver, importlib-resources, humanfriendly, hf-xet, h11, grpcio, fonttools, exceptiongroup, einops, dill, decorator, Cython, cycler, cloudpickle, click, audioread, annotated-types, annotated-doc, soxr, scipy, python-dateutil, pynini, pydantic, pooch, omegaconf, multiprocess, markdown-it-py, joblib, inflect, importlib-metadata, HyperPyYAML, httpcore2, grpcio-tools, contourpy, coloredlogs, cffi, beautifulsoup4, anyio, WeTextProcessing, soundfile, scikit-learn, rich, pydantic-settings, pandas, onnxruntime, matplotlib, hydra-core, httpx2, gdown, conformer, typer, librosa, huggingface-hub, tokenizers, diffusers, datasets, transformers, g2pw
+Installing collected packages: ttsfrd-dependency, pytz, opencc-python-reimplemented, flatbuffers, antlr4-python3-runtime, zipp, xxhash, tzdata, typeguard, ttsfrd, threadpoolctl, soupsieve, six, safetensors, ruamel.yaml.clib, PyYAML, python-dotenv, PySocks, pyparsing, pygments, pydantic-core, pycparser, pyarrow, protobuf, propcache, platformdirs, Pillow, numpy, networkx, multidict, msgpack, mdurl, lazy-loader, kiwisolver, importlib-resources, humanfriendly, h11, grpcio, fsspec, frozenlist, fonttools, exceptiongroup, einops, dill, decorator, Cython, cycler, cloudpickle, audioread, attrs, async-timeout, annotated-types, aiohappyeyeballs, yarl, soxr, scipy, ruamel.yaml, python-dateutil, pynini, pydantic, pooch, omegaconf, multiprocess, markdown-it-py, joblib, inflect, importlib-metadata, huggingface-hub, httpcore, grpcio-tools, contourpy, coloredlogs, cffi, beautifulsoup4, anyio, aiosignal, WeTextProcessing, tokenizers, soundfile, scikit-learn, rich, pydantic-settings, pandas, onnxruntime, matplotlib, HyperPyYAML, hydra-core, httpx, gdown, diffusers, conformer, aiohttp, transformers, librosa, g2pw, datasets
   Attempting uninstall: numpy
     Found existing installation: numpy 2.2.6
     Uninstalling numpy-2.2.6:
@@ -42,14 +38,32 @@ Installing collected packages: ttsfrd-dependency, pytz, opencc-python-reimplemen
     Found existing installation: networkx 3.4.2
     Uninstalling networkx-3.4.2:
       Successfully uninstalled networkx-3.4.2
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.9.0
+    Uninstalling fsspec-2026.9.0:
+      Successfully uninstalled fsspec-2026.9.0
 
-Successfully installed Cython-3.3.2 HyperPyYAML-1.2.2 Pillow-12.3.0 PySocks-1.7.1 PyYAML-6.0.4 WeTextProcessing-1.0.3 annotated-doc-0.0.6 annotated-types-0.8.0 antlr4-python3-runtime-4.9.3 anyio-4.16.0 audioread-3.1.0 beautifulsoup4-4.15.0 cffi-2.1.1 click-8.5.1 cloudpickle-3.1.3 coloredlogs-15.0.1 conformer-0.3.2 contourpy-1.3.2 cycler-0.12.1 datasets-5.2.0 decorator-5.3.2 diffusers-0.32.0 dill-0.4.1 einops-0.8.2 exceptiongroup-1.3.2 flatbuffers-25.12.19 fonttools-4.65.0 g2pw-0.1.2 gdown-5.1.0 grpcio-1.57.0 grpcio-tools-1.57.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.14.0 httpx2-2.14.0 huggingface-hub-2.6.0 humanfriendly-10.1 hydra-core-1.3.2 importlib-metadata-9.0.1 importlib-resources-7.1.0 inflect-7.3.1 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 librosa-0.10.2 markdown-it-py-4.3.0 matplotlib-3.7.5 mdurl-0.1.2 msgpack-1.2.4 multiprocess-0.70.19 networkx-3.1 numpy-1.26.4 omegaconf-2.3.0 onnxruntime-1.16.0 opencc-python-reimplemented-0.1.7 pandas-2.3.3 platformdirs-4.12.4 pooch-1.9.0 protobuf-4.25.0 pyarrow-25.0.1 pycparser-3.11 pydantic-2.7.0 pydantic-core-2.18.1 pydantic-settings-2.7.0 pygments-2.21.0 pynini-2.1.5 pyparsing-3.3.3 python-dateutil-3.0.0 python-dotenv-1.2.4 pytz-2026.6 rich-13.7.1 ruamel.yaml-0.19.1 safetensors-0.8.0 scikit-learn-1.7.2 scipy-1.15.3 shellingham-1.5.4 six-1.17.0 soundfile-0.12.1 soupsieve-2.10 soxr-1.2.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomli-2.5.0 transformers-5.20.2 truststore-0.10.5 ttsfrd-0.3.9 ttsfrd-dependency-0.1 typeguard-4.7.0 typer-0.24.2 tzdata-2026.6 xxhash-4.1.0 zipp-4.1.2
-[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.3.1+cpu
-[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Successfully installed Cython-3.3.2 HyperPyYAML-1.2.2 Pillow-12.3.0 PySocks-1.7.1 PyYAML-6.0.4 WeTextProcessing-1.0.3 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 antlr4-python3-runtime-4.9.3 anyio-4.16.0 async-timeout-5.0.1 attrs-26.1.0 audioread-3.1.0 beautifulsoup4-4.15.0 cffi-2.1.1 cloudpickle-3.1.3 coloredlogs-15.0.1 conformer-0.3.2 contourpy-1.3.2 cycler-0.12.1 datasets-5.0.1 decorator-5.3.2 diffusers-0.32.0 dill-0.4.1 einops-0.8.2 exceptiongroup-1.3.2 flatbuffers-25.12.19 fonttools-4.65.0 frozenlist-1.8.0 fsspec-2026.6.0 g2pw-0.1.2 gdown-5.1.0 grpcio-1.57.0 grpcio-tools-1.57.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 huggingface-hub-0.26.5 humanfriendly-10.1 hydra-core-1.3.2 importlib-metadata-9.0.1 importlib-resources-7.1.0 inflect-7.3.1 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 librosa-0.10.2 markdown-it-py-4.3.0 matplotlib-3.7.5 mdurl-0.1.2 msgpack-1.2.4 multidict-7.1.0 multiprocess-0.70.19 networkx-3.1 numpy-1.26.4 omegaconf-2.3.0 onnxruntime-1.16.0 opencc-python-reimplemented-0.1.7 pandas-2.3.3 platformdirs-4.12.4 pooch-1.9.0 propcache-0.5.4 protobuf-4.25.0 pyarrow-25.0.1 pycparser-3.11 pydantic-2.7.0 pydantic-core-2.18.1 pydantic-settings-2.7.0 pygments-2.21.0 pynini-2.1.5 pyparsing-3.3.3 python-dateutil-2.9.0.post0 python-dotenv-1.2.4 pytz-2026.6 rich-13.7.1 ruamel.yaml-0.17.40 ruamel.yaml.clib-0.2.15 safetensors-0.8.0 scikit-learn-1.7.2 scipy-1.15.3 six-1.17.0 soundfile-0.12.1 soupsieve-2.10 soxr-1.2.0 threadpoolctl-3.8.0 tokenizers-0.19.1 transformers-4.44.2 ttsfrd-0.3.9 ttsfrd-dependency-0.1 typeguard-4.7.0 tzdata-2026.6 xxhash-4.1.0 yarl-1.25.1 zipp-4.1.2
 共 365 句，這次要做 5 句
-Fetching 154 files:   0%|          | 0/154 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 154 files:   1%|          | 1/154 [00:00<00:16,  9.25it/s]Fetching 154 files:   5%|▍         | 7/154 [00:00<00:04, 36.25it/s]Fetching 154 files:  10%|▉         | 15/154 [00:00<00:02, 54.20it/s]Fetching 154 files:  14%|█▍        | 22/154 [00:00<00:02, 58.23it/s]Fetching 154 files:  19%|█▉        | 29/154 [00:00<00:02, 60.25it/s]Fetching 154 files:  24%|██▍       | 37/154 [00:00<00:01, 65.67it/s]Fetching 154 files:  29%|██▉       | 45/154 [00:00<00:01, 68.86it/s]Fetching 154 files:  34%|███▍      | 53/154 [00:00<00:01, 70.99it/s]Fetching 154 files:  40%|███▉      | 61/154 [00:00<00:01, 73.46it/s]Fetching 154 files:  45%|████▍     | 69/154 [00:01<00:01, 71.74it/s]Fetching 154 files:  50%|█████     | 77/154 [00:01<00:01, 70.37it/s]Fetching 154 files:  55%|█████▌    | 85/154 [00:01<00:00, 71.85it/s]Fetching 154 files:  61%|██████    | 94/154 [00:01<00:00, 73.07it/s]Fetching 154 files:  66%|██████▌   | 102/154 [00:01<00:00, 69.37it/s]Fetching 154 files:  71%|███████   | 109/154 [00:01<00:00, 56.62it/s]Fetching 154 files:  75%|███████▌  | 116/154 [00:02<00:00, 40.52it/s]Fetching 154 files:  79%|███████▊  | 121/154 [00:02<00:00, 37.12it/s]Fetching 154 files:  82%|████████▏ | 126/154 [00:02<00:00, 36.58it/s]Fetching 154 files:  86%|████████▌ | 132/154 [00:02<00:00, 35.43it/s]Fetching 154 files:  88%|████████▊ | 136/154 [00:02<00:00, 31.27it/s]Fetching 154 files:  91%|█████████ | 140/154 [00:03<00:00, 16.97it/s]Fetching 154 files:  93%|█████████▎| 143/154 [00:03<00:00, 18.17it/s]Fetching 154 files:  95%|█████████▍| 146/154 [00:03<00:00, 11.64it/s]Fetching 154 files:  96%|█████████▌| 148/154 [00:05<00:01,  4.50it/s]Fetching 154 files:  97%|█████████▋| 150/154 [00:07<00:01,  3.13it/s]Fetching 154 files:  99%|█████████▊| 152/154 [00:12<00:01,  1.12it/s]Fetching 154 files:  99%|█████████▉| 153/154 [00:13<00:00,  1.15it/s]Fetching 154 files: 100%|██████████| 154/154 [00:19<00:00,  1.66s/it]Fetching 154 files: 100%|██████████| 154/154 [00:19<00:00,  7.97it/s]
+Fetching 154 files:   0%|          | 0/154 [00:00<?, ?it/s]Fetching 154 files:   5%|▌         | 8/154 [00:00<00:05, 27.15it/s]Fetching 154 files:  10%|█         | 16/154 [00:00<00:03, 35.49it/s]Fetching 154 files:  16%|█▌        | 24/154 [00:00<00:03, 37.32it/s]Fetching 154 files:  21%|██        | 32/154 [00:00<00:03, 40.10it/s]Fetching 154 files:  26%|██▌       | 40/154 [00:00<00:02, 41.79it/s]Fetching 154 files:  31%|███       | 48/154 [00:01<00:02, 43.07it/s]Fetching 154 files:  36%|███▋      | 56/154 [00:01<00:02, 43.94it/s]Fetching 154 files:  42%|████▏     | 64/154 [00:01<00:02, 44.47it/s]Fetching 154 files:  47%|████▋     | 72/154 [00:01<00:01, 44.15it/s]Fetching 154 files:  52%|█████▏    | 80/154 [00:01<00:01, 44.83it/s]Fetching 154 files:  57%|█████▋    | 88/154 [00:01<00:01, 45.52it/s]Fetching 154 files:  62%|██████▏   | 96/154 [00:02<00:01, 46.06it/s]Fetching 154 files:  68%|██████▊   | 104/154 [00:02<00:01, 45.07it/s]Fetching 154 files:  73%|███████▎  | 112/154 [00:02<00:00, 42.63it/s]Fetching 154 files:  78%|███████▊  | 120/154 [00:02<00:00, 40.63it/s]Fetching 154 files:  83%|████████▎ | 128/154 [00:03<00:00, 39.05it/s]Fetching 154 files:  88%|████████▊ | 136/154 [00:03<00:00, 38.48it/s]Fetching 154 files:  94%|█████████▎| 144/154 [00:03<00:00, 38.45it/s]Fetching 154 files:  99%|█████████▊| 152/154 [00:07<00:00, 19.35it/s]Fetching 154 files: 100%|██████████| 154/154 [00:15<00:00,  9.87it/s]
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/torch/_jit_internal.py:739: FutureWarning: ignore(True) has been deprecated. TorchScript will now drop the function call on compilation. Use torch.jit.unused now. {}
+  warnings.warn(
 model /home/runner/.cache/huggingface/hub/models--MediaTek-Research--BreezyVoice-300M/snapshots/e33b502e0ac21c16b0ee0d00df66ac3fa737393d
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/pydoc.py", line 439, in safeimport
+    module = __import__(path)
+  File "/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/cosyvoice/flow/flow_matching.py", line 16, in <module>
+    from matcha.models.components.flow_matching import BASECFM
+  File "/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/third_party/Matcha-TTS/matcha/models/components/flow_matching.py", line 7, in <module>
+    from matcha.utils.pylogger import get_pylogger
+  File "/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/third_party/Matcha-TTS/matcha/utils/__init__.py", line 1, in <module>
+    from matcha.utils.instantiators import instantiate_callbacks, instantiate_loggers
+  File "/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/third_party/Matcha-TTS/matcha/utils/instantiators.py", line 4, in <module>
+    from lightning import Callback
+ModuleNotFoundError: No module named 'lightning'
+
+During handling of the above exception, another exception occurred:
+
 Traceback (most recent call last):
   File "/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/build_voice.py", line 30, in <module>
     model = CustomCosyVoice('MediaTek-Research/BreezyVoice-300M')
@@ -59,12 +73,40 @@ Traceback (most recent call last):
     hparams = yaml.load(yaml_stream, Loader=loader)
   File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/yaml/__init__.py", line 81, in load
     return loader.get_single_data()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 117, in get_single_data
-    node = self.composer.get_single_node()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/composer.py", line 77, in get_single_node
-    document = self.compose_document()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/composer.py", line 100, in compose_document
-    node = self.compose_node(None, None)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/composer.py", line 121, in compose_node
-    if self.loader.max_depth and self.depth > self.loader.max_depth:
-AttributeError: 'Loader' object has no attribute 'max_depth'
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 114, in get_single_data
+    return self.construct_document(node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 118, in construct_document
+    data = self.construct_object(node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 145, in construct_object
+    data = self.construct_non_recursive_object(node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 186, in construct_non_recursive_object
+    for _dummy in generator:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 629, in construct_yaml_map
+    value = self.construct_mapping(node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 427, in construct_mapping
+    return BaseConstructor.construct_mapping(self, node, deep=deep)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 242, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 145, in construct_object
+    data = self.construct_non_recursive_object(node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 181, in construct_non_recursive_object
+    data = constructor(self, tag_suffix, node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/hyperpyyaml/core.py", line 480, in _construct_object
+    args, kwargs = _load_node(loader, node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/hyperpyyaml/core.py", line 434, in _load_node
+    kwargs = loader.construct_mapping(node, deep=True)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 427, in construct_mapping
+    return BaseConstructor.construct_mapping(self, node, deep=deep)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 242, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 145, in construct_object
+    data = self.construct_non_recursive_object(node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/ruamel/yaml/constructor.py", line 181, in construct_non_recursive_object
+    data = constructor(self, tag_suffix, node)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/hyperpyyaml/core.py", line 470, in _construct_object
+    callable_ = pydoc.locate(callable_string)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/pydoc.py", line 1719, in locate
+    nextmodule = safeimport('.'.join(parts[:n+1]), forceload)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/pydoc.py", line 454, in safeimport
+    raise ErrorDuringImport(path, sys.exc_info())
+pydoc.ErrorDuringImport: problem in cosyvoice.flow.flow_matching - ModuleNotFoundError: No module named 'lightning'
