@@ -151,6 +151,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 
 <style>
 .house{grid-template-columns:1fr!important;text-align:center;min-height:0;padding:8px}
+.rn{border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:800;min-height:32px}
 .hbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:2px 0 4px}
 .stabs{margin-top:16px}.stabs button{min-height:54px;font-size:19px;flex:1}
 .item{position:relative;border:4px solid transparent}.item.sel{border-color:var(--pri)}.item.poor{opacity:.72}
@@ -187,6 +188,9 @@ h3{margin:22px 0 10px;font-size:20px}
 .list div span:first-child,.list div span:last-child{font-family:"Fredoka";color:var(--soft);white-space:nowrap}
 .setrow{display:grid;gap:8px;margin-bottom:18px}.setrow>b{font-size:17px}
 .prow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.prow .f{font-size:34px}.prow b{min-width:70px}
+.pedit{display:flex;gap:8px;flex-wrap:wrap}.pedit label{display:grid;font-size:12px;color:var(--soft)}
+.pin{font:inherit;font-size:17px;width:8.5em;padding:6px 10px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.swr{display:flex;gap:6px;flex-wrap:wrap}.sw1{width:30px;height:30px;border-radius:50%;border:3px solid var(--card)}.sw1.on{box-shadow:0 0 0 3px var(--ink)}
 .note{font-size:14px;color:var(--soft);margin:6px 0 0}
 </style>
 
@@ -322,13 +326,15 @@ function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
 function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
 function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
 function say(parts){stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
- const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t,l]=parts[i++];const lang=l||'zh-TW';const file=!/^en/.test(lang)&&VOICE[t];
+ const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t,l]=parts[i++];const lang=l||'zh-TW';const file=!/^en/.test(lang)&&(CUST[t]||VOICE[t]);
   if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else tts(t,lang,next)};
  next()}
 const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tka-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
  const tx=(m,fn)=>db().then(d=>new Promise(res=>{const t=d.transaction('a',m),st=t.objectStore('a'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)})).catch(()=>null);
  return{get:k=>tx('readonly',st=>st.get(k)),set:(k,v)=>tx('readwrite',st=>st.put(v,k)),del:k=>tx('readwrite',st=>st.delete(k)),keys:()=>tx('readonly',st=>st.getAllKeys())}})();
-let HAS=new Set();idb.keys().then(k=>{HAS=new Set(k||[])});
+let HAS=new Set();const CUST={};
+function refreshCustom(){for(const k in CUST)delete CUST[k];(S.players||[]).forEach(p=>{const k='pn-'+p.id;if(HAS.has(k)&&p.petName)idb.get(k).then(b=>{if(b)CUST[p.petName]=URL.createObjectURL(b)})})}
+idb.keys().then(k=>{HAS=new Set(k||[]);refreshCustom()});
 const hiIdx=()=>{const h=new Date().getHours();return h<11?0:h<18?1:2};
 function playClip(key,fallback){if(!HAS.has(key))return say(fallback);idb.get(key).then(b=>{if(!b)return say(fallback);stopClip();try{speechSynthesis.cancel()}catch(e){}playSrc(URL.createObjectURL(b),()=>{},()=>say(fallback))})}
 const greet=()=>playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);
@@ -640,7 +646,7 @@ function actHTML(p){const k=shop.tab;if(!shop.sel)return `<p class="ahint">👆 
  return p.stars>=pr?`<button class="btn" data-sact="buy">★ ${pr} 買下來</button>`:needHTML(p,pr,e)}
 function needHTML(p,pr,e){return `<p class="aq">還差 <b>★ ${pr-p.stars}</b>，去學習賺星星吧！</p>${e?(p.goal===e?'<span class="chipx goal ready" style="pointer-events:none">⭐ 已經是你的目標</span>':`<button class="btn" data-sact="goal">⭐ 設成我的目標</button>`):''}`}
 V.pet=()=>{const p=P();return `${top(`${esc(p.petName)}的小屋`,'home')}
- <div class="room house">${petHTML(p,1)}<div class="hbar"><span class="pstat" id="pstat"></span><span class="pstat">❤️ 陪伴 ${p.love}</span></div></div>
+ <div class="room house">${petHTML(p,1)}<div class="hbar"><span class="pstat" id="pstat"></span><span class="pstat">❤️ 陪伴 ${p.love}</span><button class="pstat rn" data-rename>✏️ 改名字</button></div></div>
  <div class="tabs stabs">${TABS.map(([k,n])=>`<button class="${shop.tab===k?'on':''}" data-stab="${k}">${n}</button>`).join('')}</div>
  <div class="shopgrid" id="sgrid">${SHOP[shop.tab].map(it=>cardHTML2(p,shop.tab,it)).join('')}</div>
  <div class="actbar" id="abar">${actHTML(p)}</div>`};
@@ -710,11 +716,11 @@ function bookSet(){const k=S.set.book||'kang-1a',m=/^(\w+)-(\d)([ab])$/.exec(k)|
  <div class="chips">${[['a','上學期'],['b','下學期']].map(([x,n])=>`<button class="chip ${m[3]===x?'on':''}" data-bk="${m[1]}-${m[2]}${x}">${n}</button>`).join('')}</div>
  ${BOOK?`<b style="font-size:15px;margin-top:6px">課次（不選＝全部）</b><div class="chips">${BOOK.lessons.map(l=>`<button class="chip ${(S.set.bl||[]).includes(l.id)?'on':''}" data-bl="${l.id}">${esc(l.no)} ${esc(l.name)}</button>`).join('')}</div>`:`<span class="note">這一冊的題庫還沒下載，生字遊戲暫時用示範的 12 個字。</span>`}</div>`}
 let REC=null;
-const recRows=()=>[['hi-0','早安招呼','早安！今天誰要跟我玩呀？'],['hi-1','午安招呼','午安！今天誰要跟我玩呀？'],['hi-2','晚安招呼','晚安！今天誰要跟我玩呀？'],...S.players.map(p=>['nm-'+p.id,'叫 '+p.name,`嗨，${p.name}！`])];
+const recRows=()=>[['hi-0','早安招呼','早安！今天誰要跟我玩呀？'],['hi-1','午安招呼','午安！今天誰要跟我玩呀？'],['hi-2','晚安招呼','晚安！今天誰要跟我玩呀？'],...S.players.flatMap(p=>[['nm-'+p.id,'叫 '+p.name,`嗨，${p.name}！`],['pn-'+p.id,'寵物名字',p.petName]])];
 async function recToggle(k){if(REC){const r=REC;REC=null;try{r.mr.stop()}catch(e){}return}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
   const mr=new MediaRecorder(st,type?{mimeType:type}:undefined),chunks=[];mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(rt);REC=null;const b=new Blob(chunks,{type:mr.mimeType||type||'audio/mp4'});if(b.size>800){await idb.set(k,b);HAS.add(k);toast('錄好了')}if(cur==='parent')show('parent')};
+  mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(rt);REC=null;const b=new Blob(chunks,{type:mr.mimeType||type||'audio/mp4'});if(b.size>800){await idb.set(k,b);HAS.add(k);refreshCustom();toast('錄好了')}if(cur==='parent')show('parent')};
   REC={key:k,mr};mr.start();const rt=setTimeout(()=>{if(REC&&REC.mr===mr){REC=null;mr.stop()}},8000);show('parent')}
  catch(e){REC=null;toast('無法使用麥克風，請允許麥克風權限',2200)}}
 function pSet(){return `<div class="card">
@@ -727,7 +733,7 @@ function pSet(){return `<div class="card">
  <span class="note">想讓沒錄音的部分也更好聽：iPad「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣）」下載「美佳（增強版）」。</span></div>
  <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">☀️ 白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">🌙 夜晚・星空</button></div></div>
  ${bookSet()}
- <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><b>${esc(p.name)}</b><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
+ <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><div class="pedit"><label>小朋友<input class="pin" data-ename="${p.id}" maxlength="8" value="${esc(p.name)}"></label><label>寵物<input class="pin" data-epet="${p.id}" maxlength="8" value="${esc(p.petName)}"></label></div><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><div class="swr">${COLORS.map(([c,n])=>`<button class="sw1 ${p.color===c?'on':''}" style="background:${c}" data-pcol="${p.id}|${c}" aria-label="${n}"></button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
  <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
  <div class="card" style="margin-top:14px"><div class="setrow" style="margin:0"><b>備份與還原</b><span class="note">資料只存在這台 iPad。沒有加到主畫面的話，Safari 可能在一段時間沒打開後清掉網站資料，建議偶爾備份一次。</span>
  <div class="row"><button class="btn ghost" data-backup>⬇️ 下載備份檔</button><label class="btn ghost" style="cursor:pointer">⬆️ 從備份還原<input type="file" accept=".json,application/json" data-restore hidden></label></div></div></div>
@@ -801,10 +807,12 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.rec){return recToggle(d.rec)}
  if(d.play){return playClip(d.play,[['還沒有錄音']])}
- if(d.rdel){idb.del(d.rdel).then(()=>{HAS.delete(d.rdel);show('parent')});return}
+ if(d.rdel){idb.del(d.rdel).then(()=>{HAS.delete(d.rdel);refreshCustom();show('parent')});return}
  if(d.bk){S.set.book=d.bk;S.set.bl=[];save();loadBook().then(()=>show('parent'));return}
  if(d.bl){const i=+d.bl;const a=S.set.bl||[];S.set.bl=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();return show('parent')}
  if(d.les){const i=+d.les;S.set.lessons=S.set.lessons.includes(i)?S.set.lessons.filter(x=>x!==i):[...S.set.lessons,i];if(!S.set.lessons.length)S.set.lessons=[i];save();return show('parent')}
+ if(d.rename!==undefined){const p=P();let v=p.petName;say([['幫牠取一個名字吧']]);return dialog(`<h2>幫${esc(p.petName)}改名字</h2><div class="nmg">${PNAMES.map(n=>`<button class="${n===v?'on':''}" data-dlg="pick" data-n="${n}">${n}</button>`).join('')}</div><input id="rnin" class="pin" style="width:100%" maxlength="8" placeholder="或請家長打一個名字" value="${PNAMES.includes(v)?'':esc(v)}"><div class="row"><button class="btn ghost" data-dlg="x">取消</button><button class="btn" data-dlg="ok">好了 ✓</button></div>`,{x:closeDlg,pick:b=>{v=b.dataset.n;document.getElementById('rnin').value='';document.querySelectorAll('#ov .nmg button').forEach(x=>x.classList.toggle('on',x===b));say([[v]])},ok:()=>{const typed=document.getElementById('rnin').value.trim();const nv=typed||v;if(!nv)return;p.petName=nv;save();refreshCustom();closeDlg();show('pet');if(window.PET3D)PET3D.act('jump');say([['我叫'],[nv]]);toast(`我叫 ${nv}！`)}})}
+ if(d.pcol){const [id,c]=d.pcol.split('|');S.players.find(p=>p.id===id).color=c;save();return show('parent')}
  if(d.plv){const [id,l]=d.plv.split(':');S.players.find(p=>p.id===id).level=+l;save();return show('parent')}
  if(d.del){const p=S.players.find(x=>x.id===d.del);return dialog(`<h2>刪除 ${esc(p.name)}？</h2><p class="muted" style="margin:0">星星、寵物和學習紀錄都會刪掉，無法復原。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y" style="background:var(--bad);color:#fff;box-shadow:none">刪除</button></div>`,{n:closeDlg,y:()=>{S.players=S.players.filter(x=>x.id!==p.id);delete S.days[p.id];S.log=S.log.filter(l=>l.pid!==p.id);if(S.cur===p.id)S.cur=null;save();show('parent')}})}
 });
@@ -812,7 +820,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
 show(S.cur&&P()?'home':'who');
 loadBook();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-app.addEventListener('change',e=>{const inp=e.target.closest('[data-restore]');if(!inp||!inp.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.players))throw 0;dialog(`<h2>還原這份備份？</h2><p class="muted" style="margin:0">裡面有 ${d.players.length} 位小朋友。目前這台 iPad 上的資料會被取代。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y">還原</button></div>`,{n:closeDlg,y:()=>{S=Object.assign(S,d);save();applySkin();toast('已還原');show('parent')}})}catch(err){toast('這不是正確的備份檔',2000)}};fr.readAsText(inp.files[0]);inp.value=''});
+app.addEventListener('change',e=>{const ed=e.target.closest('[data-ename],[data-epet]');if(ed){const v=ed.value.trim();if(!v){show('parent');return}const p=S.players.find(x=>x.id===(ed.dataset.ename||ed.dataset.epet));if(ed.dataset.ename)p.name=v;else p.petName=v;save();refreshCustom();toast('改好了');return show('parent')}
+ const inp=e.target.closest('[data-restore]');if(!inp||!inp.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.players))throw 0;dialog(`<h2>還原這份備份？</h2><p class="muted" style="margin:0">裡面有 ${d.players.length} 位小朋友。目前這台 iPad 上的資料會被取代。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y">還原</button></div>`,{n:closeDlg,y:()=>{S=Object.assign(S,d);save();applySkin();toast('已還原');show('parent')}})}catch(err){toast('這不是正確的備份檔',2000)}};fr.readAsText(inp.files[0]);inp.value=''});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

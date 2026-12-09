@@ -9,6 +9,12 @@ on:
       limit:
         description: '這次最多做幾句（0 = 全部）'
         default: '0'
+      books:
+        description: '要做哪幾冊的生字和例句，用逗號分開（例：kang-1a,kang-1b）；留空就不做'
+        default: ''
+      extra:
+        description: '另外要做的句子或名字，用逗號分開（例：小丸子,芝麻）。會存進公開 repo，孩子真名建議用家長錄音'
+        default: ''
 
 permissions:
   contents: write
@@ -49,8 +55,37 @@ jobs:
         env:
           PYTHONUTF8: '1'
           LIMIT: ${{ github.event.inputs.limit }}
+          EXTRA: ${{ github.event.inputs.extra }}
+          BOOKS: ${{ github.event.inputs.books }}
         run: |
           cp ../repo/tools/build_voice.py .
+          python3 - <<'PY'
+          import hashlib, os
+          p = '../repo/voice/lines.tsv'
+          have = {l.split('\t', 1)[1].strip() for l in open(p, encoding='utf-8') if '\t' in l}
+          import json
+          add = []
+          def a(t):
+              t = t.strip()
+              if t and t not in have and t not in add:
+                  add.append(t)
+          for t in os.environ.get('EXTRA', '').replace('，', ',').split(','):
+              a(t)
+          for k in os.environ.get('BOOKS', '').replace('，', ',').split(','):
+              k = k.strip()
+              if not k or not os.path.exists(f'../repo/data/{k}.json'):
+                  continue
+              d = json.load(open(f'../repo/data/{k}.json', encoding='utf-8'))
+              for l in d['lessons']:
+                  for c in l['chars']:
+                      a(c)
+              for q in d['questions']:
+                  a(q['s'].replace('___', q['a']))
+          with open(p, 'a', encoding='utf-8') as f:
+              for t in add:
+                  f.write('v' + hashlib.md5(t.encode()).hexdigest()[:10] + '\t' + t + '\n')
+          print('新增句子：', add)
+          PY
           python build_voice.py ../repo 2>&1 | tee -a ../repo/voice/_build.log
 
       - name: 存回 repo（失敗也會存紀錄）
