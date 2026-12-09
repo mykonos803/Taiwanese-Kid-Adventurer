@@ -278,6 +278,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .clock.show .hh,.clock.show .mh{transition:transform 1.2s ease-in-out}
 .hhc{color:#d64534;font-weight:800}.mhc{color:#2d6fb5;font-weight:800}
 .lbig.clk{font-size:56px;color:var(--li)}.cset .tgt{color:var(--li);font-size:1.2em}
+
+.ibar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.ibar button{min-height:50px;padding:0 16px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-size:18px;font-weight:800;color:var(--ink)}
+.ibar button:active{transform:translateY(2px)}.dest{display:block;font-size:14px;color:var(--soft);margin-top:6px;width:100%;text-align:center}
 </style>
 
 <style>
@@ -404,7 +408,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script>
-<script src="pet3d.js?v=23"></script>
+<script src="pet3d.js?v=29"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -434,7 +438,7 @@ const LESSONS=[
 const SHOP={food:[['🍎','蘋果',4],['🍖','肉肉',6],['🍪','餅乾',4],['🍦','冰淇淋',8],['🦴','骨頭',6]],
  wear:[['🎀','蝴蝶結',30],['👑','王冠',120],['🎩','紳士帽',60],['🕶️','太陽眼鏡',45],['🎓','博士帽',80]],
  toy:[['⚽','足球',35],['🧸','小熊娃娃',60],['🪀','溜溜球',25],['🚀','火箭',100],['🪁','風箏',50]],
- furn:[['shelf','展示櫃',100],['box','玩具箱',60],['bed','小床',80],['rug','地毯',40],['plant','盆栽',30],['lamp','檯燈',50]],
+ furn:[['home','寵物的家',120],['shelf','展示櫃',100],['box','玩具箱',60],['bed','小床',80],['rug','地毯',40],['plant','盆栽',30],['lamp','檯燈',50]],
  room:[['grass','草地',0],['wood','木頭小房間',100],['beach','海邊',150],['snow','雪地',150],['candy','糖果屋',200]]};
 const SHELF_N=6,BOX_N=3;
 
@@ -1058,7 +1062,9 @@ function nextTrace(){P().tr=((P().tr||0)+1)%BPMF.length;writer=null;G.i++;save()
 /* ---- 寵物小屋：商店＋照顧合在一起。點商品就試穿，底部一顆大按鈕決定下一步 ---- */
 let shop={tab:'food',sel:null,confirm:false};
 const TABS=[['food','點心'],['wear','衣櫃'],['toy','玩具'],['furn','家具'],['room','房間']];
-const itemOf=(k,e)=>SHOP[k].find(x=>x[0]===e);
+const homeName=p=>(window.PET3D&&PET3D.HOME_NAME&&PET3D.HOME_NAME[PET3D.KIND[p.pet]])||'寵物的家';
+const shopList=(k,p)=>SHOP[k].map(x=>k==='furn'&&x[0]==='home'?['home',homeName(p),x[2]]:x);
+const itemOf=(k,e)=>shopList(k,P()).find(x=>x[0]===e);
 const owned=(p,k,e)=>k==='food'?(p.inv.food[e]||0):k==='room'&&e==='grass'?true:!!p.inv[k][e];
 const roomCls=(p,r)=>{r=r||p.room;return r&&r!=='grass'?'bg-'+r:''};
 const inPlace=(p,w)=>Object.keys(p.place).filter(e=>p.place[e]===w&&e!==p.wear&&e!==p.toy);
@@ -1072,10 +1078,10 @@ function homeChips(p){let h='';
  if(hungry(p))h+=`<button class="feedme" data-house="food" aria-label="${esc(p.petName)}肚子餓了，點這裡去餵牠">${ic("food")}<span><b>${esc(p.petName)}肚子餓了</b><small>點這裡去餵牠</small></span><i class="arr">${ic("play")}</i></button>`;
  if(p.goal){const it=SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);if(it){const ok=p.stars>=it[2];h+=`<button class="chipx goal ${ok?'ready':''}" data-house="${SHOP.wear.includes(it)?'wear':'toy'}" data-sel="${it[0]}"><span>目標 ${it[0]} ${esc(it[1])}</span><i class="gb"><b style="width:${Math.min(100,p.stars/it[2]*100)}%"></b></i><span>${ok?'可以買了！':`${p.stars}/${it[2]} ★`}</span></button>`}}
  return h?`<div class="chips2">${h}</div>`:''}
-function thumb(p,k,e){if(k==='room')return `<span class="sw ${roomCls(p,e)||'bg-grass'}"></span>`;if(k==='wear')return face(p.pet,e,160);if(k==='toy'||k==='furn'){const u=window.PET3D&&PET3D.snapItem(e,160);return u?`<img class="pf" src="${u}" alt="">`:e}return e}
+function thumb(p,k,e){if(k==='room')return `<span class="sw ${roomCls(p,e)||'bg-grass'}"></span>`;if(k==='wear')return face(p.pet,e,160);if(k==='toy'||k==='furn'){const u=window.PET3D&&PET3D.snapItem(e,160,p.pet);return u?`<img class="pf" src="${u}" alt="">`:e}return e}
 function cardHTML2(p,k,[e,n,pr]){const own=owned(p,k,e),on=k!=='food'&&p[k]===e,sel=shop.sel===e,poor=!own&&p.stars<pr;
  return `<button class="item ${sel?'sel':''} ${poor?'poor':''}" data-si="${e}" aria-label="${n}"><span class="th">${thumb(p,k,e)}</span><b>${n}</b>
- <span class="badge ${on||(k==='room'&&p.room===e)?'on':own?'own':''}">${k==='room'?(p.room===e?'使用中':own?'✓ 我的':`★ ${pr}`):on?(k==='wear'?'穿著中':'玩著中'):own?(k==='food'?`有 ${own} 個`:k==='furn'?'擺好了':p.place[e]?'在'+placeName[p.place[e]]:'✓ 我的'):`★ ${pr}`}</span>${p.goal===e?'<span class="gl">★ 目標</span>':''}</button>`}
+ <span class="badge ${on||(k==='room'&&p.room===e)?'on':own?'own':''}">${k==='room'?(p.room===e?'使用中':own?'✓ 我的':`★ ${pr}`):on?(k==='wear'?'穿著中':'玩著中'):own?(k==='food'?`有 ${own} 個`:k==='furn'?'擺好了':p.place[e]?'在'+placeName[p.place[e]]:k==='wear'?'收在衣櫃':'收起來了'):`★ ${pr}`}</span>${p.goal===e?'<span class="gl">★ 目標</span>':''}</button>`}
 function actHTML(p){const k=shop.tab;if(!shop.sel)return `<p class="ahint">點一個看看${k==='wear'?'，可以先試穿':k==='toy'?'，會放到地上':k==='furn'?'，會先擺進小屋給你看':k==='room'?'，會先換給你看':''}</p>`;
  const [e,n,pr]=itemOf(k,shop.sel),own=owned(p,k,e),on=k!=='food'&&p[k]===e;
  if(shop.confirm)return `<p class="aq">要用 <b>★ ${pr}</b> ${k==='food'?'買':'買下'}${esc(n)}嗎？</p><button class="btn" data-sact="yes">✓ 要</button><button class="btn ghost" data-sact="no">✗ 不要</button>`;
@@ -1083,16 +1089,23 @@ function actHTML(p){const k=shop.tab;if(!shop.sel)return `<p class="ahint">點�
  if(k==='furn')return own?`<p class="ahint">${esc(n)}已經擺在小屋裡囉${e==='shelf'?'<br><small>沒在用的帽子、玩具會放上來</small>':e==='box'?'<br><small>收起來的玩具會丟進去</small>':''}</p>`:p.stars>=pr?`<button class="btn" data-sact="buy">★ ${pr} 買下來</button>`:needHTML(p,pr,null);
  if(k==='room')return p.room===e?`<p class="ahint">現在就是${esc(n)}</p>`:own?`<button class="btn" data-sact="room">換成${esc(n)}</button>`:p.stars>=pr?`<button class="btn" data-sact="buy">★ ${pr} 買下來</button>`:needHTML(p,pr,null);
  if(own){const mv=['shelf','box'].filter(w=>canPut(p,e,w)).map(w=>`<button class="btn ghost" data-sact="put-${w}">${w==='shelf'?'放上展示櫃':'丟進玩具箱'}</button>`).join('');
-  return on?`<button class="btn ghost" data-sact="off">${k==='wear'?'脫下來':'收起來'}</button>`:`<button class="btn" data-sact="on">${k==='wear'?'穿上':'拿出來玩'}</button>${mv}`}
+  const dest=canPut(p,e,k==='toy'?'box':'shelf')?(k==='toy'?'玩具箱':'展示櫃'):canPut(p,e,'shelf')?'展示櫃':k==='wear'?'衣櫃':'櫃子';
+  return on?`<button class="btn ghost" data-sact="off">${k==='wear'?'脫下來':'收起來'}</button><small class="dest">會放進${dest}，隨時可以再拿出來</small>`:`<button class="btn" data-sact="on">${k==='wear'?'穿上':'拿出來玩'}</button>${mv}`}
  return p.stars>=pr?`<button class="btn" data-sact="buy">★ ${pr} 買下來</button>`:needHTML(p,pr,e)}
 function needHTML(p,pr,e){return `<p class="aq">還差 <b>★ ${pr-p.stars}</b>，去學習賺星星吧！</p>${e?(p.goal===e?'<span class="chipx goal ready" style="pointer-events:none">★ 已經是你的目標</span>':`<button class="btn" data-sact="goal">設成我的目標</button>`):''}`}
+/* 和寵物玩：每天前幾次會加陪伴值（避免一直狂按刷數字） */
+const PACTS=[['pat','摸摸頭'],['shake','握手'],['spin','轉圈圈'],['dance','跳舞'],['roll','打滾'],['fetch','丟球']];
+const PSAY={pat:'好舒服喔',shake:'握手！',spin:'轉圈圈！',dance:'一起跳舞！',roll:'打滾滾！',fetch:'去撿球！'};
+function petAct(k){const p=P();act();if(!window.PET3D)return;const r=PET3D.act(k);if(r==='sleeping'){toast(`噓…${p.petName}在睡覺`,2000);return say([['噓'],[p.petName],['在睡覺，等牠睡醒再玩']])}
+ say([[PSAY[k]]]);const d=dkey();if(p.ild!==d){p.ild=d;p.ilc=0}p.ilc++;if(p.ilc%3===0&&p.ilc<=9){p.love++;toast('陪伴 +1');save();const e=app.querySelector('.pstat.lv');if(e)e.innerHTML=`${ic('heart')}陪伴 ${p.love}`}}
 V.pet=()=>{const p=P();return `${top(`${esc(p.petName)}的小屋`,'home')}
  <div class="room house ${roomCls(p)}" id="hroom">${petHTML(p,1)}<div class="hbar"><span class="pstat" id="pstat"></span><span class="pstat lv">${ic("heart")}陪伴 ${p.love}</span><button class="pstat rn" data-rename>${ic("pen")}改名字</button></div></div>
+ <div class="ibar">${PACTS.map(([k,n])=>`<button data-pact="${k}">${n}</button>`).join('')}</div>
  <div class="tabs stabs">${TABS.map(([k,n])=>`<button class="${shop.tab===k?'on':''}" data-stab="${k}">${n}</button>`).join('')}</div>
- <div class="shopgrid" id="sgrid">${SHOP[shop.tab].map(it=>cardHTML2(p,shop.tab,it)).join('')}</div>
+ <div class="shopgrid" id="sgrid">${shopList(shop.tab,p).map(it=>cardHTML2(p,shop.tab,it)).join('')}</div>
  <div class="actbar" id="abar">${actHTML(p)}</div>`};
 function shopRefresh(){const p=P();const g=document.getElementById('sgrid'),a=document.getElementById('abar');if(!g)return;
- g.innerHTML=SHOP[shop.tab].map(it=>cardHTML2(p,shop.tab,it)).join('');a.innerHTML=actHTML(p);
+ g.innerHTML=shopList(shop.tab,p).map(it=>cardHTML2(p,shop.tab,it)).join('');a.innerHTML=actHTML(p);
  app.querySelectorAll('.top .pill:not(.tm)').forEach(x=>x.innerHTML=`<i>★</i>${p.stars}`);
  app.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('on',b.dataset.stab===shop.tab))}
 function roomSet(p,r){const el=document.getElementById('hroom');if(!el)return;el.className=el.className.replace(/\s*bg-\w+/g,'');const c=roomCls(p,r);if(c)el.classList.add(c)}
@@ -1215,7 +1228,7 @@ function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v
  if(v==='learn')learnRun();if(v==='cset')csetRun();
  if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();if(v==='zlearn')zlearnRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
-  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
+  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onSleepTap:n=>{toast(`噓…${p.petName}睡得好熟（再點 ${4-n} 下會醒來）`,2000);if(n===1)say([['噓'],[p.petName],['在睡覺']])},onWake:()=>{say([[p.petName],['醒來了！']]);toast(`${p.petName}醒來了！`)},onTap:()=>{if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
   if(v==='home'&&hungry(p)){setTimeout(()=>{if(cur==='home')PET3D.act('beg')},900);const k=dkey()+p.id;if(hungrySaid!==k){hungrySaid=k;setTimeout(()=>{if(cur==='home')say([[p.petName],['肚子餓了，點黃色的按鈕去餵牠吧']])},1600)}}}}
 let hungrySaid=null;
 
@@ -1250,6 +1263,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.cok!==undefined)return csetCheck();
  if(d.cnext!==undefined){act();G.i++;if(G.i>=G.total){if(G.right<Math.ceil(G.total*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned;endRound();return show('result')}return show('cset')}
  if(d.csay!==undefined){act();return say([[`把時鐘撥到${tSay(G.tg.h,G.tg.m)}`]])}
+ if(d.pact)return petAct(d.pact);
  if(d.lnext!==undefined){act();return learnNext()}
  if(d.lprev!==undefined){act();if(G.jump!==undefined)G.jump=undefined;else if(G.i>0)G.i--;return show('learn')}
  if(d.lsay!==undefined){act();return say(G.card.say)}
