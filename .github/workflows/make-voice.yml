@@ -53,6 +53,8 @@ jobs:
           # 新版套件和 BreezyVoice 不相容：固定版本
           printf 'torch==2.3.1\ntorchaudio==2.3.1\nruamel.yaml==0.17.40\ntransformers==4.44.2\nhuggingface-hub==0.26.5\npython-dateutil==2.9.0.post0\n' > cons.txt
           pip install -r req-cpu.txt -c cons.txt 2>&1 | tail -40 | tee -a ../repo/voice/_build.log
+          # ttsfrd 的資源檔讀不到，改用 WeTextProcessing 做文字正規化
+          pip uninstall -y ttsfrd ttsfrd-dependency 2>&1 | tail -2 | tee -a ../repo/voice/_build.log
 
       - name: 產生語音
         working-directory: bv

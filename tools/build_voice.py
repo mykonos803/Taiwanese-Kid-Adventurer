@@ -11,6 +11,19 @@ import time
 
 repo = os.path.abspath(sys.argv[1])
 sys.path.insert(0, os.getcwd())
+import onnxruntime as _ort  # noqa: E402
+
+# 新版 onnxruntime 要指定執行裝置，g2pw 沒有指定：一律用 CPU
+_IS = _ort.InferenceSession
+
+
+class _CpuSession(_IS):
+    def __init__(self, *a, **k):
+        k.setdefault('providers', ['CPUExecutionProvider'])
+        super().__init__(*a, **k)
+
+
+_ort.InferenceSession = _CpuSession
 from g2pw import G2PWConverter  # noqa: E402
 from single_inference import CustomCosyVoice, single_inference  # noqa: E402
 
