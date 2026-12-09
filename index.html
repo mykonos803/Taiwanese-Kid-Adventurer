@@ -385,12 +385,14 @@ const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexed
  const tx=(m,fn)=>db().then(d=>new Promise(res=>{const t=d.transaction('a',m),st=t.objectStore('a'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)})).catch(()=>null);
  return{get:k=>tx('readonly',st=>st.get(k)),set:(k,v)=>tx('readwrite',st=>st.put(v,k)),del:k=>tx('readwrite',st=>st.delete(k)),keys:()=>tx('readonly',st=>st.getAllKeys())}})();
 let HAS=new Set();const CUST={};
-function refreshCustom(){for(const k in CUST)delete CUST[k];(S.players||[]).forEach(p=>{const k='pn-'+p.id;if(HAS.has(k)&&p.petName)idb.get(k).then(b=>{if(b)CUST[p.petName]=URL.createObjectURL(b)})})}
+function refreshCustom(){for(const k in CUST)delete CUST[k];['ok-0','ok-1'].forEach(k=>{if(HAS.has(k))idb.get(k).then(b=>{if(b)CUST['#'+k]=URL.createObjectURL(b)})});(S.players||[]).forEach(p=>{const k='pn-'+p.id;if(HAS.has(k)&&p.petName)idb.get(k).then(b=>{if(b)CUST[p.petName]=URL.createObjectURL(b)})})}
 idb.keys().then(k=>{HAS=new Set(k||[]);refreshCustom()});
 const hiIdx=()=>{const h=new Date().getHours();return h<11?0:h<18?1:2};
 function playClip(key,fallback){if(!HAS.has(key))return say(fallback);idb.get(key).then(b=>{if(!b)return say(fallback);stopClip();try{speechSynthesis.cancel()}catch(e){}playSrc(URL.createObjectURL(b),()=>{},()=>say(fallback))})}
 const greet=()=>playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);
 let AC=null;
+/* 答對時：家長區可選「只有音效／音效＋語音／音效＋家長錄音」；之後都會再唸一次答案 */
+function praiseParts(q){const ap=ansParts(q),m=S.set.praise||'sfx';if(m==='voice')return [[pick(['答對了！','好棒！','太厲害了！'])],...ap];if(m==='rec'){const ks=['#ok-0','#ok-1'].filter(k=>CUST[k]);if(ks.length)return [[pick(ks)],...ap]}return ap}
 function chime(star){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.01,out=AC.createGain();out.gain.value=.9;out.connect(AC.destination);
  const nt=(f,at,len,type,vol)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+at);g.gain.exponentialRampToValueAtTime(vol,t0+at+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+at+len);o.connect(g).connect(out);o.start(t0+at);o.stop(t0+at+len+.05)};
  [[1046.5,0],[1318.5,.09],[1568,.18]].forEach(([f,at],i)=>{nt(f,at,i===2?.55:.3,'triangle',.32);nt(f*2,at,i===2?.4:.2,'sine',.08)});
@@ -415,7 +417,7 @@ const PLAYV=['intro','play','mole','write','anim','trace'];
 const limitSec=()=>S.set.limit?(S.set.limit+day().bonus)*60:Infinity;
 const timeUp=()=>P()&&day().app>=limitSec();
 /* 計時方式：all＝全部畫面都算；nohome＝首頁和選遊戲畫面不算；play＝只算遊戲中 */
-const counting=()=>{const c=S.set.count||'all';if(c==='play')return PLAYV.includes(cur)||cur==='result';if(c==='nohome')return !['home','subj'].includes(cur);return true};
+const counting=()=>{const c=S.set.count||'all';if(cur==='pet'&&S.set.petTime===false)return false;if(c==='play')return PLAYV.includes(cur)||cur==='result';if(c==='nohome')return !['home','subj'].includes(cur);return true};
 setInterval(()=>{if(!P()||document.visibilityState!=='visible'||['who','new','parent','lock'].includes(cur)||!counting())return;
  const d=day();d.app++;if(d.app%10===0)save();
  const tm=document.getElementById('tm');if(tm&&S.set.limit){const left=Math.max(0,limitSec()-d.app);tm.querySelector('b').style.transform=`scaleX(${left/limitSec()})`;tm.querySelector('span').textContent=mmss(left);tm.classList.toggle('low',left<=120)}
@@ -595,7 +597,7 @@ function ansParts(q){if(q.ok)return q.ok;if(q.ansSay)return[q.ansSay];const ao=S
  if(/^[0-9]+$/.test(ao)||/^[\u4e00-\u9fff]+$/.test(ao))return[[ao]];if(/^[a-z]+$/i.test(ao))return[[ao,'en-US']];return[]}
 function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAdjacentHTML('beforeend',`<span class="mk">${ok?'✓':'✗'}</span>`)}
 function answer(i,el){if(G.lock||el.disabled)return;act();const q=G.q,p=P();
- if(i===q.ans){G.lock=true;mark(el,true);const fresh=!q.tried&&!q.retry;chime(fresh);if(!q.retry)G.res.push({it:q.item,ok:fresh});if(fresh){G.right++;G.earned++;p.stars++;toast(pick(['答對了！','好棒！','太厲害了！'])+' ★+1')}else toast('答對了！');logItem(q.item,!q.tried);save();const g0=G,t0=Date.now(),ap=ansParts(q);if(ap.length)setTimeout(()=>{if(G===g0&&cur==='play')say(ap)},650);const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<4500)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,1400);return}
+ if(i===q.ans){G.lock=true;mark(el,true);const fresh=!q.tried&&!q.retry;chime(fresh);if(!q.retry)G.res.push({it:q.item,ok:fresh});if(fresh){G.right++;G.earned++;p.stars++;toast(pick(['答對了！','好棒！','太厲害了！'])+' ★+1')}else toast('答對了！');logItem(q.item,!q.tried);save();const g0=G,t0=Date.now(),ap=praiseParts(q);if(ap.length)setTimeout(()=>{if(G===g0&&cur==='play')say(ap)},650);const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<4500)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,1400);return}
  mark(el,false);el.disabled=true;sfx(false);
  G.fast=(Date.now()-G.shown<1500)?G.fast+1:0;
  if(!q.tried&&q.opts.length>2){q.tried=true;if(G.fast>=2){G.fast=0;say([['先聽完題目，再慢慢選喔']]);toast('先聽完再選喔',2000);const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.style.pointerEvents='none');setTimeout(()=>os.forEach(b=>b.style.pointerEvents=''),2200)}else say([['再想想看']]);return}
@@ -819,7 +821,7 @@ function bookSet(){const k=S.set.book||'kang-1a',m=/^(\w+)-(\d)([ab])$/.exec(k)|
  <div class="chips">${[['a','上學期'],['b','下學期']].map(([x,n])=>`<button class="chip ${m[3]===x?'on':''}" data-bk="${m[1]}-${m[2]}${x}">${n}</button>`).join('')}</div>
  ${BOOK?`<b style="font-size:15px;margin-top:6px">課次（不選＝全部）</b><div class="chips">${BOOK.lessons.map(l=>`<button class="chip ${(S.set.bl||[]).includes(l.id)?'on':''}" data-bl="${l.id}">${esc(l.no)} ${esc(l.name)}</button>`).join('')}</div>`:`<span class="note">這一冊的題庫還沒下載，生字遊戲暫時用示範的 12 個字。</span>`}</div>`}
 let REC=null;
-const recRows=()=>[['hi-0','早安招呼','早安！今天誰要跟我玩呀？'],['hi-1','午安招呼','午安！今天誰要跟我玩呀？'],['hi-2','晚安招呼','晚安！今天誰要跟我玩呀？'],...S.players.flatMap(p=>[['nm-'+p.id,'叫 '+p.name,`嗨，${p.name}！`],['pn-'+p.id,'寵物名字',p.petName]])];
+const recRows=()=>[['ok-0','答對時 1','答對了！'],['ok-1','答對時 2','好棒！'],['hi-0','早安招呼','早安！今天誰要跟我玩呀？'],['hi-1','午安招呼','午安！今天誰要跟我玩呀？'],['hi-2','晚安招呼','晚安！今天誰要跟我玩呀？'],...S.players.flatMap(p=>[['nm-'+p.id,'叫 '+p.name,`嗨，${p.name}！`],['pn-'+p.id,'寵物名字',p.petName]])];
 async function recToggle(k){if(REC){const r=REC;REC=null;try{r.mr.stop()}catch(e){}return}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
   const mr=new MediaRecorder(st,type?{mimeType:type}:undefined),chunks=[];mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
@@ -829,7 +831,11 @@ async function recToggle(k){if(REC){const r=REC;REC=null;try{r.mr.stop()}catch(e
 function pSet(){return `<div class="card">
  <div class="setrow"><b>每天可以玩多久</b><div class="chips">${[15,20,30,45,60,0].map(m=>`<button class="chip ${S.set.limit===m?'on':''}" data-limit="${m}">${m?m+' 分':'不限'}</button>`).join('')}</div><span class="note">時間到會顯示休息畫面，家長回答問題後可以再加 10 分鐘。</span></div>
  <div class="setrow"><b>哪些時間要算進去</b><div class="chips">${[['all','全部都算'],['nohome','主畫面不算'],['play','只算玩遊戲']].map(([k,n])=>`<button class="chip ${(S.set.count||'all')===k?'on':''}" data-cnt="${k}">${n}</button>`).join('')}</div>
- <span class="note">${({all:'只要打開 App 就開始算，包含首頁、寵物和商店。',nohome:'停在首頁或選遊戲的畫面不算；照顧寵物、逛商店和玩遊戲都算。',play:'只有在遊戲中才算，首頁、寵物和商店都不算。'})[S.set.count||'all']}</span></div>
+ <span class="note">${({all:'只要打開 App 就開始算，包含首頁和選遊戲的畫面。',nohome:'停在首頁或選遊戲的畫面不算，玩遊戲才算。',play:'只有在遊戲中才算，其他畫面都不算。'})[S.set.count||'all']}</span></div>
+ <div class="setrow"><b>照顧寵物（餵食、買東西）</b><div class="chips">${[[true,'算時間'],[false,'不算時間']].map(([k,n])=>`<button class="chip ${(S.set.petTime!==false)===k?'on':''}" data-pett="${k?1:0}">${n}</button>`).join('')}</div>
+ <span class="note">${S.set.petTime===false?'在寵物小屋裡（餵食、買東西、換裝）不會扣學習時間。':'在寵物小屋裡（餵食、買東西、換裝）也會扣學習時間。'}</span></div>
+ <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
+ <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「團團的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
  <div class="setrow"><b>平板時間換算</b><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
  <div class="setrow"><b>團團的聲音（家長錄音）</b><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
  ${recRows().map(([k,lab,txt])=>`<div class="prow"><b style="min-width:84px">${lab}</b><span style="flex:1;min-width:160px">「${esc(txt)}」</span><button class="chip ${REC&&REC.key===k?'on':''}" data-rec="${k}">${REC&&REC.key===k?'■ 停止':'● 錄音'}</button>${HAS.has(k)?`<button class="chip" data-play="${k}">▶ 聽</button><button class="chip" data-rdel="${k}">刪除</button>`:''}</div>`).join('')}
@@ -910,6 +916,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.msay!==undefined)return say([[`目標是${zySay(G.target)}`]]);
  if(d.help!==undefined){const r=RULES[G.g.id];say([[r[0]]]);return dialog(`<div class="big">${gic(G.g)}</div><h2>${esc(G.g.n)}怎麼玩</h2><p style="margin:0;font-size:20px">${esc(r[0])}</p>${r[1]?`<div class="iex" style="margin:0 auto"><small>例如</small>${esc(r[1])}</div>`:''}<div class="row"><button class="btn ghost" data-dlg="s">${ic("spk")} 再聽一次</button><button class="btn" data-dlg="x">知道了</button></div>`,{x:closeDlg,s:()=>say([[r[0]]])})}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
+ if(d.pett!==undefined){S.set.petTime=d.pett==='1';save();return show('parent')}
+ if(d.praise){S.set.praise=d.praise;save();return show('parent')}
  if(d.rec){return recToggle(d.rec)}
  if(d.play){return playClip(d.play,[['還沒有錄音']])}
  if(d.rdel){idb.del(d.rdel).then(()=>{HAS.delete(d.rdel);refreshCustom();show('parent')});return}
