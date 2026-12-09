@@ -231,6 +231,7 @@ window.PET3D = (function () {
   Stage.prototype.doAct = function (a) {
     if (a === 'feed') return this.go('eat', 3.2);
     if (a === 'beg') { this.go('sit', 4); return; }
+    if (a === 'cheer') { this.go('spin', 1.8); this.act = 'jump'; this.actT = 0; return; }
     if (this.B.name === 'sleep' && this.o.mood !== 'sleep') this.go('idle', 1.2);
     this.act = a; this.actT = 0;
   };
