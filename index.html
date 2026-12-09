@@ -112,6 +112,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .opt .mk{position:absolute;right:8px;top:6px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
 .opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
 .next{width:100%;margin-top:18px}
+.again{position:absolute;left:12px;top:12px;background:#fff1c4;color:#7a4a00;border-radius:12px;padding:4px 12px;font-size:15px;font-weight:800}
 </style>
 
 <style>
@@ -401,20 +402,20 @@ const allChars=()=>BOOK?BOOK.lessons.flatMap(l=>l.chars.map(c=>[c,BOOK.zy[c]||''
 function bookQ(){const ids=blIds();const qs=BOOK.questions.filter(q=>ids.includes(q.l));return pick(qs.length?qs:BOOK.questions)}
 const GAMES={
  zy:[
-  {id:'z3',n:'聽聽看',ic:'🔊',gen(){const w=pick(ZW);return{item:w[1],say:[[`聽聽看，${w[1]}，在哪裡？`]],prompt:`<div class="pic">👂</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(ZW,w,2,v=>v[0]).map(v=>v[0]))}}},
+  {id:'z3',n:'聽聽看',ic:'🔊',gen(){const w=pick(ZW);return{item:w[1],ansSay:[w[1]],say:[[`聽聽看，${w[1]}，在哪裡？`]],prompt:`<div class="pic">👂</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(ZW,w,2,v=>v[0]).map(v=>v[0]))}}},
   {id:'tr',n:'注音描一描',ic:'✏️',custom:'trace'},
   {id:'z1',n:'看圖選注音',ic:'ㄅ',min:1,gen(){const w=pick(ZW);return{item:w[1],small:1,say:[[`${w[1]}，哪一個注音是對的？`]],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(w[2],others(ZW,w,2,v=>v[2]).map(v=>v[2]))}}},
   {id:'z2',n:'第一個注音',ic:'ㄆ',min:1,gen(){const w=pick(ZW);const f=zyOf(w)[0];return{item:w[1],say:[[`${w[1]}，第一個注音是哪一個？`]],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(f,others(BPMF,f,3))}}},
   {id:'mole',n:'注音打地鼠',ic:'🔨',min:1,custom:'mole'}],
  ma:[
   {id:'m0',n:'數數看',ic:'🔢',gen(){const n=1+rnd(Math.min(lvMax(),10));const e=pick(CAT.水果);return{item:`數 ${n} 個`,say:[['一共有幾個？']],prompt:`<div class="seq">${e.repeat(n)}</div>`,...opts(n,others([...Array(10)].map((_,i)=>i+1),n,2))}}},
-  {id:'m3',n:'比大小',ic:'⚖️',gen(){const m=lvMax();let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5;return{item:`${a} 和 ${b} 比${big?'大':'小'}`,say:[[`哪個比較${big?'大':'小'}？`]],prompt:`<div class="ask" style="font-size:34px">哪個比較${big?'大':'小'}？</div>${m<=10?`<div class="seq" style="font-size:26px;gap:24px"><span>${'●'.repeat(a)||'　'}</span><span>${'●'.repeat(b)||'　'}</span></div>`:''}`,opts:[a,b],ans:(big?a>b:a<b)?0:1}}},
-  {id:'m1',n:'加法',ic:'➕',min:1,gen(){const m=lvMax();const a=rnd(m),b=rnd(m-a+1),r=a+b;return{item:`${a}+${b}`,say:[[`${a}加${b}，等於多少？`]],prompt:`<div class="big">${a} + ${b} = ?</div>${m<=10?`<div class="seq" style="font-size:30px">${'🍓'.repeat(a)} ${'🍊'.repeat(b)}</div>`:''}`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}},
-  {id:'m2',n:'減法',ic:'➖',min:1,gen(){const m=lvMax();const a=1+rnd(m),b=rnd(a+1),r=a-b;return{item:`${a}−${b}`,say:[[`${a}減${b}，等於多少？`]],prompt:`<div class="big">${a} − ${b} = ?</div>`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}}],
+  {id:'m3',n:'比大小',ic:'⚖️',gen(){const m=lvMax();let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5;return{item:`${a} 和 ${b} 比${big?'大':'小'}`,say:[[`哪個比較${big?'大':'小'}？`]],prompt:`<div class="pic">${big?'🐘':'🐭'}</div><div class="ask" style="font-size:34px">哪個比較${big?'大':'小'}？</div>`,opts:[a,b],labels:P().level===0?[a,b].map(n=>'●'.repeat(n)||'0'):(m<=10?[a,b].map(n=>`${n}<small style="display:block;font-size:16px;letter-spacing:2px">${'●'.repeat(n)}</small>`):null),ans:(big?a>b:a<b)?0:1}}},
+  {id:'m1',n:'加法',ic:'➕',min:1,gen(){const m=lvMax();const a=1+rnd(m-1),b=1+rnd(Math.max(1,m-a)),r=a+b;return{item:`${a}+${b}`,say:[[`${a}加${b}，等於多少？`]],prompt:`<div class="big">${a} + ${b} = ?</div>${m<=10?`<div class="seq" style="font-size:30px">${'🍓'.repeat(a)} ${'🍊'.repeat(b)}</div>`:''}`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}},
+  {id:'m2',n:'減法',ic:'➖',min:1,gen(){const m=lvMax();const a=2+rnd(m-1),b=1+rnd(a-1),r=a-b;return{item:`${a}−${b}`,say:[[`${a}減${b}，等於多少？`]],prompt:`<div class="big">${a} − ${b} = ?</div>`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}}],
  en:[
-  {id:'e2',n:'聽音選圖',ic:'🎧',gen(){const w=pick(EW);return{item:w[1],say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">👂</div><div class="ask">Listen!</div>`,...opts(w[0],others(EW,w,2,v=>v[0]).map(v=>v[0]))}}},
+  {id:'e2',n:'聽音選圖',ic:'🎧',gen(){const w=pick(EW);return{item:w[1],ansSay:[w[1],'en-US'],say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">👂</div><div class="ask">Listen!</div>`,...opts(w[0],others(EW,w,2,v=>v[0]).map(v=>v[0]))}}},
   {id:'e1',n:'看圖選字',ic:'🔤',min:1,gen(){const w=pick(EW);return{item:w[1],small:1,say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],others(EW,w,2,v=>v[1]).map(v=>v[1]))}}},
-  {id:'e3',n:'首字母',ic:'🅰️',min:1,gen(){const w=pick(EW);const f=w[1][0].toUpperCase();return{item:w[1],say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3))}}}],
+  {id:'e3',n:'首字母',ic:'🅰️',min:1,gen(){const w=pick(EW);const f=w[1][0].toUpperCase();return{item:w[1],say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}}],
  lo:[
   {id:'l1',n:'找規律',ic:'🔁',gen(){const pats=P().level?['AB','AAB','ABB','ABC']:['AB','AB','AAB'];const pt=pick(pats);const s=shuffle(SHAPES).slice(0,3);const map={A:s[0],B:s[1],C:s[2]};const full=[];while(full.length<pt.length*2+1)full.push(...pt.split('').map(k=>map[k]));const n=Math.min(full.length-1,P().level?7:5);const r=full[n];return{item:`規律 ${pt}`,say:[['下一個是哪一個？']],prompt:`<div class="seq">${full.slice(0,n).join('')}<span class="hole">?</span></div>`,...opts(r,others([...new Set(Object.values(map)),SHAPES[7]],r,2))}}},
   {id:'l2',n:'哪個不一樣',ic:'🔍',gen(){const ks=shuffle(Object.keys(CAT));const same=shuffle(CAT[ks[0]]).slice(0,3),odd=pick(CAT[ks[1]]);return{item:`找不同（${ks[0]}）`,say:[['哪一個跟別人不一樣？']],prompt:`<div class="pic">🧐</div><div class="ask">哪一個不一樣？</div>`,...opts(odd,same)}}},
@@ -435,19 +436,23 @@ V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
 const ROUND=5;let G=null;
 function startGame(id){const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0};
  if(g.custom)return show(g.custom);nextQ()}
-function nextQ(){if(G.i>=ROUND)return finish();G.q=G.g.gen();G.q.tried=false;G.lock=false;G.shown=Date.now();show('play')}
+function nextQ(){G.seen=G.seen||new Set();
+ if(G.i>=ROUND){const r=(G.retry||[]).shift();if(!r)return finish();const o=r.opts.map((x,i)=>[x,i]);const sh=shuffle(o);G.q=Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),tried:false,retry:true})}
+ else{let q;for(let k=0;k<12;k++){q=G.g.gen();if(!G.seen.has(q.item))break}G.seen.add(q.item);G.q=q;G.q.tried=false}
+ G.lock=false;G.shown=Date.now();show('play')}
 V.play=()=>{const q=G.q;const n=q.opts.length;return `${top(G.g.n,'subj',1)}
- <div class="prog"><div style="width:${G.i/ROUND*100}%"></div></div>
- <div class="card q">${q.prompt}<button class="spk" data-say aria-label="再聽一次">🔊</button></div>
- <div class="opts" style="grid-template-columns:repeat(${n===4?2:n},minmax(0,1fr))">${q.opts.map((o,i)=>`<button class="opt ${q.small?'sm':''}" data-opt="${i}">${esc(o)}</button>`).join('')}</div>`};
+ <div class="prog"><div style="width:${Math.min(1,G.i/ROUND)*100}%"></div></div>
+ <div class="card q">${q.retry?'<div class="again">🔁 剛剛錯的，再試一次</div>':''}${q.prompt}<button class="spk" data-say aria-label="再聽一次">🔊</button></div>
+ <div class="opts" style="grid-template-columns:repeat(${n===4?2:n},minmax(0,1fr))">${q.opts.map((o,i)=>`<button class="opt ${q.small?'sm':''}" data-opt="${i}" aria-label="${esc(o)}">${q.labels?q.labels[i]:q.lab?esc(q.lab(o)):esc(o)}</button>`).join('')}</div>`};
 function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAdjacentHTML('beforeend',`<span class="mk">${ok?'✓':'✗'}</span>`)}
 function answer(i,el){if(G.lock||el.disabled)return;act();const q=G.q,p=P();
- if(i===q.ans){G.lock=true;mark(el,true);sfx(true);if(!q.tried){G.right++;G.earned++;p.stars++;toast(pick(['答對了！','好棒！','太厲害了！'])+' ★+1')}else toast('答對了！');logItem(q.item,!q.tried);save();say([[pick(['答對了','好棒','太厲害了'])]]);const g0=G;setTimeout(()=>{if(G!==g0||cur!=='play')return;G.i++;nextQ()},1100);return}
+ if(i===q.ans){G.lock=true;mark(el,true);sfx(true);if(!q.tried&&!q.retry){G.right++;G.earned++;p.stars++;toast(pick(['答對了！','好棒！','太厲害了！'])+' ★+1')}else toast('答對了！');logItem(q.item,!q.tried);save();say([[pick(['答對了','好棒','太厲害了'])]]);const g0=G;setTimeout(()=>{if(G!==g0||cur!=='play')return;G.i++;nextQ()},1100);return}
  mark(el,false);el.disabled=true;sfx(false);
  G.fast=(Date.now()-G.shown<1500)?G.fast+1:0;
  if(!q.tried&&q.opts.length>2){q.tried=true;if(G.fast>=2){G.fast=0;say([['先聽完題目，再慢慢選喔']]);toast('🐢 先聽完再選喔',2000);const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.style.pointerEvents='none');setTimeout(()=>os.forEach(b=>b.style.pointerEvents=''),2200)}else say([['再想想看']]);return}
  G.lock=true;q.tried=true;logItem(q.item,false);const ok=app.querySelectorAll('.opt')[q.ans];mark(ok,true);
- say(q.ansSay?[['答案是'],q.ansSay]:[['答案是'],[String(q.opts[q.ans]),/^[a-z]+$/i.test(q.opts[q.ans])?'en-US':'zh-TW']]);
+ const ao=String(q.opts[q.ans]);say(q.ansSay?[['答案是'],q.ansSay]:/[\u3100-\u312f\u4e00-\u9fff0-9a-z]/i.test(ao)?[['答案是'],[ao,/^[a-z]+$/i.test(ao)?'en-US':'zh-TW']]:[['答案是這一個，記住它喔']]);
+ G.retry=G.retry||[];if(!q.retry&&G.retry.length<2)G.retry.push(q);
  app.insertAdjacentHTML('beforeend',`<button class="btn next pop" data-next>下一題 ▶</button>`)}
 function finish(){if(G.right===ROUND&&!G.g.custom){P().stars+=2;G.earned+=2}endRound();save();show('result')}
 V.result=()=>{const tot=G.total||ROUND,all=G.right===tot&&!G.g.custom;
@@ -600,16 +605,19 @@ function pSet(){return `<div class="card">
  ${bookSet()}
  <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${p.pet}</span><b>${esc(p.name)}</b><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
  <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
- <p class="note">資料只存在這台裝置（不會上傳）。建議把網頁「加入主畫面」，並開啟 iPad 的「引導使用模式」把小朋友留在 App 裡。</p>`}
+ <div class="card" style="margin-top:14px"><div class="setrow" style="margin:0"><b>備份與還原</b><span class="note">資料只存在這台 iPad。沒有加到主畫面的話，Safari 可能在一段時間沒打開後清掉網站資料，建議偶爾備份一次。</span>
+ <div class="row"><button class="btn ghost" data-backup>⬇️ 下載備份檔</button><label class="btn ghost" style="cursor:pointer">⬆️ 從備份還原<input type="file" accept=".json,application/json" data-restore hidden></label></div></div></div>
+ <p class="note">建議把網頁「加入主畫面」，並開啟 iPad 的「引導使用模式」把小朋友留在 App 裡。</p>`}
 
 /* ========== 路由與事件 ========== */
 let cur='who';
 function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
  stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
- if(v==='play')setTimeout(()=>say(G.q.say),250);
+ if(v==='play')say(G.q.say);
  if(v==='who')setTimeout(greet,300);
  if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun()}
 
+let unlocked=false;document.addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{capture:true});
 let lpT=null;
 app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress]');if(!t)return;t.classList.add('hold');lpT=setTimeout(()=>{t.classList.remove('hold');lpT='fired';gate(()=>{ptab='today';show('parent')})},1500)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(lpT&&lpT!=='fired')clearTimeout(lpT);app.querySelectorAll('.elock.hold').forEach(b=>b.classList.remove('hold'))}));
@@ -648,13 +656,14 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.tskip!==undefined){logItem('描 '+G.list[G.i],false);return nextTrace()}
  if(d.buy){const p=P(),pr=+d.pr;if(p.stars<pr){t.classList.add('shake');say([['星星還不夠喔']]);return toast('星星還不夠喔')}
   say([[`要買${d.n}嗎？`]]);return dialog(`<div class="big">${d.e}</div><h2>要買${esc(d.n)}嗎？</h2><div style="font:700 26px Fredoka;color:var(--star)">★ ${pr}</div><div class="row"><button class="btn" data-dlg="y">✓ 要</button><button class="btn ghost" data-dlg="n">✗ 不要</button></div>`,{n:closeDlg,y:()=>{p.stars-=pr;const inv=p.inv[d.buy];inv[d.e]=(inv[d.e]||0)+1;save();sfx(true);toast('買到了！');show('shop')}})}
- if(d.use){const p=P();if(d.use==='food'){p.inv.food[d.e]--;if(!p.inv.food[d.e])delete p.inv.food[d.e];p.love++;toast('好好吃！❤️+1');say([['好好吃']])}else{p[d.use]=p[d.use]===d.e?null:d.e;if(p[d.use])p.love++}save();return show('pet')}
+ if(d.use){const p=P();if(d.use==='food'){p.inv.food[d.e]--;if(!p.inv.food[d.e])delete p.inv.food[d.e];p.love++;say([['好好吃']]);toast('好好吃！❤️+1')}else{p[d.use]=p[d.use]===d.e?null:d.e;if(p[d.use])p.love++}save();show('pet');if(p.love&&p.love%5===0&&(d.use==='food'||p[d.use])){confetti();sfx(true);toast(`${p.petName} 升到 Lv.${1+p.love/5} 了！`,2200);say([[`${p.petName}升級了！`]])}return}
  if(d.newp!==undefined){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};return show('new')}
  if(d.pp){ppid=d.pp;return show('parent')}
  if(d.ptab){ptab=d.ptab;return show('parent')}
  if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
  if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
+ if(d.backup!==undefined){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`台灣小孩冒險家-備份-${dkey()}.json`;document.body.appendChild(a);a.click();a.remove();return toast('備份檔已下載')}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.rec){return recToggle(d.rec)}
  if(d.play){return playClip(d.play,[['還沒有錄音']])}
@@ -668,6 +677,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
 
 show(S.cur&&P()?'home':'who');
 loadBook();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+app.addEventListener('change',e=>{const inp=e.target.closest('[data-restore]');if(!inp||!inp.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.players))throw 0;dialog(`<h2>還原這份備份？</h2><p class="muted" style="margin:0">裡面有 ${d.players.length} 位小朋友。目前這台 iPad 上的資料會被取代。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y">還原</button></div>`,{n:closeDlg,y:()=>{S=Object.assign(S,d);save();applySkin();toast('已還原');show('parent')}})}catch(err){toast('這不是正確的備份檔',2000)}};fr.readAsText(inp.files[0]);inp.value=''});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
