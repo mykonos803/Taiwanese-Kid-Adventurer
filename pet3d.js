@@ -106,6 +106,55 @@ window.PET3D = (function () {
     return g;
   }
 
+
+  /* ---------- 家具與收納 ---------- */
+  const WOOD = 0xd39a63, WOOD2 = 0xb07a48;
+  // 家具擺放位置：[x, z, 轉向]
+  const SPOT = { rug: [0, 0.15, 0], bed: [-1.7, 0.5, 0.5], shelf: [-1.55, -1.6, 0.35], box: [1.65, -1.4, -0.35], plant: [2.35, 0.15, -0.3], lamp: [-2.55, -0.55, 0.5] };
+  function makeWearItem(emoji) {
+    const holder = { wear: new T.Group() }; setWear(holder, emoji); const g = new T.Group(); const c = holder.wear.children[0]; if (!c) return g;
+    c.position.set(0, emoji === '🕶️' ? 0.2 : emoji === '🎀' ? 0.18 : 0.1, 0); c.rotation.set(0, 0, 0); g.add(c); return g;
+  }
+  function makeFurn(id) {
+    const g = new T.Group(); g.userData.kind = id;
+    if (id === 'shelf') {
+      g.add(box(1.5, 1.72, 0.07, WOOD2, [0, 0.86, -0.24]), box(0.08, 1.72, 0.52, WOOD, [-0.71, 0.86, 0]), box(0.08, 1.72, 0.52, WOOD, [0.71, 0.86, 0]));
+      [0.04, 0.6, 1.16, 1.7].forEach(y => g.add(box(1.5, 0.07, 0.52, WOOD, [0, y, 0])));
+      g.userData.slots = [[-0.42, 0.64], [0.02, 0.64], [0.44, 0.64], [-0.42, 1.2], [0.02, 1.2], [0.44, 1.2]];
+    }
+    if (id === 'box') {
+      const c1 = 0xe0504a, c2 = 0xffc21a;
+      g.add(box(1.0, 0.06, 0.66, c1, [0, 0.03, 0]), box(1.0, 0.56, 0.06, c1, [0, 0.28, 0.3]), box(1.0, 0.56, 0.06, c1, [0, 0.28, -0.3]), box(0.06, 0.56, 0.66, c1, [-0.47, 0.28, 0]), box(0.06, 0.56, 0.66, c1, [0.47, 0.28, 0]));
+      g.add(box(1.03, 0.09, 0.69, c2, [0, 0.5, 0]).translateY(0), box(1.03, 0.09, 0.69, c2, [0, 0.12, 0]));
+      g.children.slice(-2).forEach(m => { m.scale.set(1, 1, 1); });
+      const lp = new T.Group(); lp.position.set(0, 0.57, -0.33); const lid = box(1.05, 0.07, 0.7, 0x3d8fe0, [0, 0, 0.35]); lp.add(lid); lp.rotation.x = -1.95; g.add(lp);
+      g.userData.slots = [[-0.22, 0.04], [0.2, -0.06], [0.02, 0.12]];
+    }
+    if (id === 'bed') {
+      const rim = new T.Mesh(new T.TorusGeometry(0.66, 0.17, 14, 36), M(0x8b6cf0)); rim.rotation.x = Math.PI / 2; rim.position.y = 0.2; rim.castShadow = true;
+      g.add(cyl(0.8, 0.82, 0.12, 0x8b6cf0, [0, 0.06, 0], 36), rim, sph(0.6, 0xffd6e6, [1, 0.22, 1], [0, 0.16, 0], 30));
+    }
+    if (id === 'rug') {
+      const a = cyl(1.55, 1.55, 0.02, 0xf2b98f, [0, 0.01, 0], 48), b = cyl(1.2, 1.2, 0.025, 0xf8d8b8, [0, 0.012, 0], 48), c = cyl(0.8, 0.8, 0.03, 0xf2b98f, [0, 0.014, 0], 48);
+      [a, b, c].forEach(m => { m.castShadow = false; m.receiveShadow = true; }); g.add(a, b, c);
+    }
+    if (id === 'plant') {
+      g.add(cyl(0.24, 0.18, 0.4, 0xd9774a, [0, 0.2, 0], 24), cyl(0.26, 0.26, 0.06, 0xc4673d, [0, 0.4, 0], 24));
+      [[0, 0.75, 0, 0.3], [-0.2, 0.62, 0.08, 0.22], [0.2, 0.64, -0.05, 0.22], [0.05, 0.98, 0.05, 0.2], [-0.1, 0.88, -0.12, 0.18]].forEach(l => g.add(sph(l[3], 0x4fae5b, [1, 1.1, 1], [l[0], l[1], l[2]], 18)));
+    }
+    if (id === 'lamp') {
+      const bulb = new T.Mesh(new T.SphereGeometry(0.12, 16, 12), new T.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffd66b, emissiveIntensity: 0.9 })); bulb.position.y = 1.62;
+      const shade = new T.Mesh(new T.CylinderGeometry(0.2, 0.36, 0.34, 28, 1, true), new T.MeshStandardMaterial({ color: 0xffe9a8, roughness: 0.8, side: T.DoubleSide, emissive: 0xffd66b, emissiveIntensity: 0.25 })); shade.position.y = 1.66; shade.castShadow = true;
+      g.add(cyl(0.26, 0.28, 0.06, 0x5b4a3a, [0, 0.03, 0]), cyl(0.035, 0.035, 1.6, 0x5b4a3a, [0, 0.82, 0], 12), bulb, shade);
+    }
+    return g;
+  }
+  function smallItem(emoji) {
+    const it = ['🎀', '👑', '🎩', '🕶️', '🎓'].includes(emoji) ? makeWearItem(emoji) : makeToy(emoji);
+    if (it.userData.kite) { it.userData.kite.position.set(0, 0.5, 0); it.userData.kite = null; }
+    return it;
+  }
+
   /* ---------- 共用場景設定 ---------- */
   function lights(scene) {
     scene.add(new T.HemisphereLight(0xfff6e0, 0xd9cdb2, 0.8));
@@ -124,7 +173,7 @@ window.PET3D = (function () {
   }
 
   /* ---------- 會動的舞台 ---------- */
-  const LABEL = { idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
+  const LABEL = { box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const angTo = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
   function Stage(el, o) {
@@ -135,7 +184,7 @@ window.PET3D = (function () {
     const world = S.world = new T.Group(); scene.add(world);
     S.pet = build(KIND[S.o.pet] || 'dog'); S.pet.x = 0; S.pet.z = 0; S.pet.hd = 0; world.add(S.pet.root); setWear(S.pet, S.o.wear);
     S.bowl = new T.Group(); S.bowl.add(cyl(0.32, 0.24, 0.16, 0x3d9be0, [0, 0.08, 0]), sph(0.24, 0xe8955a, [1, 0.35, 1], [0, 0.17, 0], 16)); S.bowl.visible = false; world.add(S.bowl);
-    S.setToy(S.o.toy);
+    S.setToy(S.o.toy); S.setRoom(S.o.home);
     S.rotY = -0.3; S.B = { name: 'idle', t: 0, dur: 1.5 }; S.blinkT = 2; S.act = null; S.actT = 0; S.radius = S.o.radius || 1.25;
     if (S.o.mood === 'sleep') S.go('sleep', 9999);
     S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const d = Math.max(2.75 / th, 2.5 / (th * a)); cam.position.set(0, d * 0.4, d); cam.lookAt(0, 1.3, 0); cam.updateProjectionMatrix(); };
@@ -151,12 +200,23 @@ window.PET3D = (function () {
     if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
     this.toy = makeToy(emoji); this.toy.position.set(0.95, 0, 0.45); this.world.add(this.toy);
   };
+  Stage.prototype.setRoom = function (h) {
+    const S = this; h = h || {}; if (S.home) S.world.remove(S.home); S.home = new T.Group(); S.F = {}; S.world.add(S.home);
+    (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; S.home.add(f); S.F[id] = f; });
+    const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
+    put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.5, 0.26);
+    S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
+    S.block = ['shelf', 'box', 'plant', 'lamp'].filter(k => S.F[k]).map(k => [SPOT[k][0], SPOT[k][1]]);
+    if (S.B && S.B.name === 'sleep' && !S.F.bed) S.onBed = false;
+  };
+  Stage.prototype.front = function (id, d) { const sp = SPOT[id]; return [sp[0] + Math.sin(sp[2]) * d, sp[1] + Math.cos(sp[2]) * d]; };
   Stage.prototype.status = function (name) { this.o.onStatus && this.o.onStatus(`${this.o.name || ''}${LABEL[name] || ''}`); };
   Stage.prototype.go = function (name, dur) {
-    const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2 });
-    const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while (Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min && n < 20); return [Math.cos(a) * r, Math.sin(a) * r]; };
+    const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2, lab: 0 });
+    const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while ((Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min || (S.block || []).some(b => Math.hypot(Math.cos(a) * r - b[0], Math.sin(a) * r - b[1]) < 1.0)) && n < 30); return [Math.cos(a) * r, Math.sin(a) * r]; };
     if (name === 'walk') [B.tx, B.tz] = spot(0.6);
     if (name === 'ball' || name === 'toy') { B.kicks = 0; B.roll = 1; }
+    if (name === 'sleep') S.onBed = false;
     if (name === 'eat') { S.bowl.visible = true; S.bowl.position.set(p.x + Math.sin(p.hd) * 0.95, 0, p.z + Math.cos(p.hd) * 0.95); }
     B.spot = spot; S.status(name);
   };
@@ -164,8 +224,9 @@ window.PET3D = (function () {
     const S = this; const toy = S.toy && S.toy.userData;
     const w = [['look', 2], ['walk', 3], ['sit', 1.5], ['sleep', 0.8], ['spin', 0.5]];
     if (toy) w.push([toy.ball ? 'ball' : 'toy', 2.2]);
+    if (S.boxFull) w.push(['box', 0.9]); if (S.shelfFull) w.push(['shelf', 0.7]); if (S.F && S.F.bed) w.push(['sleep', 0.6]);
     let r = Math.random() * w.reduce((a, b) => a + b[1], 0);
-    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { look: 3, sit: 4 + Math.random() * 3, sleep: 8 + Math.random() * 4, spin: 1.8, toy: 5 }[n] || 3);
+    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { look: 3, sit: 4 + Math.random() * 3, sleep: 8 + Math.random() * 4, spin: 1.8, toy: 5, box: 3.5, shelf: 3 }[n] || 3);
   };
   Stage.prototype.doAct = function (a) {
     if (a === 'feed') return this.go('eat', 3.2);
@@ -185,7 +246,11 @@ window.PET3D = (function () {
       case 'look': p.hd += angTo(p.hd, faceCam) * 0.05; headYaw = Math.sin(B.t * 2.2) * 0.6; headX = -0.08; if (B.t > B.dur) S.next(); break;
       case 'walk': if (walkTo(B.tx, B.tz, 0.04, 0.9) < 0.05) S.go(Math.random() < 0.5 ? 'idle' : 'look', 2); break;
       case 'sit': p.hd += angTo(p.hd, faceCam) * 0.05; bodyY = -0.1; lean = -0.12; tailSpeed *= 1.6; headX = -0.06; if (B.t > B.dur) S.next(); break;
-      case 'sleep': bodyY = -0.28; headDY = -0.35; headX = 0.32; eyesOpen = false; breath = 1.1; amp = 1.8; tailSpeed = 0; if (B.t > B.dur) S.go('look', 2); break;
+      case 'box': { const f = S.front('box', 0.85); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.box; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = 0.35 + Math.max(0, Math.sin(B.t * 9)) * 0.25; headDY = -0.12; tailSpeed *= 2.2; hop = Math.abs(Math.sin(B.t * 4.5)) * 0.05; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('spin', 1.6); break; }
+      case 'shelf': { const f = S.front('shelf', 1.0); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.shelf; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = -0.32; headYaw = Math.sin(B.t * 1.4) * 0.35; tailSpeed *= 1.4; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
+      case 'sleep': if (S.F && S.F.bed && S.o.mood !== 'sleep' && !S.onBed) { const sp = SPOT.bed; const d = walkTo(sp[0], sp[1], 0.03, 0.9); B.t = 0; if (d < 0.06) { S.onBed = true; S.status('sleep'); } else { if (B.lab !== 1) { B.lab = 1; S.status('bed'); } break; } }
+        if (S.o.mood === 'sleep' && S.F && S.F.bed && !S.onBed) { const sp = SPOT.bed; p.x = sp[0]; p.z = sp[1]; S.onBed = true; }
+        bodyY = -0.28; headDY = -0.35; headX = 0.32; eyesOpen = false; breath = 1.1; amp = 1.8; tailSpeed = 0; if (B.t > B.dur) { S.onBed = false; S.go('look', 2); } break;
       case 'spin': p.hd += dt * 7.5; hop = Math.abs(Math.sin(B.t * 7.5)) * 0.18; tailSpeed *= 2; if (B.t > B.dur) S.go('idle', 1.5); break;
       case 'eat': { const d = walkTo(S.bowl.position.x, S.bowl.position.z, 0.75, 0.9); if (d <= 0.8) { headX = 0.3 + Math.max(0, Math.sin(B.t * 10)) * 0.2; headDY = -0.2; tailSpeed *= 1.5; } if (B.t > B.dur) { S.bowl.visible = false; S.go('sit', 2.5); } break; }
       case 'ball': case 'toy': {
@@ -198,7 +263,7 @@ window.PET3D = (function () {
     } else p.hd += angTo(p.hd, faceCam) * 0.1;
     if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
     // 套用姿勢
-    p.root.position.set(p.x, 0, p.z); p.root.rotation.y = p.hd; p.root.rotation.z = p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0;
+    p.root.position.set(p.x, S.onBed ? 0.2 : 0, p.z); p.root.rotation.y = p.hd; p.root.rotation.z = p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0;
     const br = reduce ? 0 : Math.sin(t * breath);
     p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);
     p.body.position.y = bodyY + hop; p.body.rotation.x = lean + (B.name === 'sleep' ? 0.12 : 0);
@@ -246,13 +311,14 @@ window.PET3D = (function () {
     try {
       if (!SR) { SR = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); SR.outputEncoding = T.sRGBEncoding; SR.shadowMap.enabled = true; }
       SR.setPixelRatio(1); SR.setSize(size, size, false);
-      const scene = new T.Scene(); lights(scene); const toy = makeToy(emoji); if (toy.userData.kite) toy.userData.kite.position.set(0, 0.5, 0); toy.rotation.y = -0.4; scene.add(toy);
-      const cam = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.set(0, 1.3, 2.6); cam.lookAt(0, 0.42, 0); cam.updateProjectionMatrix(); SR.render(scene, cam);
+      const scene = new T.Scene(); lights(scene); const fu = !!SPOT[emoji]; const toy = fu ? makeFurn(emoji) : makeToy(emoji); if (toy.userData.kite) toy.userData.kite.position.set(0, 0.5, 0); toy.rotation.y = -0.4; scene.add(toy);
+      const cam = new T.PerspectiveCamera(30, 1, 0.1, 100); const fz = { shelf: [2.2, 5.2, 0.85], box: [1.4, 2.9, 0.3], bed: [1.8, 3.6, 0.15], rug: [3.2, 5.0, 0], plant: [1.3, 3.0, 0.55], lamp: [1.8, 5.0, 0.9] }[emoji]; if (fz) { cam.position.set(0, fz[0], fz[1]); cam.lookAt(0, fz[2], 0); } else { cam.position.set(0, 1.3, 2.6); cam.lookAt(0, 0.42, 0); } cam.updateProjectionMatrix(); SR.render(scene, cam);
       const url = SR.domElement.toDataURL('image/png'); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
       return cache[key] = url;
     } catch (e) { return null; }
   }
   function previewWear(e) { if (active) setWear(active.pet, e); }
   function previewToy(e) { if (active) active.setToy(e); }
-  return { mount, unmount, act, snapshot, snapItem, previewWear, previewToy, KIND, ok: true };
+  function setRoom(h) { if (active) active.setRoom(h); }
+  return { mount, unmount, act, snapshot, snapItem, previewWear, previewToy, setRoom, KIND, ok: true };
 })();
