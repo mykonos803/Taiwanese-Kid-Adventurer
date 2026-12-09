@@ -1,0 +1,46 @@
+name: 下載生字題庫
+
+# 在 GitHub 網頁的 Actions 分頁手動按「Run workflow」執行。
+# 從朋友提供的練生字網站下載 36 冊題庫（康軒／南一／翰林，一到六年級上下學期），
+# 存進 data/ 資料夾後自動 commit。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下載 36 冊題庫
+        run: |
+          set -e
+          mkdir -p data
+          ok=0; miss=0
+          for p in kang nani han; do
+            for g in 1 2 3 4 5 6; do
+              for s in a b; do
+                k="$p-$g$s"
+                if curl -fsSL --retry 3 "https://kids-quiz-six.vercel.app/data/$k.json" -o "data/$k.json.tmp"; then
+                  python3 -c "import json,sys; json.load(open(sys.argv[1]))" "data/$k.json.tmp"
+                  mv "data/$k.json.tmp" "data/$k.json"; ok=$((ok+1))
+                else
+                  rm -f "data/$k.json.tmp"; echo "找不到 $k"; miss=$((miss+1))
+                fi
+              done
+            done
+          done
+          echo "下載成功 $ok 冊，缺少 $miss 冊"
+          test "$ok" -gt 0
+
+      - name: 存回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "題庫沒有變動"; exit 0; fi
+          git commit -m "更新生字題庫"
+          git push

@@ -1,0 +1,49 @@
+# 台灣小孩冒險家 Taiwanese Kid Adventurer
+
+給 3–8 歲小朋友的學習遊戲，用 iPad 或手機的瀏覽器就能玩，加到主畫面後也能離線使用。
+
+- **五個科目**：注音、數學、英文、邏輯、生字
+- **每題都會唸**：還不識字的小小孩也能自己玩
+- **寵物與星星**：答對拿星星，在商店買東西給自己的寵物
+- **家長區**（長按右上角小鎖頭，再回答乘法題）：
+  - 每天學習時間、可換多少平板時間、7 天回顧
+  - 常錯的內容
+  - 每天可玩時間上限、生字課本與課次
+
+小朋友的名字、星星和學習紀錄都只存在這台裝置的瀏覽器裡，不會上傳到任何地方。
+
+## 開啟網站（GitHub Pages）
+
+1. 在這個 repo 點 **Settings → Pages**。
+2. **Source** 選 **Deploy from a branch**，Branch 選 **main**、資料夾選 **/ (root)**，按 **Save**。
+3. 等 1–2 分鐘，頁面上方會出現網址：`https://mykonos803.github.io/Taiwanese-Kid-Adventurer/`。
+
+之後每次推送到 main，網站都會自動更新。
+
+## 下載完整生字題庫
+
+repo 裡預設只放了一冊（康軒一上）。要拿到全部 36 冊：
+
+1. 點 **Actions** 分頁，選左邊的 **下載生字題庫**。
+2. 按右邊的 **Run workflow**，再按綠色的 **Run workflow**。
+3. 跑完後 `data/` 會有 36 個檔案，網站會跟著更新。
+
+題庫來源：朋友的「練生字」網站，原始資料是教育部教育百科的生字詞彙表。
+
+## 在 iPad 上使用
+
+1. 用 Safari 打開網址，點分享按鈕 → **加入主畫面**。
+2. 想把小朋友留在 App 裡：**設定 → 輔助使用 → 引導使用模式** 打開並設定密碼。打開 App 後連按三下頂端按鈕（有 Home 鍵的機型就按 Home 鍵），選「開始」。
+
+## 專案結構
+
+| 檔案 | 用途 |
+|---|---|
+| `index.html` | 整個 App（畫面、遊戲、家長區） |
+| `data/*.json` | 生字題庫，一冊一個檔案，例如 `kang-1a.json` 是康軒一年級上學期 |
+| `vendor/hanzi-writer.min.js` | 寫字和筆順動畫元件（[Hanzi Writer](https://hanziwriter.org)，MIT 授權） |
+| `sw.js` | 離線快取。改版後把裡面的 `VERSION` 加 1，iPad 才會拿到新版 |
+| `manifest.webmanifest`、`icons/` | 加到主畫面用的名稱和圖示 |
+| `.github/workflows/fetch-textbooks.yml` | 下載 36 冊題庫的自動流程 |
+
+筆順資料在第一次寫某個字時，從 jsDelivr 讀取 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data)（Arphic Public License），之後會存在 iPad 上。

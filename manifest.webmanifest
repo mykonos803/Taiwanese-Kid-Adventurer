@@ -1,0 +1,17 @@
+{
+  "name": "台灣小孩冒險家",
+  "short_name": "小孩冒險家",
+  "description": "給 3–8 歲小朋友的注音、數學、英文、邏輯和生字學習遊戲",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6efd9",
+  "theme_color": "#3d7d2a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

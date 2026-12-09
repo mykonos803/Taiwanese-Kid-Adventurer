@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-skin="forest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>台灣小孩冒險家</title>
+<meta name="description" content="台灣小孩冒險家：給 3–8 歲小朋友的注音、數學、英文、邏輯和生字學習遊戲。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小孩冒險家"><meta name="theme-color" content="#3d7d2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Huninn&family=Noto+Sans+TC:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 給 3–8 歲自己玩的學習遊樂場；家長區安靜、清楚
+   IDEA: 白天是森林繪本、晚上是星空，寵物住在畫面中央
+   PICTURE: 首頁寵物房間＋五科大按鈕；題目卡＋大答案鈕＋大喇叭
+   COLOUR/TYPE: 森林米色/星空深藍，科目按鈕一律深色底白字 ≥5:1；粉圓體＋Fredoka
+   LAYOUT: 單欄、按鈕 ≥56px、遊戲中不靠文字也能玩 */
+:root,[data-skin=forest]{color-scheme:light;--bg:#f6efd9;--card:#fffaf0;--ink:#3b3222;--soft:#6e5f45;--line:#e3d3ad;--pri:#3d7d2a;--btnsh:0 5px 0 #2a5a1c;--btn-ink:#fff;--star:#eea92b;
+ --zy:#b8502c;--ma:#2d7590;--en:#3d7d2a;--lo:#8f6510;--hz:#9c4774;--ok:#1f8a4c;--bad:#c2383f;
+ --font:"Huninn","Fredoka","Noto Sans TC","PingFang TC",sans-serif;--r:28px;--shadow:0 5px 0 var(--line);
+ --room:linear-gradient(#cfe8f0 0 58%,#8cc66b 58%);--room-ink:#2f3b1f;--room-sh:0 5px 0 #6aa14d;--bgimg:radial-gradient(#e6d8b6 1.6px,transparent 1.7px) 0 0/22px 22px;--guide:#e6dcc2}
+[data-skin=space]{color-scheme:dark;--bg:#141331;--card:#22204f;--ink:#f3f0ff;--soft:#c4c0ee;--line:#0b0a22;--pri:#ffc15a;--btn-ink:#2a1a00;--btnsh:0 5px 0 #c98a26;--star:#ffd84d;
+ --zy:#c23a62;--ma:#1f69bf;--en:#16795c;--lo:#9a5800;--hz:#6a46cc;--ok:#1f9a58;--bad:#d24451;--r:24px;--guide:#3d3a78;
+ --room:radial-gradient(circle at 78% 26%,#fff3b0 0 20px,#fff3b033 21px,transparent 34px),radial-gradient(1.5px 1.5px at 30px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 60px,#fff,transparent),radial-gradient(1px 1px at 200px 24px,#fff,transparent) 0 0/240px 100px,linear-gradient(#2c2a6e 0 66%,#4d3f93 66%);--room-ink:#fff;--room-sh:0 5px 0 #0b0a22;
+ --bgimg:radial-gradient(1.5px 1.5px at 20px 30px,#ffffffcc,transparent),radial-gradient(1px 1px at 90px 80px,#ffffffaa,transparent),radial-gradient(1.5px 1.5px at 160px 20px,#ffe9a8,transparent),radial-gradient(1px 1px at 230px 110px,#fff,transparent) 0 0/260px 140px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bgimg),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.5 var(--font);overflow-x:clip;user-select:none;-webkit-user-select:none}
+input{user-select:text;-webkit-user-select:text}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:780px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;min-height:56px;margin-bottom:12px}
+.top h1{flex:1;font-size:24px;margin:0;font-weight:800;text-wrap:balance}
+.back{width:56px;height:56px;border-radius:18px;background:var(--card);font-size:26px;box-shadow:var(--shadow);flex:none}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px 6px 8px;font:700 20px "Fredoka",sans-serif;box-shadow:var(--shadow);flex:none}
+.pill i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--star);color:#3a2600;font-style:normal;font-size:16px}
+.tm{position:relative;overflow:hidden;width:92px;padding:6px 10px}.tm b{position:absolute;inset:0;background:color-mix(in srgb,var(--pri) 22%,transparent);transform-origin:left;pointer-events:none}.tm span{position:relative;font-size:16px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:10px 24px;border-radius:20px;background:var(--pri);color:var(--btn-ink);font-weight:800;font-size:20px;box-shadow:var(--btnsh)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.btn:active,.opt:active,.tile:active,.gt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.muted{color:var(--soft);font-size:15px}
+.pop{animation:pop .35s ease-out}@keyframes pop{40%{transform:scale(1.12)}}
+.shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.float{animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.toast{position:fixed;left:50%;top:max(80px,calc(env(safe-area-inset-top) + 68px));transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:22px;padding:14px 26px;font-size:24px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;z-index:30;white-space:nowrap}
+.ov{position:fixed;inset:0;background:rgba(20,16,40,.55);display:grid;place-items:center;padding:20px;z-index:20}
+.dlg{background:var(--card);color:var(--ink);border-radius:30px;padding:24px 20px;width:min(420px,100%);text-align:center;display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.dlg h2{margin:0;font-size:26px}.dlg .big{font-size:72px;line-height:1}
+.dlg .row{justify-content:center}.dlg .btn{flex:1;min-width:120px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{height:56px;border-radius:16px;background:var(--bg);font:700 24px "Fredoka";box-shadow:var(--shadow)}
+.ans{font:700 34px "Fredoka";min-height:48px;border-radius:14px;background:var(--bg);display:grid;place-items:center}
+</style>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.who button{background:var(--card);border-radius:28px;padding:20px 10px;box-shadow:var(--shadow);display:grid;justify-items:center;gap:4px}
+.who .face{font-size:76px;line-height:1}.who b{font-size:22px}
+.field{display:grid;gap:8px;margin-bottom:16px}.field label{font-weight:800}
+.field input{font:inherit;font-size:22px;padding:12px 16px;border-radius:16px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:52px;padding:8px 18px;border-radius:16px;background:var(--bg);border:3px solid var(--line);font-weight:700;font-size:18px;color:var(--ink)}
+.chip.on{border-color:var(--pri);background:var(--pri);color:var(--btn-ink)}
+.chip.big{font-size:40px;padding:4px 12px}
+.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center;background:var(--room);border-radius:calc(var(--r) + 4px);padding:18px;min-height:220px;color:var(--room-ink);box-shadow:var(--room-sh)}
+.pet{position:relative;display:grid;place-items:center;height:180px}.pet .body{font-size:110px;line-height:1}
+.pet .wear{position:absolute;top:4px;font-size:46px}.pet .toy{position:absolute;right:6%;bottom:6px;font-size:44px}
+.room h2{margin:0;font-size:28px;line-height:1.1}.love{display:flex;gap:4px;font-size:20px;margin:6px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:18px}
+.tile{border-radius:var(--r);padding:16px 14px;color:#fff;text-align:left;display:grid;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.22);min-height:124px}
+.tile .sym{font-size:36px;font-weight:800;line-height:1.1}.tile b{font-size:24px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.foot .btn{min-height:52px;font-size:17px;padding:8px 16px}
+@media(max-width:600px){.room{grid-template-columns:1fr;text-align:center}.room .row,.love{justify-content:center}}
+</style>
+
+<style>
+.gts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gt{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 10px 14px;display:grid;justify-items:center;gap:6px;border:4px solid transparent}
+.gt .ic{font-size:58px;line-height:1.1}.gt b{font-size:19px}
+.gt.sel{border-color:var(--pri)}
+.gt .go{position:absolute;inset:auto 10px 10px auto;width:44px;height:44px;border-radius:50%;background:var(--pri);color:var(--btn-ink);display:none;place-items:center;font-size:20px;animation:pop .6s infinite alternate}
+.gt.sel .go{display:grid}
+.hint{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--soft);font-size:16px}
+.prog{height:16px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.prog div{height:100%;background:var(--star);border-radius:999px;transition:width .3s}
+.q{position:relative;text-align:center;padding:24px 14px;min-height:220px;display:grid;place-items:center;gap:10px}
+.q .pic{font-size:96px;line-height:1}.q .word{font-size:40px;font-weight:800;letter-spacing:.08em}
+.q .ask{font-size:22px;font-weight:800}
+.q .big{font-size:56px;font-weight:800;line-height:1.15;font-family:"Fredoka",var(--font)}
+.q .seq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:46px}
+.q .seq .hole{width:64px;height:64px;border-radius:16px;border:4px dashed var(--pri);display:grid;place-items:center;font-size:34px;color:var(--pri)}
+.q .sent{font-size:32px;font-weight:800;line-height:1.8}
+.blank{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;margin:0 .15em;border-radius:12px;background:#fff1c4;color:#8a4b00;font-size:.62em;vertical-align:middle;padding:0 .2em}
+.zy{writing-mode:vertical-rl;font-size:.9em;letter-spacing:-.05em}
+.spk{position:absolute;right:12px;top:12px;width:64px;height:64px;border-radius:50%;background:var(--pri);color:var(--btn-ink);font-size:28px;box-shadow:var(--btnsh)}
+.opts{display:grid;gap:14px;margin-top:16px}
+.opt{position:relative;min-height:100px;border-radius:calc(var(--r) - 2px);background:var(--card);box-shadow:var(--shadow);font-size:38px;font-weight:800;padding:8px;color:var(--ink)}
+.opt.sm{font-size:26px}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #146236}
+.opt.no{background:var(--bad);color:#fff;box-shadow:0 5px 0 #8d2229;opacity:.85}
+.opt .mk{position:absolute;right:8px;top:6px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.next{width:100%;margin-top:18px}
+</style>
+
+<style>
+.mole{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.mole button{aspect-ratio:1.25;border-radius:50% 50% 24px 24px;background:#8a5a32;box-shadow:inset 0 -14px 0 #5e3a1d;font-size:46px;font-weight:800;color:#3a2a10}
+.mole button.up{background:#ffd88a;box-shadow:inset 0 -14px 0 #e8b34f;animation:pop .25s}
+.mole button.hit{background:var(--ok);color:#fff}
+.box{position:relative;width:min(340px,82vw);height:min(340px,82vw);margin:0 auto;background:var(--card);border-radius:28px;box-shadow:var(--shadow);touch-action:none;overflow:hidden}
+.box svg,.box canvas{position:absolute;inset:0;width:100%;height:100%}
+.grid9{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--guide),var(--guide)) center/100% 2px no-repeat,linear-gradient(var(--guide),var(--guide)) center/2px 100% no-repeat}
+.info{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;text-align:center}
+.info .lt{font-size:44px;font-weight:900;line-height:1}
+.info p{margin:0;font-size:18px;font-weight:800}
+.ctl{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.meter{height:18px;width:min(340px,82vw);margin:12px auto 0;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.result{text-align:center;display:grid;gap:14px;justify-items:center;padding:28px 18px}
+.result .got{font:700 64px "Fredoka";color:var(--star);line-height:1}
+.lock{flex:1;display:grid;place-items:center;text-align:center;gap:12px}
+.lock .pet .body{font-size:130px}
+</style>
+
+<style>
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.item{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px 8px;display:grid;justify-items:center;gap:2px;color:var(--ink)}
+.item .e{font-size:52px;line-height:1.1}.item b{font-size:16px}.item .price{font:700 18px "Fredoka";color:var(--star)}
+.item.on{outline:4px solid var(--pri)}.item[disabled]{opacity:.5}
+h3{margin:22px 0 10px;font-size:20px}
+.tabs{display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:6px 18px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-weight:800;font-size:17px}
+.tabs button.on{background:var(--pri);color:var(--btn-ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.kpi small{display:block;color:var(--soft);font-size:14px}.kpi b{font:700 32px "Fredoka";line-height:1.2}.kpi b em{font:600 15px var(--font);font-style:normal;color:var(--soft)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;border-radius:99px;background:var(--line);overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:99px}
+.bar span:last-child{text-align:right;font-family:"Fredoka";white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{background:var(--card);box-shadow:0 2px 0 var(--line);border-radius:12px;padding:5px 12px;font-weight:700;font-size:15px}
+.tags span.w{background:#fde3e1;color:#8d2229}.tags span em{font-style:normal;font-family:"Fredoka";opacity:.7;margin-left:4px}
+.list{display:grid;gap:0}.list div{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.list div span:first-child,.list div span:last-child{font-family:"Fredoka";color:var(--soft);white-space:nowrap}
+.setrow{display:grid;gap:8px;margin-bottom:18px}.setrow>b{font-size:17px}
+.prow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.prow .f{font-size:34px}.prow b{min-width:70px}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+</style>
+
+<style>
+.entry{flex:1;position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:center;padding:36px 0 10px}
+.mo{display:grid;justify-items:center;gap:10px}
+.mo svg{width:180px;height:165px}
+.bubble{position:relative;background:var(--card);border-radius:22px;padding:14px 16px;font-size:21px;line-height:1.35;box-shadow:var(--shadow);text-align:center;display:grid;justify-items:center;gap:8px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-10px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.spk2{width:52px;height:52px;border-radius:50%;background:var(--pri);color:var(--btn-ink);font-size:22px;box-shadow:var(--btnsh)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.kc{position:relative;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);display:grid;justify-items:center;align-content:start;padding-bottom:16px;gap:4px;color:var(--ink);min-height:262px;transition:transform .15s}
+.kc:active{transform:scale(.96)}
+.kt{width:100%;height:92px;background:var(--hc);display:flex;justify-content:center}
+.kp{position:relative;width:98px;height:98px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:60px;margin-top:44px;box-shadow:0 0 0 6px var(--card)}
+.kp em{position:absolute;top:-16px;font-size:32px;font-style:normal}
+.kn{font-size:25px;margin-top:50px;line-height:1.2}
+.kr{display:flex;gap:12px;font:700 15px "Fredoka",var(--font);color:var(--star)}
+.tbr{width:78%;height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.tbr i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.tl{font-size:13px;color:var(--soft)}
+.rest{margin-top:6px;font-size:15px;background:var(--bg);border-radius:12px;padding:3px 12px}
+.kc.lk .kt,.kc.lk .kp{filter:saturate(.25) brightness(.95)}
+.kc.add{background:transparent;border:4px dashed color-mix(in srgb,var(--soft) 45%,transparent);box-shadow:none;align-content:center;color:var(--soft)}
+.kc.add span{font:700 54px "Fredoka";line-height:1}.kc.add b{font-size:19px;color:var(--ink)}
+.elock{position:absolute;right:0;top:0;width:46px;height:46px;border-radius:14px;background:var(--card);opacity:.6;overflow:hidden;font-size:18px;touch-action:none}
+.elock i{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--pri)}
+.elock.hold{opacity:1}.elock.hold i{width:100%;transition:width 1.5s linear}
+@media(max-width:640px){.entry{grid-template-columns:1fr;padding-top:50px}.mo{grid-template-columns:120px 1fr;align-items:center}.mo svg{width:120px;height:110px;order:-1}.bubble::after{left:-6px;top:50%;bottom:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+.wz{flex:1;display:grid;align-content:start;gap:16px}
+.wdots{display:flex;gap:8px;justify-content:center;margin:-4px 0 14px}.wdots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.wdots i.on{background:var(--pri);width:30px;border-radius:9px}
+.who2{font-size:15px;color:var(--soft);text-align:center;font-weight:700}
+.wask{display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;font-weight:800;text-align:center;text-wrap:balance}
+.wask .spk2{width:46px;height:46px;font-size:20px;flex:none}
+.wprev{display:flex;justify-content:center}.wprev .kc{width:200px;pointer-events:none}
+.swg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:460px;margin:0 auto;width:100%}
+.swg button{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.2);border:6px solid var(--card);transition:transform .15s}
+.swg button.on{transform:scale(1.12);box-shadow:0 0 0 5px var(--ink),0 6px 0 rgba(0,0,0,.2)}
+.pkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:460px;margin:0 auto;width:100%}
+.pkg button{aspect-ratio:1;border-radius:24px;background:var(--card);box-shadow:var(--shadow);font-size:52px;border:5px solid transparent}
+.pkg button.on{border-color:var(--hc);background:color-mix(in srgb,var(--hc) 18%,var(--card))}
+.nmg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.nmg button{min-height:56px;padding:6px 20px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);font-size:22px;font-weight:800;border:4px solid transparent}
+.nmg button.on{border-color:var(--hc)}
+.wnav{display:flex;gap:12px;justify-content:center;margin-top:auto;padding-top:10px}.wnav .btn{min-width:150px}
+.reveal .kc{width:240px;animation:rv .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes rv{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:25;animation:fall 2.2s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.me{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--hc);font-size:26px;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 3px var(--card)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mochi" viewBox="0 0 120 110">
+  <ellipse cx="60" cy="104" rx="38" ry="5" fill="#1f2340" opacity=".12"/>
+  <path d="M60 14c30 0 50 24 50 52 0 24-20 38-50 38S10 90 10 66C10 38 30 14 60 14z" fill="#fffdf8"/>
+  <path d="M60 14c30 0 50 24 50 52 0 24-20 38-50 38S10 90 10 66C10 38 30 14 60 14z" fill="none" stroke="#1f2340" stroke-width="3.5"/>
+  <path d="M30 22 22 6l18 10M90 22l8-16-18 10" fill="#fffdf8" stroke="#1f2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M20 70c4 18 20 28 40 28" fill="none" stroke="#f1e4cf" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="44" cy="58" rx="5.5" ry="7" fill="#1f2340"/><ellipse cx="76" cy="58" rx="5.5" ry="7" fill="#1f2340"/>
+  <circle cx="46" cy="55" r="2" fill="#fff"/><circle cx="78" cy="55" r="2" fill="#fff"/>
+  <ellipse cx="33" cy="72" rx="7" ry="4.5" fill="#ff9dbf" opacity=".8"/><ellipse cx="87" cy="72" rx="7" ry="4.5" fill="#ff9dbf" opacity=".8"/>
+  <path d="M54 70q6 6 12 0" fill="none" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/>
+ </symbol></defs></svg>
+<div id="app"><div class="top"><h1>台灣小孩冒險家 載入中…</h1></div></div>
+
+<script src="vendor/hanzi-writer.min.js"></script>
+<script>
+{
+/* ========== 資料 ========== */
+const HZ = {"大":{"strokes":["M 494 476 Q 542 485 795 501 Q 817 502 822 512 Q 826 525 808 540 Q 750 580 707 569 Q 631 550 500 522 L 436 509 Q 331 490 213 469 Q 189 465 208 447 Q 241 420 294 432 Q 357 453 431 465 L 494 476 Z","M 487 437 Q 491 456 494 476 L 500 522 Q 510 711 528 763 Q 534 776 523 786 Q 501 805 459 822 Q 434 832 414 825 Q 390 816 410 796 Q 444 762 444 726 Q 445 602 436 509 L 431 465 Q 398 275 310 179 Q 303 173 297 166 Q 251 118 148 55 Q 133 48 130 43 Q 124 36 144 34 Q 195 34 300 104 Q 385 173 414 218 Q 444 266 480 396 L 487 437 Z","M 480 396 Q 501 357 575 245 Q 657 124 718 56 Q 746 22 774 22 Q 856 28 928 32 Q 959 33 959 41 Q 960 50 927 66 Q 753 144 719 174 Q 614 267 500 419 Q 493 429 487 437 C 469 461 465 422 480 396 Z"],"medians":[[[210,458],[268,453],[514,503],[719,534],[770,529],[810,517]],[[416,810],[444,799],[482,759],[469,518],[448,394],[426,320],[386,231],[361,196],[307,140],[202,67],[138,41]],[[486,430],[500,393],[576,284],[660,182],[722,118],[774,77],[953,42]]],"radStrokes":[]},"小":{"strokes":["M 499 695 Q 503 661 501 132 Q 500 110 488 101 Q 478 92 448 100 Q 414 107 383 113 Q 347 123 351 112 Q 352 105 375 91 Q 456 42 479 10 Q 504 -26 523 -25 Q 538 -26 552 11 Q 568 57 564 133 Q 531 583 572 723 Q 590 754 532 778 Q 498 797 477 789 Q 459 782 475 759 Q 497 731 499 695 Z","M 266 475 Q 223 408 170 349 Q 160 339 155 320 Q 148 292 154 273 Q 158 251 185 261 Q 213 274 237 308 Q 273 357 284 404 Q 297 441 293 470 Q 289 480 283 484 Q 273 484 266 475 Z","M 706 472 Q 769 411 842 323 Q 860 299 878 293 Q 888 292 897 303 Q 913 318 900 370 Q 887 431 709 508 Q 699 515 696 500 Q 695 484 706 472 Z"],"medians":[[[484,773],[501,765],[533,730],[525,545],[532,191],[528,90],[510,54],[459,68],[358,112]],[[280,476],[254,405],[170,274]],[[709,494],[800,425],[848,380],[866,353],[879,311]]],"radStrokes":[]},"山":{"strokes":["M 536 209 Q 546 407 552 587 Q 556 633 562 664 Q 569 691 574 710 Q 578 723 554 740 Q 512 762 484 767 Q 465 771 456 760 Q 447 751 457 734 Q 488 688 489 655 Q 499 444 488 200 C 487 170 534 179 536 209 Z","M 796 244 Q 657 232 536 209 L 488 200 Q 379 182 284 155 Q 256 148 263 180 Q 267 253 272 329 Q 275 357 263 373 Q 220 416 190 409 Q 178 403 188 382 Q 224 309 215 236 Q 211 166 182 133 Q 161 112 170 96 Q 183 78 203 66 Q 219 57 230 67 Q 243 83 283 99 Q 440 151 606 182 Q 757 210 789 197 C 819 193 826 247 796 244 Z","M 789 197 Q 783 166 774 145 Q 756 118 785 55 Q 795 36 809 49 Q 837 73 846 173 Q 868 386 890 427 Q 900 443 889 460 Q 867 479 831 501 Q 816 510 802 503 Q 793 499 796 484 Q 823 435 796 244 L 789 197 Z"],"medians":[[[472,748],[525,700],[514,235],[493,208]],[[196,398],[217,379],[239,340],[243,263],[233,126],[282,127],[380,155],[575,197],[710,218],[772,221],[788,237]],[[810,490],[826,477],[849,433],[798,57]]],"radStrokes":[]},"水":{"strokes":["M 535 506 Q 538 699 560 762 Q 578 793 520 817 Q 486 836 465 830 Q 447 823 463 799 Q 485 771 486 736 Q 490 697 478 121 Q 477 97 463 88 Q 454 81 432 88 Q 407 94 382 99 Q 348 111 351 100 Q 352 93 373 78 Q 440 24 457 -5 Q 476 -41 493 -42 Q 508 -43 524 -7 Q 543 41 541 117 Q 531 294 534 470 L 535 506 Z","M 154 501 Q 141 501 139 492 Q 138 485 153 477 Q 199 452 227 461 Q 333 489 343 489 Q 359 486 347 456 Q 296 326 249 262 Q 201 190 114 119 Q 99 106 110 103 Q 120 102 141 113 Q 217 153 281 224 Q 342 288 419 454 Q 429 478 441 489 Q 456 501 447 511 Q 437 524 399 537 Q 378 549 336 530 Q 270 509 154 501 Z","M 590 446 Q 630 476 766 584 Q 787 603 814 615 Q 838 627 825 647 Q 809 666 779 681 Q 752 696 738 692 Q 723 691 729 675 Q 735 639 659 553 Q 620 508 577 459 C 557 436 566 428 590 446 Z","M 577 459 Q 555 484 535 506 C 515 528 516 494 534 470 Q 756 161 817 160 Q 898 169 967 175 Q 995 178 996 185 Q 997 192 964 205 Q 810 253 753 295 Q 690 346 590 446 L 577 459 Z"],"medians":[[[473,814],[500,795],[521,770],[508,455],[507,91],[485,42],[442,56],[371,91],[369,98],[358,98]],[[147,491],[209,482],[354,512],[381,505],[392,495],[384,459],[353,387],[280,261],[187,160],[113,110]],[[737,682],[750,671],[766,637],[721,583],[591,461],[590,452]],[[539,500],[550,465],[618,387],[729,271],[782,229],[820,207],[990,185]]],"radStrokes":[]},"火":{"strokes":["M 226 483 Q 254 443 285 393 Q 295 375 312 372 Q 324 369 333 381 Q 342 396 342 430 Q 342 472 235 536 Q 220 543 213 543 Q 206 540 204 526 Q 205 513 226 483 Z","M 690 568 Q 677 547 584 441 Q 571 422 592 425 Q 638 449 738 513 Q 762 532 791 543 Q 816 553 805 575 Q 789 597 759 615 Q 731 633 715 629 Q 700 628 704 612 Q 708 590 690 568 Z","M 511 382 Q 520 439 529 618 Q 530 669 548 728 Q 554 741 543 750 Q 521 769 479 785 Q 454 795 434 789 Q 410 779 430 759 Q 464 725 465 690 Q 469 500 448 374 Q 427 209 284 106 Q 244 81 186 49 Q 170 43 167 39 Q 160 32 179 29 Q 197 28 258 48 Q 301 61 365 101 Q 414 131 442 172 Q 484 232 504 341 L 511 382 Z","M 504 341 Q 597 175 715 40 Q 740 9 767 9 Q 843 13 911 17 Q 939 18 940 25 Q 941 32 910 48 Q 753 117 709 157 Q 592 268 511 382 C 493 406 489 367 504 341 Z"],"medians":[[[216,534],[299,440],[316,391]],[[714,618],[736,593],[744,571],[696,522],[587,433]],[[436,773],[475,753],[497,733],[503,713],[488,443],[470,321],[456,275],[418,195],[368,138],[279,78],[174,36]],[[513,375],[521,341],[606,223],[689,127],[745,76],[768,60],[934,25]]],"radStrokes":[]},"木":{"strokes":["M 524 533 Q 537 536 755 560 Q 768 557 779 573 Q 780 586 754 600 Q 709 627 634 603 Q 526 582 524 580 L 479 572 Q 404 563 234 546 Q 200 542 226 521 Q 265 491 291 494 Q 309 503 446 521 L 524 533 Z","M 524 580 Q 524 682 544 758 Q 559 783 532 802 Q 516 814 485 833 Q 460 851 439 834 Q 433 828 440 813 Q 474 762 476 711 Q 477 647 479 572 L 477 458 Q 474 208 466 155 Q 442 46 456 5 Q 460 -7 466 -21 Q 473 -40 481 -43 Q 488 -50 495 -41 Q 504 -37 514 -15 Q 524 10 523 44 Q 522 90 523 480 L 524 580 Z","M 446 521 Q 368 337 127 132 Q 114 119 124 117 Q 134 113 146 119 Q 276 176 403 344 Q 472 450 477 458 C 528 538 464 563 446 521 Z","M 523 480 Q 607 338 716 186 Q 737 159 774 157 Q 901 147 942 150 Q 954 151 957 157 Q 957 164 941 173 Q 773 251 721 302 Q 628 398 523 532 Q 523 533 524 533 L 524 533 C 506 558 508 506 523 480 Z"],"medians":[[[228,534],[280,522],[695,584],[728,584],[766,574]],[[453,825],[506,771],[498,218],[486,-29]],[[474,519],[459,504],[447,460],[404,389],[332,297],[244,206],[179,154],[130,124]],[[528,513],[549,470],[641,344],[749,220],[789,200],[951,159]]],"radStrokes":[]},"人":{"strokes":["M 475 485 Q 547 653 563 683 Q 573 695 565 708 Q 558 721 519 742 Q 491 757 480 754 Q 462 750 465 730 Q 484 537 292 308 Q 280 296 269 284 Q 212 217 68 102 Q 58 92 66 89 Q 76 86 90 92 Q 190 138 274 210 Q 380 294 462 456 L 475 485 Z","M 462 456 Q 480 423 575 292 Q 666 171 733 101 Q 764 67 793 69 Q 881 75 958 79 Q 991 80 992 89 Q 993 98 956 112 Q 772 178 740 205 Q 617 304 490 466 Q 481 476 475 485 C 457 509 447 482 462 456 Z"],"medians":[[[483,736],[508,702],[511,678],[473,552],[408,416],[328,303],[271,244],[144,139],[72,95]],[[474,477],[477,459],[490,439],[571,333],[691,200],[753,145],[798,119],[986,90]]],"radStrokes":[]},"口":{"strokes":["M 295 571 Q 267 590 236 597 Q 227 600 221 594 Q 211 587 223 573 Q 281 477 292 248 Q 293 176 338 142 Q 339 141 343 139 Q 365 133 365 170 Q 365 174 365 177 L 360 223 Q 327 406 322 528 C 321 555 320 555 295 571 Z","M 719 261 Q 755 472 821 538 Q 845 563 824 589 Q 802 607 729 642 Q 704 652 674 641 Q 515 587 295 571 C 265 569 293 522 322 528 Q 331 529 345 533 Q 493 555 634 577 Q 671 584 685 568 Q 707 549 703 505 Q 684 372 654 268 C 646 239 714 231 719 261 Z","M 365 177 Q 372 177 383 178 Q 495 200 738 212 Q 751 213 754 224 Q 755 234 719 261 C 698 277 683 274 654 268 Q 491 235 360 223 C 330 220 335 176 365 177 Z"],"medians":[[[229,584],[272,548],[287,517],[330,203],[348,152]],[[304,569],[333,552],[488,574],[663,608],[700,607],[720,598],[759,559],[758,552],[694,295],[661,273]],[[369,185],[394,203],[651,238],[710,236],[744,224]]],"radStrokes":[]},"手":{"strokes":["M 502 718 Q 550 731 590 746 Q 641 759 683 764 Q 701 763 706 771 Q 710 781 700 795 Q 679 814 634 837 Q 619 847 605 847 Q 596 844 594 832 Q 591 802 411 730 Q 365 714 310 696 Q 303 687 310 684 Q 328 678 449 707 Q 458 708 468 711 L 502 718 Z","M 555 563 Q 697 591 706 599 Q 716 606 711 616 Q 704 628 674 636 Q 644 643 547 611 L 506 600 Q 496 599 486 596 Q 413 580 327 574 Q 290 568 315 550 Q 358 528 428 540 Q 468 549 513 554 L 555 563 Z","M 575 389 Q 687 398 843 397 Q 927 394 935 406 Q 942 419 923 436 Q 863 479 820 471 Q 723 452 571 429 L 525 422 Q 513 422 503 420 Q 325 398 115 373 Q 90 372 108 351 Q 124 335 145 329 Q 169 322 187 328 Q 352 373 527 385 L 575 389 Z","M 527 385 Q 536 154 492 78 Q 488 69 479 66 Q 467 62 376 87 Q 369 88 366 85 Q 365 81 373 73 Q 437 19 470 -22 Q 482 -35 489 -33 Q 505 -32 532 -3 Q 590 57 589 171 Q 590 237 575 389 L 571 429 Q 562 519 555 563 L 547 611 Q 541 650 540 680 Q 540 699 528 706 Q 515 713 502 718 C 475 730 454 737 468 711 Q 486 687 506 600 L 513 554 Q 520 493 525 422 L 527 385 Z"],"medians":[[[696,777],[623,796],[504,743],[388,705],[314,690]],[[319,563],[387,557],[515,578],[654,611],[700,610]],[[111,362],[168,352],[395,390],[830,435],[869,430],[926,412]],[[474,710],[512,683],[538,532],[557,281],[556,186],[548,115],[520,46],[492,22],[372,81]]],"radStrokes":[]},"日":{"strokes":["M 349 664 Q 348 665 347 666 Q 322 687 292 696 Q 282 697 274 689 Q 270 682 279 670 Q 331 531 294 261 Q 287 216 271 169 Q 262 141 267 118 Q 277 81 291 65 Q 304 50 314 66 Q 324 79 332 102 L 339 137 Q 349 186 350 238 Q 350 316 351 391 L 352 420 Q 353 576 361 626 C 364 652 364 652 349 664 Z","M 608 120 Q 641 78 665 39 Q 675 18 688 19 Q 707 20 724 59 Q 745 104 740 157 Q 728 310 721 593 Q 720 629 738 654 Q 748 669 738 681 Q 716 703 656 730 Q 635 740 617 729 Q 512 684 349 664 C 319 660 332 620 361 626 Q 410 635 590 672 Q 624 679 640 666 Q 691 615 658 164 Q 657 163 657 159 Q 653 143 640 144 C 621 121 602 128 608 120 Z","M 351 391 Q 390 378 433 387 Q 493 399 554 411 Q 582 417 587 421 Q 596 428 591 437 Q 584 447 556 455 Q 531 461 450 435 Q 375 423 352 420 C 322 416 322 400 351 391 Z","M 332 102 Q 345 98 361 100 Q 440 115 608 120 C 638 121 661 122 640 144 Q 633 153 614 166 Q 596 178 561 170 Q 438 146 339 137 C 309 134 303 108 332 102 Z"],"medians":[[[284,684],[321,646],[328,617],[332,516],[323,261],[302,136],[302,70]],[[359,660],[374,648],[388,650],[635,703],[668,687],[690,665],[699,450],[699,159],[685,105],[688,37]],[[357,413],[369,404],[398,404],[534,432],[581,431]],[[340,106],[355,119],[432,130],[585,147],[632,143]]],"radStrokes":[]},"月":{"strokes":["M 398 390 Q 410 502 412 535 L 414 566 Q 417 717 420 735 C 422 758 422 758 405 766 Q 405 767 404 767 Q 353 791 337 787 Q 316 783 334 760 Q 373 697 357 455 Q 353 356 304 239 Q 271 154 155 37 Q 140 24 137 16 Q 136 9 148 10 Q 164 11 186 26 Q 246 69 281 112 Q 333 173 363 244 Q 382 296 394 361 L 398 390 Z","M 420 735 Q 429 735 609 769 Q 631 773 637 762 Q 656 713 657 390 Q 657 128 640 101 Q 634 94 612 99 Q 581 105 549 111 Q 527 117 528 107 Q 595 55 633 16 Q 649 -3 665 -9 Q 675 -13 685 -2 Q 730 53 725 113 Q 712 321 709 657 Q 708 721 723 750 Q 736 772 723 783 Q 698 804 658 820 Q 639 827 621 820 Q 569 793 536 785 Q 493 773 405 766 C 375 763 390 730 420 735 Z","M 412 535 Q 442 529 533 542 Q 587 551 594 554 Q 603 561 599 569 Q 592 579 566 587 Q 538 594 511 583 Q 487 576 462 572 Q 440 568 414 566 C 384 564 382 540 412 535 Z","M 394 361 Q 428 351 561 374 Q 564 375 568 375 Q 590 379 594 382 Q 603 389 599 397 Q 592 407 566 415 Q 538 421 511 411 Q 484 404 456 397 Q 428 393 398 390 C 368 387 365 368 394 361 Z"],"medians":[[[339,773],[379,742],[387,685],[385,504],[366,342],[341,259],[296,169],[236,93],[184,43],[145,17]],[[415,764],[429,752],[503,762],[634,796],[666,780],[681,758],[687,291],[683,93],[664,56],[632,63],[538,104]],[[417,542],[430,550],[535,566],[588,564]],[[399,368],[413,375],[535,394],[588,392]]],"radStrokes":[]},"天":{"strokes":["M 499 681 Q 581 697 671 713 Q 726 725 734 732 Q 744 741 739 750 Q 732 763 699 773 Q 666 780 562 747 Q 439 719 336 709 Q 294 703 324 684 Q 369 659 430 668 L 499 681 Z","M 509 439 Q 615 454 771 455 Q 843 455 848 465 Q 854 478 836 493 Q 781 532 739 524 Q 652 505 506 478 L 447 470 Q 323 452 181 432 Q 159 429 175 411 Q 208 381 250 391 Q 340 416 442 430 L 509 439 Z","M 506 478 Q 512 583 534 637 Q 540 650 530 658 Q 518 670 499 681 C 474 698 413 693 430 668 Q 455 637 455 606 Q 454 531 447 470 L 442 430 Q 412 253 320 176 Q 232 113 145 75 Q 130 71 127 66 Q 121 60 138 57 Q 214 51 362 143 Q 390 167 413 194 Q 470 267 494 405 L 506 478 Z","M 494 405 Q 629 144 722 51 Q 740 33 762 31 Q 847 30 920 27 Q 951 26 952 33 Q 953 42 920 59 Q 752 134 710 180 Q 601 294 515 430 Q 511 434 509 439 C 493 464 473 446 494 405 Z"],"medians":[[[326,698],[350,691],[403,691],[654,741],[700,747],[727,744]],[[179,421],[204,414],[238,414],[519,462],[749,490],[800,484],[839,472]],[[438,664],[485,643],[491,633],[466,401],[450,336],[424,268],[394,216],[340,158],[212,87],[134,63]],[[505,431],[510,408],[533,366],[596,270],[714,122],[771,78],[947,35]]],"radStrokes":[1,2,3]}};
+const PETS=['🐶','🐱','🐰','🐼','🦊','🐧','🐻','🐨'];
+const PETN={'🐶':'小狗','🐱':'小貓','🐰':'兔子','🐼':'熊貓','🦊':'狐狸','🐧':'企鵝','🐻':'熊熊','🐨':'無尾熊'};
+const COLORS=[['#e8743b','橘色'],['#e0609a','粉紅色'],['#3d8fe0','藍色'],['#3aa66a','綠色'],['#8b6cf0','紫色'],['#e0a91c','黃色'],['#e0504a','紅色'],['#1fa3a3','青色']];
+const PNAMES=['麻糬','布丁','球球','豆豆','棉花糖','小可愛'];
+const LEVELS=[{id:0,n:'幼幼班',d:'3–4 歲'},{id:1,n:'大班',d:'5–6 歲'},{id:2,n:'國小',d:'一年級以上'}];
+const SUBJ=[{id:'zy',n:'注音',sym:'ㄅㄆㄇ',c:'var(--zy)'},{id:'ma',n:'數學',sym:'1+2',c:'var(--ma)'},{id:'en',n:'英文',sym:'ABC',c:'var(--en)'},{id:'lo',n:'邏輯',sym:'◆●▲',c:'var(--lo)'},{id:'hz',n:'生字',sym:'大小',c:'var(--hz)'}];
+const ZW=[['🍎','蘋果','ㄆㄧㄥˊ ㄍㄨㄛˇ'],['🍌','香蕉','ㄒㄧㄤ ㄐㄧㄠ'],['🐱','貓咪','ㄇㄠ ㄇㄧ'],['🐶','小狗','ㄒㄧㄠˇ ㄍㄡˇ'],['🐟','魚','ㄩˊ'],['🌙','月亮','ㄩㄝˋ ㄌㄧㄤˋ'],['☀️','太陽','ㄊㄞˋ ㄧㄤˊ'],['🚗','汽車','ㄑㄧˋ ㄔㄜ'],['🐯','老虎','ㄌㄠˇ ㄏㄨˇ'],['🐘','大象','ㄉㄚˋ ㄒㄧㄤˋ'],['🍉','西瓜','ㄒㄧ ㄍㄨㄚ'],['✈️','飛機','ㄈㄟ ㄐㄧ'],['🐢','烏龜','ㄨ ㄍㄨㄟ'],['🐸','青蛙','ㄑㄧㄥ ㄨㄚ'],['🍰','蛋糕','ㄉㄢˋ ㄍㄠ'],['🥛','牛奶','ㄋㄧㄡˊ ㄋㄞˇ'],['🐝','蜜蜂','ㄇㄧˋ ㄈㄥ']];
+const BPMF='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
+/* 描寫時的例詞：只放確定開頭音正確的 */
+const ZYEX={ㄅ:'爸爸',ㄆ:'葡萄',ㄇ:'媽媽',ㄈ:'飛機',ㄉ:'弟弟',ㄊ:'太陽',ㄋ:'牛奶',ㄌ:'老虎',ㄍ:'哥哥',ㄎ:'可樂',ㄏ:'花朵',ㄐ:'雞蛋',ㄑ:'汽車',ㄒ:'西瓜',ㄓ:'豬',ㄔ:'車子',ㄕ:'書包',ㄖ:'日出',ㄘ:'草地',ㄙ:'三',ㄧ:'衣服',ㄨ:'烏龜',ㄩ:'魚',ㄚ:'阿姨',ㄜ:'鵝',ㄞ:'愛心',ㄢ:'安全',ㄦ:'耳朵'};
+const EW=[['🍎','apple'],['🍌','banana'],['🐱','cat'],['🐶','dog'],['🐟','fish'],['☀️','sun'],['🌙','moon'],['🚗','car'],['🥚','egg'],['🐝','bee'],['🐸','frog'],['🍰','cake'],['🥛','milk'],['⭐','star'],['🌳','tree'],['⚽','ball'],['🐷','pig'],['🦆','duck']];
+const CAT={動物:['🐶','🐱','🐰','🐼','🦁','🐸','🐷','🐵'],水果:['🍎','🍌','🍇','🍉','🍓','🍊','🍑','🍍'],交通:['🚗','🚌','🚲','✈️','🚀','🚂','🚁','⛵']};
+const SHAPES=['🔴','🔵','🟡','🟢','🟣','⭐','❤️','🔺'];
+const LESSONS=[
+ {n:'示範 第一課',c:[['大','ㄉㄚˋ','＿象的鼻子好長。'],['小','ㄒㄧㄠˇ','樹上有一隻＿鳥。'],['山','ㄕㄢ','爸爸帶我去爬＿。'],['水','ㄕㄨㄟˇ','口渴了要多喝＿。'],['火','ㄏㄨㄛˇ','＿車開進山洞了。'],['木','ㄇㄨˋ','這張桌子是＿頭做的。']]},
+ {n:'示範 第二課',c:[['人','ㄖㄣˊ','公園裡有很多＿。'],['口','ㄎㄡˇ','我在門＿等媽媽。'],['手','ㄕㄡˇ','吃飯前要先洗＿。'],['日','ㄖˋ','早上看＿出好美。'],['月','ㄩㄝˋ','晚上的＿亮好圓。'],['天','ㄊㄧㄢ','藍＿上有白雲。']]}];
+const SHOP={food:[['🍎','蘋果',2],['🍖','肉肉',3],['🍪','餅乾',2],['🍦','冰淇淋',4],['🦴','骨頭',3]],
+ wear:[['🎀','蝴蝶結',8],['👑','王冠',15],['🎩','紳士帽',10],['🕶️','太陽眼鏡',10],['🎓','博士帽',12]],
+ toy:[['⚽','足球',8],['🧸','小熊娃娃',10],['🪀','溜溜球',6],['🚀','火箭',15],['🪁','風箏',8]]};
+
+/* ========== 狀態 ========== */
+const KEY='tka-v1';
+let S={players:[],cur:null,skin:null,set:{limit:30,ratio:3,lessons:[0,1],book:'kang-1a',bl:[]},days:{},log:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.players.find(p=>p.id===S.cur);
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const others=(a,x,k,key=v=>v)=>shuffle(a.filter(v=>key(v)!==key(x))).slice(0,k);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function day(pid=S.cur,k=dkey()){S.days[pid]=S.days[pid]||{};return S.days[pid][k]=S.days[pid][k]||{app:0,study:0,bonus:0,subj:{},items:{},wrongs:{},right:0,total:0}}
+const skin=()=>document.documentElement.dataset.skin;
+function applySkin(){let k=S.skin;if(k!=='forest'&&k!=='space'){k='forest';try{if(matchMedia('(prefers-color-scheme: dark)').matches)k='space'}catch(e){}}document.documentElement.dataset.skin=k}
+applySkin();
+
+/* ---- 聲音 ---- */
+function say(parts){try{speechSynthesis.cancel();for(const [t,l] of parts){const u=new SpeechSynthesisUtterance(t);u.lang=l||'zh-TW';u.rate=.85;speechSynthesis.speak(u)}}catch(e){}}
+let AC=null;
+function sfx(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,180];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.12+.25);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.12);o.stop(AC.currentTime+i*.12+.3)})}catch(e){}}
+function toast(t,ms=1300){const d=document.createElement('div');d.className='toast pop';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+
+/* ---- 對話框 ---- */
+let dlgCb={};
+function dialog(html,cbs){closeDlg();dlgCb=cbs||{};const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="dlg pop">${html}</div>`;document.body.appendChild(o)}
+function closeDlg(){const o=document.getElementById('ov');if(o)o.remove();dlgCb={}}
+document.body.addEventListener('click',e=>{const t=e.target.closest('#ov button');if(!t)return;const k=t.dataset.dlg;if(k&&dlgCb[k])dlgCb[k](t)});
+/* 家長門檻：乘法題＋數字鍵 */
+function gate(ok){const a=3+rnd(7),b=12+rnd(8);let v='';
+ dialog(`<h2>家長請回答</h2><div class="muted">確認是大人在操作</div><div class="big" style="font:700 44px Fredoka">${a} × ${b} = ?</div><div class="ans" id="ga">　</div><div class="keys">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-dlg="k" data-k="${k}">${k}</button>`).join('')}</div><button class="btn ghost" data-dlg="x">取消</button>`,
+ {x:closeDlg,k:t=>{const k=t.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(k==='✓'){if(+v===a*b){closeDlg();ok();return}else{v='';document.getElementById('ga').classList.add('shake')}}else if(v.length<4)v+=k;document.getElementById('ga').textContent=v||'　'}})}
+
+/* ---- 時間 ---- */
+let timer=null,writer=null,animT=null;
+function stopAll(){clearInterval(timer);timer=null;clearTimeout(animT);writer=null;try{speechSynthesis.cancel()}catch(e){}}
+const PLAYV=['play','mole','write','anim','trace'];
+const limitSec=()=>S.set.limit?(S.set.limit+day().bonus)*60:Infinity;
+const timeUp=()=>P()&&day().app>=limitSec();
+setInterval(()=>{if(!P()||document.visibilityState!=='visible'||['who','new','parent','lock'].includes(cur))return;
+ const d=day();d.app++;if(d.app%10===0)save();
+ const tm=document.getElementById('tm');if(tm&&S.set.limit){const left=Math.max(0,limitSec()-d.app);tm.querySelector('b').style.transform=`scaleX(${left/limitSec()})`;tm.querySelector('span').textContent=`⏱ ${Math.ceil(left/60)}分`}
+ if(S.set.limit&&limitSec()-d.app===120)toast('再 2 分鐘就要休息囉',2200);
+ if(timeUp()&&!PLAYV.includes(cur))show('lock')},1000);
+function act(){if(!G)return;const n=Date.now();G.active+=Math.min(n-G.last,60000);G.last=n}
+function logItem(item,ok){const d=day();d.items[item]=(d.items[item]||0)+1;d.total++;if(ok)d.right++;else d.wrongs[item]=(d.wrongs[item]||0)+1}
+function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.round(G.active/1000),d=day();d.study+=sec;d.subj[G.subj]=(d.subj[G.subj]||0)+sec;
+ S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,s:G.subj,r:G.right,n:G.total||ROUND,e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
+
+const top=(title,back,game)=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回">←</button>`:''}<h1>${title}</h1>${p&&S.set.limit&&cur!=='parent'?`<div class="pill tm" id="tm"><b style="transform:scaleX(${Math.max(0,limitSec()-day().app)/limitSec()})"></b><span>⏱ ${Math.ceil(Math.max(0,limitSec()-day().app)/60)}分</span></div>`:''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}</div>`};
+
+/* ========== 畫面 ========== */
+const V={};
+const hiWord=()=>{const h=new Date().getHours();return h<11?'早安':h<18?'午安':'晚安'};
+function streak(pid){let n=0;const t=new Date();for(let i=0;i<400;i++){const r=(S.days[pid]||{})[dkey(t)];if(r&&r.study>0)n++;else if(i>0)break;t.setDate(t.getDate()-1)}return n}
+function cardHTML(p,mini){const d=day(p.id),lim=S.set.limit?(S.set.limit+d.bonus)*60:0,lk=!mini&&lim&&d.app>=lim;const left=lim?Math.max(0,lim-d.app):0;
+ return `<${mini?'div':'button'} class="kc ${lk?'lk':''}" ${mini?'':`data-pick="${p.id}"`} style="--hc:${p.color||COLORS[0][0]}" aria-label="${esc(p.name||'')}"><div class="kt"><span class="kp">${p.pet}${p.wear?`<em>${p.wear}</em>`:''}</span></div>
+ <b class="kn">${esc(p.name||'')}</b><div class="kr"><span>🔥 ${mini?0:streak(p.id)} 天</span><span>★ ${p.stars??5}</span></div>
+ ${mini?`<div class="tl">${esc(p.petName||'')}</div>`:lk?'<div class="rest">💤 今天休息囉</div>':lim?`<div class="tbr"><i style="width:${left/lim*100}%"></i></div><div class="tl">還可以玩 ${Math.ceil(left/60)} 分鐘</div>`:''}</${mini?'div':'button'}>`}
+V.who=()=>`<div class="entry"><button class="elock" data-lockpress aria-label="家長區（長按）">🔒<i></i></button>
+ <div class="mo"><div class="bubble">${hiWord()}！<br>今天誰要跟我玩呀？<button class="spk2" data-hisay aria-label="再聽一次">🔊</button></div><svg viewBox="0 0 120 110"><use href="#mochi"/></svg></div>
+ <div class="cards">${S.players.map(p=>cardHTML(p)).join('')}<button class="kc add" data-parent="new"><span>＋</span><b>新增小朋友</b><small>家長操作</small></button></div></div>`;
+
+let draft={};
+const wzSay=()=>({1:'選一個你最喜歡的顏色',2:'選一隻小夥伴陪你玩',3:'幫牠取一個名字吧',4:'這是你的專屬卡片'})[draft.step];
+V.new=()=>{const d=draft,dots=`<div class="wdots">${[0,1,2,3,4].map(i=>`<i class="${i===d.step?'on':''}"></i>`).join('')}</div>`;
+ const back=`<button class="back" data-wz="back" aria-label="上一步">←</button>`;
+ const prev=`<div class="wprev">${cardHTML({name:d.name,pet:d.pet,color:d.color,petName:d.petName,stars:5},1)}</div>`;
+ const head=t=>`<div class="top">${back}<h1></h1></div>${dots}`;
+ if(d.step===0)return `${head()}<div class="wz"><div class="who2">家長填寫</div><div class="card">
+  <div class="field"><label for="nm">小朋友的名字</label><input id="nm" maxlength="8" autocomplete="off" value="${esc(d.name)}"></div>
+  <div class="field" style="margin:0"><label>年紀</label><div class="chips">${LEVELS.map(l=>`<button class="chip ${l.id===d.level?'on':''}" data-lv="${l.id}">${l.n}<span class="muted"> ${l.d}</span></button>`).join('')}</div></div></div>
+  <div class="wnav"><button class="btn" data-wz="next">請小朋友來選 ▶</button></div></div>`;
+ const ask=`<div class="wask">${wzSay()}<button class="spk2" data-wzsay aria-label="再聽一次">🔊</button></div>`;
+ if(d.step===1)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="swg">${COLORS.map(([c,n])=>`<button class="${c===d.color?'on':''}" style="--c:${c}" data-col="${c}" aria-label="${n}"></button>`).join('')}</div><div class="wnav"><button class="btn" data-wz="next">就是這個 ✓</button></div></div>`;
+ if(d.step===2)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="pkg">${PETS.map(p=>`<button class="${p===d.pet?'on':''}" data-wpet="${p}" aria-label="${PETN[p]}">${p}</button>`).join('')}</div><div class="wnav"><button class="btn" data-wz="next">就是牠 ✓</button></div></div>`;
+ if(d.step===3)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="nmg">${PNAMES.map(n=>`<button class="${n===d.petName?'on':''}" data-pn="${n}">${n}</button>`).join('')}</div>
+  <div class="field" style="max-width:360px;margin:0 auto;width:100%"><input id="pn" maxlength="8" placeholder="或請家長打一個名字" autocomplete="off" value="${PNAMES.includes(d.petName)?'':esc(d.petName)}"></div><div class="wnav"><button class="btn" data-wz="next">好了 ✓</button></div></div>`;
+ return `<div class="top"><h1></h1></div>${dots}<div class="wz reveal" style="--hc:${d.color}"><div class="wask">🎉 ${esc(d.name)}的專屬卡片！</div><div class="wprev">${cardHTML({name:d.name,pet:d.pet,color:d.color,petName:d.petName,stars:5},1)}</div>
+  <p class="muted" style="text-align:center;margin:0">${esc(d.petName)}會陪你一起學習，送你 5 顆星星 ★</p><div class="wnav"><button class="btn" data-wz="done">開始玩 ▶</button></div></div>`};
+function confetti(){const cs=COLORS.map(c=>c[0]);for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=pick(cs);c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+
+const petHTML=p=>`<div class="pet float"><span class="body">${p.pet}</span>${p.wear?`<span class="wear">${p.wear}</span>`:''}${p.toy?`<span class="toy">${p.toy}</span>`:''}</div>`;
+V.home=()=>{const p=P();return `${top(`<span class="me" style="--hc:${p.color||COLORS[0][0]}">${p.pet}</span>${esc(p.name)}`)}
+ <div class="room">${petHTML(p)}
+  <div><h2>${esc(p.petName)}</h2><div style="opacity:.85">Lv.${1+Math.floor(p.love/5)} 好朋友</div>
+  <div class="love" aria-label="親密度">${'❤️'.repeat(p.love%5)}${'🤍'.repeat(5-p.love%5)}</div>
+  <div class="row"><button class="btn" data-go="pet">🍎 照顧牠</button><button class="btn ghost" data-go="shop">🛍️ 商店</button></div></div>
+ </div>
+ <div class="tiles">${SUBJ.map(s=>`<button class="tile" style="background:${s.c}" data-subj="${s.id}" aria-label="${s.n}"><span class="sym">${s.sym}</span><b>${s.n}</b></button>`).join('')}</div>
+ <div class="foot"><button class="btn ghost" data-swap>🔄 換人</button><button class="btn ghost" data-parent="parent">👪 家長</button></div>`};
+
+/* ---- 遊戲定義：每題都有 say（自動唸）與 item（記錄用） ---- */
+const lvMax=()=>[5,10,20][P().level];
+const opts=(right,wrong)=>{const o=shuffle([right,...wrong]);return{opts:o,ans:o.indexOf(right)}};
+const zyOf=w=>w[2].replace(/\s/g,'').replace(/[ˊˇˋ˙]/g,'');
+/* ---- 生字題庫：data/<版本>-<年級><a上/b下>.json；沒有檔案時用示範 12 字 ---- */
+const PRESS=[['kang','康軒'],['nani','南一'],['han','翰林']];
+let BOOK=null;
+async function loadBook(){try{const r=await fetch(`data/${S.set.book||'kang-1a'}.json`);if(!r.ok)throw 0;BOOK=await r.json()}catch(e){BOOK=null}}
+const blIds=()=>BOOK?(S.set.bl&&S.set.bl.length?S.set.bl:BOOK.lessons.map(l=>l.id)):[];
+function pool(){if(!BOOK)return LESSONS.filter((_,i)=>S.set.lessons.includes(i)).flatMap(l=>l.c);
+ const ids=blIds(),ns=new Set(BOOK.noStroke||[]),out=[];
+ for(const l of BOOK.lessons)if(ids.includes(l.id))for(const c of l.chars){const q=BOOK.questions.find(q=>q.a===c&&q.l===l.id);out.push([c,(q&&q.z)||BOOK.zy[c]||'',q?q.s.replace('___','＿'):'＿',l.id,ns.has(c)])}
+ return out.length?out:LESSONS.flatMap(l=>l.c)}
+const strokePool=()=>{const p=pool().filter(c=>!c[4]);return p.length?p:LESSONS.flatMap(l=>l.c)};
+const allChars=()=>BOOK?BOOK.lessons.flatMap(l=>l.chars.map(c=>[c,BOOK.zy[c]||''])):LESSONS.flatMap(l=>l.c);
+function bookQ(){const ids=blIds();const qs=BOOK.questions.filter(q=>ids.includes(q.l));return pick(qs.length?qs:BOOK.questions)}
+const GAMES={
+ zy:[
+  {id:'z3',n:'聽聽看',ic:'🔊',gen(){const w=pick(ZW);return{item:w[1],say:[[`聽聽看，${w[1]}，在哪裡？`]],prompt:`<div class="pic">👂</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(ZW,w,2,v=>v[0]).map(v=>v[0]))}}},
+  {id:'tr',n:'注音描一描',ic:'✏️',custom:'trace'},
+  {id:'z1',n:'看圖選注音',ic:'ㄅ',min:1,gen(){const w=pick(ZW);return{item:w[1],small:1,say:[[`${w[1]}，哪一個注音是對的？`]],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(w[2],others(ZW,w,2,v=>v[2]).map(v=>v[2]))}}},
+  {id:'z2',n:'第一個注音',ic:'ㄆ',min:1,gen(){const w=pick(ZW);const f=zyOf(w)[0];return{item:w[1],say:[[`${w[1]}，第一個注音是哪一個？`]],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(f,others(BPMF,f,3))}}},
+  {id:'mole',n:'注音打地鼠',ic:'🔨',min:1,custom:'mole'}],
+ ma:[
+  {id:'m0',n:'數數看',ic:'🔢',gen(){const n=1+rnd(Math.min(lvMax(),10));const e=pick(CAT.水果);return{item:`數 ${n} 個`,say:[['一共有幾個？']],prompt:`<div class="seq">${e.repeat(n)}</div>`,...opts(n,others([...Array(10)].map((_,i)=>i+1),n,2))}}},
+  {id:'m3',n:'比大小',ic:'⚖️',gen(){const m=lvMax();let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5;return{item:`${a} 和 ${b} 比${big?'大':'小'}`,say:[[`哪個比較${big?'大':'小'}？`]],prompt:`<div class="ask" style="font-size:34px">哪個比較${big?'大':'小'}？</div>${m<=10?`<div class="seq" style="font-size:26px;gap:24px"><span>${'●'.repeat(a)||'　'}</span><span>${'●'.repeat(b)||'　'}</span></div>`:''}`,opts:[a,b],ans:(big?a>b:a<b)?0:1}}},
+  {id:'m1',n:'加法',ic:'➕',min:1,gen(){const m=lvMax();const a=rnd(m),b=rnd(m-a+1),r=a+b;return{item:`${a}+${b}`,say:[[`${a}加${b}，等於多少？`]],prompt:`<div class="big">${a} + ${b} = ?</div>${m<=10?`<div class="seq" style="font-size:30px">${'🍓'.repeat(a)} ${'🍊'.repeat(b)}</div>`:''}`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}},
+  {id:'m2',n:'減法',ic:'➖',min:1,gen(){const m=lvMax();const a=1+rnd(m),b=rnd(a+1),r=a-b;return{item:`${a}−${b}`,say:[[`${a}減${b}，等於多少？`]],prompt:`<div class="big">${a} − ${b} = ?</div>`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}}],
+ en:[
+  {id:'e2',n:'聽音選圖',ic:'🎧',gen(){const w=pick(EW);return{item:w[1],say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">👂</div><div class="ask">Listen!</div>`,...opts(w[0],others(EW,w,2,v=>v[0]).map(v=>v[0]))}}},
+  {id:'e1',n:'看圖選字',ic:'🔤',min:1,gen(){const w=pick(EW);return{item:w[1],small:1,say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],others(EW,w,2,v=>v[1]).map(v=>v[1]))}}},
+  {id:'e3',n:'首字母',ic:'🅰️',min:1,gen(){const w=pick(EW);const f=w[1][0].toUpperCase();return{item:w[1],say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3))}}}],
+ lo:[
+  {id:'l1',n:'找規律',ic:'🔁',gen(){const pats=P().level?['AB','AAB','ABB','ABC']:['AB','AB','AAB'];const pt=pick(pats);const s=shuffle(SHAPES).slice(0,3);const map={A:s[0],B:s[1],C:s[2]};const full=[];while(full.length<pt.length*2+1)full.push(...pt.split('').map(k=>map[k]));const n=Math.min(full.length-1,P().level?7:5);const r=full[n];return{item:`規律 ${pt}`,say:[['下一個是哪一個？']],prompt:`<div class="seq">${full.slice(0,n).join('')}<span class="hole">?</span></div>`,...opts(r,others([...new Set(Object.values(map)),SHAPES[7]],r,2))}}},
+  {id:'l2',n:'哪個不一樣',ic:'🔍',gen(){const ks=shuffle(Object.keys(CAT));const same=shuffle(CAT[ks[0]]).slice(0,3),odd=pick(CAT[ks[1]]);return{item:`找不同（${ks[0]}）`,say:[['哪一個跟別人不一樣？']],prompt:`<div class="pic">🧐</div><div class="ask">哪一個不一樣？</div>`,...opts(odd,same)}}},
+  {id:'l3',n:'數字規律',ic:'🔢',min:2,gen(){const st=pick([1,2,3,5]),a=rnd(10);const s=[0,1,2,3].map(i=>a+st*i);const r=a+st*4;return{item:`每次 +${st}`,say:[['下一個數字是多少？']],prompt:`<div class="seq" style="font:700 40px Fredoka">${s.join('，')}，<span class="hole">?</span></div>`,...opts(r,[...new Set([r+1,r-1,r+st,r+2])].filter(x=>x>=0&&x!==r).slice(0,2))}}}],
+ hz:[
+  {id:'ha',n:'看動畫學寫字',ic:'🎬',custom:'anim'},
+  {id:'h1',n:'寫字練筆順',ic:'✍️',min:1,custom:'write'},
+  {id:'h3',n:'聽音選字',ic:'👂',min:1,gen(){const c=pick(pool());const w=others(allChars(),c,2,v=>v[0]);return{item:c[0],say:[[`${c[0]}，是哪一個字？`]],prompt:`<div class="big" style="font-size:44px">${c[1]}</div><div class="ask">是哪一個字？</div>`,...opts(c[0],w.map(v=>v[0]))}}},
+  {id:'h2',n:'看句子填空',ic:'📖',min:2,gen(){if(BOOK){const q=bookQ(),z=(q.z||BOOK.zy[q.a]||'').replace(/\s/g,'');const s=esc(q.s).replace('___',`<span class="blank"><span class="zy">${z}</span></span>`);return{item:q.a,say:[['空格裡要填哪一個字？']],ansSay:[q.s.replace('___',q.a)],prompt:`<div class="sent">${s}</div>`,...opts(q.a,q.d.slice(0,3))}}const c=pick(pool());const w=others(LESSONS.flatMap(l=>l.c),c,2,v=>v[0]);const s=esc(c[2]).replace('＿',`<span class="blank"><span class="zy">${c[1].replace(/\s/g,'')}</span></span>`);return{item:c[0],say:[['空格裡要填哪一個字？']],ansSay:[c[2].replace('＿',c[0])],prompt:`<div class="sent">${s}</div>`,...opts(c[0],w.map(v=>v[0]))}}}]};
+
+let subj=null,selGame=null;
+V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
+ return `${top(s.n,'home')}
+ <div class="gts">${GAMES[subj].filter(g=>!g.min||lv>=g.min).map(g=>`<button class="gt" data-pg="${g.id}" aria-label="${g.n}"><span class="ic">${g.ic}</span><b>${g.n}</b><span class="go">▶</span></button>`).join('')}</div>
+ <p class="hint">👆 點一下聽名字，再點一次開始</p>`};
+
+/* ---- 一般題目引擎 ---- */
+const ROUND=5;let G=null;
+function startGame(id){const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0};
+ if(g.custom)return show(g.custom);nextQ()}
+function nextQ(){if(G.i>=ROUND)return finish();G.q=G.g.gen();G.q.tried=false;G.lock=false;G.shown=Date.now();show('play')}
+V.play=()=>{const q=G.q;const n=q.opts.length;return `${top(G.g.n,'subj',1)}
+ <div class="prog"><div style="width:${G.i/ROUND*100}%"></div></div>
+ <div class="card q">${q.prompt}<button class="spk" data-say aria-label="再聽一次">🔊</button></div>
+ <div class="opts" style="grid-template-columns:repeat(${n===4?2:n},minmax(0,1fr))">${q.opts.map((o,i)=>`<button class="opt ${q.small?'sm':''}" data-opt="${i}">${esc(o)}</button>`).join('')}</div>`};
+function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAdjacentHTML('beforeend',`<span class="mk">${ok?'✓':'✗'}</span>`)}
+function answer(i,el){if(G.lock||el.disabled)return;act();const q=G.q,p=P();
+ if(i===q.ans){G.lock=true;mark(el,true);sfx(true);if(!q.tried){G.right++;G.earned++;p.stars++;toast(pick(['答對了！','好棒！','太厲害了！'])+' ★+1')}else toast('答對了！');logItem(q.item,!q.tried);save();say([[pick(['答對了','好棒','太厲害了'])]]);const g0=G;setTimeout(()=>{if(G!==g0||cur!=='play')return;G.i++;nextQ()},1100);return}
+ mark(el,false);el.disabled=true;sfx(false);
+ G.fast=(Date.now()-G.shown<1500)?G.fast+1:0;
+ if(!q.tried&&q.opts.length>2){q.tried=true;if(G.fast>=2){G.fast=0;say([['先聽完題目，再慢慢選喔']]);toast('🐢 先聽完再選喔',2000);const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.style.pointerEvents='none');setTimeout(()=>os.forEach(b=>b.style.pointerEvents=''),2200)}else say([['再想想看']]);return}
+ G.lock=true;q.tried=true;logItem(q.item,false);const ok=app.querySelectorAll('.opt')[q.ans];mark(ok,true);
+ say(q.ansSay?[['答案是'],q.ansSay]:[['答案是'],[String(q.opts[q.ans]),/^[a-z]+$/i.test(q.opts[q.ans])?'en-US':'zh-TW']]);
+ app.insertAdjacentHTML('beforeend',`<button class="btn next pop" data-next>下一題 ▶</button>`)}
+function finish(){if(G.right===ROUND&&!G.g.custom){P().stars+=2;G.earned+=2}endRound();save();show('result')}
+V.result=()=>{const tot=G.total||ROUND,all=G.right===tot&&!G.g.custom;
+ say([[all?'全部答對，太厲害了！':G.right?'完成了，好棒！':'完成了，下次會更好！']]);
+ return `${top('完成！')}
+ <div class="card result"><div style="font-size:80px">${all?'🏆':G.right?'🎉':'💪'}</div>
+ <div style="font-size:26px;font-weight:800">${G.g.custom==='mole'?`打中 ${G.right} 個`:G.g.custom==='anim'?`看了 ${tot} 個字`:`答對 ${G.right} / ${tot}`}</div>
+ <div class="got">★ +${G.earned}</div><div class="muted">${all?'全對多送 2 顆！':G.g.custom?'下次再來玩！':'第一次就答對才有星星喔'}</div>
+ <div class="row" style="justify-content:center;width:100%"><button class="btn" data-game="${G.g.id}" style="flex:1">🔁 再玩一次</button><button class="btn ghost" data-go="subj" style="flex:1">換一個</button></div></div>`};
+
+/* ---- 注音打地鼠 ---- */
+V.mole=()=>{G.target=pick(BPMF.slice(0,21));G.left=20;G.right=0;G.total=0;return `${top('注音打地鼠','subj',1)}
+ <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="font-size:22px;font-weight:800">只打 <span style="font-size:56px;color:var(--zy)">${G.target}</span></div><div style="font:700 22px Fredoka">⏱ <span id="tl">20</span>　🎯 <span id="sc">0</span></div></div>
+ <div class="mole">${[...Array(9)].map((_,i)=>`<button data-hole="${i}" aria-label="洞 ${i+1}"></button>`).join('')}</div>`};
+function moleRun(){say([['看到這個符號就打它！']]);const holes=[...app.querySelectorAll('[data-hole]')];let tick=0;
+ timer=setInterval(()=>{tick++;holes.forEach(h=>{if(h.dataset.t&&+h.dataset.t<=tick){h.className='';h.textContent='';delete h.dataset.t}});
+  const free=holes.filter(h=>!h.dataset.t);if(free.length){const h=pick(free);h.textContent=Math.random()<.45?G.target:pick(BPMF.filter(b=>b!==G.target));h.className='up';h.dataset.t=tick+3}
+  if(tick%2===0){G.left--;const t=document.getElementById('tl');if(t)t.textContent=G.left;if(G.left<=0){clearInterval(timer);G.earned=Math.floor(G.right/3);P().stars+=G.earned;logItem('打地鼠 '+G.target,G.right>=3);const g0=G;endRound();setTimeout(()=>{if(G===g0&&cur==='mole')show('result')},400)}}},500)}
+function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent===G.target){G.right++;h.className='hit';sfx(true);document.getElementById('sc').textContent=G.right}else{h.classList.add('shake');sfx(false)}h.dataset.t=0}
+
+/* ---- 寫字練筆順（大班以上） ---- */
+const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,charDataLoader:(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(ok).catch(err)});
+V.write=()=>{G.chars=shuffle(strokePool()).slice(0,ROUND);G.total=G.chars.length;return wHTML()};
+const wHTML=()=>{const c=G.chars[G.i];return `${top('寫字練筆順','subj',1)}
+ <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
+ <div class="info"><span class="lt">${c[1]}</span><p>照著灰色的字<br>一筆一筆寫</p></div>
+ <div class="box" id="hzbox"><div class="grid9"></div></div>
+ <div class="ctl"><button class="btn ghost" data-wanim>▶ 看一次</button><button class="btn ghost" data-skip>跳過 ⏭</button></div>`};
+function writeRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined'){box.insertAdjacentHTML('beforeend','<p style="padding:20px;position:relative">寫字元件載入失敗，請檢查網路</p>');return}
+ const sz=box.clientWidth;writer=HanziWriter.create(box,c[0],Object.assign(hzOpts(),{width:sz,height:sz}));
+ const quiz=()=>writer.quiz({onCorrectStroke:act,onMistake:()=>{act();sfx(false)},onComplete:r=>{act();sfx(true);const ok=r.totalMistakes<3;if(ok){P().stars++;G.right++;G.earned++}logItem(c[0],ok);save();toast(ok?'寫得好漂亮！★+1':'寫完了！');const g0=G;setTimeout(()=>{if(G===g0&&cur==='write')nextChar()},1300)}});
+ G.quiz=quiz;quiz();say([[c[0]]])}
+function nextChar(){G.i++;if(G.i>=G.total){endRound();return show('result')}if(cur==='write'){app.innerHTML=wHTML();writeRun()}else{app.innerHTML=aHTML();animRun()}}
+
+/* ---- 看動畫學寫字（所有年紀，只看不寫） ---- */
+V.anim=()=>{G.chars=shuffle(strokePool()).slice(0,ROUND);G.total=G.chars.length;return aHTML()};
+const aHTML=()=>{const c=G.chars[G.i];return `${top('看動畫學寫字','subj',1)}
+ <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
+ <div class="info"><span class="lt">${c[1]}</span><p style="font-size:26px">${esc(c[2].replace('＿',c[0]))}</p></div>
+ <div class="box" id="hzbox"><div class="grid9"></div></div>
+ <div class="ctl"><button class="btn ghost" data-asay>🔊 唸給我聽</button><button class="btn" data-anext>${G.i+1<G.total?'下一個字 ▶':'看完了 ✓'}</button></div>`};
+function animRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined')return;const sz=box.clientWidth;
+ writer=HanziWriter.create(box,c[0],Object.assign(hzOpts(),{width:sz,height:sz,showCharacter:false,strokeAnimationSpeed:.7,delayBetweenStrokes:450}));
+ const w=writer;const loop=()=>{if(writer!==w)return;w.hideCharacter();w.animateCharacter({onComplete:()=>{animT=setTimeout(loop,1500)}})};loop();
+ say([[c[0]],[c[2].replace('＿',c[0])]]);logItem(c[0],true)}
+
+/* ---- 注音描一描（所有年紀，不限筆順） ---- */
+V.trace=()=>{const p=P();p.tr=p.tr||0;G.list=[...Array(ROUND)].map((_,k)=>BPMF[(p.tr+k)%BPMF.length]);G.total=ROUND;return tHTML()};
+const tHTML=()=>{const s=G.list[G.i],ex=ZYEX[s];return `${top('注音描一描','subj',1)}
+ <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
+ <div class="info"><span class="lt" style="color:var(--zy)">${s}</span><p>${ex?`${ex}的 ${s}`:'用手指把它塗滿'}</p></div>
+ <div class="box" id="trbox"><div class="grid9"></div><canvas id="tg"></canvas><canvas id="td"></canvas></div>
+ <div class="meter"><i id="tmeter"></i></div>
+ <div class="ctl"><button class="btn ghost" data-tclear>🧽 擦掉</button><button class="btn ghost" data-tsay>🔊 聽</button><button class="btn ghost" data-tskip>跳過 ⏭</button></div>`};
+async function traceRun(){const s=G.list[G.i],ex=ZYEX[s];say([[ex?`${s}，${ex}的${s}`:s]]);
+ const box=document.getElementById('trbox'),g=document.getElementById('tg'),d=document.getElementById('td');const W=box.clientWidth,dpr=Math.min(2,window.devicePixelRatio||1);
+ [g,d].forEach(c=>{c.width=W*dpr;c.height=W*dpr});const gx=g.getContext('2d'),dx=d.getContext('2d');
+ try{await document.fonts.load(`500 ${Math.round(W*.72)}px "Noto Sans TC"`,s)}catch(e){}
+ if(cur!=='trace')return;
+ const font=`500 ${Math.round(W*.72*dpr)}px "Noto Sans TC","PingFang TC",sans-serif`;gx.font=font;gx.textAlign='center';gx.textBaseline='middle';
+ gx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--guide').trim()||'#ddd';gx.fillText(s,W*dpr/2,W*dpr*.53);
+ const off=document.createElement('canvas');off.width=g.width;off.height=g.height;const ox=off.getContext('2d');ox.font=font;ox.textAlign='center';ox.textBaseline='middle';ox.fillText(s,W*dpr/2,W*dpr*.53);
+ const od=ox.getImageData(0,0,off.width,off.height).data,pts=[],outs=[],step=Math.round(5*dpr);
+ for(let y=0;y<off.height;y+=step)for(let x=0;x<off.width;x+=step){const i=y*off.width+x;(od[i*4+3]>128?pts:outs).push(i)}
+ dx.lineCap=dx.lineJoin='round';dx.lineWidth=W*.11*dpr;dx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--zy').trim();
+ let drawing=false,lx=0,ly=0,done=false;const pos=e=>{const r=d.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
+ const check=()=>{const dd=dx.getImageData(0,0,d.width,d.height).data;let c=0,o=0;for(const i of pts)if(dd[i*4+3]>0)c++;for(const i of outs)if(dd[i*4+3]>0)o++;
+  if(o>pts.length*2.5){dx.clearRect(0,0,d.width,d.height);say([['要描在字上面喔']]);toast('要描在字上面喔 ✏️',1800);c=0}
+  const ratio=pts.length?c/pts.length:0;const m=document.getElementById('tmeter');if(m)m.style.width=Math.min(100,ratio/.75*100)+'%';
+  if(ratio>=.75&&!done){done=true;sfx(true);P().stars++;G.right++;G.earned++;logItem('描 '+s,true);save();toast('描得好棒！★+1');say([['好棒！']]);const g0=G;setTimeout(()=>{if(G===g0&&cur==='trace')nextTrace()},1300)}};
+ d.onpointerdown=e=>{drawing=true;act();[lx,ly]=pos(e);dx.beginPath();dx.arc(lx,ly,dx.lineWidth/2,0,7);dx.fillStyle=dx.strokeStyle;dx.fill();d.setPointerCapture(e.pointerId)};
+ d.onpointermove=e=>{if(!drawing)return;const [x,y]=pos(e);dx.beginPath();dx.moveTo(lx,ly);dx.lineTo(x,y);dx.stroke();lx=x;ly=y};
+ d.onpointerup=d.onpointercancel=()=>{if(!drawing)return;drawing=false;check()};
+ G.clear=()=>{dx.clearRect(0,0,d.width,d.height);check()}}
+function nextTrace(){P().tr=((P().tr||0)+1)%BPMF.length;G.i++;save();if(G.i>=G.total){endRound();return show('result')}app.innerHTML=tHTML();traceRun()}
+
+/* ---- 寵物 & 商店 ---- */
+V.pet=()=>{const p=P(),inv=p.inv;
+ const sec=(t,k,act)=>{const items=Object.entries(inv[k]).filter(([,n])=>n>0);return `<h3>${t}</h3>${items.length?`<div class="shopgrid">${items.map(([e,n])=>`<button class="item ${p[k]===e?'on':''}" data-use="${k}" data-e="${e}"><span class="e">${e}</span><b>${act}${k==='food'?` ×${n}`:p[k]===e?' ✓':''}</b></button>`).join('')}</div>`:`<p class="muted">還沒有，去商店看看吧！</p>`}`};
+ return `${top(`照顧 ${esc(p.petName)}`,'home')}
+ <div class="room" style="grid-template-columns:1fr;text-align:center;min-height:0">${petHTML(p)}<div>陪伴次數 ${p.love}</div></div>
+ ${sec('🍎 餵食','food','餵牠')}${sec('👕 換衣服','wear','穿上')}${sec('🧸 玩具','toy','一起玩')}`};
+V.shop=()=>{const p=P();const sec=(t,k)=>`<h3>${t}</h3><div class="shopgrid">${SHOP[k].map(([e,n,pr])=>{const own=k!=='food'&&p.inv[k][e];return `<button class="item" data-buy="${k}" data-e="${e}" data-n="${n}" data-pr="${pr}" ${own?'disabled':''}><span class="e">${e}</span><b>${n}</b><span class="price">${own?'已擁有':'★ '+pr}</span></button>`}).join('')}</div>`;
+ return `${top('商店','home')}${sec('🍎 食物','food')}${sec('👕 衣服','wear')}${sec('🧸 玩具','toy')}`};
+
+/* ---- 時間到 ---- */
+V.lock=()=>{const p=P(),d=day();say([[`今天的學習時間結束囉，${p.petName}陪你休息一下`]]);
+ const items=Object.keys(d.items).slice(-8);
+ return `<div class="top"><h1>休息時間</h1></div><div class="lock"><div>${petHTML(p)}<h2 style="margin:6px 0 0;font-size:28px">今天的學習時間結束囉！</h2>
+ <p class="muted" style="font-size:18px">今天學了 ${Math.round(d.study/60)} 分鐘，拿到好多星星 ★</p>
+ ${items.length?`<div class="tags" style="justify-content:center;margin:10px 0">${items.map(i=>`<span>${esc(i)}</span>`).join('')}</div>`:''}
+ <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" data-go="who">🔄 換人</button><button class="btn ghost" data-parent="unlock">👪 家長解鎖</button></div></div></div>`};
+
+/* ---- 家長區 ---- */
+let ptab='today',ppid=null;
+const SUBN=Object.fromEntries(SUBJ.map(s=>[s.id,s.n]));
+const mm=s=>Math.round(s/60);
+V.parent=()=>{ppid=ppid&&S.players.some(p=>p.id===ppid)?ppid:(S.cur||S.players[0]?.id);
+ const pl=S.players.find(p=>p.id===ppid);
+ const head=`${top('👪 家長區',P()?'home':'who')}
+ ${S.players.length?`<div class="chips" style="margin-bottom:12px">${S.players.map(p=>`<button class="chip ${p.id===ppid?'on':''}" data-pp="${p.id}">${p.pet} ${esc(p.name)}</button>`).join('')}</div>`:''}
+ <div class="tabs">${[['today','今天'],['review','回顧'],['set','設定']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>`;
+ if(ptab==='set')return head+pSet();
+ if(!pl)return head+`<div class="card">還沒有玩家。</div>`;
+ return head+(ptab==='today'?pToday(pl):pReview(pl))};
+function pToday(pl){const d=day(pl.id);const acc=d.total?Math.round(d.right/d.total*100):0;
+ const subs=Object.entries(d.subj).sort((a,b)=>b[1]-a[1]);const mx=Math.max(60,...subs.map(s=>s[1]));
+ const items=Object.entries(d.items),wr=Object.entries(d.wrongs).sort((a,b)=>b[1]-a[1]);
+ return `<div class="kpis">
+  <div class="kpi"><small>學習時間</small><b>${mm(d.study)}<em> 分</em></b></div>
+  <div class="kpi"><small>App 使用時間</small><b>${mm(d.app)}<em> 分${S.set.limit?` / ${S.set.limit+d.bonus}`:''}</em></b></div>
+  <div class="kpi"><small>可換平板時間</small><b>${Math.floor(mm(d.study)/S.set.ratio)}<em> 分（學 ${S.set.ratio} 換 1）</em></b></div>
+  <div class="kpi"><small>第一次就答對</small><b>${d.total?acc+'<em> %</em>':'—'}</b></div></div>
+ <h3>各科學習時間</h3>${subs.length?`<div class="bars">${subs.map(([k,s])=>`<div class="bar"><span>${SUBN[k]}</span><div class="tr"><i style="width:${s/mx*100}%;background:var(--${k})"></i></div><span>${mm(s)} 分</span></div>`).join('')}</div>`:'<p class="muted">今天還沒有開始。</p>'}
+ <h3>今天練過的內容（${items.length}）</h3>${items.length?`<div class="tags">${items.map(([k,n])=>`<span>${esc(k)}${n>1?`<em>×${n}</em>`:''}</span>`).join('')}</div>`:'<p class="muted">—</p>'}
+ <h3>需要多練</h3>${wr.length?`<div class="tags">${wr.map(([k,n])=>`<span class="w">${esc(k)}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">今天沒有答錯的題目 👍</p>'}`}
+function pReview(pl){const ds=[...Array(7)].map((_,i)=>{const t=new Date();t.setDate(t.getDate()-6+i);return dkey(t)});
+ const rec=ds.map(k=>(S.days[pl.id]||{})[k]||{study:0,app:0});const mx=Math.max(10*60,...rec.map(r=>r.app));
+ const wd='日一二三四五六';const tot=rec.reduce((a,r)=>a+r.study,0);
+ const allW={};Object.values(S.days[pl.id]||{}).forEach(d=>Object.entries(d.wrongs||{}).forEach(([k,n])=>allW[k]=(allW[k]||0)+n));
+ const top8=Object.entries(allW).sort((a,b)=>b[1]-a[1]).slice(0,12);
+ const logs=S.log.filter(l=>l.pid===pl.id).slice(-15).reverse();
+ return `<div class="kpis"><div class="kpi"><small>最近 7 天學習</small><b>${mm(tot)}<em> 分</em></b></div><div class="kpi"><small>平均每天</small><b>${mm(tot/7)}<em> 分</em></b></div><div class="kpi"><small>可換平板（7 天）</small><b>${Math.floor(mm(tot)/S.set.ratio)}<em> 分</em></b></div></div>
+ <h3>每天的時間</h3><div class="bars">${ds.map((k,i)=>{const r=rec[i],t=new Date(k+'T12:00');return `<div class="bar"><span>${t.getMonth()+1}/${t.getDate()} 週${wd[t.getDay()]}</span><div class="tr" style="position:relative"><i style="width:${r.app/mx*100}%;background:var(--line);position:absolute;inset:0 auto 0 0;filter:brightness(.85)"></i><i style="width:${r.study/mx*100}%;background:var(--pri);position:relative"></i></div><span>${mm(r.study)} / ${mm(r.app)}</span></div>`}).join('')}</div>
+ <p class="note">深色是學習時間，淺色是整體使用時間（分鐘）。</p>
+ <h3>常錯的內容（全部紀錄）</h3>${top8.length?`<div class="tags">${top8.map(([k,n])=>`<span class="w">${esc(k)}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">目前沒有。</p>'}
+ <h3>最近玩了什麼</h3>${logs.length?`<div class="card list" style="padding:6px 14px">${logs.map(l=>{const t=new Date(l.t);return `<div><span>${pad(t.getHours())}:${pad(t.getMinutes())}</span><span>${SUBN[l.s]}・${esc(l.g)}</span><span>${l.r}/${l.n}・★${l.e}・${Math.max(1,mm(l.sec))}分</span></div>`}).join('')}</div>`:'<p class="muted">還沒有紀錄。</p>'}`}
+function bookSet(){const k=S.set.book||'kang-1a',m=/^(\w+)-(\d)([ab])$/.exec(k)||[0,'kang','1','a'];
+ return `<div class="setrow"><b>生字課本</b><div class="chips">${PRESS.map(([p,n])=>`<button class="chip ${m[1]===p?'on':''}" data-bk="${p}-${m[2]}${m[3]}">${n}</button>`).join('')}</div>
+ <div class="chips">${[1,2,3,4,5,6].map(g=>`<button class="chip ${+m[2]===g?'on':''}" data-bk="${m[1]}-${g}${m[3]}">${'一二三四五六'[g-1]}年級</button>`).join('')}</div>
+ <div class="chips">${[['a','上學期'],['b','下學期']].map(([x,n])=>`<button class="chip ${m[3]===x?'on':''}" data-bk="${m[1]}-${m[2]}${x}">${n}</button>`).join('')}</div>
+ ${BOOK?`<b style="font-size:15px;margin-top:6px">課次（不選＝全部）</b><div class="chips">${BOOK.lessons.map(l=>`<button class="chip ${(S.set.bl||[]).includes(l.id)?'on':''}" data-bl="${l.id}">${esc(l.no)} ${esc(l.name)}</button>`).join('')}</div>`:`<span class="note">這一冊的題庫還沒下載，生字遊戲暫時用示範的 12 個字。</span>`}</div>`}
+function pSet(){return `<div class="card">
+ <div class="setrow"><b>每天可以玩多久</b><div class="chips">${[15,20,30,45,60,0].map(m=>`<button class="chip ${S.set.limit===m?'on':''}" data-limit="${m}">${m?m+' 分':'不限'}</button>`).join('')}</div><span class="note">時間到會顯示休息畫面，家長回答問題後可以再加 10 分鐘。</span></div>
+ <div class="setrow"><b>平板時間換算</b><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
+ <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">☀️ 白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">🌙 夜晚・星空</button></div></div>
+ ${bookSet()}
+ <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${p.pet}</span><b>${esc(p.name)}</b><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
+ <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
+ <p class="note">資料只存在這台裝置（不會上傳）。建議把網頁「加入主畫面」，並開啟 iPad 的「引導使用模式」把小朋友留在 App 裡。</p>`}
+
+/* ========== 路由與事件 ========== */
+let cur='who';
+function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
+ stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
+ if(v==='play')setTimeout(()=>say(G.q.say),250);
+ if(v==='who')setTimeout(()=>say([[`${hiWord()}！今天誰要跟我玩呀？`]]),300);
+ if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun()}
+
+let lpT=null;
+app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress]');if(!t)return;t.classList.add('hold');lpT=setTimeout(()=>{t.classList.remove('hold');lpT='fired';gate(()=>{ptab='today';show('parent')})},1500)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(lpT&&lpT!=='fired')clearTimeout(lpT);app.querySelectorAll('.elock.hold').forEach(b=>b.classList.remove('hold'))}));
+app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockpress]')){lpT=null;return}const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+ if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G)endRound();return show(d.go)}
+ if(d.leave!==undefined){return dialog(`<div class="big">🤔</div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),say([['要離開這一關嗎？']])}
+ if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='today';show('parent')}})}
+ if(d.pick){S.cur=d.pick;save();say([[`嗨，${P().name}`]]);return show('home')}
+ if(d.swap!==undefined){return dialog(`<h2>換誰玩？</h2><div class="who">${S.players.map(p=>`<button data-dlg="p" data-id="${p.id}"><span class="face">${p.pet}</span><b>${esc(p.name)}</b></button>`).join('')}</div><button class="btn ghost" data-dlg="x">取消</button>`,{x:closeDlg,p:b=>{S.cur=b.dataset.id;save();show('home')}})}
+ if(d.lv){draft.level=+d.lv;draft.name=document.getElementById('nm').value;app.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(d.hisay!==undefined)return say([[`${hiWord()}！今天誰要跟我玩呀？`]]);
+ if(d.lockpress!==undefined)return toast('家長請長按小鎖頭',1500);
+ if(d.wzsay!==undefined)return say([[wzSay()]]);
+ if(d.col){draft.color=d.col;show('new');return say([[COLORS.find(c=>c[0]===d.col)[1]]])}
+ if(d.wpet){draft.pet=d.wpet;show('new');return say([[PETN[d.wpet]]])}
+ if(d.pn){draft.petName=d.pn;show('new');return say([[d.pn]])}
+ if(d.wz){const D=draft;
+  if(D.step===0){const v=document.getElementById('nm').value.trim();if(d.wz==='back')return show(S.cur&&P()?'parent':'who');if(!v){document.getElementById('nm').classList.add('shake');return}D.name=v}
+  if(D.step===3){const v=document.getElementById('pn').value.trim();if(v)D.petName=v}
+  if(d.wz==='back'){D.step=Math.max(0,D.step-1);return show('new')}
+  if(d.wz==='done'){const p={id:'p'+Date.now(),name:D.name,level:D.level,color:D.color,pet:D.pet,petName:D.petName||'小可愛',stars:5,love:0,wear:null,toy:null,tr:0,inv:{food:{},wear:{},toy:{}}};S.players.push(p);S.cur=p.id;save();return show('home')}
+  D.step++;show('new');if(D.step===4){confetti();sfx(true);say([[`${D.name}，這是你的專屬卡片！${D.petName}會陪你一起學習`]])}else say([[wzSay()]]);return}
+ if(d.subj){subj=d.subj;say([[SUBJ.find(s=>s.id===subj).n]]);return show('subj')}
+ if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[`${g.n}，再點一次開始`]]);return}
+ if(d.game)return startGame(d.game);
+ if(d.opt)return answer(+d.opt,t);
+ if(d.say!==undefined){act();return say(G.q.say)}
+ if(d.next!==undefined){G.i++;return nextQ()}
+ if(d.hole)return whack(t);
+ if(d.wanim!==undefined&&writer){act();writer.cancelQuiz();writer.animateCharacter({onComplete:()=>G.quiz&&G.quiz()});return}
+ if(d.skip!==undefined){logItem(G.chars[G.i][0],false);return nextChar()}
+ if(d.asay!==undefined){act();const c=G.chars[G.i];return say([[c[0]],[c[2].replace('＿',c[0])]])}
+ if(d.anext!==undefined){act();if(G.i+1>=G.total){P().stars++;G.earned=1;G.right=G.total;save()}return nextChar()}
+ if(d.tclear!==undefined)return G.clear&&G.clear();
+ if(d.tsay!==undefined){const s=G.list[G.i],ex=ZYEX[s];return say([[ex?`${s}，${ex}的${s}`:s]])}
+ if(d.tskip!==undefined){logItem('描 '+G.list[G.i],false);return nextTrace()}
+ if(d.buy){const p=P(),pr=+d.pr;if(p.stars<pr){t.classList.add('shake');say([['星星還不夠喔']]);return toast('星星還不夠喔')}
+  say([[`要買${d.n}嗎？`]]);return dialog(`<div class="big">${d.e}</div><h2>要買${esc(d.n)}嗎？</h2><div style="font:700 26px Fredoka;color:var(--star)">★ ${pr}</div><div class="row"><button class="btn" data-dlg="y">✓ 要</button><button class="btn ghost" data-dlg="n">✗ 不要</button></div>`,{n:closeDlg,y:()=>{p.stars-=pr;const inv=p.inv[d.buy];inv[d.e]=(inv[d.e]||0)+1;save();sfx(true);toast('買到了！');show('shop')}})}
+ if(d.use){const p=P();if(d.use==='food'){p.inv.food[d.e]--;if(!p.inv.food[d.e])delete p.inv.food[d.e];p.love++;toast('好好吃！❤️+1');say([['好好吃']])}else{p[d.use]=p[d.use]===d.e?null:d.e;if(p[d.use])p.love++}save();return show('pet')}
+ if(d.newp!==undefined){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};return show('new')}
+ if(d.pp){ppid=d.pp;return show('parent')}
+ if(d.ptab){ptab=d.ptab;return show('parent')}
+ if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
+ if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
+ if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
+ if(d.bk){S.set.book=d.bk;S.set.bl=[];save();loadBook().then(()=>show('parent'));return}
+ if(d.bl){const i=+d.bl;const a=S.set.bl||[];S.set.bl=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();return show('parent')}
+ if(d.les){const i=+d.les;S.set.lessons=S.set.lessons.includes(i)?S.set.lessons.filter(x=>x!==i):[...S.set.lessons,i];if(!S.set.lessons.length)S.set.lessons=[i];save();return show('parent')}
+ if(d.plv){const [id,l]=d.plv.split(':');S.players.find(p=>p.id===id).level=+l;save();return show('parent')}
+ if(d.del){const p=S.players.find(x=>x.id===d.del);return dialog(`<h2>刪除 ${esc(p.name)}？</h2><p class="muted" style="margin:0">星星、寵物和學習紀錄都會刪掉，無法復原。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y" style="background:var(--bad);color:#fff;box-shadow:none">刪除</button></div>`,{n:closeDlg,y:()=>{S.players=S.players.filter(x=>x.id!==p.id);delete S.days[p.id];S.log=S.log.filter(l=>l.pid!==p.id);if(S.cur===p.id)S.cur=null;save();show('parent')}})}
+});
+
+show(S.cur&&P()?'home':'who');
+loadBook();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
