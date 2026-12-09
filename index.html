@@ -317,7 +317,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script>
-<script src="pet3d.js"></script>
+<script src="pet3d.js?v=19"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -722,7 +722,7 @@ const homeOf=(p,extra)=>({furn:[...new Set([...Object.keys(p.inv.furn),...(extra
 const placeName={shelf:'展示櫃',box:'玩具箱'};
 function canPut(p,e,w){return !!p.inv.furn[w]&&p.place[e]!==w&&inPlace(p,w).length<(w==='shelf'?SHELF_N:BOX_N)&&(w==='shelf'||!!p.inv.toy[e])}
 function autoPlace(p,e){if(!e)return null;delete p.place[e];const isToy=!!p.inv.toy[e];const w=isToy&&canPut(p,e,'box')?'box':canPut(p,e,'shelf')?'shelf':isToy&&canPut(p,e,'box')?'box':null;if(w)p.place[e]=w;return w}
-function refreshHome(p,extra){if(window.PET3D)PET3D.setRoom(homeOf(p,extra))}
+function refreshHome(p,extra){if(window.PET3D&&typeof PET3D.setRoom==='function')PET3D.setRoom(homeOf(p,extra))}
 const hungry=p=>p.fed!==dkey();
 function homeChips(p){let h='';
  if(hungry(p))h+=`<button class="feedme" data-house="food" aria-label="${esc(p.petName)}肚子餓了，點這裡去餵牠">${ic("food")}<span><b>${esc(p.petName)}肚子餓了</b><small>點這裡去餵牠</small></span><i class="arr">${ic("play")}</i></button>`;
