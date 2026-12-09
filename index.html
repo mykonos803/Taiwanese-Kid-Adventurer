@@ -230,6 +230,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .cnt span.gone{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 @keyframes popin{from{opacity:0;transform:scale(.4)}}
 .cmp{display:flex;justify-content:center;gap:28px;margin:6px 0}.cmp span{display:grid;font:700 34px "Fredoka",var(--font)}.cmp small{font-size:14px;letter-spacing:2px;max-width:140px;word-break:break-all}
+
+/* 邏輯題 */
+.seq .si{display:inline-block;animation:popin .35s both}.seq em{font-style:normal;font-size:.6em;color:var(--soft);align-self:center}
+.hole.hp{animation:popin .35s both,holep 1.4s ease-in-out .6s infinite}@keyframes holep{50%{transform:scale(1.08);border-color:var(--star);background:#fff6d6}}
+.seq.pat{gap:6px}.seq.nums{font:700 40px "Fredoka",var(--font);align-items:center}.seq.nums .hole{font-size:30px}
+.seq.size{align-items:flex-end;gap:10px;min-height:120px}.seq.ord{font-size:58px;align-items:center}
+.ugs{font-size:34px;gap:10px!important;margin-top:8px}.ug{display:inline-flex;gap:2px;border:3px solid var(--star);border-radius:14px;padding:2px 6px;background:#fff;animation:popin .4s both}
+.ug:nth-child(2){animation-delay:.3s}.ug:nth-child(3){animation-delay:.6s}.ug:nth-child(4){animation-delay:.9s}.ug:nth-child(5){animation-delay:1.2s}
+.shadow{filter:brightness(0) opacity(.85)}.pic.sm{font-size:44px;display:flex;justify-content:center;gap:16px}
+.cubes{width:min(100%,420px);height:250px;margin:0 auto;border-radius:20px;background:linear-gradient(#eaf4ff,#fff);touch-action:none}
+[data-skin=space] .cubes{background:linear-gradient(#2a2558,#3a3470)}
 </style>
 
 <style>
@@ -552,7 +563,7 @@ function pool(){if(!BOOK)return LESSONS.filter((_,i)=>S.set.lessons.includes(i))
 const strokePool=()=>{const p=pool().filter(c=>!c[4]);return p.length?p:LESSONS.flatMap(l=>l.c)};
 const allChars=()=>BOOK?BOOK.lessons.flatMap(l=>l.chars.map(c=>[c,BOOK.zy[c]||''])):LESSONS.flatMap(l=>l.c);
 function bookQ(){const ids=blIds();const qs=BOOK.questions.filter(q=>ids.includes(q.l));return pick(qs.length?qs:BOOK.questions)}
-const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>"};
+const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>"};
 function ic(n){return `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`}
 function subjOf(g){return Object.keys(GAMES).find(k=>GAMES[k].includes(g))}
 function gic(g){const c=(SUBJ.find(x=>x.id===subjOf(g))||{}).c||"var(--pri)";return `<span style="color:${c};display:contents">${g.ic[0]==="@"?ic(g.ic.slice(1)):`<span class="gly">${g.ic}</span>`}</span>`}
@@ -573,14 +584,89 @@ const GAMES={
   {id:'e1',n:'看圖選字',ic:'Aa',min:1,gen(){const w=pick(EW);return{item:w[1],small:1,why:`${w[0]} 的英文是 <b>${w[1]}</b>`,rep:[[w[1],'en-US']],say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],others(EW,w,2,v=>v[1]).map(v=>v[1]))}}},
   {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=pick(EW);const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}}],
  lo:[
-  {id:'l1',n:'找規律',ic:'@shapes',gen(){const pats=P().level?['AB','AAB','ABB','ABC']:['AB','AB','AAB'];const pt=pick(pats);const s=shuffle(SHAPES).slice(0,3);const map={A:s[0],B:s[1],C:s[2]};const full=[];while(full.length<pt.length*2+1)full.push(...pt.split('').map(k=>map[k]));const n=Math.min(full.length-1,P().level?7:5);const r=full[n];return{item:`規律 ${pt}`,say:[['下一個是哪一個？']],prompt:`<div class="seq">${full.slice(0,n).join('')}<span class="hole">?</span></div>`,...opts(r,others([...new Set(Object.values(map)),SHAPES[7]],r,2))}}},
-  {id:'l2',n:'哪個不一樣',ic:'?',gen(){const ks=shuffle(Object.keys(CAT));const same=shuffle(CAT[ks[0]]).slice(0,3),odd=pick(CAT[ks[1]]);return{item:`找不同（${ks[0]}）`,say:[['哪一個跟別人不一樣？']],prompt:`<div class="ask" style="font-size:34px">哪一個不一樣？</div>`,...opts(odd,same)}}},
-  {id:'l3',n:'數字規律',ic:'2 4 6',min:2,gen(){const st=pick([1,2,3,5]),a=rnd(10);const s=[0,1,2,3].map(i=>a+st*i);const r=a+st*4;return{ok:[[`每次加${st}，下一個是${r}`]],item:`每次 +${st}`,say:[['下一個數字是多少？']],prompt:`<div class="seq" style="font:700 40px Fredoka">${s.join('，')}，<span class="hole">?</span></div>`,...opts(r,[...new Set([r+1,r-1,r+st,r+2])].filter(x=>x>=0&&x!==r).slice(0,2))}}}],
+  {id:'l1',n:'找規律',ic:'@shapes',gen:genPattern},
+  {id:'l6',n:'影子配對',ic:'◐',gen:genShadow},
+  {id:'l5',n:'大小排排站',ic:'▁▃▅',gen:genSize},
+  {id:'l2',n:'哪個不一樣',ic:'?',gen:genOdd},
+  {id:'l8',n:'誰配誰',ic:'↔',gen:genPair},
+  {id:'l7',n:'先後順序',ic:'1 2 3',min:1,gen:genOrder},
+  {id:'l4',n:'數積木',ic:'@cube',min:1,gen:genCubes},
+  {id:'l3',n:'數字規律',ic:'2 4 6',min:1,gen:genNumPat}],
  hz:[
   {id:'ha',n:'看動畫學寫字',ic:'@play',custom:'anim'},
   {id:'h1',n:'寫字練筆順',ic:'@pen',min:1,custom:'write'},
   {id:'h3',n:'聽音選字',ic:'@spk',min:1,gen(){const c=pick(pool());const w=others(allChars(),c,2,v=>v[0]);return{ok:[[c[0]]],item:c[0],why:`<b>${c[0]}</b> 唸 ${c[1]}`,rep:[[c[0]]],say:[[c[0]],['是哪一個字？']],prompt:`<div class="big" style="font-size:44px">${c[1]}</div><div class="ask">是哪一個字？</div>`,...opts(c[0],w.map(v=>v[0]))}}},
   {id:'h2',n:'看句子填空',ic:'字＿',min:2,gen(){if(BOOK){const q=bookQ(),z=(q.z||BOOK.zy[q.a]||'').replace(/\s/g,'');const s=esc(q.s).replace('___',`<span class="blank"><span class="zy">${z}</span></span>`);return{item:q.a,say:[['空格裡要填哪一個字？']],ansSay:[q.s.replace('___',q.a)],prompt:`<div class="sent">${s}</div>`,...opts(q.a,q.d.slice(0,3))}}const c=pick(pool());const w=others(LESSONS.flatMap(l=>l.c),c,2,v=>v[0]);const s=esc(c[2]).replace('＿',`<span class="blank"><span class="zy">${c[1].replace(/\s/g,'')}</span></span>`);return{item:c[0],say:[['空格裡要填哪一個字？']],ansSay:[c[2].replace('＿',c[0])],prompt:`<div class="sent">${s}</div>`,...opts(c[0],w.map(v=>v[0]))}}}]};
+
+
+/* ====== 邏輯：規律、分類、序列、對應、空間（參考蒙特梭利：先具體再抽象，一次只換一個條件） ====== */
+const LV=()=>(P()||{}).level||0;
+// 規律：空格可以在最前、中間或最後；答錯時把「重複的那一組」框起來
+const PATS=[['AB',0],['AAB',0],['ABB',0],['ABC',1],['AABB',1],['ABCD',2],['ABAC',2]];
+const SETS=[['🔴','🔵','🟡','🟢'],['🐶','🐱','🐰','🐼'],['🍎','🍌','🍇','🍓'],['⬆️','➡️','⬇️','⬅️'],['🌞','🌙','⭐','☁️'],['🚗','🚌','🚲','✈️']];
+function genPattern(){const lv=LV();const pt=pick(PATS.filter(x=>x[1]<=lv))[0];const set=shuffle(pick(SETS)).slice(0,4);const map={A:set[0],B:set[1],C:set[2],D:set[3]};
+ const unit=pt.split('').map(k=>map[k]);const len=Math.max(unit.length*2+(lv?2:1),6);const full=[...Array(len)].map((_,k)=>unit[k%unit.length]);
+ const where=lv===0?pick(['end','end','mid']):pick(['start','mid','end']);const hole=where==='end'?len-1:where==='start'?0:1+rnd(len-2);const r=full[hole];
+ const cells=full.map((x,k)=>k===hole?`<span class="hole hp" style="animation-delay:${k*.12}s">?</span>`:`<span class="si" style="animation-delay:${k*.12}s">${x}</span>`).join('');
+ const grp=full.map((x,k)=>`${k%unit.length===0?'<span class="ug">':''}<span>${x}</span>${k%unit.length===unit.length-1||k===len-1?'</span>':''}`).join('');
+ return{item:`規律 ${pt}`,say:[[hole===len-1?'下一個是哪一個？':'空格裡是哪一個？']],prompt:`<div class="seq pat">${cells}</div>`,
+  why:`<b>${unit.join(' ')}</b> 一組，一直重複<div class="seq ugs">${grp}</div>`,whySay:[['這一組一直重複']],...opts(r,shuffle(set.filter(x=>x!==r)).slice(0,2))}}
+// 數字規律：加或減固定的數，空格位置也會變
+function genNumPat(){const lv=LV();const st=pick(lv>=2?[2,3,5,10]:[1,2]);const down=lv>=2&&Math.random()<.4;const n=5;const a=down?st*n+rnd(10):rnd(10);
+ const seq=[...Array(n)].map((_,k)=>down?a-st*k:a+st*k);const hole=pick([n-1,n-1,1+rnd(n-2),0]);const r=seq[hole];
+ return{ok:[[`每次${down?'減':'加'}${st}，答案是${r}`]],item:`每次 ${down?'−':'+'}${st}`,say:[['空格裡是多少？']],
+  why:`每次${down?'減':'加'} <b>${st}</b><div class="seq nums">${seq.map((x,k)=>`<span>${x}</span>${k<n-1?`<em>${down?'−':'+'}${st}</em>`:''}`).join('')}</div>`,
+  prompt:`<div class="seq nums">${seq.map((x,k)=>k===hole?'<span class="hole hp">?</span>':`<span class="si" style="animation-delay:${k*.12}s">${x}</span>`).join('<em>，</em>')}</div>`,
+  ...opts(r,[...new Set([r+1,r-1,r+st,r-st])].filter(x=>x>=0&&x!==r).slice(0,2))}}
+// 哪個不一樣：分類（動物／水果／交通…），大一點加「會飛的」「會游泳的」等特徵
+const ODD={動物:['🐶','🐱','🐰','🐼','🦁','🐸','🐷','🐵'],水果:['🍎','🍌','🍇','🍉','🍓','🍊','🍑','🍍'],交通工具:['🚗','🚌','🚲','✈️','🚂','🚁','⛵','🚒'],衣服:['👕','👖','👗','🧥','🧦','👟','🧢','🧣'],蔬菜:['🥕','🥦','🌽','🍆','🥬','🥔','🧅','🫑'],文具:['✏️','📏','📚','✂️','🖍️','📎']};
+const ODD2={會飛的:['🐦','🦋','🐝','🦅','🦆','🦇'],會游泳的:['🐟','🐬','🐳','🐙','🦈','🐠'],熱的:['🔥','☀️','☕','🍜'],冷的:['🧊','⛄','🍦','❄️']};
+function genOdd(){const pool=LV()>=1&&Math.random()<.4?ODD2:ODD;const ks=shuffle(Object.keys(pool));const same=shuffle(pool[ks[0]]).slice(0,3),odd=pick(pool[ks[1]]);
+ return{item:`找不同（${ks[0]}）`,say:[['哪一個跟別人不一樣？']],prompt:`<div class="ask" style="font-size:34px">哪一個不一樣？</div>`,why:`${same.join(' ')} 都是<b>${ks[0]}</b>，${odd} 不是`,whySay:[[`其他都是${ks[0]}`]],...opts(odd,same)}}
+// 影子配對：看黑影子找出是哪一個（視覺辨識）
+const SHAD=['🐘','🦒','🐢','🦀','🐌','🦕','🐇','🦋','🐓','🐟','✈️','🚲','🎸','☂️','🍐','🍄','🌵','⚓','🦈','🐿️'];
+function genShadow(){const r=pick(SHAD);const w=shuffle(SHAD.filter(x=>x!==r)).slice(0,LV()?3:2);
+ return{item:`影子 ${r}`,say:[['這是誰的影子？']],prompt:`<div class="pic shadow">${r}</div><div class="ask">這是誰的影子？</div>`,why:`影子的形狀跟 ${r} 一模一樣<div class="pic sm">${r}<span class="shadow">${r}</span></div>`,...opts(r,w)}}
+// 大小排排站（粉紅塔）：從小排到大，空的是哪一個
+function genSize(){const lv=LV();const e=pick(['🐻','🍎','⭐','🌲','🏠','🐳','🎈']);const n=lv?5:4;const sz=[...Array(n)].map((_,k)=>28+k*(lv?16:20));
+ const hole=lv?rnd(n):pick([n-1,0,1]);const big=Math.random()<.5;const order=big?sz.slice().reverse():sz;
+ const cells=order.map((z,k)=>k===hole?`<span class="hole hp" style="width:${z+10}px;height:${z+10}px"></span>`:`<span class="si" style="font-size:${z}px;animation-delay:${k*.12}s">${e}</span>`).join('');
+ const wrong=shuffle(sz.filter(z=>z!==order[hole])).slice(0,2);const all=shuffle([order[hole],...wrong]);
+ return{item:`排大小 ${e}`,say:[[`從${big?'大':'小'}排到${big?'小':'大'}，空的是哪一個？`]],prompt:`<div class="ask">從${big?'大':'小'}排到${big?'小':'大'}</div><div class="seq size">${cells}</div>`,
+  opts:all,ans:all.indexOf(order[hole]),labels:all.map(z=>`<span style="font-size:${z}px;line-height:1">${e}</span>`),why:`一個比一個${big?'小':'大'}，空格要放剛好中間大小的`,whySay:[[`一個比一個${big?'小':'大'}`]]}}
+// 先後順序：生活與自然的順序
+const ORD=[['🥚','🐣','🐔','蛋→小雞→雞'],['🌱','🌿','🌳','種子發芽→長大→大樹'],['🌅','☀️','🌙','早上→中午→晚上'],['🐛','🛌','🦋','毛毛蟲→蛹→蝴蝶'],['🍞','🥪','😋','麵包→做三明治→吃掉'],['🛁','🧴','👕','洗澡→擦乳液→穿衣服'],['🥚','🍳','🍽️','蛋→煎蛋→吃'],['👶','🧒','🧑','寶寶→小孩→大人'],['☁️','🌧️','🌈','烏雲→下雨→彩虹'],['🍎','🔪','🥧','蘋果→切開→做派']];
+function genOrder(){const o=pick(ORD);const hole=rnd(3);const r=o[hole];const wrong=shuffle(ORD.filter(x=>x!==o).map(x=>x[rnd(3)])).filter(x=>!o.includes(x)).slice(0,2);
+ return{item:`順序 ${o[3]}`,say:[['空格裡是哪一個？']],prompt:`<div class="ask">先發生什麼？再來呢？</div><div class="seq ord">${o.slice(0,3).map((x,k)=>k===hole?'<span class="hole hp">?</span>':`<span class="si" style="animation-delay:${k*.15}s">${x}</span>`).join('<em>→</em>')}</div>`,
+  why:`順序是：<b>${o[3]}</b>`,whySay:[[o[3].replace(/→/g,'，然後')]],...opts(r,wrong)}}
+// 誰配誰：生活中的對應關係
+const PAIR=[['🐝','🍯','蜜蜂做蜂蜜'],['🐰','🥕','兔子愛吃紅蘿蔔'],['🐒','🍌','猴子愛吃香蕉'],['🐱','🐟','貓咪愛吃魚'],['🐶','🦴','小狗愛啃骨頭'],['🐼','🎋','熊貓吃竹子'],['🐄','🥛','牛會產牛奶'],['🐔','🥚','雞會生蛋'],['🔑','🔒','鑰匙開鎖'],['🧦','🦶','襪子穿在腳上'],['🧤','✋','手套戴在手上'],['🪥','🦷','牙刷刷牙齒'],['☂️','🌧️','下雨要撐傘'],['🕶️','☀️','太陽大戴太陽眼鏡'],['✏️','📄','鉛筆寫在紙上']];
+function genPair(){const o=pick(PAIR);const w=shuffle(PAIR.filter(x=>x!==o).map(x=>x[1])).slice(0,LV()?3:2);
+ return{item:`配對 ${o[2]}`,say:[['它跟哪一個是一對？']],prompt:`<div class="pic">${o[0]}</div><div class="ask">跟哪一個是一對？</div>`,why:`${o[0]} ${o[1]}：${o[2]}`,whySay:[[o[2]]],...opts(o[1],w)}}
+// 數積木（3D）：會自己慢慢轉，可以用手指轉；答錯時一個一個亮起來數給你看
+function cubeLayout(lv){const W=lv>=2?3:2,H=lv>=2?3:lv?2:1,maxh=lv>=2?3:lv?2:3;let g,n;do{g=[...Array(W*H)].map(()=>rnd(maxh+1));n=g.reduce((a,b)=>a+b,0)}while(n<2||n>(lv>=2?12:lv?7:5));return{W,H,g,n}}
+function genCubes(){const lv=LV();const L=cubeLayout(lv);const n=L.n;
+ return{item:`積木 ${n} 個`,ok:[[`一共有${n}個積木`]],say:[['一共有幾個積木？'],...(lv?[['下面被擋住的也要算喔']]:[])],prompt:`<div class="cubes" id="cubes"></div><div class="ask">一共有幾個積木？</div>`,
+  onShow:()=>CUBE.mount(document.getElementById('cubes'),L),onWhy:()=>CUBE.count(),why:`一層一層數，下面看不到的也要算：一共 <b>${n}</b> 個`,
+  ...opts(n,[...new Set([n+1,n-1,n+2,n-2])].filter(x=>x>0&&x!==n).slice(0,2))}}
+const CUBE=(()=>{let ren,scene,cam,grp,raf,cubes=[],el0,drag=null,auto=true,rot=-.6,tilt=.55;
+ const COLORS=[0xff8a65,0x4fc3f7,0xffd54f,0x81c784,0xba68c8,0xf06292];
+ function stop(){cancelAnimationFrame(raf);raf=0;if(ren){ren.dispose();ren.domElement.remove()}ren=null;cubes=[]}
+ function mount(el,L){stop();if(!el||!window.THREE)return;el0=el;const T=THREE;const w=el.clientWidth,h=el.clientHeight;
+  ren=new T.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(w,h);el.appendChild(ren.domElement);
+  scene=new T.Scene();cam=new T.PerspectiveCamera(32,w/h,.1,100);scene.add(new T.HemisphereLight(0xffffff,0x8899aa,.9));const d=new T.DirectionalLight(0xffffff,.7);d.position.set(3,6,4);scene.add(d);
+  grp=new T.Group();scene.add(grp);const geo=new T.BoxGeometry(.96,.96,.96),eg=new T.EdgesGeometry(geo);
+  L.g.forEach((hgt,i)=>{const x=i%L.W-(L.W-1)/2,z=Math.floor(i/L.W)-(L.H-1)/2;for(let y=0;y<hgt;y++){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:COLORS[(i+y)%COLORS.length],roughness:.7}));m.position.set(x,y+.5,z);m.add(new T.LineSegments(eg,new T.LineBasicMaterial({color:0x3a2c1c,transparent:true,opacity:.45})));grp.add(m);cubes.push(m)}});
+  const top=Math.max(...L.g);cam.position.set(0,top*.6+3.2,Math.max(L.W,L.H)+4.2);cam.lookAt(0,top*.4,0);
+  const c=ren.domElement;c.style.touchAction='none';
+  c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,r:rot,t:tilt};auto=false;c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!drag)return;rot=drag.r+(e.clientX-drag.x)*.012;tilt=Math.max(.1,Math.min(1.1,drag.t+(e.clientY-drag.y)*.006))};
+  c.onpointerup=()=>{drag=null;setTimeout(()=>auto=true,2500)};
+  const loop=()=>{raf=requestAnimationFrame(loop);if(!document.body.contains(el)){stop();return}if(auto)rot+=.006;grp.rotation.y=rot;grp.rotation.x=tilt-.55;
+   cubes.forEach(m=>{if(m.userData.f>0){m.userData.f-=.03;m.scale.setScalar(1+m.userData.f*.25)}});ren.render(scene,cam)};loop()}
+ function count(){const ord=cubes.slice().sort((a,b)=>a.position.y-b.position.y||a.position.z-b.position.z||a.position.x-b.position.x);
+  ord.forEach((m,k)=>setTimeout(()=>{m.material.emissive=new THREE.Color(0xffd54f);m.material.emissiveIntensity=.6;m.userData.f=1;ding(k)},600+k*450))}
+ return{mount,count,stop}})();
 
 let subj=null,selGame=null;
 V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
@@ -605,9 +691,14 @@ const RULES={
  e2:['聽英文，點出對的圖片。','聽到 apple 就點 🍎'],
  e1:['看圖片，選出正確的英文單字。','🐱 → cat'],
  e3:['這個英文字是哪一個字母開頭的？','🍎 _pple → A a'],
- l1:['看看排列的規律，下一個應該是什麼？','🔴🔵🔴🔵 → 🔴'],
+ l1:['看看排列的規律，空格裡應該是什麼？空格可能在最前面、中間或最後面。','🔴🔵🔴❓🔴🔵 → 🔵'],
  l2:['有一個跟大家不一樣，把它找出來！','🐶🐱🐰🚗 → 🚗'],
- l3:['數字每次多多少？找出下一個數字。','2，4，6，8 → 10'],
+ l3:['數字每次多多少、少多少？找出空格裡的數字。','2，4，❓，8 → 6'],
+ l4:['積木會轉來轉去，數數看一共有幾個。下面被擋住的也要算！','手指可以轉動積木'],
+ l5:['從小排到大（或從大排到小），空的位置要放哪一個？',''],
+ l6:['看看黑黑的影子，猜猜是誰的影子？',''],
+ l7:['事情有先後順序，空格裡是哪一個？','🥚 → 🐣 → 🐔'],
+ l8:['想一想，誰跟誰是一對？','🐝 → 🍯'],
  ha:['看團團寫字，一筆一筆跟著看，看完按「下一個字」。',''],
  h1:['照著灰色的字一筆一筆寫，寫錯兩次會出現提示。',''],
  h3:['聽聲音、看注音，選出正確的字。','ㄕㄢ → 山'],
@@ -655,7 +746,7 @@ function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b
 function answer(i,el){if(G.lock||el.disabled||el.classList.contains('wait'))return;act();const q=G.q;
  if(i===q.ans){G.lock=true;mark(el,true);const fresh=!q.tried&&!q.retry;chime(fresh);if(!q.retry)G.res.push({it:q.item,ok:fresh});if(fresh){G.right++;G.earned++;toast(pick(['答對了！','好棒！','太厲害了！']))}else toast('答對了！');logItem(q.item,!q.tried);save();
   const g0=G,t0=Date.now(),ap=praiseParts(q),late=q.tried&&!q.retry;
-  if(late){app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));setTimeout(()=>{if(G===g0&&cur==='play')say(q.whySay?[...ap,...q.whySay]:ap)},650)}
+  if(late){app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));q.onWhy&&q.onWhy();setTimeout(()=>{if(G===g0&&cur==='play')say(q.whySay?[...ap,...q.whySay]:ap)},650)}
   else if(ap.length)setTimeout(()=>{if(G===g0&&cur==='play')say(ap)},650);
   const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<7000)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,late?DWELL:1400);return}
  mark(el,false);el.disabled=true;sfx(false);
@@ -663,7 +754,7 @@ function answer(i,el){if(G.lock||el.disabled||el.classList.contains('wait'))retu
  G.lock=true;q.tried=true;logItem(q.item,false);if(!q.retry)G.res.push({it:q.item,ok:false});const ok=app.querySelectorAll('.opt')[q.ans];mark(ok,true);
  const ap=ansParts(q);say([...(ap.length?[['答案是'],...ap]:[['答案是這一個，記住它喔']]),...(q.whySay||[])]);
  G.retry=G.retry||[];if(!q.retry&&G.retry.length<3)G.retry.push(q);
- app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));
+ app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));q.onWhy&&q.onWhy();
  app.insertAdjacentHTML('beforeend',`<button class="btn next pop cd" data-next disabled style="--cd:${LOCK2}ms"><span>看清楚了，下一題 ▶</span></button>`);
  const g0=G;setTimeout(()=>{if(G!==g0)return;const b=app.querySelector('[data-next]');if(b){b.disabled=false;b.classList.remove('cd')}},LOCK2)}
 function finish(){const tot=G.total||RN();if(!G.g.custom){if(G.right===tot)G.earned+=2;if(G.right<Math.ceil(tot*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned}endRound();save();show('result')}
@@ -937,6 +1028,7 @@ function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v
  if(v==='play')say(G.q.say);
  if(v==='intro')say(introSay());
  if(v==='who')setTimeout(greet,300);
+ if(v==='play'&&G&&G.q&&G.q.onShow)G.q.onShow();if(v!=='play'&&window.CUBE)CUBE.stop();
  if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
   PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
