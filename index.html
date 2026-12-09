@@ -652,6 +652,7 @@ function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent==
 
 /* ---- 寫字練筆順（大班以上） ---- */
 const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,strokeAnimationSpeed:1.6,delayBetweenStrokes:250,charDataLoader:(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(ok).catch(err)});
+function hint3(n){if(G.hinting)return;G.hinting=1;const g0=G;let k=0;const go=()=>{if(G!==g0||cur!=='write'||!writer){g0.hinting=0;return}writer.highlightStroke(n,{onComplete:()=>{if(++k<3)setTimeout(go,300);else g0.hinting=0}})};go()}
 V.write=()=>{G.chars=shuffle(strokePool()).slice(0,ROUND);G.total=G.chars.length;return wHTML()};
 const wHTML=()=>{const c=G.chars[G.i];return `${top('寫字練筆順','subj',1)}
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
@@ -659,8 +660,8 @@ const wHTML=()=>{const c=G.chars[G.i];return `${top('寫字練筆順','subj',1)}
  <div class="box" id="hzbox"><div class="grid9"></div></div>
  <div class="ctl"><button class="btn ghost" data-wanim>▶ 看一次</button><button class="btn ghost" data-skip>跳過</button></div>`};
 function writeRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined'){box.insertAdjacentHTML('beforeend','<p style="padding:20px;position:relative">寫字元件載入失敗，請檢查網路</p>');return}
- const sz=box.clientWidth;writer=HanziWriter.create(box,c[0],Object.assign(hzOpts(),{width:sz,height:sz}));
- const quiz=()=>writer.quiz({onCorrectStroke:act,onMistake:()=>{act();sfx(false)},onComplete:r=>{act();sfx(true);const ok=r.totalMistakes<3;if(ok){P().stars++;G.right++;G.earned++}logItem(c[0],ok);save();toast(ok?'寫得好漂亮！★+1':'寫完了！');const g0=G;setTimeout(()=>{if(G===g0&&cur==='write')nextChar()},1300)}});
+ const sz=box.clientWidth;writer=HanziWriter.create(box,c[0],Object.assign(hzOpts(),{width:sz,height:sz,strokeAnimationSpeed:.7,delayBetweenStrokes:500,strokeHighlightSpeed:.6,showHintAfterMisses:false}));
+ const quiz=()=>writer.quiz({onCorrectStroke:act,onMistake:sd=>{act();sfx(false);if(sd.mistakesOnStroke===1)say([['跟著黃色的地方寫']]);hint3(sd.strokeNum)},onComplete:r=>{act();sfx(true);const ok=r.totalMistakes<3;if(ok){P().stars++;G.right++;G.earned++}logItem(c[0],ok);save();toast(ok?'寫得好漂亮！★+1':'寫完了！');const g0=G;setTimeout(()=>{if(G===g0&&cur==='write')nextChar()},1300)}});
  G.quiz=quiz;const p=P();p.wrote=p.wrote||{};
  if(!p.wrote[c[0]]){p.wrote[c[0]]=1;save();const tip=document.querySelector('.info p');if(tip)tip.innerHTML='先看一次<br>怎麼寫';say([[c[0]],['先看一次怎麼寫']]);const w=writer;
   w.animateCharacter({onComplete:()=>{if(writer!==w)return;if(tip)tip.innerHTML='換你寫寫看！<br>一筆一筆寫';say([['換你寫寫看']]);w.hideCharacter();quiz()}})}
