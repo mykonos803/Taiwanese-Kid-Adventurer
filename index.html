@@ -299,7 +299,9 @@ function stopAll(){clearInterval(timer);timer=null;clearTimeout(animT);writer=nu
 const PLAYV=['play','mole','write','anim','trace'];
 const limitSec=()=>S.set.limit?(S.set.limit+day().bonus)*60:Infinity;
 const timeUp=()=>P()&&day().app>=limitSec();
-setInterval(()=>{if(!P()||document.visibilityState!=='visible'||['who','new','parent','lock'].includes(cur))return;
+/* 計時方式：all＝全部畫面都算；nohome＝首頁和選遊戲畫面不算；play＝只算遊戲中 */
+const counting=()=>{const c=S.set.count||'all';if(c==='play')return PLAYV.includes(cur)||cur==='result';if(c==='nohome')return !['home','subj'].includes(cur);return true};
+setInterval(()=>{if(!P()||document.visibilityState!=='visible'||['who','new','parent','lock'].includes(cur)||!counting())return;
  const d=day();d.app++;if(d.app%10===0)save();
  const tm=document.getElementById('tm');if(tm&&S.set.limit){const left=Math.max(0,limitSec()-d.app);tm.querySelector('b').style.transform=`scaleX(${left/limitSec()})`;tm.querySelector('span').textContent=mmss(left);tm.classList.toggle('low',left<=120)}
  if(S.set.limit&&limitSec()-d.app===120)toast('再 2 分鐘就要休息囉',2200);
@@ -560,6 +562,8 @@ async function recToggle(k){if(REC){const r=REC;REC=null;try{r.mr.stop()}catch(e
  catch(e){REC=null;toast('無法使用麥克風，請允許麥克風權限',2200)}}
 function pSet(){return `<div class="card">
  <div class="setrow"><b>每天可以玩多久</b><div class="chips">${[15,20,30,45,60,0].map(m=>`<button class="chip ${S.set.limit===m?'on':''}" data-limit="${m}">${m?m+' 分':'不限'}</button>`).join('')}</div><span class="note">時間到會顯示休息畫面，家長回答問題後可以再加 10 分鐘。</span></div>
+ <div class="setrow"><b>哪些時間要算進去</b><div class="chips">${[['all','全部都算'],['nohome','主畫面不算'],['play','只算玩遊戲']].map(([k,n])=>`<button class="chip ${(S.set.count||'all')===k?'on':''}" data-cnt="${k}">${n}</button>`).join('')}</div>
+ <span class="note">${({all:'只要打開 App 就開始算，包含首頁、寵物和商店。',nohome:'停在首頁或選遊戲的畫面不算；照顧寵物、逛商店和玩遊戲都算。',play:'只有在遊戲中才算，首頁、寵物和商店都不算。'})[S.set.count||'all']}</span></div>
  <div class="setrow"><b>平板時間換算</b><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
  <div class="setrow"><b>團團的聲音（家長錄音）</b><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
  ${recRows().map(([k,lab,txt])=>`<div class="prow"><b style="min-width:84px">${lab}</b><span style="flex:1;min-width:160px">「${esc(txt)}」</span><button class="chip ${REC&&REC.key===k?'on':''}" data-rec="${k}">${REC&&REC.key===k?'■ 停止':'● 錄音'}</button>${HAS.has(k)?`<button class="chip" data-play="${k}">▶ 聽</button><button class="chip" data-rdel="${k}">刪除</button>`:''}</div>`).join('')}
@@ -623,6 +627,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
  if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
+ if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.rec){return recToggle(d.rec)}
  if(d.play){return playClip(d.play,[['還沒有錄音']])}
  if(d.rdel){idb.del(d.rdel).then(()=>{HAS.delete(d.rdel);show('parent')});return}
