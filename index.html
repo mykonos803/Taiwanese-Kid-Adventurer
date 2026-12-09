@@ -191,6 +191,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .rbt{display:grid;line-height:1.2}.rbt b{font-size:24px}.rbt small{font-size:15px;font-weight:700;opacity:.92}
 @media(max-width:520px){.rbtn{grid-template-columns:1fr}.rb{min-height:76px}}
 @media(max-width:520px){.rstats{grid-template-columns:1fr 1fr}.rs.a{grid-column:1/-1}.rtitle h2{font-size:30px}}
+
+/* 生字小卡 */
+#wslot{max-width:560px;margin:14px auto 0}
+.wcard{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:14px 16px;text-align:left;border-left:8px solid var(--hz)}
+.wch{display:grid;justify-items:center;flex:none;min-width:70px}.wch b{font-size:58px;line-height:1.05;color:var(--hz)}.wch span{font-size:17px;font-weight:800;color:var(--soft)}
+.wbody{flex:1;display:grid;gap:8px}.wdef{margin:0;font-size:19px;font-weight:700;line-height:1.45}
+.wlist{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wlist small{font-size:14px;font-weight:800;color:var(--hz);margin-right:2px}
+.wword{display:inline-flex;align-items:flex-end;gap:4px;background:var(--bg);border-radius:14px;padding:4px 10px 6px;font-size:24px;font-weight:800;color:var(--ink);min-height:48px}
+.wword ruby{ruby-position:over}.wword rt{font-size:11px;font-weight:700;color:var(--soft);letter-spacing:0}.wword .i{width:18px;height:18px;color:var(--soft);margin-bottom:4px}
+.wsrc{font-size:12px;color:var(--soft)}
+@media(max-width:520px){.wcard{flex-direction:column;align-items:center;text-align:center}.wlist{justify-content:center}}
 </style>
 
 <style>
@@ -656,14 +667,22 @@ function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent==
 const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,strokeAnimationSpeed:1.6,delayBetweenStrokes:250,charDataLoader:(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(ok).catch(err)});
 function hint3(n){if(G.hinting)return;G.hinting=1;const g0=G;let k=0;const go=()=>{if(G!==g0||cur!=='write'||!writer){g0.hinting=0;return}writer.highlightStroke(n,{onComplete:()=>{if(++k<3)setTimeout(go,300);else g0.hinting=0}})};go()}
 V.write=()=>{G.chars=shuffle(strokePool()).slice(0,ROUND);G.total=G.chars.length;return wHTML()};
+/* ---- 生字小卡：解釋＋造詞（教育部《重編國語辭典修訂本》，見 tools/build_words.py） ---- */
+let WORDS=null;const loadWords=()=>WORDS?Promise.resolve(WORDS):fetch('data/words.json').then(r=>r.json()).then(d=>WORDS=d).catch(()=>({}));
+function wordCard(ch,zy){const e=WORDS&&WORDS[ch];if(!e)return '';
+ const z=x=>(x||'').split(' ').filter(Boolean);
+ return `<div class="wcard pop"><div class="wch"><b>${ch}</b><span>${esc(e.z||zy||'')}</span></div>
+ <div class="wbody">${e.d?`<p class="wdef">${esc(e.d)}</p>`:''}${e.w.length?`<div class="wlist"><small>造詞</small>${e.w.map(([w,wz])=>`<button class="wword" data-wsay="${esc(w)}">${[...w].map((x,i)=>`<ruby>${x}<rt>${z(wz)[i]||''}</rt></ruby>`).join('')}${ic('spk')}</button>`).join('')}</div>`:''}
+ <small class="wsrc">資料來源：教育部《重編國語辭典修訂本》</small></div></div>`}
+function showWordCard(ch,zy,speak){loadWords().then(()=>{const el=document.getElementById('wslot');if(!el||!WORDS||!WORDS[ch])return;el.innerHTML=wordCard(ch,zy);if(speak){const w=WORDS[ch].w.slice(0,2).map(x=>[x[0]]);say([[ch],...w])}})}
 const wHTML=()=>{const c=G.chars[G.i];return `${top('寫字練筆順','subj',1)}
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
  <div class="info"><span class="lt">${c[1]}</span><p>照著灰色的字<br>一筆一筆寫</p></div>
  <div class="box" id="hzbox"><div class="grid9"></div></div>
- <div class="ctl"><button class="btn ghost" data-wanim>▶ 看一次</button><button class="btn ghost" data-skip>跳過</button></div>`};
+ <div class="ctl" id="wctl"><button class="btn ghost" data-wanim>▶ 看一次</button><button class="btn ghost" data-skip>跳過</button></div><div id="wslot"></div>`};
 function writeRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined'){box.insertAdjacentHTML('beforeend','<p style="padding:20px;position:relative">寫字元件載入失敗，請檢查網路</p>');return}
  const sz=box.clientWidth;writer=HanziWriter.create(box,c[0],Object.assign(hzOpts(),{width:sz,height:sz,strokeAnimationSpeed:.7,delayBetweenStrokes:500,strokeHighlightSpeed:.6,showHintAfterMisses:false}));
- const quiz=()=>writer.quiz({onCorrectStroke:act,onMistake:sd=>{act();sfx(false);if(sd.mistakesOnStroke===1)say([['跟著黃色的地方寫']]);hint3(sd.strokeNum)},onComplete:r=>{act();sfx(true);const ok=r.totalMistakes<3;if(ok){P().stars++;G.right++;G.earned++}logItem(c[0],ok);save();toast(ok?'寫得好漂亮！★+1':'寫完了！');const g0=G;setTimeout(()=>{if(G===g0&&cur==='write')nextChar()},1300)}});
+ const quiz=()=>writer.quiz({onCorrectStroke:act,onMistake:sd=>{act();sfx(false);if(sd.mistakesOnStroke===1)say([['跟著黃色的地方寫']]);hint3(sd.strokeNum)},onComplete:r=>{act();sfx(true);const ok=r.totalMistakes<3;if(ok){P().stars++;G.right++;G.earned++}logItem(c[0],ok);save();toast(ok?'寫得好漂亮！★+1':'寫完了！');const ct=document.getElementById('wctl');if(ct)ct.innerHTML=`<button class="btn" data-wnext>${G.i+1<G.total?'下一個字 ▶':'寫完了 ✓'}</button>`;setTimeout(()=>{if(cur==='write')showWordCard(c[0],c[1],true)},700)}});
  G.quiz=quiz;const p=P();p.wrote=p.wrote||{};
  if(!p.wrote[c[0]]){p.wrote[c[0]]=1;save();const tip=document.querySelector('.info p');if(tip)tip.innerHTML='先看一次<br>怎麼寫';say([[c[0]],['先看一次怎麼寫']]);const w=writer;
   w.animateCharacter({onComplete:()=>{if(writer!==w)return;if(tip)tip.innerHTML='換你寫寫看！<br>一筆一筆寫';say([['換你寫寫看']]);w.hideCharacter();quiz()}})}
@@ -676,11 +695,11 @@ const aHTML=()=>{const c=G.chars[G.i];return `${top('看動畫學寫字','subj',
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
  <div class="info"><span class="lt">${c[1]}</span><p style="font-size:26px">${esc(c[2].replace('＿',c[0]))}</p></div>
  <div class="box" id="hzbox"><div class="grid9"></div></div>
- <div class="ctl"><button class="btn ghost" data-asay>${ic("spk")} 唸給我聽</button><button class="btn" data-anext>${G.i+1<G.total?'下一個字 ▶':'看完了 ✓'}</button></div>`};
+ <div class="ctl"><button class="btn ghost" data-asay>${ic("spk")} 唸給我聽</button><button class="btn" data-anext>${G.i+1<G.total?'下一個字 ▶':'看完了 ✓'}</button></div><div id="wslot"></div>`};
 function animRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined')return;const sz=box.clientWidth;
  writer=HanziWriter.create(box,c[0],Object.assign(hzOpts(),{width:sz,height:sz,showCharacter:false,strokeAnimationSpeed:.7,delayBetweenStrokes:450}));
  const w=writer;const loop=()=>{if(writer!==w)return;w.hideCharacter();w.animateCharacter({onComplete:()=>{animT=setTimeout(loop,1500)}})};loop();
- say([[c[0]],[c[2].replace('＿',c[0])]]);logItem(c[0],true)}
+ say([[c[0]],[c[2].replace('＿',c[0])]]);logItem(c[0],true);showWordCard(c[0],c[1],false)}
 
 /* ---- 注音描一描（所有年紀，不限筆順） ---- */
 V.trace=()=>{const p=P();p.tr=p.tr||0;G.list=[...Array(ROUND)].map((_,k)=>BPMF[(p.tr+k)%BPMF.length]);G.total=ROUND;return tHTML()};
@@ -894,6 +913,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.wanim!==undefined&&writer){act();writer.cancelQuiz();writer.animateCharacter({onComplete:()=>G.quiz&&G.quiz()});return}
  if(d.skip!==undefined){logItem(G.chars[G.i][0],false);return nextChar()}
  if(d.asay!==undefined){act();const c=G.chars[G.i];return say([[c[0]],[c[2].replace('＿',c[0])]])}
+ if(d.wnext!==undefined){act();return nextChar()}
  if(d.anext!==undefined){act();if(G.i+1>=G.total){P().stars++;G.earned=1;G.right=G.total;save()}return nextChar()}
  if(d.tclear!==undefined)return G.clear&&G.clear();
  if(d.tsay!==undefined){const s=G.list[G.i],ex=ZYEX[s];return say([[ex?`${s}，${ex}的${s}`:s]])}
@@ -915,6 +935,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.isay!==undefined)return say(introSay());
  if(d.msay!==undefined)return say([[`目標是${zySay(G.target)}`]]);
  if(d.help!==undefined){const r=RULES[G.g.id];say([[r[0]]]);return dialog(`<div class="big">${gic(G.g)}</div><h2>${esc(G.g.n)}怎麼玩</h2><p style="margin:0;font-size:20px">${esc(r[0])}</p>${r[1]?`<div class="iex" style="margin:0 auto"><small>例如</small>${esc(r[1])}</div>`:''}<div class="row"><button class="btn ghost" data-dlg="s">${ic("spk")} 再聽一次</button><button class="btn" data-dlg="x">知道了</button></div>`,{x:closeDlg,s:()=>say([[r[0]]])})}
+ if(d.wsay){act();return say([[d.wsay]])}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.pett!==undefined){S.set.petTime=d.pett==='1';save();return show('parent')}
  if(d.praise){S.set.praise=d.praise;save();return show('parent')}
