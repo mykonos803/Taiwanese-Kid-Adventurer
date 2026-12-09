@@ -202,6 +202,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .wword ruby{ruby-position:over}.wword rt{font-size:11px;font-weight:700;color:var(--soft);letter-spacing:0}.wword .i{width:18px;height:18px;color:var(--soft);margin-bottom:4px}
 .wsrc{font-size:12px;color:var(--soft)}
 @media(max-width:520px){.wcard{flex-direction:column;align-items:center;text-align:center}.wlist{justify-content:center}}
+
+/* 家長區：每一關統計 */
+.rtab{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:6px 12px;font-size:15px;overflow-x:auto}
+.rth,.rtr{display:grid;grid-template-columns:78px minmax(110px,1.4fr) 92px minmax(120px,1fr) 78px;gap:8px;align-items:center;padding:8px 0;min-width:520px}
+.rtab.g .rth,.rtab.g .rtr{grid-template-columns:minmax(120px,1.4fr) 64px 100px minmax(120px,1fr) 70px}
+.rth{font-size:13px;font-weight:800;color:var(--soft);border-bottom:2px solid var(--line)}
+.rtr+.rtr{border-top:1px solid var(--line)}.rtr span{display:flex;align-items:center;gap:6px;font-weight:700}
+.rtr small{color:var(--soft);font-weight:700;font-size:12px}.rtr .na{color:var(--soft)}.rtr .bad{color:var(--bad)}
+.sd{width:10px;height:10px;border-radius:50%;flex:none}
+.ab{display:inline-block;width:56px;height:8px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;flex:none}.ab b{display:block;height:100%;background:var(--ok)}
 </style>
 
 <style>
@@ -437,7 +447,7 @@ setInterval(()=>{if(!P()||document.visibilityState!=='visible'||['who','new','pa
 function act(){if(!G)return;const n=Date.now();G.active+=Math.min(n-G.last,60000);G.last=n}
 function logItem(item,ok){const d=day();d.items[item]=(d.items[item]||0)+1;d.total++;if(ok)d.right++;else d.wrongs[item]=(d.wrongs[item]||0)+1}
 function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.round(G.active/1000),d=day();d.study+=sec;d.subj[G.subj]=(d.subj[G.subj]||0)+sec;
- S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,s:G.subj,r:G.right,n:G.total||ROUND,e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
+ S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,gid:G.g.id,cu:G.g.custom||'',s:G.subj,r:G.right,n:G.g.custom==='mole'?0:(G.total||RN()),e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
 
 const mmss=t=>`${pad(Math.floor(t/60))}:${pad(Math.floor(t%60))}`;
 const top=(title,back,game)=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回">←</button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&cur!=='parent'?`<div class="pill tm ${limitSec()-day().app<=120?'low':''}" id="tm" aria-label="剩下時間"><b style="transform:scaleX(${Math.max(0,limitSec()-day().app)/limitSec()})"></b><span>${mmss(Math.max(0,limitSec()-day().app))}</span></div>`:''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}</div>`};
@@ -555,7 +565,8 @@ V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
  <p class="hint">點一下聽名字，再點一次開始</p>`};
 
 /* ---- 一般題目引擎 ---- */
-const ROUND=5;let G=null;
+/* 每關題數：家長可設定；自動＝依年級（幼幼班 6、大班 8、國小 10）。寫字類每個字比較久，用六成 */
+const ROUNDS=[6,8,10];const RN=()=>+S.set.round||ROUNDS[(P()||{}).level??1]||8;const WN=()=>Math.max(3,Math.round(RN()*.6));let G=null;
 /* ---- 每個遊戲的玩法說明：前 3 次先看說明（可跳過）；打地鼠每次都先介紹要打的符號 ---- */
 const RULES={
  z3:['仔細聽團團說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
@@ -578,7 +589,7 @@ const RULES={
  h3:['聽聲音、看注音，選出正確的字。','ㄕㄢ → 山'],
  h2:['讀讀句子，空格裡要填哪一個字？','我去爬＿ → 山']};
 const zySay=t=>ZYEX[t]?`${t}，${ZYEX[t]}的${t}`:t;
-function startGame(id){const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0,res:[]};
+function startGame(id){const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0,res:[],total:RN()};
  if(id==='mole')G.target=pick(BPMF.slice(0,21));
  const p=P();p.seen=p.seen||{};
  if(id==='mole'||(p.seen[id]||0)<3)return show('intro');
@@ -596,11 +607,11 @@ V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole
  <div class="row" style="margin-top:16px"><button class="btn" data-begin style="flex:2;min-height:68px;font-size:24px">▶ 開始玩</button><button class="btn ghost" data-begin style="flex:1">跳過說明</button></div>`};
 
 function nextQ(){G.seen=G.seen||new Set();
- if(G.i>=ROUND){const r=(G.retry||[]).shift();if(!r)return finish();const o=r.opts.map((x,i)=>[x,i]);const sh=shuffle(o);G.q=Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),tried:false,retry:true})}
+ if(G.i>=G.total){const r=(G.retry||[]).shift();if(!r)return finish();const o=r.opts.map((x,i)=>[x,i]);const sh=shuffle(o);G.q=Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),tried:false,retry:true})}
  else{let q;for(let k=0;k<12;k++){q=G.g.gen();if(!G.seen.has(q.item))break}G.seen.add(q.item);G.q=q;G.q.tried=false}
  G.lock=false;G.shown=Date.now();show('play')}
 V.play=()=>{const q=G.q;const n=q.opts.length;return `${top(G.g.n,'subj',1)}
- <div class="prog"><div style="width:${Math.min(1,G.i/ROUND)*100}%"></div></div>
+ <div class="prog"><div style="width:${Math.min(1,G.i/G.total)*100}%"></div></div>
  <div class="card q">${q.retry?'<div class="again">剛剛錯的，再試一次</div>':''}${q.prompt}<button class="spk" data-say aria-label="再聽一次">${ic("spk")}</button></div>
  <div class="opts" style="grid-template-columns:repeat(${n===4?2:n},minmax(0,1fr))">${q.opts.map((o,i)=>`<button class="opt ${q.small?'sm':''}" data-opt="${i}" aria-label="${esc(o)}">${q.labels?q.labels[i]:q.lab?esc(q.lab(o)):esc(o)}</button>`).join('')}</div>`};
 /* 答案要唸的內容：ok（多段）> ansSay（一段）> 選項本身是數字、中文字或英文時直接唸；注音和圖片不硬唸 */
@@ -616,8 +627,8 @@ function answer(i,el){if(G.lock||el.disabled)return;act();const q=G.q,p=P();
  const ap=ansParts(q);say(ap.length?[['答案是'],...ap]:[['答案是這一個，記住它喔']]);
  G.retry=G.retry||[];if(!q.retry&&G.retry.length<2)G.retry.push(q);
  app.insertAdjacentHTML('beforeend',`<button class="btn next pop" data-next>下一題 ▶</button>`)}
-function finish(){if(G.right===ROUND&&!G.g.custom){P().stars+=2;G.earned+=2}endRound();save();show('result')}
-V.result=()=>{const p=P(),tot=G.total||ROUND,cu=G.g.custom,all=G.right===tot&&!cu,res=G.res||[],miss=[...new Set(res.filter(r=>!r.ok).map(r=>r.it))];
+function finish(){if(G.right===G.total&&!G.g.custom){P().stars+=2;G.earned+=2}endRound();save();show('result')}
+V.result=()=>{const p=P(),tot=G.total||RN(),cu=G.g.custom,all=G.right===tot&&!cu,res=G.res||[],miss=[...new Set(res.filter(r=>!r.ok).map(r=>r.it))];
  const sec=Math.max(1,Math.round(G.active/1000)),tm=sec<60?`${sec} 秒`:`${Math.floor(sec/60)} 分 ${String(sec%60).padStart(2,'0')} 秒`;
  const title=all?'全部答對！':cu==='mole'?(G.right?'打得好！':'再來一次！'):cu==='anim'?'看完了！':G.right>=Math.ceil(tot*.6)?'完成了，好棒！':'完成了！';
  const sub=all?`${esc(p.petName)}開心得轉圈圈`:cu==='mole'?`20 秒內打中 ${G.right} 個`:cu==='anim'?`今天看了 ${tot} 個字`:miss.length?'錯的地方再練一下就會了':'每一題都有作答喔';
@@ -641,7 +652,7 @@ V.result=()=>{const p=P(),tot=G.total||ROUND,cu=G.g.custom,all=G.right===tot&&!c
    <button class="rb rb-other" data-go="subj" style="--sc:${(SUBJ.find(x=>x.id===G.subj)||{}).c||'var(--en)'}" aria-label="玩別的遊戲"><span class="ric">${ic('grid')}</span><span class="rbt"><b>玩別的</b><small>${esc((SUBJ.find(x=>x.id===G.subj)||{}).n||'')}的其他遊戲</small></span></button>
   </div>
  </div>`};
-function resultRun(){if(!G)return;const p=P(),tot=G.total||ROUND,all=G.right===tot&&!G.g.custom,g0=G;
+function resultRun(){if(!G)return;const p=P(),tot=G.total||RN(),all=G.right===tot&&!G.g.custom,g0=G;
  say([[all?'全部答對，太厲害了！':G.right?'完成了，好棒！':'完成了，下次會更好！'],['要再玩一次，還是玩別的？']]);
  if(all)setTimeout(()=>{if(cur==='result')confetti()},500);
  setTimeout(()=>{if(cur==='result'&&window.PET3D)PET3D.act(all?'cheer':'jump')},700);
@@ -666,7 +677,7 @@ function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent==
 /* ---- 寫字練筆順（大班以上） ---- */
 const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,strokeAnimationSpeed:1.6,delayBetweenStrokes:250,charDataLoader:(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(ok).catch(err)});
 function hint3(n){if(G.hinting)return;G.hinting=1;const g0=G;let k=0;const go=()=>{if(G!==g0||cur!=='write'||!writer){g0.hinting=0;return}writer.highlightStroke(n,{onComplete:()=>{if(++k<3)setTimeout(go,300);else g0.hinting=0}})};go()}
-V.write=()=>{G.chars=shuffle(strokePool()).slice(0,ROUND);G.total=G.chars.length;return wHTML()};
+V.write=()=>{G.chars=shuffle(strokePool()).slice(0,WN());G.total=G.chars.length;return wHTML()};
 /* ---- 生字小卡：解釋＋造詞（教育部《重編國語辭典修訂本》，見 tools/build_words.py） ---- */
 let WORDS=null;const loadWords=()=>WORDS?Promise.resolve(WORDS):fetch('data/words.json').then(r=>r.json()).then(d=>WORDS=d).catch(()=>({}));
 function wordCard(ch,zy){const e=WORDS&&WORDS[ch];if(!e)return '';
@@ -690,7 +701,7 @@ function writeRun(){const c=G.chars[G.i];const box=document.getElementById('hzbo
 function nextChar(){G.i++;if(G.i>=G.total){endRound();return show('result')}if(cur==='write'){app.innerHTML=wHTML();writeRun()}else{app.innerHTML=aHTML();animRun()}}
 
 /* ---- 看動畫學寫字（所有年紀，只看不寫） ---- */
-V.anim=()=>{G.chars=shuffle(strokePool()).slice(0,ROUND);G.total=G.chars.length;return aHTML()};
+V.anim=()=>{G.chars=shuffle(strokePool()).slice(0,WN());G.total=G.chars.length;return aHTML()};
 const aHTML=()=>{const c=G.chars[G.i];return `${top('看動畫學寫字','subj',1)}
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
  <div class="info"><span class="lt">${c[1]}</span><p style="font-size:26px">${esc(c[2].replace('＿',c[0]))}</p></div>
@@ -702,7 +713,7 @@ function animRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox
  say([[c[0]],[c[2].replace('＿',c[0])]]);logItem(c[0],true);showWordCard(c[0],c[1],false)}
 
 /* ---- 注音描一描（所有年紀，不限筆順） ---- */
-V.trace=()=>{const p=P();p.tr=p.tr||0;G.list=[...Array(ROUND)].map((_,k)=>BPMF[(p.tr+k)%BPMF.length]);G.total=ROUND;return tHTML()};
+V.trace=()=>{const p=P();p.tr=p.tr||0;G.list=[...Array(WN())].map((_,k)=>BPMF[(p.tr+k)%BPMF.length]);G.total=G.list.length;return tHTML()};
 const tHTML=()=>{const s=G.list[G.i],ex=ZYEX[s];return `${top('注音描一描','subj',1)}
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
  <div class="info"><span class="lt" style="color:var(--zy)">${s}</span><p>${ex?`${ex}的 ${s}`:'用手指把它塗滿'}</p></div>
@@ -812,6 +823,16 @@ V.parent=()=>{ppid=ppid&&S.players.some(p=>p.id===ppid)?ppid:(S.cur||S.players[0
  if(ptab==='set')return head+pSet();
  if(!pl)return head+`<div class="card">還沒有玩家。</div>`;
  return head+(ptab==='today'?pToday(pl):pReview(pl))};
+/* 後台：每一關的用時、正確率、錯誤率 */
+const accOf=l=>l.cu==='mole'||l.cu==='anim'||!l.n?null:Math.round(l.r/l.n*100);
+const msec=t=>t<60?`${t} 秒`:`${Math.floor(t/60)} 分 ${pad(t%60)} 秒`;
+function roundTable(ls,title,dt){if(!ls.length)return '';
+ return `<h3>${title}（${ls.length} 關）</h3><div class="rtab"><div class="rth"><span>時間</span><span>關卡</span><span>用時</span><span>正確率</span><span>錯誤率</span></div>${ls.map(l=>{const a=accOf(l),t=new Date(l.t);
+  return `<div class="rtr"><span>${dt?`${t.getMonth()+1}/${t.getDate()} `:''}${pad(t.getHours())}:${pad(t.getMinutes())}</span><span><i class="sd" style="background:var(--${l.s})"></i>${esc(l.g)}</span><span>${msec(l.sec)}</span>${a===null?`<span class="na">${l.cu==='mole'?`打中 ${l.r}`:`看了 ${l.r} 字`}</span><span class="na">—</span>`:`<span><i class="ab"><b style="width:${a}%"></b></i>${a}%<small>${l.r}/${l.n}</small></span><span class="${100-a>=40?'bad':''}">${100-a}%<small>${l.n-l.r}/${l.n}</small></span>`}</div>`}).join('')}</div>`}
+function gameStats(ls){const m={};ls.forEach(l=>{const k=l.gid||l.g;const o=m[k]=m[k]||{g:l.g,s:l.s,cu:l.cu,c:0,sec:0,r:0,n:0};o.c++;o.sec+=l.sec;o.r+=l.r;o.n+=l.n});
+ const rows=Object.values(m).sort((a,b)=>b.c-a.c);if(!rows.length)return '';
+ return `<h3>各關卡統計（最近 7 天）</h3><div class="rtab g"><div class="rth"><span>關卡</span><span>玩了</span><span>平均用時</span><span>正確率</span><span>錯誤率</span></div>${rows.map(o=>{const a=o.n&&o.cu!=='mole'&&o.cu!=='anim'?Math.round(o.r/o.n*100):null;
+  return `<div class="rtr"><span><i class="sd" style="background:var(--${o.s})"></i>${esc(o.g)}</span><span>${o.c} 次</span><span>${msec(Math.round(o.sec/o.c))}</span>${a===null?'<span class="na">—</span><span class="na">—</span>':`<span><i class="ab"><b style="width:${a}%"></b></i>${a}%</span><span class="${100-a>=40?'bad':''}">${100-a}%</span>`}</div>`}).join('')}</div>`}
 function pToday(pl){const d=day(pl.id);const acc=d.total?Math.round(d.right/d.total*100):0;
  const subs=Object.entries(d.subj).sort((a,b)=>b[1]-a[1]);const mx=Math.max(60,...subs.map(s=>s[1]));
  const items=Object.entries(d.items),wr=Object.entries(d.wrongs).sort((a,b)=>b[1]-a[1]);
@@ -821,6 +842,7 @@ function pToday(pl){const d=day(pl.id);const acc=d.total?Math.round(d.right/d.to
   <div class="kpi"><small>可換平板時間</small><b>${Math.floor(mm(d.study)/S.set.ratio)}<em> 分（學 ${S.set.ratio} 換 1）</em></b></div>
   <div class="kpi"><small>第一次就答對</small><b>${d.total?acc+'<em> %</em>':'—'}</b></div></div>
  <h3>各科學習時間</h3>${subs.length?`<div class="bars">${subs.map(([k,s])=>`<div class="bar"><span>${SUBN[k]}</span><div class="tr"><i style="width:${s/mx*100}%;background:var(--${k})"></i></div><span>${mm(s)} 分</span></div>`).join('')}</div>`:'<p class="muted">今天還沒有開始。</p>'}
+ ${roundTable(S.log.filter(l=>l.pid===pl.id&&dkey(new Date(l.t))===dkey()).reverse(),'今天的每一關')}
  <h3>今天練過的內容（${items.length}）</h3>${items.length?`<div class="tags">${items.map(([k,n])=>`<span>${esc(k)}${n>1?`<em>×${n}</em>`:''}</span>`).join('')}</div>`:'<p class="muted">—</p>'}
  <h3>需要多練</h3>${wr.length?`<div class="tags">${wr.map(([k,n])=>`<span class="w">${esc(k)}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">今天沒有答錯的題目</p>'}`}
 function pReview(pl){const ds=[...Array(7)].map((_,i)=>{const t=new Date();t.setDate(t.getDate()-6+i);return dkey(t)});
@@ -828,12 +850,12 @@ function pReview(pl){const ds=[...Array(7)].map((_,i)=>{const t=new Date();t.set
  const wd='日一二三四五六';const tot=rec.reduce((a,r)=>a+r.study,0);
  const allW={};Object.values(S.days[pl.id]||{}).forEach(d=>Object.entries(d.wrongs||{}).forEach(([k,n])=>allW[k]=(allW[k]||0)+n));
  const top8=Object.entries(allW).sort((a,b)=>b[1]-a[1]).slice(0,12);
- const logs=S.log.filter(l=>l.pid===pl.id).slice(-15).reverse();
+ const logs=S.log.filter(l=>l.pid===pl.id).slice(-15).reverse();const wk=Date.now()-7*864e5;const gs=gameStats(S.log.filter(l=>l.pid===pl.id&&l.t>=wk));
  return `<div class="kpis"><div class="kpi"><small>最近 7 天學習</small><b>${mm(tot)}<em> 分</em></b></div><div class="kpi"><small>平均每天</small><b>${mm(tot/7)}<em> 分</em></b></div><div class="kpi"><small>可換平板（7 天）</small><b>${Math.floor(mm(tot)/S.set.ratio)}<em> 分</em></b></div></div>
  <h3>每天的時間</h3><div class="bars">${ds.map((k,i)=>{const r=rec[i],t=new Date(k+'T12:00');return `<div class="bar"><span>${t.getMonth()+1}/${t.getDate()} 週${wd[t.getDay()]}</span><div class="tr" style="position:relative"><i style="width:${r.app/mx*100}%;background:var(--line);position:absolute;inset:0 auto 0 0;filter:brightness(.85)"></i><i style="width:${r.study/mx*100}%;background:var(--pri);position:relative"></i></div><span>${mm(r.study)} / ${mm(r.app)}</span></div>`}).join('')}</div>
  <p class="note">深色是學習時間，淺色是整體使用時間（分鐘）。</p>
  <h3>常錯的內容（全部紀錄）</h3>${top8.length?`<div class="tags">${top8.map(([k,n])=>`<span class="w">${esc(k)}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">目前沒有。</p>'}
- <h3>最近玩了什麼</h3>${logs.length?`<div class="card list" style="padding:6px 14px">${logs.map(l=>{const t=new Date(l.t);return `<div><span>${pad(t.getHours())}:${pad(t.getMinutes())}</span><span>${SUBN[l.s]}・${esc(l.g)}</span><span>${l.r}/${l.n}・★${l.e}・${Math.max(1,mm(l.sec))}分</span></div>`}).join('')}</div>`:'<p class="muted">還沒有紀錄。</p>'}`}
+ ${gs||''}${logs.length?roundTable(logs,'最近 15 關',1):'<h3>最近玩了什麼</h3><p class="muted">還沒有紀錄。</p>'}`}
 function bookSet(){const k=S.set.book||'kang-1a',m=/^(\w+)-(\d)([ab])$/.exec(k)||[0,'kang','1','a'];
  return `<div class="setrow"><b>生字課本</b><div class="chips">${PRESS.map(([p,n])=>`<button class="chip ${m[1]===p?'on':''}" data-bk="${p}-${m[2]}${m[3]}">${n}</button>`).join('')}</div>
  <div class="chips">${[1,2,3,4,5,6].map(g=>`<button class="chip ${+m[2]===g?'on':''}" data-bk="${m[1]}-${g}${m[3]}">${'一二三四五六'[g-1]}年級</button>`).join('')}</div>
@@ -855,6 +877,8 @@ function pSet(){return `<div class="card">
  <span class="note">${S.set.petTime===false?'在寵物小屋裡（餵食、買東西、換裝）不會扣學習時間。':'在寵物小屋裡（餵食、買東西、換裝）也會扣學習時間。'}</span></div>
  <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
  <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「團團的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
+ <div class="setrow"><b>每一關的題數</b><div class="chips">${[[0,'自動'],[5,'5 題'],[8,'8 題'],[10,'10 題'],[15,'15 題']].map(([k,n])=>`<button class="chip ${(+S.set.round||0)===k?'on':''}" data-rnd="${k}">${n}</button>`).join('')}</div>
+ <span class="note">${+S.set.round?`每關 ${S.set.round} 題；寫字、描注音、看動畫是 ${Math.max(3,Math.round(S.set.round*.6))} 個字。`:'依年級：幼幼班 6 題、大班 8 題、國小 10 題；寫字類用六成（每個字比較花時間）。'}</span></div>
  <div class="setrow"><b>平板時間換算</b><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
  <div class="setrow"><b>團團的聲音（家長錄音）</b><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
  ${recRows().map(([k,lab,txt])=>`<div class="prow"><b style="min-width:84px">${lab}</b><span style="flex:1;min-width:160px">「${esc(txt)}」</span><button class="chip ${REC&&REC.key===k?'on':''}" data-rec="${k}">${REC&&REC.key===k?'■ 停止':'● 錄音'}</button>${HAS.has(k)?`<button class="chip" data-play="${k}">▶ 聽</button><button class="chip" data-rdel="${k}">刪除</button>`:''}</div>`).join('')}
@@ -938,6 +962,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.wsay){act();return say([[d.wsay]])}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.pett!==undefined){S.set.petTime=d.pett==='1';save();return show('parent')}
+ if(d.rnd!==undefined){S.set.round=+d.rnd;save();return show('parent')}
  if(d.praise){S.set.praise=d.praise;save();return show('parent')}
  if(d.rec){return recToggle(d.rec)}
  if(d.play){return playClip(d.play,[['還沒有錄音']])}
