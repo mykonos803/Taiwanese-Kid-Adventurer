@@ -167,7 +167,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .chips2{display:flex;flex-direction:column;gap:8px;margin:4px 0 12px}
 .chipx{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border-radius:14px;padding:6px 12px;font-size:16px;font-weight:800;background:rgba(255,255,255,.75);color:#3b3222}
 [data-skin=space] .chipx{background:rgba(255,255,255,.14);color:#f3f0ff}
-.chipx.hungry{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 5px rgba(255,191,31,.55)}}
+.feedme{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border-radius:18px;padding:8px 10px 8px 14px;background:var(--star);color:#3a2600;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.18);animation:glow 1.8s ease-in-out infinite;flex-basis:100%}
+.feedme>.i{width:34px;height:34px;flex:none}.feedme span{flex:1;display:grid;line-height:1.25}.feedme b{font-size:19px}.feedme small{font-size:15px;font-weight:700;opacity:.8}
+.feedme .arr{width:44px;height:44px;border-radius:50%;background:#3a2600;color:var(--star);display:grid;place-items:center;flex:none;animation:nudge 1s ease-in-out infinite}.feedme .arr .i{width:20px;height:20px;margin-left:3px}
+.feedme:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+@keyframes glow{50%{box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 6px rgba(255,191,31,.5)}}@keyframes nudge{50%{transform:translateX(4px)}}
 .gb{display:inline-block;width:80px;height:10px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden}.gb b{display:block;height:100%;background:var(--star)}
 .chipx.ready{background:var(--star);color:#3a2600}
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
@@ -638,7 +642,7 @@ const itemOf=(k,e)=>SHOP[k].find(x=>x[0]===e);
 const owned=(p,k,e)=>k==='food'?(p.inv.food[e]||0):!!p.inv[k][e];
 const hungry=p=>p.fed!==dkey();
 function homeChips(p){let h='';
- if(hungry(p))h+=`<button class="chipx hungry" data-house="food">${ic("food")}${esc(p.petName)}肚子餓了</button>`;
+ if(hungry(p))h+=`<button class="feedme" data-house="food" aria-label="${esc(p.petName)}肚子餓了，點這裡去餵牠">${ic("food")}<span><b>${esc(p.petName)}肚子餓了</b><small>點這裡去餵牠</small></span><i class="arr">${ic("play")}</i></button>`;
  if(p.goal){const it=SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);if(it){const ok=p.stars>=it[2];h+=`<button class="chipx goal ${ok?'ready':''}" data-house="${SHOP.wear.includes(it)?'wear':'toy'}" data-sel="${it[0]}"><span>目標 ${it[0]} ${esc(it[1])}</span><i class="gb"><b style="width:${Math.min(100,p.stars/it[2]*100)}%"></b></i><span>${ok?'可以買了！':`${p.stars}/${it[2]} ★`}</span></button>`}}
  return h?`<div class="chips2">${h}</div>`:''}
 function thumb(p,k,e){if(k==='wear')return face(p.pet,e,160);if(k==='toy'){const u=window.PET3D&&PET3D.snapItem(e,160);return u?`<img class="pf" src="${u}" alt="">`:e}return e}
@@ -755,7 +759,9 @@ function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v
  if(v==='who')setTimeout(greet,300);
  if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
-  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}})}}
+  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
+  if(v==='home'&&hungry(p)){setTimeout(()=>{if(cur==='home')PET3D.act('beg')},900);const k=dkey()+p.id;if(hungrySaid!==k){hungrySaid=k;setTimeout(()=>{if(cur==='home')say([[p.petName],['肚子餓了，點黃色的按鈕去餵牠吧']])},1600)}}}}
+let hungrySaid=null;
 
 let unlocked=false;document.addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AU.muted=true;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const pr=AU.play();if(pr&&pr.then)pr.then(()=>{AU.pause();AU.muted=false}).catch(()=>{AU.muted=false});else AU.muted=false}catch(e){AU.muted=false}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{capture:true});
 let lpT=null;
