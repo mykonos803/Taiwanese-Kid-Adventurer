@@ -19,11 +19,11 @@
    COLOUR/TYPE: 森林米色/星空深藍，科目按鈕一律深色底白字 ≥5:1；粉圓體＋Fredoka
    LAYOUT: 單欄、按鈕 ≥56px、遊戲中不靠文字也能玩 */
 :root,[data-skin=forest]{color-scheme:light;--bg:#f6efd9;--card:#fffaf0;--ink:#3b3222;--soft:#6e5f45;--line:#e3d3ad;--pri:#3d7d2a;--btnsh:0 5px 0 #2a5a1c;--btn-ink:#fff;--star:#eea92b;
- --zy:#b8502c;--ma:#2d7590;--en:#3d7d2a;--lo:#8f6510;--hz:#9c4774;--ok:#1f8a4c;--bad:#c2383f;
+ --zy:#b8502c;--ma:#2d7590;--en:#3d7d2a;--lo:#8f6510;--hz:#9c4774;--li:#1d6f66;--ok:#1f8a4c;--bad:#c2383f;
  --font:"Huninn","Fredoka","Noto Sans TC","PingFang TC",sans-serif;--r:28px;--shadow:0 5px 0 var(--line);
  --room:linear-gradient(#cfe8f0 0 58%,#8cc66b 58%);--room-ink:#2f3b1f;--room-sh:0 5px 0 #6aa14d;--bgimg:radial-gradient(#e6d8b6 1.6px,transparent 1.7px) 0 0/22px 22px;--guide:#e6dcc2}
 [data-skin=space]{color-scheme:dark;--bg:#141331;--card:#22204f;--ink:#f3f0ff;--soft:#c4c0ee;--line:#0b0a22;--pri:#ffc15a;--btn-ink:#2a1a00;--btnsh:0 5px 0 #c98a26;--star:#ffd84d;
- --zy:#c23a62;--ma:#1f69bf;--en:#16795c;--lo:#9a5800;--hz:#6a46cc;--ok:#1f9a58;--bad:#d24451;--r:24px;--guide:#3d3a78;
+ --zy:#c23a62;--ma:#1f69bf;--en:#16795c;--lo:#9a5800;--hz:#6a46cc;--li:#25788a;--ok:#1f9a58;--bad:#d24451;--r:24px;--guide:#3d3a78;
  --room:radial-gradient(circle at 78% 26%,#fff3b0 0 20px,#fff3b033 21px,transparent 34px),radial-gradient(1.5px 1.5px at 30px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 60px,#fff,transparent),radial-gradient(1px 1px at 200px 24px,#fff,transparent) 0 0/240px 100px,linear-gradient(#2c2a6e 0 66%,#4d3f93 66%);--room-ink:#fff;--room-sh:0 5px 0 #0b0a22;
  --bgimg:radial-gradient(1.5px 1.5px at 20px 30px,#ffffffcc,transparent),radial-gradient(1px 1px at 90px 80px,#ffffffaa,transparent),radial-gradient(1.5px 1.5px at 160px 20px,#ffe9a8,transparent),radial-gradient(1px 1px at 230px 110px,#fff,transparent) 0 0/260px 140px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -269,6 +269,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .lpic{font-size:72px;line-height:1.1}.lsub{margin:0;font-size:26px;font-weight:800}
 .tenf{display:grid;grid-template-columns:repeat(5,46px);gap:4px;justify-content:center;margin-top:6px}.tenf span{height:46px;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:28px}.tenf b{animation:popin .3s both}
 .ztable button{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 20px "Fredoka",var(--font);background:var(--card);color:var(--soft);box-shadow:var(--shadow);padding:0}.ztable button.seen{color:var(--ink)}.ztable button.on{background:var(--pri);color:#fff}
+
+/* 時鐘 */
+.clock{width:min(260px,62vw);height:auto;display:block;margin:6px auto}.clock.big{width:min(330px,78vw);touch-action:none}
+.clock .cf{fill:#fff;stroke:#3a2c1c;stroke-width:4}[data-skin=space] .clock .cf{fill:#fff8ec}
+.clock .tk line{stroke:#3a2c1c}.clock .nm text{font:700 19px "Fredoka",sans-serif;fill:#3a2c1c}
+.clock .hh,.clock .mh{transform-origin:100px 100px;transition:transform .25s}.clock .hh line{stroke:#d64534;stroke-width:9;stroke-linecap:round}.clock .mh line{stroke:#2d6fb5;stroke-width:6;stroke-linecap:round}.clock .ctr{fill:#3a2c1c}
+.clock.show .hh,.clock.show .mh{transition:transform 1.2s ease-in-out}
+.hhc{color:#d64534;font-weight:800}.mhc{color:#2d6fb5;font-weight:800}
+.lbig.clk{font-size:56px;color:var(--li)}.cset .tgt{color:var(--li);font-size:1.2em}
 </style>
 
 <style>
@@ -405,7 +414,7 @@ const PETN={'🐶':'小狗','🐱':'小貓','🐰':'兔子','🐼':'熊貓','�
 const COLORS=[['#e8743b','橘色'],['#e0609a','粉紅色'],['#3d8fe0','藍色'],['#3aa66a','綠色'],['#8b6cf0','紫色'],['#e0a91c','黃色'],['#e0504a','紅色'],['#1fa3a3','青色']];
 const PNAMES=['麻糬','布丁','球球','豆豆','棉花糖','小可愛'];
 const LEVELS=[{id:0,n:'幼幼班',d:'3–4 歲'},{id:1,n:'大班',d:'5–6 歲'},{id:2,n:'國小',d:'一年級以上'}];
-const SUBJ=[{id:'zy',n:'注音',sym:'ㄅㄆㄇ',c:'var(--zy)'},{id:'ma',n:'數學',sym:'1+2',c:'var(--ma)'},{id:'en',n:'英文',sym:'ABC',c:'var(--en)'},{id:'lo',n:'邏輯',sym:'◆●▲',c:'var(--lo)'},{id:'hz',n:'生字',sym:'大小',c:'var(--hz)'}];
+const SUBJ=[{id:'zy',n:'注音',sym:'ㄅㄆㄇ',c:'var(--zy)'},{id:'ma',n:'數學',sym:'1+2',c:'var(--ma)'},{id:'en',n:'英文',sym:'ABC',c:'var(--en)'},{id:'lo',n:'邏輯',sym:'◆●▲',c:'var(--lo)'},{id:'hz',n:'生字',sym:'大小',c:'var(--hz)'},{id:'li',n:'生活',sym:'3:00',c:'var(--li)'}];
 const ZW=[['🍎','蘋果','ㄆㄧㄥˊ ㄍㄨㄛˇ'],['🍌','香蕉','ㄒㄧㄤ ㄐㄧㄠ'],['🐱','貓咪','ㄇㄠ ㄇㄧ'],['🐶','小狗','ㄒㄧㄠˇ ㄍㄡˇ'],['🐟','魚','ㄩˊ'],['🌙','月亮','ㄩㄝˋ ㄌㄧㄤˋ'],['☀️','太陽','ㄊㄞˋ ㄧㄤˊ'],['🚗','汽車','ㄑㄧˋ ㄔㄜ'],['🐯','老虎','ㄌㄠˇ ㄏㄨˇ'],['🐘','大象','ㄉㄚˋ ㄒㄧㄤˋ'],['🍉','西瓜','ㄒㄧ ㄍㄨㄚ'],['✈️','飛機','ㄈㄟ ㄐㄧ'],['🐢','烏龜','ㄨ ㄍㄨㄟ'],['🐸','青蛙','ㄑㄧㄥ ㄨㄚ'],['🍰','蛋糕','ㄉㄢˋ ㄍㄠ'],['🥛','牛奶','ㄋㄧㄡˊ ㄋㄞˇ'],['🐝','蜜蜂','ㄇㄧˋ ㄈㄥ']];
 const BPMF='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
 /* 描寫時的例詞：只放確定開頭音正確的 */
@@ -591,7 +600,7 @@ function pool(){if(!BOOK)return LESSONS.filter((_,i)=>S.set.lessons.includes(i))
 const strokePool=()=>{const p=pool().filter(c=>!c[4]);return p.length?p:LESSONS.flatMap(l=>l.c)};
 const allChars=()=>BOOK?BOOK.lessons.flatMap(l=>l.chars.map(c=>[c,BOOK.zy[c]||''])):LESSONS.flatMap(l=>l.c);
 function bookQ(){const ids=blIds();const qs=BOOK.questions.filter(q=>ids.includes(q.l));return pick(qs.length?qs:BOOK.questions)}
-const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>", "cards": "<rect x=\"3\" y=\"5\" width=\"9\" height=\"13\" rx=\"2\"/><rect x=\"12\" y=\"6\" width=\"9\" height=\"13\" rx=\"2\" transform=\"rotate(8 16.5 12.5)\"/>", "basket": "<path d=\"M4 10h16l-2 9H6z\"/><path d=\"M8 10l4-6 4 6\"/>", "maze": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\"/><path d=\"M3.5 9h9M11.5 15h9M8 9v6M16 3.5V9\"/>", "book": "<path d=\"M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 2z\"/><path d=\"M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 2z\"/>", "ear": "<path d=\"M8 9a5 5 0 0 1 10 0c0 3-3 4-3.5 6.5S12 20 10 20\"/><path d=\"M11 9.5a2 2 0 0 1 4 0\"/>"};
+const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>", "cards": "<rect x=\"3\" y=\"5\" width=\"9\" height=\"13\" rx=\"2\"/><rect x=\"12\" y=\"6\" width=\"9\" height=\"13\" rx=\"2\" transform=\"rotate(8 16.5 12.5)\"/>", "basket": "<path d=\"M4 10h16l-2 9H6z\"/><path d=\"M8 10l4-6 4 6\"/>", "maze": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\"/><path d=\"M3.5 9h9M11.5 15h9M8 9v6M16 3.5V9\"/>", "book": "<path d=\"M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 2z\"/><path d=\"M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 2z\"/>", "ear": "<path d=\"M8 9a5 5 0 0 1 10 0c0 3-3 4-3.5 6.5S12 20 10 20\"/><path d=\"M11 9.5a2 2 0 0 1 4 0\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.5 2\"/>", "hand": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 12V6M12 12l4 2\"/><path d=\"M17 4l2-1M19 7l2-1\" />"};
 function ic(n){return `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`}
 function subjOf(g){return Object.keys(GAMES).find(k=>GAMES[k].includes(g))}
 function gic(g){const c=(SUBJ.find(x=>x.id===subjOf(g))||{}).c||"var(--pri)";return `<span style="color:${c};display:contents">${g.ic[0]==="@"?ic(g.ic.slice(1)):`<span class="gly">${g.ic}</span>`}</span>`}
@@ -628,6 +637,10 @@ const GAMES={
   {id:'l9',n:'翻翻樂',ic:'@cards',custom:'memo'},
   {id:'l10',n:'分類收納',ic:'@basket',custom:'sort'},
   {id:'l11',n:'走迷宮',ic:'@maze',custom:'maze'}],
+ li:[
+  {id:'cl',n:'認識時鐘',ic:'@book',custom:'learn'},
+  {id:'c2',n:'幾點了',ic:'@clock',gen:genClock},
+  {id:'c3',n:'撥時鐘',ic:'@hand',custom:'cset'}],
  hz:[
   {id:'ha',n:'看動畫學寫字',ic:'@play',custom:'anim'},
   {id:'h1',n:'寫字練筆順',ic:'@pen',min:1,custom:'write'},
@@ -787,6 +800,43 @@ function learnNext(){const L=LEARN[G.g.id],p=P();if(G.jump!==undefined){G.jump=u
 function genZyListen(){const s=pick(BPMF);const w=shuffle(BPMF.filter(x=>x!==s&&ZYGRP(x)===ZYGRP(s))).slice(0,LV()?3:2);
  return{item:`聽 ${s}`,rep:[[s]],say:[['聽聽看，是哪一個注音？'],[s]],ok:[[`${s}，${ZYEX[s]||''}的${s}`]],why:`這是 <b>${s}</b>${ZYEX[s]?`，${ZYEX[s]}的 ${s}`:''}`,prompt:`<div class="pic">${ic('spk')}</div><div class="ask">聽聽看，是哪一個注音？</div>`,...opts(s,w)}}
 
+/* ====== 生活：看時鐘（先整點 → 半點 → 五分鐘；長短針分清楚） ====== */
+const HN=h=>h===2?'兩':CN(h);
+const tSay=(h,m)=>`${HN(h)}點${m===0?'':m===30?'半':CN(m)+'分'}`;
+const tTxt=(h,m)=>`${h} 點${m===0?'':m===30?'半':` ${m} 分`}`;
+function clockSVG(h,m,o={}){const a=((h%12)+m/60)*30,b=m*6;const nums=[...Array(12)].map((_,k)=>{const n=k+1,r=78,t=n*30*Math.PI/180;return `<text x="${100+Math.sin(t)*r}" y="${100-Math.cos(t)*r+7}" text-anchor="middle">${n}</text>`}).join('');
+ const ticks=[...Array(60)].map((_,k)=>{const t=k*6*Math.PI/180,r1=k%5?92:88;return `<line x1="${100+Math.sin(t)*r1}" y1="${100-Math.cos(t)*r1}" x2="${100+Math.sin(t)*95}" y2="${100-Math.cos(t)*95}" stroke-width="${k%5?1.2:2.4}"/>`}).join('');
+ return `<svg class="clock ${o.cls||''}" viewBox="0 0 200 200" ${o.id?`id="${o.id}"`:''}><circle cx="100" cy="100" r="97" class="cf"/><g class="tk">${ticks}</g><g class="nm">${nums}</g>
+  <g class="hh" style="transform:rotate(${a}deg)"><line x1="100" y1="108" x2="100" y2="52"/></g><g class="mh" style="transform:rotate(${b}deg)"><line x1="100" y1="112" x2="100" y2="24"/></g><circle cx="100" cy="100" r="6" class="ctr"/></svg>`}
+const clkLv=()=>[[0],[0,30],[0,5,10,15,20,25,30,35,40,45,50,55]][LV()];
+const clkWhy=(h,m)=>`短針（<span class="hhc">紅色</span>）指著 <b>${m>=30&&m?`${h} 和 ${h%12+1} 中間`:h}</b>，長針（<span class="mhc">藍色</span>）指著 <b>${m?m/5:12}</b>${m?`（${m} 分）`:''}，是 <b>${tTxt(h,m)}</b>`;
+function genClock(){const ms=clkLv();const h=1+rnd(12),m=pick(ms);const key=`${h}:${m}`;const w=new Set();
+ while(w.size<(LV()?3:2)){const h2=Math.random()<.5?h:1+rnd(12),m2=Math.random()<.5?m:pick(ms.length>1?ms:[0]);const k=`${h2}:${m2}`;if(k!==key)w.add(k)}
+ const all=shuffle([key,...w]);return{item:`時鐘 ${tTxt(h,m)}`,say:[['現在幾點？']],ok:[[tSay(h,m)]],prompt:`${clockSVG(h,m)}<div class="ask">現在幾點？</div>`,why:clkWhy(h,m),
+  opts:all,ans:all.indexOf(key),labels:all.map(k=>{const [a,b]=k.split(':').map(Number);return tTxt(a,b)})}}
+LEARN.cl={t:'認識時鐘',key:'cl',all:()=>{const ms=clkLv();const out=[];for(let h=1;h<=12;h++)for(const m of (ms.length>2?[0,30]:ms))out.push([h,m]);return out},
+ card:([h,m])=>({big:tTxt(h,m),cls:'clk',extra:clockSVG(h,m),sub:'',tag:'',say:[[tSay(h,m)],[`短針指著${m===30?`${HN(h)}和${HN(h%12+1)}中間`:HN(h)}，長針指著${m?'六':'十二'}`]]}),chip:([h,m])=>`${h}${m?'½':''}`};
+// 撥時鐘：拖長針和短針，撥到題目的時間
+V.cset=()=>{G.total=G.total||RN();if(!G.tg||G.tg.k!==G.i){const ms=clkLv();G.tg={k:G.i,h:1+rnd(12),m:pick(ms)};G.cur={h:12,m:0}}const t=G.tg;
+ return `${top('撥時鐘','subj',1)}
+ <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
+ <div class="card cset"><div class="ask">把時鐘撥到 <b class="tgt">${tTxt(t.h,t.m)}</b></div>${clockSVG(G.cur.h,G.cur.m,{id:'csv',cls:'big'})}
+ <p class="hint">拖<span class="mhc">藍色長針</span>選分鐘，拖<span class="hhc">紅色短針</span>選幾點</p><button class="spk" data-csay aria-label="再聽一次">${ic('spk')}</button></div>
+ <div class="ctl"><button class="btn" data-cok>撥好了 ✓</button></div>`};
+function csetRun(){say([[`把時鐘撥到${tSay(G.tg.h,G.tg.m)}`]]);const sv=document.getElementById('csv');if(!sv)return;let which=null;
+ const ang=e=>{const r=sv.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return (Math.atan2(x,-y)*180/Math.PI+360)%360};
+ const upd=()=>{const hh=sv.querySelector('.hh'),mh=sv.querySelector('.mh');hh.style.transform=`rotate(${((G.cur.h%12)+G.cur.m/60)*30}deg)`;mh.style.transform=`rotate(${G.cur.m*6}deg)`};
+ sv.onpointerdown=e=>{const a=ang(e),r=sv.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/(r.width/2);
+  const ha=((G.cur.h%12)+G.cur.m/60)*30,ma=G.cur.m*6,diff=(x,y)=>Math.min(Math.abs(x-y),360-Math.abs(x-y));which=d>0.62||diff(a,ma)<diff(a,ha)?'m':'h';if(d<0.62&&diff(a,ha)<35)which='h';sv.setPointerCapture(e.pointerId);sv.onpointermove(e)};
+ sv.onpointermove=e=>{if(!which)return;const a=ang(e);if(which==='m'){const step=clkLv().length>2?5:clkLv().length>1?30:60;let m=Math.round(a/6/step)*step%60;if(step===60)m=0;if(m!==G.cur.m){G.cur.m=m;ding(1)}}else{let h=Math.round((a-G.cur.m/2)/30);h=((h%12)+12)%12||12;if(h!==G.cur.h){G.cur.h=h;ding(2)}}upd();act()};
+ sv.onpointerup=()=>{which=null}}
+function csetCheck(){const t=G.tg,c=G.cur;const ok=t.h===c.h&&t.m===c.m;act();
+ if(ok){chime(!G.tg.miss);if(!G.tg.miss){G.right++;G.earned++}G.res.push({it:tTxt(t.h,t.m),ok:!G.tg.miss});logItem(`撥 ${tTxt(t.h,t.m)}`,!G.tg.miss);say([[tSay(t.h,t.m)]]);const g0=G;setTimeout(()=>{if(G!==g0||cur!=='cset')return;G.i++;if(G.i>=G.total){if(G.right<Math.ceil(G.total*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned;endRound();show('result')}else show('cset')},1500)}
+ else{G.tg.miss=true;sfx(false);const card=app.querySelector('.cset');card.insertAdjacentHTML('afterend',`<div class="why pop"><small>為什麼？</small><div class="wy">${clkWhy(t.h,t.m)}</div></div>`);
+  say([['還不對喔'],[`${tSay(t.h,t.m)}：短針指著${t.m===30?`${HN(t.h)}和${HN(t.h%12+1)}中間`:HN(t.h)}，長針指著${t.m?CN(t.m/5):'十二'}`]]);const b=app.querySelector('[data-cok]');b.disabled=true;
+  G.cur={h:t.h,m:t.m};const sv=document.getElementById('csv');if(sv){sv.querySelector('.hh').style.transform=`rotate(${((t.h%12)+t.m/60)*30}deg)`;sv.querySelector('.mh').style.transform=`rotate(${t.m*6}deg)`;sv.classList.add('show')}
+  const g0=G;setTimeout(()=>{if(G!==g0)return;b.disabled=false;b.textContent='看清楚了，下一題 ▶';b.dataset.cnext=1;delete b.dataset.cok},LOCK2)}}
+
 let subj=null,selGame=null;
 V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
  return `${top(s.n,'home')}
@@ -800,6 +850,9 @@ const ROUNDS=[6,8,10];const RN=()=>+S.set.round||ROUNDS[(P()||{}).level??1]||8;c
 const RULES={
  z3:['仔細聽團團說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
  tr:['先看一次怎麼寫，再照順序一筆一筆寫。寫錯會出現黃色提示。','一筆一筆照順序'],
+ cl:['看看時鐘：紅色短針是幾點，藍色長針是幾分。','長針指 12 就是整點'],
+ c2:['看時鐘，選出現在是幾點。','短針看「點」，長針看「分」'],
+ c3:['拖動時鐘的指針，撥到題目說的時間，再按「撥好了」。','長針選分鐘，短針選幾點'],
  zl:['照注音表的順序，一個一個認識注音，點喇叭可以再聽一次。','下面的注音表也可以直接點'],
  z4:['聽聲音，選出是哪一個注音。','聽到「玻」→ ㄅ'],
  ml:['一個一個數，認識每個數字有多少。','3 → 🍎🍎🍎'],
@@ -889,8 +942,8 @@ V.result=()=>{const p=P(),tot=G.total||RN(),cu=G.g.custom,all=G.right===tot&&!cu
  const sec=Math.max(1,Math.round(G.active/1000)),tm=sec<60?`${sec} 秒`:`${Math.floor(sec/60)} 分 ${String(sec%60).padStart(2,'0')} 秒`;
  const title=all?'全部答對！':cu==='learn'||cu==='zlearn'?'學完了，好棒！':cu==='memo'||cu==='maze'?'完成了，好棒！':cu==='mole'?(G.right?'打得好！':'再來一次！'):cu==='anim'?'看完了！':G.right>=Math.ceil(tot*.6)?'完成了，好棒！':'完成了！';
  const sub=all?`${esc(p.petName)}開心得轉圈圈`:cu==='memo'?`一共翻了 ${G.moves} 次`:cu==='maze'?`${esc(p.petName)}吃得好開心`:cu==='mole'?`20 秒內打中 ${G.right} 個`:cu==='anim'?`今天看了 ${tot} 個字`:G.lost!==undefined?'慢慢看清楚再選，下次一定拿得到星星':miss.length?'錯的地方再練一下就會了':'每一題都有作答喔';
- const main=cu==='mole'?{k:'打中',v:`${G.right}`,u:'個'}:cu==='anim'?{k:'看了',v:`${tot}`,u:'個字'}:cu==='learn'||cu==='zlearn'?{k:'學了',v:`${tot}`,u:'個'}:cu==='memo'?{k:'配對',v:`${G.right}`,u:'對'}:cu==='maze'?{k:'走完',v:`${G.right}`,u:'個迷宮'}:cu==='sort'?{k:'第一次就放對',v:`${G.right}`,u:`/ ${tot}`}:{k:'答對',v:`${G.right}`,u:`/ ${tot}`};
- const dots=(!cu||cu==='sort')&&res.length?`<div class="rdots">${res.map(r=>`<i class="${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</i>`).join('')}</div>`:'';
+ const main=cu==='mole'?{k:'打中',v:`${G.right}`,u:'個'}:cu==='anim'?{k:'看了',v:`${tot}`,u:'個字'}:cu==='cset'?{k:'答對',v:`${G.right}`,u:`/ ${tot}`}:cu==='learn'||cu==='zlearn'?{k:'學了',v:`${tot}`,u:'個'}:cu==='memo'?{k:'配對',v:`${G.right}`,u:'對'}:cu==='maze'?{k:'走完',v:`${G.right}`,u:'個迷宮'}:cu==='sort'?{k:'第一次就放對',v:`${G.right}`,u:`/ ${tot}`}:{k:'答對',v:`${G.right}`,u:`/ ${tot}`};
+ const dots=(!cu||cu==='sort'||cu==='cset')&&res.length?`<div class="rdots">${res.map(r=>`<i class="${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</i>`).join('')}</div>`:'';
  const gi=p.goal&&SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);
  const goal=gi?`<button class="rgoal" data-house="${SHOP.wear.includes(gi)?'wear':'toy'}" data-sel="${gi[0]}"><span class="gt2">${p.stars>=gi[2]?`可以買 ${esc(gi[1])} 了！`:`離 ${esc(gi[1])} 還差 ${gi[2]-p.stars} 顆星`}</span><i class="gb"><b style="width:${Math.min(100,p.stars/gi[2]*100)}%"></b></i></button>`:'';
  return `${top('',null)}
@@ -1159,7 +1212,7 @@ function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v
  if(v==='who')setTimeout(greet,300);
  if(v==='play'&&G&&G.q&&G.q.onShow)G.q.onShow();if(v!=='play'&&window.CUBE)CUBE.stop();
  if(v==='maze'){const m=document.getElementById('maze');if(m){m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);m._d=1};m.onpointermove=e=>{if(m._d)mazeDrag(e)};m.onpointerup=()=>{m._d=0}}}
- if(v==='learn')learnRun();
+ if(v==='learn')learnRun();if(v==='cset')csetRun();
  if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();if(v==='zlearn')zlearnRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
   PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
@@ -1194,6 +1247,9 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.game)return startGame(d.game);
  if(d.opt)return answer(+d.opt,t);
  if(d.mc!==undefined)return memoTap(+d.mc);
+ if(d.cok!==undefined)return csetCheck();
+ if(d.cnext!==undefined){act();G.i++;if(G.i>=G.total){if(G.right<Math.ceil(G.total*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned;endRound();return show('result')}return show('cset')}
+ if(d.csay!==undefined){act();return say([[`把時鐘撥到${tSay(G.tg.h,G.tg.m)}`]])}
  if(d.lnext!==undefined){act();return learnNext()}
  if(d.lprev!==undefined){act();if(G.jump!==undefined)G.jump=undefined;else if(G.i>0)G.i--;return show('learn')}
  if(d.lsay!==undefined){act();return say(G.card.say)}
