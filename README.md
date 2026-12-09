@@ -41,6 +41,8 @@ repo 裡預設只放了一冊（康軒一上）。要拿到全部 36 冊：
 |---|---|
 | `index.html` | 整個 App（畫面、遊戲、家長區） |
 | `data/*.json` | 生字題庫，一冊一個檔案，例如 `kang-1a.json` 是康軒一年級上學期 |
+| `pet3d.js` | 3D 寵物（8 種動物、帽子眼鏡、玩具、散步／睡覺／玩球等生活動作、頭像截圖）；裝置不支援 3D 時自動改用 emoji |
+| `vendor/three.min.js` | 3D 繪圖元件（[three.js](https://threejs.org) r128，MIT 授權） |
 | `vendor/hanzi-writer.min.js` | 寫字和筆順動畫元件（[Hanzi Writer](https://hanziwriter.org)，MIT 授權） |
 | `sw.js` | 離線快取。改版後把裡面的 `VERSION` 加 1，iPad 才會拿到新版 |
 | `manifest.webmanifest`、`icons/` | 加到主畫面用的名稱和圖示 |

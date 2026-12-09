@@ -1,0 +1,244 @@
+/* 台灣小孩冒險家：3D 寵物（霧面黏土公仔）
+ * 需要先載入 vendor/three.min.js（r128）。
+ * 用法：
+ *   PET3D.mount(el, {pet:'🐶', wear:'👑', toy:'⚽', name:'麻糬', mood:'sleep', onStatus:txt=>{}})
+ *   PET3D.act('jump' | 'pet' | 'feed')
+ *   PET3D.unmount()
+ *   PET3D.snapshot('🐶', '👑', 'face' | 'full', 256) -> dataURL（頭像用）
+ * 裝置不支援 WebGL 時 window.PET3D 為 null，App 會改用 emoji。
+ */
+window.PET3D = (function () {
+  if (!window.THREE) return null;
+  try { const c = document.createElement('canvas'); if (!(c.getContext('webgl') || c.getContext('experimental-webgl'))) return null; } catch (e) { return null; }
+  const T = THREE;
+  const KIND = { '🐶': 'dog', '🐱': 'cat', '🐰': 'rabbit', '🐼': 'panda', '🦊': 'fox', '🐧': 'penguin', '🐻': 'bear', '🐨': 'koala' };
+  const COL = {
+    dog: { main: 0xe8955a, light: 0xfff3e2, dark: 0x3a2a22 },
+    cat: { main: 0xa9a4b8, light: 0xf7f4ff, dark: 0x2a2346 },
+    rabbit: { main: 0xfdfbf7, light: 0xffffff, dark: 0x2a2346, inner: 0xffc2d6 },
+    panda: { main: 0xfdfbf7, light: 0xffffff, dark: 0x2b2b33 },
+    fox: { main: 0xf07a3a, light: 0xfff6ea, dark: 0x3a2418 },
+    penguin: { main: 0x2f3550, light: 0xfdfbf7, dark: 0x1c2033, beak: 0xffa53a },
+    bear: { main: 0x9a6b4a, light: 0xe8c9a4, dark: 0x3a2418 },
+    koala: { main: 0xa7adb8, light: 0xf2f3f6, dark: 0x2b2b33 }
+  };
+  const CHEEK = 0xff9dbf;
+
+  /* ---------- 材質與基本形狀 ---------- */
+  const mats = {};
+  function M(hex) { return mats[hex] || (mats[hex] = new T.MeshStandardMaterial({ color: hex, roughness: 0.85, metalness: 0 })); }
+  function sph(r, c, s, p, seg) { seg = seg || 36; const m = new T.Mesh(new T.SphereGeometry(r, seg, Math.round(seg * 0.7)), M(c)); if (s) m.scale.set(s[0], s[1], s[2]); if (p) m.position.set(p[0], p[1], p[2]); m.castShadow = true; return m; }
+  function cone(r, h, c, p, rot) { const m = new T.Mesh(new T.ConeGeometry(r, h, 28), M(c)); m.position.set(p[0], p[1], p[2]); m.rotation.set(rot[0], rot[1], rot[2]); m.castShadow = true; return m; }
+  function cyl(rt, rb, h, c, p, seg) { const m = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg || 28), M(c)); m.position.set(p[0], p[1], p[2]); m.castShadow = true; return m; }
+  function box(w, h, d, c, p) { const m = new T.Mesh(new T.BoxGeometry(w, h, d), M(c)); m.position.set(p[0], p[1], p[2]); m.castShadow = true; return m; }
+  function tube(pts, r, c) { const g = new T.Group(); const curve = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2]))); const m = new T.Mesh(new T.TubeGeometry(curve, 28, r, 12, false), M(c)); m.castShadow = true; g.add(m, sph(r, c, null, pts[pts.length - 1], 14)); return g; }
+  function eye(x, y, z) { const g = new T.Group(); g.add(sph(0.13, 0x2a2346, [1, 1.15, 0.7], [0, 0, 0], 20), sph(0.045, 0xffffff, null, [0.04, 0.05, 0.08], 10)); g.position.set(x, y, z); return g; }
+
+  /* ---------- 8 種動物 ---------- */
+  function build(kind) {
+    const C = COL[kind] || COL.dog;
+    const root = new T.Group(), body = new T.Group(), head = new T.Group();
+    root.add(body); body.add(head);
+    const peng = kind === 'penguin';
+    body.add(sph(1, C.main, peng ? [1, 1.05, 1] : [1, 0.92, 1], [0, 0.95, 0]));
+    body.add(sph(peng ? 0.82 : 0.62, C.light, peng ? [1, 1.12, 0.62] : [1, 1, 0.6], [0, peng ? 0.9 : 0.85, peng ? 0.58 : 0.55]));
+    const legC = kind === 'panda' ? C.dark : peng ? C.beak : kind === 'fox' ? C.dark : C.main;
+    const legPos = peng ? [[-0.38, 0.08, 0.45], [0.38, 0.08, 0.45]] : [[-0.48, 0.2, 0.42], [0.48, 0.2, 0.42], [-0.5, 0.22, -0.35], [0.5, 0.22, -0.35]];
+    const legs = legPos.map(p => { const l = sph(peng ? 0.22 : 0.27, legC, peng ? [1.3, 0.45, 1.5] : [1, 0.8, 1.1], p, 20); l.userData.y = p[1]; body.add(l); return l; });
+    if (kind === 'panda') [-1, 1].forEach(s => { const a = sph(0.32, C.dark, [0.9, 1.5, 0.9], [s * 0.82, 1.15, 0.2], 20); a.rotation.z = s * 0.35; body.add(a); });
+    const flaps = [];
+    if (peng) [-1, 1].forEach(s => { const f = new T.Group(); f.position.set(s * 0.92, 1.25, 0); f.add(sph(0.22, C.main, [0.45, 1.5, 0.9], [0, -0.3, 0], 18)); f.rotation.z = s * 0.25; body.add(f); flaps.push(f); });
+    // 頭
+    head.position.set(0, peng ? 1.95 : 2.05, 0.15); head.userData.y = head.position.y;
+    head.add(sph(0.92, C.main, [1.05, 0.95, 0.95]));
+    if (kind === 'dog' || kind === 'bear') { head.add(sph(0.5, C.light, [1.15, 0.8, 0.9], [0, -0.22, 0.52])); head.add(sph(0.15, C.dark, [1.25, 0.9, 1], [0, -0.06, 0.98], 18)); }
+    else if (kind === 'fox') { head.add(sph(0.5, C.light, [1.2, 0.85, 1.05], [0, -0.25, 0.52])); head.add(sph(0.12, C.dark, [1.2, 0.9, 1], [0, -0.12, 1.02], 16)); [-1, 1].forEach(s => head.add(sph(0.36, C.light, [1, 0.8, 0.6], [s * 0.42, -0.3, 0.5], 18))); }
+    else if (kind === 'koala') { head.add(sph(0.22, C.dark, [0.9, 1.25, 0.8], [0, -0.12, 0.88], 20)); }
+    else if (peng) { head.add(sph(0.62, C.light, [1.15, 0.95, 0.75], [0, -0.1, 0.42])); head.add(cone(0.14, 0.34, C.beak, [0, -0.2, 1.02], [Math.PI / 2, 0, 0])); }
+    else { head.add(sph(0.42, C.light, [1.25, 0.85, 0.8], [0, -0.25, 0.55])); head.add(sph(0.09, kind === 'panda' ? C.dark : 0xff8fa8, [1.3, 1, 1], [0, -0.12, 0.86], 14)); }
+    if (kind === 'panda') [-1, 1].forEach(s => { const p = sph(0.24, C.dark, [0.9, 1.25, 0.5], [s * 0.33, 0.06, 0.7], 20); p.rotation.z = s * -0.5; head.add(p); });
+    const eyes = [eye(-0.32, 0.08, 0.8), eye(0.32, 0.08, 0.8)];
+    eyes.forEach(e => head.add(e));
+    [-1, 1].forEach(s => head.add(sph(0.15, CHEEK, [1.2, 0.7, 0.4], [s * 0.55, -0.22, 0.68], 14)));
+    if (!peng && kind !== 'koala') head.add(tube([[-0.1, -0.42, 0.82], [0, -0.48, 0.85], [0.1, -0.42, 0.82]], 0.022, C.dark));
+    // 耳朵
+    const ears = [];
+    const earG = (x, y, z) => { const e = new T.Group(); e.position.set(x, y, z); head.add(e); ears.push(e); return e; };
+    if (kind === 'dog' || kind === 'fox') [-1, 1].forEach(s => { const e = earG(s * 0.52, 0.7, 0); const big = kind === 'fox' ? 1.2 : 1; e.add(cone(0.3 * big, 0.6 * big, C.main, [0, 0.22, 0], [0, 0, s * -0.35])); e.add(cone(0.17 * big, 0.36 * big, C.dark, [s * -0.02, 0.16, 0.1], [0, 0, s * -0.35])); });
+    if (kind === 'cat') { [-1, 1].forEach(s => { const e = earG(s * 0.5, 0.68, 0); e.add(cone(0.3, 0.55, C.main, [0, 0.22, 0], [0, 0, s * -0.25])); e.add(cone(0.17, 0.32, 0xffb3cc, [0, 0.15, 0.12], [0, 0, s * -0.25])); });
+      [-1, 1].forEach(s => [0, 1].forEach(i => { const w = cyl(0.012, 0.012, 0.55, C.dark, [s * 0.62, -0.2 + i * 0.1, 0.62], 6); w.rotation.z = Math.PI / 2 + s * (i ? 0.15 : -0.1); head.add(w); })); }
+    if (kind === 'rabbit') [-1, 1].forEach(s => { const e = earG(s * 0.32, 0.7, -0.05); e.add(sph(0.24, C.main, [1, 2.6, 0.6], [0, 0.55, 0], 24)); e.add(sph(0.13, C.inner, [1, 2.2, 0.4], [0, 0.52, 0.1], 18)); e.rotation.z = s * -0.18; });
+    if (kind === 'panda') [-1, 1].forEach(s => earG(s * 0.62, 0.66, -0.05).add(sph(0.26, C.dark, [1, 1, 0.7], [0, 0, 0], 20)));
+    if (kind === 'bear') [-1, 1].forEach(s => { const e = earG(s * 0.62, 0.66, -0.05); e.add(sph(0.27, C.main, [1, 1, 0.7], [0, 0, 0], 20), sph(0.15, C.light, [1, 1, 0.5], [0, 0, 0.1], 16)); });
+    if (kind === 'koala') [-1, 1].forEach(s => { const e = earG(s * 0.82, 0.45, -0.05); e.add(sph(0.42, C.main, [1, 1, 0.6], [0, 0, 0], 22), sph(0.26, C.light, [1, 1, 0.5], [0, 0, 0.12], 18)); });
+    // 尾巴
+    let tail = null;
+    if (kind === 'dog') { tail = new T.Group(); tail.add(tube([[0, 0, 0], [0, 0.35, -0.2], [0.15, 0.55, 0], [0.05, 0.45, 0.15]], 0.13, C.main)); tail.position.set(0, 1.25, -0.85); }
+    if (kind === 'cat') { tail = new T.Group(); tail.add(tube([[0, 0, 0], [0.1, 0.3, -0.4], [0.35, 0.85, -0.5], [0.25, 1.2, -0.3]], 0.1, C.main)); tail.position.set(0, 0.8, -0.85); }
+    if (kind === 'fox') { tail = new T.Group(); tail.add(sph(0.36, C.main, [0.9, 0.9, 1.6], [0, 0.25, -0.45], 22), sph(0.24, C.light, [0.9, 0.9, 1.1], [0, 0.35, -1.0], 18)); tail.position.set(0, 0.75, -0.7); tail.rotation.x = -0.5; }
+    if (kind === 'rabbit') tail = sph(0.26, C.light, null, [0, 0.75, -0.95], 18);
+    if (kind === 'panda' || kind === 'bear' || kind === 'koala') tail = sph(0.18, C.main, null, [0, 0.6, -0.98], 14);
+    if (peng) tail = sph(0.2, C.main, [1, 0.5, 1], [0, 0.35, -0.95], 14);
+    if (tail) body.add(tail);
+    const wear = new T.Group(); head.add(wear);
+    return { root, body, head, eyes, ears, tail, legs, flaps, wear, kind };
+  }
+
+  /* ---------- 衣服配件（戴在頭上） ---------- */
+  function setWear(pet, emoji) {
+    const g = pet.wear; while (g.children.length) g.remove(g.children[0]);
+    if (!emoji) return;
+    if (emoji === '🎀') { const b = new T.Group(); b.add(sph(0.18, 0xff5c8a, [1.4, 1, 0.6], [-0.22, 0, 0], 18), sph(0.18, 0xff5c8a, [1.4, 1, 0.6], [0.22, 0, 0], 18), sph(0.1, 0xff2d6a, null, [0, 0, 0.04], 12)); b.position.set(0.5, 0.62, 0.35); b.rotation.z = -0.3; g.add(b); }
+    if (emoji === '👑') { const c = new T.Group(); c.add(cyl(0.42, 0.42, 0.22, 0xffc21a, [0, 0, 0], 28)); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; c.add(cone(0.1, 0.24, 0xffc21a, [Math.sin(a) * 0.36, 0.2, Math.cos(a) * 0.36], [0, 0, 0])); c.add(sph(0.05, i % 2 ? 0xe0504a : 0x3d8fe0, null, [Math.sin(a) * 0.43, 0.02, Math.cos(a) * 0.43], 8)); } c.position.set(0, 0.86, 0); c.rotation.z = -0.12; g.add(c); }
+    if (emoji === '🎩') { const h = new T.Group(); h.add(cyl(0.56, 0.56, 0.05, 0x2a2346, [0, 0, 0], 30), cyl(0.36, 0.36, 0.55, 0x2a2346, [0, 0.3, 0], 30), cyl(0.37, 0.37, 0.1, 0xe0504a, [0, 0.08, 0], 30)); h.position.set(0, 0.86, -0.02); h.rotation.z = 0.15; g.add(h); }
+    if (emoji === '🕶️') { const s = new T.Group(); [-1, 1].forEach(x => { const l = cyl(0.19, 0.19, 0.06, 0x1c1c26, [x * 0.32, 0, 0], 24); l.rotation.x = Math.PI / 2; s.add(l); }); s.add(box(0.3, 0.05, 0.05, 0x1c1c26, [0, 0.04, 0])); s.position.set(0, 0.1, 0.86); g.add(s); }
+    if (emoji === '🎓') { const h = new T.Group(); h.add(cyl(0.4, 0.42, 0.2, 0x2a2346, [0, 0, 0], 28), box(1.0, 0.06, 1.0, 0x2a2346, [0, 0.13, 0])); const t = tube([[0.0, 0.17, 0], [0.4, 0.17, 0.3], [0.48, -0.15, 0.36]], 0.025, 0xffc21a); h.add(t, sph(0.06, 0xffc21a, null, [0.48, -0.2, 0.36], 10)); h.position.set(0, 0.88, 0); h.rotation.set(-0.1, 0.5, 0.1); g.add(h); }
+  }
+
+  /* ---------- 玩具（放在地上） ---------- */
+  function makeToy(emoji) {
+    const g = new T.Group(); g.userData.kind = emoji;
+    if (emoji === '⚽') { g.add(sph(0.26, 0xfdfbf7, null, [0, 0.26, 0], 24)); [[0, 1, 0], [0.9, 0.3, 0.3], [-0.6, 0.2, 0.75], [0.2, -0.1, -0.97], [-0.7, 0.5, -0.5]].forEach(d => { const v = new T.Vector3(d[0], d[1], d[2]).normalize().multiplyScalar(0.24); const p = sph(0.07, 0x2a2346, [1, 1, 0.4], [v.x, v.y + 0.26, v.z], 10); p.lookAt(0, 0.26, 0); g.add(p); }); g.userData.ball = true; }
+    if (emoji === '🧸') { const b = new T.Group(); b.add(sph(0.26, 0xb07a4f, [1, 1.1, 0.9], [0, 0.28, 0], 18), sph(0.2, 0xb07a4f, null, [0, 0.62, 0.02], 18), sph(0.08, 0xb07a4f, null, [-0.15, 0.78, 0], 10), sph(0.08, 0xb07a4f, null, [0.15, 0.78, 0], 10), sph(0.08, 0xe8c9a4, [1.2, 0.9, 0.8], [0, 0.57, 0.17], 10), sph(0.1, 0xe0504a, [1.6, 0.7, 0.6], [0, 0.46, 0.15], 10)); g.add(b); }
+    if (emoji === '🪀') { const y = new T.Group(); [-0.07, 0.07].forEach(z => { const d = cyl(0.22, 0.22, 0.08, 0x3d8fe0, [0, 0, z], 24); d.rotation.x = Math.PI / 2; y.add(d); }); y.position.y = 0.24; g.add(y); }
+    if (emoji === '🚀') { const r = new T.Group(); r.add(cyl(0.16, 0.16, 0.55, 0xfdfbf7, [0, 0.4, 0], 20), cone(0.16, 0.3, 0xe0504a, [0, 0.82, 0], [0, 0, 0]), sph(0.08, 0x3d8fe0, [1, 1, 0.5], [0, 0.48, 0.14], 10)); [0, 1, 2].forEach(i => { const f = box(0.04, 0.22, 0.2, 0xe0504a, [0, 0.2, 0]); const a = i / 3 * Math.PI * 2; f.position.set(Math.sin(a) * 0.17, 0.2, Math.cos(a) * 0.17); f.rotation.y = a; r.add(f); }); g.add(r); }
+    if (emoji === '🪁') { const k = new T.Group(); const s = new T.Shape(); s.moveTo(0, 0.4); s.lineTo(0.28, 0); s.lineTo(0, -0.45); s.lineTo(-0.28, 0); s.closePath(); const m = new T.Mesh(new T.ShapeGeometry(s), new T.MeshStandardMaterial({ color: 0xef5da8, roughness: 0.85, side: T.DoubleSide })); m.castShadow = true; k.add(m, tube([[0, -0.45, 0], [0.15, -0.8, 0], [-0.1, -1.1, 0]], 0.015, 0x3b3222)); k.position.set(0, 2.6, -0.4); k.userData.fly = true; g.add(k); g.userData.kite = k; }
+    return g;
+  }
+
+  /* ---------- 共用場景設定 ---------- */
+  function lights(scene) {
+    scene.add(new T.HemisphereLight(0xfff6e0, 0xd9cdb2, 0.8));
+    const sun = new T.DirectionalLight(0xffffff, 0.85); sun.position.set(3, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6;
+    Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); scene.add(sun);
+    const rim = new T.DirectionalLight(0xbfe6ff, 0.35); rim.position.set(-4, 3, -4); scene.add(rim);
+    const ground = new T.Mesh(new T.CircleGeometry(6, 40), new T.ShadowMaterial({ opacity: 0.2 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  }
+  let R = null;
+  function renderer() {
+    if (R) return R;
+    R = new T.WebGLRenderer({ antialias: true, alpha: true });
+    R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.outputEncoding = T.sRGBEncoding;
+    R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
+    return R;
+  }
+
+  /* ---------- 會動的舞台 ---------- */
+  const LABEL = { idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
+  const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  const angTo = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
+  function Stage(el, o) {
+    const S = this; S.el = el; S.o = o || {}; S.alive = true;
+    const r = renderer(); el.appendChild(r.domElement);
+    const scene = S.scene = new T.Scene(); lights(scene);
+    const cam = S.cam = new T.PerspectiveCamera(36, 1, 0.1, 100);
+    const world = S.world = new T.Group(); scene.add(world);
+    S.pet = build(KIND[S.o.pet] || 'dog'); S.pet.x = 0; S.pet.z = 0; S.pet.hd = 0; world.add(S.pet.root); setWear(S.pet, S.o.wear);
+    S.bowl = new T.Group(); S.bowl.add(cyl(0.32, 0.24, 0.16, 0x3d9be0, [0, 0.08, 0]), sph(0.24, 0xe8955a, [1, 0.35, 1], [0, 0.17, 0], 16)); S.bowl.visible = false; world.add(S.bowl);
+    S.setToy(S.o.toy);
+    S.rotY = -0.3; S.B = { name: 'idle', t: 0, dur: 1.5 }; S.blinkT = 2; S.act = null; S.actT = 0; S.radius = S.o.radius || 1.25;
+    if (S.o.mood === 'sleep') S.go('sleep', 9999);
+    S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const d = Math.max(2.75 / th, 2.5 / (th * a)); cam.position.set(0, d * 0.4, d); cam.lookAt(0, 1.3, 0); cam.updateProjectionMatrix(); };
+    S.ro = new ResizeObserver(S.resize); S.ro.observe(el); S.resize();
+    let down = null, moved = 0;
+    S.pd = e => { down = { x: e.clientX, r: S.rotY }; moved = 0; try { el.setPointerCapture(e.pointerId); } catch (_) {} };
+    S.pm = e => { if (!down) return; const dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx)); S.rotY = down.r + dx * 0.012; };
+    S.pu = e => { if (down && moved < 6) { if (S.B.name === 'sleep' && S.o.mood !== 'sleep') S.go('look', 2); S.doAct('jump'); S.o.onTap && S.o.onTap(); } down = null; };
+    el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu);
+    S.last = performance.now(); S.loop = now => { if (!S.alive) return; S.tick(now); S.raf = requestAnimationFrame(S.loop); }; S.raf = requestAnimationFrame(S.loop);
+  }
+  Stage.prototype.setToy = function (emoji) {
+    if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
+    this.toy = makeToy(emoji); this.toy.position.set(0.95, 0, 0.45); this.world.add(this.toy);
+  };
+  Stage.prototype.status = function (name) { this.o.onStatus && this.o.onStatus(`${this.o.name || ''}${LABEL[name] || ''}`); };
+  Stage.prototype.go = function (name, dur) {
+    const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2 });
+    const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while (Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min && n < 20); return [Math.cos(a) * r, Math.sin(a) * r]; };
+    if (name === 'walk') [B.tx, B.tz] = spot(0.6);
+    if (name === 'ball' || name === 'toy') { B.kicks = 0; B.roll = 1; }
+    if (name === 'eat') { S.bowl.visible = true; S.bowl.position.set(p.x + Math.sin(p.hd) * 0.95, 0, p.z + Math.cos(p.hd) * 0.95); }
+    B.spot = spot; S.status(name);
+  };
+  Stage.prototype.next = function () {
+    const S = this; const toy = S.toy && S.toy.userData;
+    const w = [['look', 2], ['walk', 3], ['sit', 1.5], ['sleep', 0.8], ['spin', 0.5]];
+    if (toy) w.push([toy.ball ? 'ball' : 'toy', 2.2]);
+    let r = Math.random() * w.reduce((a, b) => a + b[1], 0);
+    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { look: 3, sit: 4 + Math.random() * 3, sleep: 8 + Math.random() * 4, spin: 1.8, toy: 5 }[n] || 3);
+  };
+  Stage.prototype.doAct = function (a) {
+    if (a === 'feed') return this.go('eat', 3.2);
+    if (this.B.name === 'sleep' && this.o.mood !== 'sleep') this.go('idle', 1.2);
+    this.act = a; this.actT = 0;
+  };
+  Stage.prototype.tick = function (now) {
+    const S = this, p = S.pet, B = S.B, world = S.world;
+    const dt = Math.min(0.05, (now - S.last) / 1000); S.last = now; const t = now / 1000;
+    world.rotation.y += (S.rotY - world.rotation.y) * 0.2; B.t += dt;
+    let bodyY = 0, lean = 0, headX = 0, headYaw = 0, eyesOpen = true, breath = 2.2, amp = 1, legPhase = null, tailSpeed = p.kind === 'dog' ? 9 : 2.5, hop = 0, headDY = 0;
+    const faceCam = -world.rotation.y;
+    const walkTo = (x, z, stop, speed) => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz), want = Math.atan2(dx, dz); p.hd += angTo(p.hd, want) * 0.13; if (d > stop && Math.abs(angTo(p.hd, want)) < 0.7) { const sp = Math.min(d - stop, speed * dt); p.x += dx / d * sp; p.z += dz / d * sp; legPhase = t * (speed > 1.2 ? 13 : 9); } return d; };
+    if (!reduce) switch (B.name) {
+      case 'idle': p.hd += angTo(p.hd, faceCam) * 0.06; headYaw = Math.sin(t * 0.8) * 0.15; if (B.t > B.dur) S.next(); break;
+      case 'look': p.hd += angTo(p.hd, faceCam) * 0.05; headYaw = Math.sin(B.t * 2.2) * 0.6; headX = -0.08; if (B.t > B.dur) S.next(); break;
+      case 'walk': if (walkTo(B.tx, B.tz, 0.04, 0.9) < 0.05) S.go(Math.random() < 0.5 ? 'idle' : 'look', 2); break;
+      case 'sit': p.hd += angTo(p.hd, faceCam) * 0.05; bodyY = -0.1; lean = -0.12; tailSpeed *= 1.6; headX = -0.06; if (B.t > B.dur) S.next(); break;
+      case 'sleep': bodyY = -0.28; headDY = -0.35; headX = 0.32; eyesOpen = false; breath = 1.1; amp = 1.8; tailSpeed = 0; if (B.t > B.dur) S.go('look', 2); break;
+      case 'spin': p.hd += dt * 7.5; hop = Math.abs(Math.sin(B.t * 7.5)) * 0.18; tailSpeed *= 2; if (B.t > B.dur) S.go('idle', 1.5); break;
+      case 'eat': { const d = walkTo(S.bowl.position.x, S.bowl.position.z, 0.75, 0.9); if (d <= 0.8) { headX = 0.3 + Math.max(0, Math.sin(B.t * 10)) * 0.2; headDY = -0.2; tailSpeed *= 1.5; } if (B.t > B.dur) { S.bowl.visible = false; S.go('sit', 2.5); } break; }
+      case 'ball': case 'toy': {
+        const toy = S.toy; if (!toy) { S.go('idle', 1); break; }
+        if (B.roll < 1) { B.roll = Math.min(1, B.roll + dt * 0.9); const k = 1 - (1 - B.roll) ** 3; toy.position.x = B.bx + (B.tx - B.bx) * k; toy.position.z = B.bz + (B.tz - B.bz) * k; if (B.name === 'ball') { toy.rotation.x += dt * 8 * (1 - k); toy.position.y = Math.abs(Math.sin(B.roll * Math.PI * 2)) * 0.25 * (1 - B.roll); } }
+        const d = walkTo(toy.position.x, toy.position.z, 0.7, 1.6); if (d > 0.72) { hop = Math.abs(Math.sin(t * 13)) * 0.12; tailSpeed *= 2; }
+        else if (B.roll >= 1) { if (B.name === 'toy') { hop = Math.abs(Math.sin(t * 9)) * 0.2; p.hd += angTo(p.hd, Math.atan2(toy.position.x - p.x, toy.position.z - p.z)) * 0.2; tailSpeed *= 2; if (B.t > B.dur) S.go('sit', 3); }
+          else { B.kicks++; if (B.kicks >= 5) { toy.position.y = 0; S.go('sit', 3); } else { const sp = B.spot(0.9); B.bx = toy.position.x; B.bz = toy.position.z; B.tx = sp[0]; B.tz = sp[1]; B.roll = 0; } } }
+        break; }
+    } else p.hd += angTo(p.hd, faceCam) * 0.1;
+    if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
+    // 套用姿勢
+    p.root.position.set(p.x, 0, p.z); p.root.rotation.y = p.hd; p.root.rotation.z = p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0;
+    const br = reduce ? 0 : Math.sin(t * breath);
+    p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);
+    p.body.position.y = bodyY + hop; p.body.rotation.x = lean + (B.name === 'sleep' ? 0.12 : 0);
+    const hy = p.head.userData.y + headDY; p.head.position.y += (hy - p.head.position.y) * 0.12;
+    p.head.rotation.x += (headX - p.head.rotation.x) * 0.15; p.head.rotation.y += (headYaw - p.head.rotation.y) * 0.12; p.head.rotation.z = reduce ? 0 : Math.sin(t * 0.9) * 0.05;
+    p.ears.forEach((e, i) => { e.rotation.x = B.name === 'sleep' ? 0.35 : (reduce ? 0 : Math.max(0, Math.sin(t * 1.7 + i)) * 0.12); });
+    p.flaps.forEach((f, i) => { f.rotation.x = legPhase !== null ? Math.sin(legPhase + i * Math.PI) * 0.3 : 0; });
+    if (p.tail && !reduce) { if (p.kind === 'dog' || p.kind === 'cat') p.tail.rotation.z = tailSpeed ? Math.sin(t * tailSpeed) * (p.kind === 'dog' ? 0.35 : 0.2) : 0; else if (p.kind === 'fox') p.tail.rotation.y = Math.sin(t * (tailSpeed ? 3 : 0)) * 0.35; }
+    p.legs.forEach((l, i) => { l.position.y = l.userData.y + (legPhase === null ? 0 : Math.max(0, Math.sin(legPhase + (i === 0 || i === 3 ? 0 : Math.PI))) * 0.14); });
+    S.blinkT -= dt; const bl = (!eyesOpen || (S.blinkT < 0 && S.blinkT > -0.14)) ? 0.12 : 1; if (S.blinkT < -0.14) S.blinkT = 2 + Math.random() * 3; p.eyes.forEach(e => { e.scale.y += (bl - e.scale.y) * 0.5; });
+    if (S.act) { S.actT += dt;
+      if (S.act === 'jump') { const d = 0.75, k = Math.min(1, S.actT / d), h = Math.sin(k * Math.PI); p.root.position.y = h * 1.1; p.body.scale.y *= 1 + h * 0.08; if (S.actT > d) S.act = null; }
+      if (S.act === 'pet') { p.head.rotation.z = Math.sin(S.actT * 14) * 0.22 * (1 - S.actT / 1.2); p.eyes.forEach(e => e.scale.y = 0.25); if (S.actT > 1.2) S.act = null; } }
+    renderer().render(S.scene, S.cam);
+  };
+  Stage.prototype.destroy = function () {
+    this.alive = false; cancelAnimationFrame(this.raf); this.ro.disconnect();
+    const el = this.el; el.removeEventListener('pointerdown', this.pd); el.removeEventListener('pointermove', this.pm); el.removeEventListener('pointerup', this.pu);
+    const c = renderer().domElement; if (c.parentNode === el) el.removeChild(c);
+    this.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  };
+
+  let active = null;
+  function mount(el, o) { unmount(); try { active = new Stage(el, o); el.classList.add('on3d'); return active; } catch (e) { active = null; return null; } }
+  function unmount() { if (active) { active.destroy(); active = null; } }
+  function act(a) { if (active) active.doAct(a); }
+
+  /* ---------- 頭像截圖（入口卡片、選寵物、頭像） ---------- */
+  const cache = {}; let SR = null;
+  function snapshot(petEmoji, wear, mode, size) {
+    mode = mode || 'face'; size = size || 256; const key = [petEmoji, wear || '', mode, size].join('|'); if (cache[key]) return cache[key];
+    try {
+      if (!SR) { SR = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); SR.outputEncoding = T.sRGBEncoding; SR.shadowMap.enabled = true; }
+      SR.setPixelRatio(1); SR.setSize(size, size, false);
+      const scene = new T.Scene(); lights(scene); const pet = build(KIND[petEmoji] || 'dog'); setWear(pet, wear); pet.root.rotation.y = -0.25; scene.add(pet.root);
+      const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
+      if (mode === 'face') { cam.position.set(0, 2.35, 5.2); cam.lookAt(0, 2.0, 0); } else { cam.position.set(0, 3.0, 8.4); cam.lookAt(0, 1.45, 0); }
+      cam.updateProjectionMatrix(); SR.render(scene, cam);
+      const url = SR.domElement.toDataURL('image/png'); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+      return cache[key] = url;
+    } catch (e) { return null; }
+  }
+  return { mount, unmount, act, snapshot, KIND, ok: true };
+})();

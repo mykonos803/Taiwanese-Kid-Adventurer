@@ -113,6 +113,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .opt .mk{position:absolute;right:8px;top:6px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
 .opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
 .next{width:100%;margin-top:18px}
+.pet3d{position:relative;height:230px;touch-action:none}.pet3d.on3d .pet{display:none}
+.pet3d.big{height:min(46vh,340px)}
+.pstat{display:inline-block;margin-top:6px;font-size:14px;background:rgba(255,255,255,.55);color:#3b3222;border-radius:10px;padding:2px 10px;min-height:1.4em}
+[data-skin=space] .pstat{background:rgba(255,255,255,.14);color:#f3f0ff}
+.pf{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;pointer-events:none}
 .help{width:48px;height:48px;font:800 24px "Fredoka",sans-serif;flex:none}
 .intro{display:grid;justify-items:center;text-align:center;gap:14px;padding:26px 18px;border-top:10px solid var(--hc)}
 .iic{font-size:84px;line-height:1}.irule{margin:0;font-size:24px;font-weight:800;line-height:1.45;text-wrap:balance;max-width:28ch}
@@ -243,6 +248,8 @@ h3{margin:22px 0 10px;font-size:20px}
 <div id="app"><div class="top"><h1>台灣小孩冒險家 載入中…</h1></div></div>
 
 <script src="vendor/hanzi-writer.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="pet3d.js"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -317,7 +324,7 @@ function gate(ok){const a=3+rnd(7),b=12+rnd(8);let v='';
 
 /* ---- 時間 ---- */
 let timer=null,writer=null,animT=null;
-function stopAll(){clearInterval(timer);clearTimeout(timer);timer=null;document.querySelectorAll('.cd').forEach(x=>x.remove());clearTimeout(animT);writer=null;stopClip();try{speechSynthesis.cancel()}catch(e){}}
+function stopAll(){window.PET3D&&PET3D.unmount();clearInterval(timer);clearTimeout(timer);timer=null;document.querySelectorAll('.cd').forEach(x=>x.remove());clearTimeout(animT);writer=null;stopClip();try{speechSynthesis.cancel()}catch(e){}}
 const PLAYV=['intro','play','mole','write','anim','trace'];
 const limitSec=()=>S.set.limit?(S.set.limit+day().bonus)*60:Infinity;
 const timeUp=()=>P()&&day().app>=limitSec();
@@ -341,7 +348,7 @@ const V={};
 const hiWord=()=>{const h=new Date().getHours();return h<11?'早安':h<18?'午安':'晚安'};
 function streak(pid){let n=0;const t=new Date();for(let i=0;i<400;i++){const r=(S.days[pid]||{})[dkey(t)];if(r&&r.study>0)n++;else if(i>0)break;t.setDate(t.getDate()-1)}return n}
 function cardHTML(p,mini){const d=day(p.id),lim=S.set.limit?(S.set.limit+d.bonus)*60:0,lk=!mini&&lim&&d.app>=lim;const left=lim?Math.max(0,lim-d.app):0;
- return `<${mini?'div':'button'} class="kc ${lk?'lk':''}" ${mini?'':`data-pick="${p.id}"`} style="--hc:${p.color||COLORS[0][0]}" aria-label="${esc(p.name||'')}"><div class="kt"><span class="kp">${p.pet}${p.wear?`<em>${p.wear}</em>`:''}</span></div>
+ return `<${mini?'div':'button'} class="kc ${lk?'lk':''}" ${mini?'':`data-pick="${p.id}"`} style="--hc:${p.color||COLORS[0][0]}" aria-label="${esc(p.name||'')}"><div class="kt"><span class="kp">${window.PET3D?face(p.pet,p.wear):p.pet+(p.wear?`<em>${p.wear}</em>`:'')}</span></div>
  <b class="kn">${esc(p.name||'')}</b><div class="kr"><span>🔥 ${mini?0:streak(p.id)} 天</span><span>★ ${p.stars??5}</span></div>
  ${mini?`<div class="tl">${esc(p.petName||'')}</div>`:lk?'<div class="rest">💤 今天休息囉</div>':lim?`<div class="tbr"><i style="width:${left/lim*100}%"></i></div><div class="tl">還可以玩 ${Math.ceil(left/60)} 分鐘</div>`:''}</${mini?'div':'button'}>`}
 V.who=()=>`<div class="entry"><button class="elock" data-lockpress aria-label="家長區（長按）">🔒<i></i></button>
@@ -377,17 +384,19 @@ V.new=()=>{const d=draft,dots=`<div class="wdots">${[0,1,2,3,4].map(i=>`<i class
   <div class="wnav"><button class="btn" data-wz="next">請小朋友來選 ▶</button></div></div>`;
  const ask=`<div class="wask">${wzSay()}<button class="spk2" data-wzsay aria-label="再聽一次">🔊</button></div>`;
  if(d.step===1)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="swg">${COLORS.map(([c,n])=>`<button class="${c===d.color?'on':''}" style="--c:${c}" data-col="${c}" aria-label="${n}"></button>`).join('')}</div><div class="wnav"><button class="btn" data-wz="next">就是這個 ✓</button></div></div>`;
- if(d.step===2)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="pkg">${PETS.map(p=>`<button class="${p===d.pet?'on':''}" data-wpet="${p}" aria-label="${PETN[p]}">${p}</button>`).join('')}</div><div class="wnav"><button class="btn" data-wz="next">就是牠 ✓</button></div></div>`;
+ if(d.step===2)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="pkg">${PETS.map(p=>`<button class="${p===d.pet?'on':''}" data-wpet="${p}" aria-label="${PETN[p]}">${face(p,null,200)}</button>`).join('')}</div><div class="wnav"><button class="btn" data-wz="next">就是牠 ✓</button></div></div>`;
  if(d.step===3)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="nmg">${PNAMES.map(n=>`<button class="${n===d.petName?'on':''}" data-pn="${n}">${n}</button>`).join('')}</div>
   <div class="field" style="max-width:360px;margin:0 auto;width:100%"><input id="pn" maxlength="8" placeholder="或請家長打一個名字" autocomplete="off" value="${PNAMES.includes(d.petName)?'':esc(d.petName)}"></div><div class="wnav"><button class="btn" data-wz="next">好了 ✓</button></div></div>`;
  return `<div class="top"><h1></h1></div>${dots}<div class="wz reveal" style="--hc:${d.color}"><div class="wask">🎉 ${esc(d.name)}的專屬卡片！</div><div class="wprev">${cardHTML({name:d.name,pet:d.pet,color:d.color,petName:d.petName,stars:5},1)}</div>
   <p class="muted" style="text-align:center;margin:0">${esc(d.petName)}會陪你一起學習，送你 5 顆星星 ★</p><div class="wnav"><button class="btn" data-wz="done">開始玩 ▶</button></div></div>`};
 function confetti(){const cs=COLORS.map(c=>c[0]);for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=pick(cs);c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
 
-const petHTML=p=>`<div class="pet float"><span class="body">${p.pet}</span>${p.wear?`<span class="wear">${p.wear}</span>`:''}${p.toy?`<span class="toy">${p.toy}</span>`:''}</div>`;
-V.home=()=>{const p=P();return `${top(`<span class="me" style="--hc:${p.color||COLORS[0][0]}">${p.pet}</span>${esc(p.name)}`)}
+const face=(pet,wear,sz)=>{const u=window.PET3D&&PET3D.snapshot(pet,wear,'face',sz||200);return u?`<img class="pf" src="${u}" alt="">`:pet};
+const petHTML=(p,big)=>`<div class="pet3d ${big?'big':''}" data-pet3d>`+petEmoji(p)+'</div>';
+const petEmoji=p=>`<div class="pet float"><span class="body">${p.pet}</span>${p.wear?`<span class="wear">${p.wear}</span>`:''}${p.toy?`<span class="toy">${p.toy}</span>`:''}</div>`;
+V.home=()=>{const p=P();return `${top(`<span class="me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span>${esc(p.name)}`)}
  <div class="room">${petHTML(p)}
-  <div><h2>${esc(p.petName)}</h2><div style="opacity:.85">Lv.${1+Math.floor(p.love/5)} 好朋友</div>
+  <div><h2>${esc(p.petName)}</h2><div style="opacity:.85">Lv.${1+Math.floor(p.love/5)} 好朋友</div><div class="pstat" id="pstat"></div>
   <div class="love" aria-label="親密度">${'❤️'.repeat(p.love%5)}${'🤍'.repeat(5-p.love%5)}</div>
   <div class="row"><button class="btn" data-go="pet">🍎 照顧牠</button><button class="btn ghost" data-go="shop">🛍️ 商店</button></div></div>
  </div>
@@ -588,7 +597,7 @@ function nextTrace(){P().tr=((P().tr||0)+1)%BPMF.length;G.i++;save();if(G.i>=G.t
 V.pet=()=>{const p=P(),inv=p.inv;
  const sec=(t,k,act)=>{const items=Object.entries(inv[k]).filter(([,n])=>n>0);return `<h3>${t}</h3>${items.length?`<div class="shopgrid">${items.map(([e,n])=>`<button class="item ${p[k]===e?'on':''}" data-use="${k}" data-e="${e}"><span class="e">${e}</span><b>${act}${k==='food'?` ×${n}`:p[k]===e?' ✓':''}</b></button>`).join('')}</div>`:`<p class="muted">還沒有，去商店看看吧！</p>`}`};
  return `${top(`照顧 ${esc(p.petName)}`,'home')}
- <div class="room" style="grid-template-columns:1fr;text-align:center;min-height:0">${petHTML(p)}<div>陪伴次數 ${p.love}</div></div>
+ <div class="room" style="grid-template-columns:1fr;text-align:center;min-height:0;padding:8px">${petHTML(p,1)}<div><span class="pstat" id="pstat"></span>　陪伴次數 ${p.love}</div></div>
  ${sec('🍎 餵食','food','餵牠')}${sec('👕 換衣服','wear','穿上')}${sec('🧸 玩具','toy','一起玩')}`};
 V.shop=()=>{const p=P();const sec=(t,k)=>`<h3>${t}</h3><div class="shopgrid">${SHOP[k].map(([e,n,pr])=>{const own=k!=='food'&&p.inv[k][e];return `<button class="item" data-buy="${k}" data-e="${e}" data-n="${n}" data-pr="${pr}" ${own?'disabled':''}><span class="e">${e}</span><b>${n}</b><span class="price">${own?'已擁有':'★ '+pr}</span></button>`}).join('')}</div>`;
  return `${top('商店','home')}${sec('🍎 食物','food')}${sec('👕 衣服','wear')}${sec('🧸 玩具','toy')}`};
@@ -658,7 +667,7 @@ function pSet(){return `<div class="card">
  <span class="note">想讓沒錄音的部分也更好聽：iPad「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣）」下載「美佳（增強版）」。</span></div>
  <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">☀️ 白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">🌙 夜晚・星空</button></div></div>
  ${bookSet()}
- <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${p.pet}</span><b>${esc(p.name)}</b><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
+ <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><b>${esc(p.name)}</b><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
  <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
  <div class="card" style="margin-top:14px"><div class="setrow" style="margin:0"><b>備份與還原</b><span class="note">資料只存在這台 iPad。沒有加到主畫面的話，Safari 可能在一段時間沒打開後清掉網站資料，建議偶爾備份一次。</span>
  <div class="row"><button class="btn ghost" data-backup>⬇️ 下載備份檔</button><label class="btn ghost" style="cursor:pointer">⬆️ 從備份還原<input type="file" accept=".json,application/json" data-restore hidden></label></div></div></div>
@@ -671,7 +680,9 @@ function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v
  if(v==='play')say(G.q.say);
  if(v==='intro')say(introSay());
  if(v==='who')setTimeout(greet,300);
- if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun()}
+ if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();
+ const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
+  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(Math.random()<.5)say([[pick([`${p.petName}好開心`,'嘿嘿',`我是${p.petName}`])]])}})}}
 
 let unlocked=false;document.addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{capture:true});
 let lpT=null;
@@ -712,7 +723,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.tskip!==undefined){logItem('描 '+G.list[G.i],false);return nextTrace()}
  if(d.buy){const p=P(),pr=+d.pr;if(p.stars<pr){t.classList.add('shake');say([['星星還不夠喔']]);return toast('星星還不夠喔')}
   say([[`要買${d.n}嗎？`]]);return dialog(`<div class="big">${d.e}</div><h2>要買${esc(d.n)}嗎？</h2><div style="font:700 26px Fredoka;color:var(--star)">★ ${pr}</div><div class="row"><button class="btn" data-dlg="y">✓ 要</button><button class="btn ghost" data-dlg="n">✗ 不要</button></div>`,{n:closeDlg,y:()=>{p.stars-=pr;const inv=p.inv[d.buy];inv[d.e]=(inv[d.e]||0)+1;save();sfx(true);toast('買到了！');show('shop')}})}
- if(d.use){const p=P();if(d.use==='food'){p.inv.food[d.e]--;if(!p.inv.food[d.e])delete p.inv.food[d.e];p.love++;say([['好好吃']]);toast('好好吃！❤️+1')}else{p[d.use]=p[d.use]===d.e?null:d.e;if(p[d.use])p.love++}save();show('pet');if(p.love&&p.love%5===0&&(d.use==='food'||p[d.use])){confetti();sfx(true);toast(`${p.petName} 升到 Lv.${1+p.love/5} 了！`,2200);say([[`${p.petName}升級了！`]])}return}
+ if(d.use){const p=P();if(d.use==='food'){p.inv.food[d.e]--;if(!p.inv.food[d.e])delete p.inv.food[d.e];p.love++;say([['好好吃']]);toast('好好吃！❤️+1')}else{p[d.use]=p[d.use]===d.e?null:d.e;if(p[d.use])p.love++}save();show('pet');if(window.PET3D)PET3D.act(d.use==='food'?'feed':'jump');if(p.love&&p.love%5===0&&(d.use==='food'||p[d.use])){confetti();sfx(true);toast(`${p.petName} 升到 Lv.${1+p.love/5} 了！`,2200);say([[`${p.petName}升級了！`]])}return}
  if(d.newp!==undefined){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};return show('new')}
  if(d.pp){ppid=d.pp;return show('parent')}
  if(d.ptab){ptab=d.ptab;return show('parent')}
