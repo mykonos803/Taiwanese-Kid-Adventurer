@@ -257,6 +257,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 [data-skin=space] .mcell{border-color:#cfc6ff}[data-skin=space] .mcell.tr{background:#4a4380}
 .mpet{animation:pop .25s}.maze.bump{animation:shake .3s}
 .mpad{display:grid;justify-items:center;gap:6px;margin-top:12px}.mpad div{display:flex;gap:70px}.mpad button{width:64px;height:56px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-size:22px}
+
+.snum{position:absolute;left:10px;top:8px;font:800 18px var(--font);color:var(--zy);background:var(--card);border-radius:12px;padding:2px 10px;z-index:2}
+.ztable{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:620px;margin:16px auto 0}.ztable span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:800;background:var(--card);color:var(--soft);box-shadow:var(--shadow)}
+.ztable span.seen{color:var(--ink)}.ztable span.on{background:var(--zy);color:#fff}
 </style>
 
 <style>
@@ -585,8 +589,9 @@ function subjOf(g){return Object.keys(GAMES).find(k=>GAMES[k].includes(g))}
 function gic(g){const c=(SUBJ.find(x=>x.id===subjOf(g))||{}).c||"var(--pri)";return `<span style="color:${c};display:contents">${g.ic[0]==="@"?ic(g.ic.slice(1)):`<span class="gly">${g.ic}</span>`}</span>`}
 const GAMES={
  zy:[
+  {id:'zs',n:'學筆順',ic:'@play',custom:'zlearn'},
   {id:'z3',n:'聽聽看',ic:'@spk',gen(){const w=pick(ZW);return{item:w[1],ansSay:[w[1]],rep:[[w[1]]],why:`${w[0]} 是「<b>${w[1]}</b>」`,say:[['聽聽看'],[w[1]],['在哪裡？']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(ZW,w,2,v=>v[0]).map(v=>v[0]))}}},
-  {id:'tr',n:'注音描一描',ic:'@pen',custom:'trace'},
+  {id:'tr',n:'注音照筆順寫',ic:'@pen',custom:'trace'},
   {id:'z1',n:'看圖選注音',ic:'ㄅㄆ',min:1,gen(){const w=pick(ZW);return{item:w[1],ok:[[w[1]]],small:1,why:`${w[0]} <b>${w[1]}</b> 的注音是 <b>${w[2]}</b>`,say:[[w[1]],['哪一個注音是對的？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(w[2],others(ZW,w,2,v=>v[2]).map(v=>v[2]))}}},
   {id:'z2',n:'第一個注音',ic:'ㄅ＿',min:1,gen(){const w=pick(ZW);const f=zyOf(w)[0];return{item:w[1],ok:[[`${f}，${w[1]}的${f}`]],why:`<b>${w[1]}</b>（${w[2]}）最前面是 <b>${f}</b>`,say:[[w[1]],['第一個注音是哪一個？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(f,others(BPMF,f,3))}}},
   {id:'mole',n:'注音打地鼠',ic:'@mallet',min:1,custom:'mole'}],
@@ -750,7 +755,8 @@ const ROUNDS=[6,8,10];const RN=()=>+S.set.round||ROUNDS[(P()||{}).level??1]||8;c
 /* ---- 每個遊戲的玩法說明：前 3 次先看說明（可跳過）；打地鼠每次都先介紹要打的符號 ---- */
 const RULES={
  z3:['仔細聽團團說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
- tr:['用手指把灰色的注音塗滿，塗滿就完成！','塗到字外面太多會重來喔'],
+ tr:['先看一次怎麼寫，再照順序一筆一筆寫。寫錯會出現黃色提示。','一筆一筆照順序'],
+ zs:['跟著注音表的順序，看每個注音怎麼寫、一共幾筆。','可以按「一筆一筆看」'],
  z1:['看圖片和字，選出正確的注音。','🍎 蘋果 → ㄆㄧㄥˊ ㄍㄨㄛˇ'],
  z2:['這個詞的第一個音是什麼？選出開頭的注音。','🐟 魚 → ㄩ'],
  mole:['目標注音從洞裡跳出來，就趕快打它！打錯不扣分，20 秒內打越多越好。',''],
@@ -878,8 +884,9 @@ function moleRun(){const holes=[...app.querySelectorAll('[data-hole]')];let tick
 function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent===G.target){G.right++;h.className='hit';sfx(true);document.getElementById('sc').textContent=G.right}else{h.classList.add('shake');sfx(false);const n=Date.now();if(!G.remind||n-G.remind>4000){G.remind=n;say([[`那是${h.textContent}，要打${G.target}喔`]])}}h.dataset.t=0}
 
 /* ---- 寫字練筆順（大班以上） ---- */
-const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,strokeAnimationSpeed:1.6,delayBetweenStrokes:250,charDataLoader:(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(ok).catch(err)});
-function hint3(n){if(G.hinting)return;G.hinting=1;const g0=G;let k=0;const go=()=>{if(G!==g0||cur!=='write'||!writer){g0.hinting=0;return}writer.highlightStroke(n,{onComplete:()=>{if(++k<3)setTimeout(go,300);else g0.hinting=0}})};go()}
+const hzLoader=(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(/[\u3105-\u3129]/.test(ch)?`vendor/zhuyin/${encodeURIComponent(ch)}.json`:`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(d=>{HZ[ch]=d;ok(d)}).catch(err);
+const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,strokeAnimationSpeed:1.6,delayBetweenStrokes:250,charDataLoader:hzLoader});
+function hint3(n){if(G.hinting)return;G.hinting=1;const g0=G;let k=0;const go=()=>{if(G!==g0||!['write','trace'].includes(cur)||!writer){g0.hinting=0;return}writer.highlightStroke(n,{onComplete:()=>{if(++k<3)setTimeout(go,300);else g0.hinting=0}})};go()}
 V.write=()=>{G.chars=shuffle(strokePool()).slice(0,WN());G.total=G.chars.length;return wHTML()};
 /* ---- 生字小卡：解釋＋造詞（教育部《重編國語辭典修訂本》，見 tools/build_words.py） ---- */
 let WORDS=null;const loadWords=()=>WORDS?Promise.resolve(WORDS):fetch('data/words.json').then(r=>r.json()).then(d=>WORDS=d).catch(()=>({}));
@@ -917,33 +924,34 @@ function animRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox
 
 /* ---- 注音描一描（所有年紀，不限筆順） ---- */
 V.trace=()=>{const p=P();p.tr=p.tr||0;G.list=[...Array(WN())].map((_,k)=>BPMF[(p.tr+k)%BPMF.length]);G.total=G.list.length;return tHTML()};
-const tHTML=()=>{const s=G.list[G.i],ex=ZYEX[s];return `${top('注音描一描','subj',1)}
+/* 注音照筆順寫：資料 vendor/zhuyin（筆畫數已和教育部《國語注音符號手冊》核對；ㄏ 用「厂」的兩筆） */
+const tHTML=()=>{const s=G.list[G.i],ex=ZYEX[s];return `${top('注音照筆順寫','subj',1)}
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
- <div class="info"><span class="lt" style="color:var(--zy)">${s}</span><p>${ex?`${ex}的 ${s}`:'用手指把它塗滿'}</p></div>
- <div class="box" id="trbox"><div class="grid9"></div><canvas id="tg"></canvas><canvas id="td"></canvas></div>
- <div class="meter"><i id="tmeter"></i></div>
- <div class="ctl"><button class="btn ghost" data-tclear>${ic("erase")}擦掉</button><button class="btn ghost" data-tsay>${ic("spk")} 聽</button><button class="btn ghost" data-tskip>跳過</button></div>`};
-async function traceRun(){const s=G.list[G.i],ex=ZYEX[s];say([[ex?`${s}，${ex}的${s}`:s]]);
- const box=document.getElementById('trbox'),g=document.getElementById('tg'),d=document.getElementById('td');const W=box.clientWidth,dpr=Math.min(2,window.devicePixelRatio||1);
- [g,d].forEach(c=>{c.width=W*dpr;c.height=W*dpr});const gx=g.getContext('2d'),dx=d.getContext('2d');
- try{await document.fonts.load(`500 ${Math.round(W*.72)}px "Noto Sans TC"`,s)}catch(e){}
- if(cur!=='trace')return;
- const font=`500 ${Math.round(W*.72*dpr)}px "Noto Sans TC","PingFang TC",sans-serif`;gx.font=font;gx.textAlign='center';gx.textBaseline='middle';
- gx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--guide').trim()||'#ddd';gx.fillText(s,W*dpr/2,W*dpr*.53);
- const off=document.createElement('canvas');off.width=g.width;off.height=g.height;const ox=off.getContext('2d');ox.font=font;ox.textAlign='center';ox.textBaseline='middle';ox.fillText(s,W*dpr/2,W*dpr*.53);
- const od=ox.getImageData(0,0,off.width,off.height).data,pts=[],outs=[],step=Math.round(5*dpr);
- for(let y=0;y<off.height;y+=step)for(let x=0;x<off.width;x+=step){const i=y*off.width+x;(od[i*4+3]>128?pts:outs).push(i)}
- dx.lineCap=dx.lineJoin='round';dx.lineWidth=W*.11*dpr;dx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--zy').trim();
- let drawing=false,lx=0,ly=0,done=false;const pos=e=>{const r=d.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
- const check=()=>{const dd=dx.getImageData(0,0,d.width,d.height).data;let c=0,o=0;for(const i of pts)if(dd[i*4+3]>0)c++;for(const i of outs)if(dd[i*4+3]>0)o++;
-  if(o>pts.length*2.5){dx.clearRect(0,0,d.width,d.height);say([['要描在字上面喔']]);toast('要描在字上面喔',1800);c=0}
-  const ratio=pts.length?c/pts.length:0;const m=document.getElementById('tmeter');if(m)m.style.width=Math.min(100,ratio/.75*100)+'%';
-  if(ratio>=.75&&!done){done=true;sfx(true);P().stars++;G.right++;G.earned++;logItem('描 '+s,true);save();toast('描得好棒！★+1');const g0=G;setTimeout(()=>{if(G===g0&&cur==='trace')nextTrace()},1300)}};
- d.onpointerdown=e=>{drawing=true;act();[lx,ly]=pos(e);dx.beginPath();dx.arc(lx,ly,dx.lineWidth/2,0,7);dx.fillStyle=dx.strokeStyle;dx.fill();d.setPointerCapture(e.pointerId)};
- d.onpointermove=e=>{if(!drawing)return;const [x,y]=pos(e);dx.beginPath();dx.moveTo(lx,ly);dx.lineTo(x,y);dx.stroke();lx=x;ly=y};
- d.onpointerup=d.onpointercancel=()=>{if(!drawing)return;drawing=false;check()};
- G.clear=()=>{dx.clearRect(0,0,d.width,d.height);check()}}
-function nextTrace(){P().tr=((P().tr||0)+1)%BPMF.length;G.i++;save();if(G.i>=G.total){endRound();return show('result')}app.innerHTML=tHTML();traceRun()}
+ <div class="info"><span class="lt" style="color:var(--zy)">${s}</span><p>${ex?`${ex}的 ${s}`:''}<br><small id="zsn"></small></p></div>
+ <div class="box" id="hzbox"><div class="grid9"></div></div>
+ <div class="ctl" id="wctl"><button class="btn ghost" data-tdemo>▶ 看一次</button><button class="btn ghost" data-tsay>${ic("spk")} 聽</button><button class="btn ghost" data-tskip>跳過</button></div>`};
+function zyWriter(box,s,extra){const sz=box.clientWidth;return HanziWriter.create(box,s,Object.assign(hzOpts(),{width:sz,height:sz,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--zy').trim(),strokeAnimationSpeed:.6,delayBetweenStrokes:600,strokeHighlightSpeed:.6,showHintAfterMisses:false},extra||{}))}
+function traceRun(){const s=G.list[G.i],ex=ZYEX[s],p=P();say([[ex?`${s}，${ex}的${s}`:s]]);const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined')return;
+ writer=zyWriter(box,s);const g0=G;writer._charDataPromise&&0;
+ HanziWriter.loadCharacterData(s,{charDataLoader:hzLoader}).then(d=>{const n=document.getElementById('zsn');if(n&&d)n.textContent=`一共 ${d.strokes.length} 筆`}).catch(()=>{});
+ const quiz=()=>writer.quiz({onCorrectStroke:act,onMistake:sd=>{act();sfx(false);if(sd.mistakesOnStroke===1)say([['跟著黃色的地方寫']]);hint3(sd.strokeNum)},onComplete:r=>{act();const ok=r.totalMistakes<3;chime(ok);if(ok){G.right++;G.earned++}logItem(s,ok);p.zw=p.zw||{};p.zw[s]=1;save();toast(ok?'寫得好漂亮！':'寫完了！');
+  const ct=document.getElementById('wctl');if(ct)ct.innerHTML=`<button class="btn" data-tnext>${G.i+1<G.total?'下一個 ▶':'寫完了 ✓'}</button>`}});
+ G.quiz=quiz;p.zw=p.zw||{};if(!p.zw[s]){setTimeout(()=>{if(G!==g0||cur!=='trace')return;say([['先看一次怎麼寫']]);writer.animateCharacter({onComplete:()=>{if(G===g0&&cur==='trace'){writer.hideCharacter&&0;quiz()}}})},1600)}else quiz()}
+/* 學筆順：照注音表的順序，一個一個看，一筆一筆數 */
+V.zlearn=()=>{const p=P();p.zs=p.zs||0;G.list=G.list||[...Array(WN())].map((_,k)=>BPMF[(p.zs+k)%BPMF.length]);G.total=G.list.length;const s=G.list[G.i],ex=ZYEX[s];
+ return `${top('學筆順','subj',1)}
+ <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
+ <div class="info"><span class="lt" style="color:var(--zy)">${s}</span><p>${ex?`${ex}的 ${s}`:''}<br><small id="zsn"></small></p></div>
+ <div class="box" id="hzbox"><div class="grid9"></div><div class="snum" id="snum"></div></div>
+ <div class="ctl"><button class="btn ghost" data-zstep>一筆一筆看</button><button class="btn ghost" data-zall>▶ 再看一次</button><button class="btn" data-znext>${G.i+1<G.total?'下一個 ▶':'看完了 ✓'}</button></div>
+ <div class="ztable">${BPMF.map(b=>`<span class="${b===s?'on':''} ${(p.zseen||{})[b]?'seen':''}">${b}</span>`).join('')}</div>`};
+function zlearnRun(){const s=G.list[G.i],ex=ZYEX[s],p=P();const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined')return;writer=zyWriter(box,s,{showCharacter:false});G.zk=0;const g0=G,w=writer;
+ HanziWriter.loadCharacterData(s,{charDataLoader:hzLoader}).then(d=>{G.zn=d.strokes.length;const n=document.getElementById('zsn');if(n)n.textContent=`一共 ${G.zn} 筆`;say([[ex?`${s}，${ex}的${s}`:s],[`一共${['','一','二','三','四'][G.zn]||G.zn}筆`]]);setTimeout(()=>zAll(g0,w),1800)}).catch(()=>{});
+ p.zseen=p.zseen||{};p.zseen[s]=1;logItem(s,true);save()}
+function zNum(k){const e=document.getElementById('snum');if(e){e.textContent=`第 ${k} 筆`;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
+function zAll(g0,w){if(G!==g0||writer!==w||cur!=='zlearn')return;w.hideCharacter();let k=0;const nx=()=>{if(G!==g0||writer!==w)return;if(k>=G.zn){setTimeout(()=>{const e=document.getElementById('snum');if(e)e.textContent=`一共 ${G.zn} 筆`},500);return}zNum(k+1);ding(k);w.animateStroke(k++,{onComplete:()=>setTimeout(nx,500)})};nx()}
+function zStep(){if(!writer||!G.zn)return;if(G.zk===0||G.zk>=G.zn){writer.hideCharacter();G.zk=0}const k=G.zk++;zNum(k+1);ding(k);say([[`第${['一','二','三','四'][k]}筆`]]);writer.animateStroke(k)}
+function nextTrace(){P().tr=((P().tr||0)+1)%BPMF.length;writer=null;G.i++;save();if(G.i>=G.total){endRound();return show('result')}app.innerHTML=tHTML();traceRun()}
 
 /* ---- 寵物 & 商店 ---- */
 /* ---- 寵物小屋：商店＋照顧合在一起。點商品就試穿，底部一顆大按鈕決定下一步 ---- */
@@ -1103,7 +1111,7 @@ function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v
  if(v==='who')setTimeout(greet,300);
  if(v==='play'&&G&&G.q&&G.q.onShow)G.q.onShow();if(v!=='play'&&window.CUBE)CUBE.stop();
  if(v==='maze'){const m=document.getElementById('maze');if(m){m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);m._d=1};m.onpointermove=e=>{if(m._d)mazeDrag(e)};m.onpointerup=()=>{m._d=0}}}
- if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();
+ if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();if(v==='zlearn')zlearnRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
   PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
   if(v==='home'&&hungry(p)){setTimeout(()=>{if(cur==='home')PET3D.act('beg')},900);const k=dkey()+p.id;if(hungrySaid!==k){hungrySaid=k;setTimeout(()=>{if(cur==='home')say([[p.petName],['肚子餓了，點黃色的按鈕去餵牠吧']])},1600)}}}}
@@ -1149,6 +1157,11 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.anext!==undefined){act();if(G.i+1>=G.total){P().stars++;G.earned=1;G.right=G.total;save()}return nextChar()}
  if(d.tclear!==undefined)return G.clear&&G.clear();
  if(d.tsay!==undefined){const s=G.list[G.i],ex=ZYEX[s];return say([[ex?`${s}，${ex}的${s}`:s]])}
+ if(d.tdemo!==undefined){act();if(writer){say([['看清楚喔']]);writer.cancelQuiz&&writer.cancelQuiz();writer.animateCharacter({onComplete:()=>G.quiz&&G.quiz()})}return}
+ if(d.tnext!==undefined){act();return nextTrace()}
+ if(d.zstep!==undefined){act();return zStep()}
+ if(d.zall!==undefined){act();return zAll(G,writer)}
+ if(d.znext!==undefined){act();const p=P();p.zs=((p.zs||0)+1)%BPMF.length;save();G.i++;writer=null;if(G.i>=G.total){G.right=G.total;G.earned=1;P().stars+=1;endRound();return show('result')}return show('zlearn')}
  if(d.tskip!==undefined){logItem('描 '+G.list[G.i],false);return nextTrace()}
  if(d.house!==undefined){shop={tab:(d.house&&TABS.some(x=>x[0]===d.house))?d.house:(hungry(P())?'food':'wear'),sel:d.sel||null,confirm:false};show('pet');if(shop.sel&&window.PET3D){shop.tab==='wear'?PET3D.previewWear(shop.sel):PET3D.previewToy(shop.sel)}return}
  if(d.stab){shop.tab=d.stab;shop.sel=null;shop.confirm=false;previewReset();shopRefresh();return}
