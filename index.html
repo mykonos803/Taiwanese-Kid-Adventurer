@@ -560,7 +560,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.leave!==undefined){return dialog(`<div class="big">🤔</div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),say([['要離開這一關嗎？']])}
  if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='today';show('parent')}})}
  if(d.pick){S.cur=d.pick;save();say([[`嗨，${P().name}`]]);return show('home')}
- if(d.swap!==undefined){return dialog(`<h2>換誰玩？</h2><div class="who">${S.players.map(p=>`<button data-dlg="p" data-id="${p.id}"><span class="face">${p.pet}</span><b>${esc(p.name)}</b></button>`).join('')}</div><button class="btn ghost" data-dlg="x">取消</button>`,{x:closeDlg,p:b=>{S.cur=b.dataset.id;save();show('home')}})}
+ if(d.swap!==undefined){S.cur=null;save();return show('who')}
  if(d.lv){draft.level=+d.lv;draft.name=document.getElementById('nm').value;app.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b===t));return}
  if(d.hisay!==undefined)return say([[`${hiWord()}！今天誰要跟我玩呀？`]]);
  if(d.lockpress!==undefined)return toast('家長請長按小鎖頭',1500);
