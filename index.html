@@ -241,6 +241,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .shadow{filter:brightness(0) opacity(.85)}.pic.sm{font-size:44px;display:flex;justify-content:center;gap:16px}
 .cubes{width:min(100%,420px);height:250px;margin:0 auto;border-radius:20px;background:linear-gradient(#eaf4ff,#fff);touch-action:none}
 [data-skin=space] .cubes{background:linear-gradient(#2a2558,#3a3470)}
+
+/* 翻翻樂／分類／迷宮 */
+.mhud{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:0 4px 10px;color:var(--soft)}.mhud b{color:var(--ink)}
+.memo{display:grid;gap:10px;width:100%;max-width:560px;margin:0 auto}
+.mc{width:100%;aspect-ratio:1;border-radius:18px;position:relative;perspective:600px;background:none;padding:0}
+.mc span{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;backface-visibility:hidden;transition:transform .35s;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.mc .mb{background:var(--lo);color:#fff;font:800 34px "Fredoka"}.mc .mf{background:var(--card);font-size:46px;transform:rotateY(180deg)}
+.mc.open .mb{transform:rotateY(180deg)}.mc.open .mf{transform:rotateY(360deg)}.mc.done .mf{background:#e3f6e5;animation:pop .4s}
+.sortc{text-align:center}.sitem{font-size:110px;line-height:1.1;margin:8px 0}.sitem.fly{animation:fly .45s ease-in forwards}@keyframes fly{to{transform:translateY(240px) scale(.3);opacity:0}}
+.bins{display:grid;gap:10px;margin-top:14px;width:100%}.bin{min-height:150px;border-radius:24px;background:var(--card);box-shadow:var(--shadow);display:grid;align-content:start;justify-items:center;gap:6px;padding:12px;border:4px solid transparent}
+.bin b{font-size:24px}.bin .got{font-size:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.bin.hintb{border-color:var(--star);animation:pop .4s 3 alternate}
+.maze{display:grid;width:100%;max-width:min(560px,92vw,calc(56vh * var(--ar,1)));margin:0 auto;background:var(--card);border-radius:12px;padding:4px;touch-action:none;box-shadow:var(--shadow)}
+.mcell{border:0 solid #6b4f2e;display:grid;place-items:center;font-size:clamp(18px,5vw,34px);aspect-ratio:1}.mcell.tr{background:#fff1c4}
+[data-skin=space] .mcell{border-color:#cfc6ff}[data-skin=space] .mcell.tr{background:#4a4380}
+.mpet{animation:pop .25s}.maze.bump{animation:shake .3s}
+.mpad{display:grid;justify-items:center;gap:6px;margin-top:12px}.mpad div{display:flex;gap:70px}.mpad button{width:64px;height:56px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-size:22px}
 </style>
 
 <style>
@@ -563,7 +579,7 @@ function pool(){if(!BOOK)return LESSONS.filter((_,i)=>S.set.lessons.includes(i))
 const strokePool=()=>{const p=pool().filter(c=>!c[4]);return p.length?p:LESSONS.flatMap(l=>l.c)};
 const allChars=()=>BOOK?BOOK.lessons.flatMap(l=>l.chars.map(c=>[c,BOOK.zy[c]||''])):LESSONS.flatMap(l=>l.c);
 function bookQ(){const ids=blIds();const qs=BOOK.questions.filter(q=>ids.includes(q.l));return pick(qs.length?qs:BOOK.questions)}
-const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>"};
+const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>", "cards": "<rect x=\"3\" y=\"5\" width=\"9\" height=\"13\" rx=\"2\"/><rect x=\"12\" y=\"6\" width=\"9\" height=\"13\" rx=\"2\" transform=\"rotate(8 16.5 12.5)\"/>", "basket": "<path d=\"M4 10h16l-2 9H6z\"/><path d=\"M8 10l4-6 4 6\"/>", "maze": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\"/><path d=\"M3.5 9h9M11.5 15h9M8 9v6M16 3.5V9\"/>"};
 function ic(n){return `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`}
 function subjOf(g){return Object.keys(GAMES).find(k=>GAMES[k].includes(g))}
 function gic(g){const c=(SUBJ.find(x=>x.id===subjOf(g))||{}).c||"var(--pri)";return `<span style="color:${c};display:contents">${g.ic[0]==="@"?ic(g.ic.slice(1)):`<span class="gly">${g.ic}</span>`}</span>`}
@@ -591,7 +607,10 @@ const GAMES={
   {id:'l8',n:'誰配誰',ic:'↔',gen:genPair},
   {id:'l7',n:'先後順序',ic:'1 2 3',min:1,gen:genOrder},
   {id:'l4',n:'數積木',ic:'@cube',min:1,gen:genCubes},
-  {id:'l3',n:'數字規律',ic:'2 4 6',min:1,gen:genNumPat}],
+  {id:'l3',n:'數字規律',ic:'2 4 6',min:1,gen:genNumPat},
+  {id:'l9',n:'翻翻樂',ic:'@cards',custom:'memo'},
+  {id:'l10',n:'分類收納',ic:'@basket',custom:'sort'},
+  {id:'l11',n:'走迷宮',ic:'@maze',custom:'maze'}],
  hz:[
   {id:'ha',n:'看動畫學寫字',ic:'@play',custom:'anim'},
   {id:'h1',n:'寫字練筆順',ic:'@pen',min:1,custom:'write'},
@@ -668,6 +687,57 @@ const CUBE=(()=>{let ren,scene,cam,grp,raf,cubes=[],el0,drag=null,auto=true,rot=
   ord.forEach((m,k)=>setTimeout(()=>{m.material.emissive=new THREE.Color(0xffd54f);m.material.emissiveIntensity=.6;m.userData.f=1;ding(k)},600+k*450))}
  return{mount,count,stop}})();
 
+/* ====== 需要專心 2～3 分鐘的邏輯遊戲 ====== */
+// 翻翻樂（記憶配對）：一關兩盤，等級越高卡片越多
+const MEMO_SETS=[['🐶','🐱','🐰','🐼','🦁','🐸','🐷','🐵'],['🍎','🍌','🍇','🍉','🍓','🍊','🍑','🍍'],['🚗','🚌','🚲','✈️','🚂','🚁','⛵','🚒'],['⭐','🌙','☀️','🌈','❄️','🔥','⚡','☁️']];
+V.memo=()=>{const lv=LV();G.b=G.b||0;G.boards=2;const pairs=[[3,4],[5,6],[6,8]][lv][G.b];
+ if(!G.cards||G.cards.board!==G.b){const set=shuffle(pick(MEMO_SETS)).slice(0,pairs);G.cards=shuffle([...set,...set]).map(e=>({e,open:false,done:false}));G.cards.board=G.b;G.open=[];G.moves=0}
+ const cols=G.cards.length<=6?3:G.cards.length===10?5:4;G.total=0;
+ return `${top('翻翻樂','subj',1)}
+ <div class="prog"><div style="width:${G.b/G.boards*100}%"></div></div>
+ <div class="mhud"><span>第 ${G.b+1} / ${G.boards} 盤</span><span>翻了 <b id="mv">${G.moves}</b> 次</span></div>
+ <div class="memo" style="grid-template-columns:repeat(${cols},1fr)">${G.cards.map((c,i)=>`<button class="mc ${c.open||c.done?'open':''} ${c.done?'done':''}" data-mc="${i}" aria-label="卡片 ${i+1}"><span class="mb">?</span><span class="mf">${c.e}</span></button>`).join('')}</div>
+ <p class="hint">一次翻兩張，找到一樣的就配對成功</p>`};
+function memoTap(i){const c=G.cards[i];if(!c||c.open||c.done||G.mlock)return;act();c.open=true;const el=app.querySelector(`[data-mc="${i}"]`);el.classList.add('open');G.open.push(i);
+ if(G.open.length<2)return;G.moves++;document.getElementById('mv').textContent=G.moves;const [a,b]=G.open;G.open=[];
+ if(G.cards[a].e===G.cards[b].e){G.cards[a].done=G.cards[b].done=true;setTimeout(()=>{[a,b].forEach(k=>app.querySelector(`[data-mc="${k}"]`).classList.add('done'))},250);ding(G.cards.filter(x=>x.done).length/2);
+  if(G.cards.every(x=>x.done)){const pairs=G.cards.length/2;G.mst=(G.mst||0)+(G.moves<=pairs*1.6?2:G.moves<=pairs*2.6?1:0);G.mp=(G.mp||0)+pairs;chime(true);say([['全部配對成功！']]);const g0=G;
+   setTimeout(()=>{if(G!==g0||cur!=='memo')return;G.b++;if(G.b<G.boards){G.cards=null;show('memo')}else{G.right=G.total=G.mp;G.earned=G.mst;P().stars+=G.earned;logItem('翻翻樂',G.mst>0);endRound();show('result')}},1600)}}
+ else{G.mlock=true;sfx(false);const g0=G;setTimeout(()=>{if(G!==g0)return;G.mlock=false;[a,b].forEach(k=>{G.cards[k].open=false;const e=app.querySelector(`[data-mc="${k}"]`);if(e)e.classList.remove('open')})},1000)}}
+
+// 分類收納（蒙特梭利分類）：一個一個放進對的籃子；放錯要停下來看清楚
+const SORTS=[[['動物',ODD.動物],['水果',ODD.水果]],[['交通工具',ODD.交通工具],['衣服',ODD.衣服]],[['蔬菜',ODD.蔬菜],['水果',ODD.水果]],[['會飛的',ODD2.會飛的],['會游泳的',ODD2.會游泳的]],[['熱的',ODD2.熱的],['冷的',ODD2.冷的]]];
+V.sort=()=>{const lv=LV();if(!G.bins){let bins;if(lv>=2){const ks=shuffle(Object.keys(ODD)).slice(0,3);bins=ks.map(k=>[k,ODD[k]])}else bins=pick(lv?SORTS:SORTS.slice(0,3));
+  G.bins=bins.map(([n,arr])=>({n,arr,got:[]}));const n=lv?12:8;G.items=shuffle(G.bins.flatMap((b,bi)=>shuffle(b.arr).slice(0,Math.ceil(n/G.bins.length)).map(e=>({e,bi})))).slice(0,n);G.k=0;G.total=G.items.length;G.right=0}
+ const it=G.items[G.k];
+ return `${top('分類收納','subj',1)}
+ <div class="prog"><div style="width:${G.k/G.total*100}%"></div></div>
+ <div class="card sortc"><div class="ask">這個要放哪一籃？</div><div class="sitem pop" id="sitem">${it?it.e:''}</div></div>
+ <div class="bins" style="grid-template-columns:repeat(${G.bins.length},1fr)">${G.bins.map((b,i)=>`<button class="bin" data-bin="${i}"><b>${b.n}</b><span class="got">${b.got.join('')}</span></button>`).join('')}</div>`};
+function sortTap(i,el){if(G.slock)return;const it=G.items[G.k];if(!it)return;act();
+ if(i===it.bi){if(!it.miss)G.right++;G.res.push({it:it.e,ok:!it.miss});G.bins[i].got.push(it.e);sfx(true);const s1=document.getElementById('sitem');if(s1)s1.classList.add('fly');G.k++;const g0=G;
+  setTimeout(()=>{if(G!==g0||cur!=='sort')return;if(G.k>=G.total){const a=G.right/G.total;G.earned=a>=.9?3:a>=.75?2:a>=.6?1:0;P().stars+=G.earned;logItem('分類 '+G.bins.map(b=>b.n).join('／'),a>=.6);endRound();show('result')}else show('sort')},500)}
+ else{it.miss=true;el.classList.add('shake');sfx(false);G.slock=true;const right=G.bins[it.bi].n;say([[`${it.e.length?'':''}這個是${right}，要放到${right}的籃子`]]);toast(`它是「${right}」`,2200);const b=app.querySelector(`[data-bin="${it.bi}"]`);if(b)b.classList.add('hintb');
+  const g0=G;setTimeout(()=>{if(G!==g0)return;G.slock=false;el.classList.remove('shake')},2500)}}
+
+// 走迷宮：手指沿著路滑，或用方向鍵；一關三個迷宮，一個比一個大
+function mkMaze(W,H){const c=[...Array(W*H)].map(()=>({n:1,e:1,s:1,w:1,v:0}));const st=[0];c[0].v=1;
+ while(st.length){const i=st[st.length-1],x=i%W,y=Math.floor(i/W);const nb=[[0,-1,'n','s'],[1,0,'e','w'],[0,1,'s','n'],[-1,0,'w','e']].map(([dx,dy,a,b])=>[x+dx,y+dy,a,b]).filter(([nx,ny])=>nx>=0&&ny>=0&&nx<W&&ny<H&&!c[ny*W+nx].v);
+  if(!nb.length){st.pop();continue}const [nx,ny,a,b]=pick(nb);const j=ny*W+nx;c[i][a]=0;c[j][b]=0;c[j].v=1;st.push(j)}return c}
+V.maze=()=>{const lv=LV();G.mz=G.mz||0;G.total=3;const sz=[[[3,3],[4,4],[4,5]],[[4,5],[5,6],[6,6]],[[5,6],[6,7],[7,8]]][lv][G.mz];
+ if(!G.maze||G.maze.k!==G.mz){G.maze={k:G.mz,W:sz[0],H:sz[1],c:mkMaze(sz[0],sz[1]),at:0,trail:[0]}}const M=G.maze,goal=M.W*M.H-1,goalE=pick(['🦴','🍎','🍪','🎁','⭐']);M.goalE=M.goalE||goalE;
+ return `${top('走迷宮','subj',1)}
+ <div class="prog"><div style="width:${G.mz/3*100}%"></div></div>
+ <div class="mhud"><span>第 ${G.mz+1} / 3 個迷宮</span><span>幫${esc(P().petName)}走到 ${M.goalE}</span></div>
+ <div class="maze" id="maze" style="grid-template-columns:repeat(${M.W},1fr);aspect-ratio:${M.W}/${M.H};--ar:${M.W/M.H}">${M.c.map((c,i)=>`<div class="mcell ${M.trail.includes(i)?'tr':''}" data-mz="${i}" style="border-top-width:${c.n?4:0}px;border-right-width:${c.e?4:0}px;border-bottom-width:${c.s?4:0}px;border-left-width:${c.w?4:0}px">${i===M.at?`<span class="mpet">${P().pet}</span>`:i===goal?M.goalE:''}</div>`).join('')}</div>
+ <div class="mpad"><button data-mv="n">▲</button><div><button data-mv="w">◀</button><button data-mv="e">▶</button></div><button data-mv="s">▼</button></div>`};
+function mazeMove(dir){const M=G.maze;if(!M||G.mlock)return;const x=M.at%M.W,y=Math.floor(M.at/M.W);if(M.c[M.at][dir]){const el=document.getElementById('maze');if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}return}
+ const j={n:M.at-M.W,s:M.at+M.W,e:M.at+1,w:M.at-1}[dir];M.at=j;if(!M.trail.includes(j))M.trail.push(j);act();
+ app.querySelectorAll('.mpet').forEach(e=>e.remove());const cell=app.querySelector(`[data-mz="${j}"]`);if(cell){cell.classList.add('tr');cell.insertAdjacentHTML('afterbegin',`<span class="mpet">${P().pet}</span>`)}
+ if(j===M.W*M.H-1){G.mlock=true;chime(true);G.right=(G.right||0)+1;say([[pick(['走到了！','找到了！','好厲害！'])]]);const g0=G;setTimeout(()=>{if(G!==g0||cur!=='maze')return;G.mlock=false;G.mz++;if(G.mz<3)show('maze');else{G.earned=3;P().stars+=3;logItem('走迷宮',true);endRound();show('result')}},1300)}}
+function mazeDrag(e){const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest&&t.closest('[data-mz]');if(!c)return;const j=+c.dataset.mz,M=G.maze;if(j===M.at)return;
+ const d=j===M.at-M.W?'n':j===M.at+M.W?'s':j===M.at+1&&j%M.W!==0?'e':j===M.at-1&&M.at%M.W!==0?'w':null;if(d)mazeMove(d)}
+
 let subj=null,selGame=null;
 V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
  return `${top(s.n,'home')}
@@ -699,6 +769,9 @@ const RULES={
  l6:['看看黑黑的影子，猜猜是誰的影子？',''],
  l7:['事情有先後順序，空格裡是哪一個？','🥚 → 🐣 → 🐔'],
  l8:['想一想，誰跟誰是一對？','🐝 → 🍯'],
+ l9:['一次翻兩張卡片，記住每張的位置，找出一樣的兩張！','一共兩盤，翻越少次越厲害'],
+ l10:['看看這是什麼，放進對的籃子裡！','🐶 → 動物籃'],
+ l11:['用手指沿著路滑，或按方向鍵，幫寵物走到終點！','碰到牆壁走不過去喔'],
  ha:['看團團寫字，一筆一筆跟著看，看完按「下一個字」。',''],
  h1:['照著灰色的字一筆一筆寫，寫錯兩次會出現提示。',''],
  h3:['聽聲音、看注音，選出正確的字。','ㄕㄢ → 山'],
@@ -739,7 +812,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__q=()=>G&&G.q;
+window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
@@ -760,10 +833,10 @@ function answer(i,el){if(G.lock||el.disabled||el.classList.contains('wait'))retu
 function finish(){const tot=G.total||RN();if(!G.g.custom){if(G.right===tot)G.earned+=2;if(G.right<Math.ceil(tot*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned}endRound();save();show('result')}
 V.result=()=>{const p=P(),tot=G.total||RN(),cu=G.g.custom,all=G.right===tot&&!cu,res=G.res||[],miss=[...new Set(res.filter(r=>!r.ok).map(r=>r.it))];
  const sec=Math.max(1,Math.round(G.active/1000)),tm=sec<60?`${sec} 秒`:`${Math.floor(sec/60)} 分 ${String(sec%60).padStart(2,'0')} 秒`;
- const title=all?'全部答對！':cu==='mole'?(G.right?'打得好！':'再來一次！'):cu==='anim'?'看完了！':G.right>=Math.ceil(tot*.6)?'完成了，好棒！':'完成了！';
- const sub=all?`${esc(p.petName)}開心得轉圈圈`:cu==='mole'?`20 秒內打中 ${G.right} 個`:cu==='anim'?`今天看了 ${tot} 個字`:G.lost!==undefined?'慢慢看清楚再選，下次一定拿得到星星':miss.length?'錯的地方再練一下就會了':'每一題都有作答喔';
- const main=cu==='mole'?{k:'打中',v:`${G.right}`,u:'個'}:cu==='anim'?{k:'看了',v:`${tot}`,u:'個字'}:{k:'答對',v:`${G.right}`,u:`/ ${tot}`};
- const dots=!cu&&res.length?`<div class="rdots">${res.map(r=>`<i class="${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</i>`).join('')}</div>`:'';
+ const title=all?'全部答對！':cu==='memo'||cu==='maze'?'完成了，好棒！':cu==='mole'?(G.right?'打得好！':'再來一次！'):cu==='anim'?'看完了！':G.right>=Math.ceil(tot*.6)?'完成了，好棒！':'完成了！';
+ const sub=all?`${esc(p.petName)}開心得轉圈圈`:cu==='memo'?`一共翻了 ${G.moves} 次`:cu==='maze'?`${esc(p.petName)}吃得好開心`:cu==='mole'?`20 秒內打中 ${G.right} 個`:cu==='anim'?`今天看了 ${tot} 個字`:G.lost!==undefined?'慢慢看清楚再選，下次一定拿得到星星':miss.length?'錯的地方再練一下就會了':'每一題都有作答喔';
+ const main=cu==='mole'?{k:'打中',v:`${G.right}`,u:'個'}:cu==='anim'?{k:'看了',v:`${tot}`,u:'個字'}:cu==='memo'?{k:'配對',v:`${G.right}`,u:'對'}:cu==='maze'?{k:'走完',v:`${G.right}`,u:'個迷宮'}:cu==='sort'?{k:'第一次就放對',v:`${G.right}`,u:`/ ${tot}`}:{k:'答對',v:`${G.right}`,u:`/ ${tot}`};
+ const dots=(!cu||cu==='sort')&&res.length?`<div class="rdots">${res.map(r=>`<i class="${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</i>`).join('')}</div>`:'';
  const gi=p.goal&&SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);
  const goal=gi?`<button class="rgoal" data-house="${SHOP.wear.includes(gi)?'wear':'toy'}" data-sel="${gi[0]}"><span class="gt2">${p.stars>=gi[2]?`可以買 ${esc(gi[1])} 了！`:`離 ${esc(gi[1])} 還差 ${gi[2]-p.stars} 顆星`}</span><i class="gb"><b style="width:${Math.min(100,p.stars/gi[2]*100)}%"></b></i></button>`:'';
  return `${top('',null)}
@@ -772,7 +845,7 @@ V.result=()=>{const p=P(),tot=G.total||RN(),cu=G.g.custom,all=G.right===tot&&!cu
   <div class="rtitle"><h2>${title}</h2><p>${sub}</p></div>
   <div class="rstats">
    <div class="rs a"><small>${main.k}</small><b>${main.v}<em>${main.u}</em></b>${dots}</div>
-   <div class="rs s"><small>星星</small><b><span class="rstar">★</span>+<span id="rcount">0</span></b><span class="rnote">${G.lost!==undefined?'答對不到六成，這關沒有星星':all?'全對多送 2 顆':cu==='mole'?'打中 5 個換 1 顆':cu?'':G.earned?'第一次就答對才有':'下次加油'}</span></div>
+   <div class="rs s"><small>星星</small><b><span class="rstar">★</span>+<span id="rcount">0</span></b><span class="rnote">${G.lost!==undefined?'答對不到六成，這關沒有星星':all?'全對多送 2 顆':cu==='mole'?'打中 5 個換 1 顆':cu==='memo'?'翻越少次，星星越多':cu==='sort'?'第一次就放對越多，星星越多':cu==='maze'?'每走完一個迷宮 1 顆':cu?'':G.earned?'第一次就答對才有':'下次加油'}</span></div>
    <div class="rs t"><small>用時</small><b>${tm.replace(/(\d+)/g,'<span>$1</span>')}</b></div>
   </div>
   ${miss.length?`<div class="rmiss"><small>再練一下</small><div>${miss.slice(0,6).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
@@ -1029,6 +1102,7 @@ function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v
  if(v==='intro')say(introSay());
  if(v==='who')setTimeout(greet,300);
  if(v==='play'&&G&&G.q&&G.q.onShow)G.q.onShow();if(v!=='play'&&window.CUBE)CUBE.stop();
+ if(v==='maze'){const m=document.getElementById('maze');if(m){m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);m._d=1};m.onpointermove=e=>{if(m._d)mazeDrag(e)};m.onpointerup=()=>{m._d=0}}}
  if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
   PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onTap:()=>{if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
@@ -1062,6 +1136,9 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[g.n],['再點一次開始']]);return}
  if(d.game)return startGame(d.game);
  if(d.opt)return answer(+d.opt,t);
+ if(d.mc!==undefined)return memoTap(+d.mc);
+ if(d.bin!==undefined)return sortTap(+d.bin,t);
+ if(d.mv)return mazeMove(d.mv);
  if(d.say!==undefined){act();return say(G.q.rep||G.q.say)}
  if(d.next!==undefined){G.i++;return nextQ()}
  if(d.hole)return whack(t);
