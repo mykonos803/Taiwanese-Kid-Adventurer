@@ -110,7 +110,9 @@ window.PET3D = (function () {
   /* ---------- 家具與收納 ---------- */
   const WOOD = 0xd39a63, WOOD2 = 0xb07a48;
   // 家具擺放位置：[x, z, 轉向]
-  const SPOT = { rug: [0, 0.15, 0], bed: [-1.7, 0.5, 0.5], shelf: [-1.55, -1.6, 0.35], box: [1.65, -1.4, -0.35], plant: [2.35, 0.15, -0.3], lamp: [-2.55, -0.55, 0.5] };
+  const SPOT = { rug: [0, 0.15, 0], bed: [-1.95, 0.55, 0.5], shelf: [-1.8, -1.8, 0.35], box: [1.9, -1.55, -0.35], plant: [2.55, 0.2, -0.3], lamp: [-2.8, -0.6, 0.5] };
+  // 家具相對寵物的大小（原本偏小）
+  const FSC = { rug: 1.1, bed: 1.3, shelf: 1.35, box: 1.4, plant: 1.55, lamp: 1.35 };
   function makeWearItem(emoji) {
     const holder = { wear: new T.Group() }; setWear(holder, emoji); const g = new T.Group(); const c = holder.wear.children[0]; if (!c) return g;
     c.position.set(0, emoji === '🕶️' ? 0.2 : emoji === '🎀' ? 0.18 : 0.1, 0); c.rotation.set(0, 0, 0); g.add(c); return g;
@@ -202,7 +204,7 @@ window.PET3D = (function () {
   };
   Stage.prototype.setRoom = function (h) {
     const S = this; h = h || {}; if (S.home) S.world.remove(S.home); S.home = new T.Group(); S.F = {}; S.world.add(S.home);
-    (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; S.home.add(f); S.F[id] = f; });
+    (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; f.scale.setScalar(FSC[id] || 1); S.home.add(f); S.F[id] = f; });
     const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
     put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.5, 0.26);
     S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
@@ -213,7 +215,7 @@ window.PET3D = (function () {
   Stage.prototype.status = function (name) { this.o.onStatus && this.o.onStatus(`${this.o.name || ''}${LABEL[name] || ''}`); };
   Stage.prototype.go = function (name, dur) {
     const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2, lab: 0 });
-    const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while ((Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min || (S.block || []).some(b => Math.hypot(Math.cos(a) * r - b[0], Math.sin(a) * r - b[1]) < 1.0)) && n < 30); return [Math.cos(a) * r, Math.sin(a) * r]; };
+    const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while ((Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min || (S.block || []).some(b => Math.hypot(Math.cos(a) * r - b[0], Math.sin(a) * r - b[1]) < 1.2)) && n < 30); return [Math.cos(a) * r, Math.sin(a) * r]; };
     if (name === 'walk') [B.tx, B.tz] = spot(0.6);
     if (name === 'ball' || name === 'toy') { B.kicks = 0; B.roll = 1; }
     if (name === 'sleep') S.onBed = false;
@@ -247,8 +249,8 @@ window.PET3D = (function () {
       case 'look': p.hd += angTo(p.hd, faceCam) * 0.05; headYaw = Math.sin(B.t * 2.2) * 0.6; headX = -0.08; if (B.t > B.dur) S.next(); break;
       case 'walk': if (walkTo(B.tx, B.tz, 0.04, 0.9) < 0.05) S.go(Math.random() < 0.5 ? 'idle' : 'look', 2); break;
       case 'sit': p.hd += angTo(p.hd, faceCam) * 0.05; bodyY = -0.1; lean = -0.12; tailSpeed *= 1.6; headX = -0.06; if (B.t > B.dur) S.next(); break;
-      case 'box': { const f = S.front('box', 0.85); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.box; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = 0.35 + Math.max(0, Math.sin(B.t * 9)) * 0.25; headDY = -0.12; tailSpeed *= 2.2; hop = Math.abs(Math.sin(B.t * 4.5)) * 0.05; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('spin', 1.6); break; }
-      case 'shelf': { const f = S.front('shelf', 1.0); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.shelf; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = -0.32; headYaw = Math.sin(B.t * 1.4) * 0.35; tailSpeed *= 1.4; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
+      case 'box': { const f = S.front('box', 1.15); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.box; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = 0.35 + Math.max(0, Math.sin(B.t * 9)) * 0.25; headDY = -0.12; tailSpeed *= 2.2; hop = Math.abs(Math.sin(B.t * 4.5)) * 0.05; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('spin', 1.6); break; }
+      case 'shelf': { const f = S.front('shelf', 1.25); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.shelf; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = -0.32; headYaw = Math.sin(B.t * 1.4) * 0.35; tailSpeed *= 1.4; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
       case 'sleep': if (S.F && S.F.bed && S.o.mood !== 'sleep' && !S.onBed) { const sp = SPOT.bed; const d = walkTo(sp[0], sp[1], 0.03, 0.9); B.t = 0; if (d < 0.06) { S.onBed = true; S.status('sleep'); } else { if (B.lab !== 1) { B.lab = 1; S.status('bed'); } break; } }
         if (S.o.mood === 'sleep' && S.F && S.F.bed && !S.onBed) { const sp = SPOT.bed; p.x = sp[0]; p.z = sp[1]; S.onBed = true; }
         bodyY = -0.28; headDY = -0.35; headX = 0.32; eyesOpen = false; breath = 1.1; amp = 1.8; tailSpeed = 0; if (B.t > B.dur) { S.onBed = false; S.go('look', 2); } break;
@@ -264,7 +266,7 @@ window.PET3D = (function () {
     } else p.hd += angTo(p.hd, faceCam) * 0.1;
     if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
     // 套用姿勢
-    p.root.position.set(p.x, S.onBed ? 0.2 : 0, p.z); p.root.rotation.y = p.hd; p.root.rotation.z = p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0;
+    p.root.position.set(p.x, S.onBed ? 0.26 : 0, p.z); p.root.rotation.y = p.hd; p.root.rotation.z = p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0;
     const br = reduce ? 0 : Math.sin(t * breath);
     p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);
     p.body.position.y = bodyY + hop; p.body.rotation.x = lean + (B.name === 'sleep' ? 0.12 : 0);
