@@ -7,22 +7,22 @@ Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.21 llv
 Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
 Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
 Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 223.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 136.3 MB/s  0:00:00
 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
 Downloading pycparser-3.11-py3-none-any.whl (51 kB)
 Downloading pytorch_lightning-2.6.6-py3-none-any.whl (853 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 853.0/853.0 kB 118.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 853.0/853.0 kB 134.7 MB/s  0:00:00
 Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
 Downloading transformers-4.44.2-py3-none-any.whl (9.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 181.7 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 107.7 MB/s  0:00:00
 Downloading tokenizers-0.19.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 160.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 147.3 MB/s  0:00:00
 Downloading xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (459 kB)
 Building wheels for collected packages: antlr4-python3-runtime
   Building wheel for antlr4-python3-runtime (pyproject.toml): started
   Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
-  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=923e91cb2a7dca9d4f9226ea1ecda336c23b960e064f7caeeb659735dfb9a87d
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=ac7247d8f20970c1bc8e8bad205d7a48d7c62b7d065ece79a47f9e543a1dafc1
   Stored in directory: /home/runner/.cache/pip/wheels/12/93/dd/1f6a127edc45659556564c5730f6d4e300888f4bca2d4c5a88
 Successfully built antlr4-python3-runtime
 Installing collected packages: ttsfrd-dependency, pytz, opencc-python-reimplemented, flatbuffers, antlr4-python3-runtime, zipp, xxhash, werkzeug, tzdata, typeguard, ttsfrd, threadpoolctl, tensorboard-data-server, soupsieve, six, safetensors, ruamel.yaml.clib, PyYAML, python-dotenv, PySocks, pyparsing, pygments, pydantic-core, pycparser, pyasn1, pyarrow, protobuf, propcache, platformdirs, Pillow, packaging, oauthlib, numpy, networkx, multidict, msgpack, mdurl, markdown, kiwisolver, importlib-resources, humanfriendly, h11, grpcio, fsspec, frozenlist, fonttools, exceptiongroup, einops, dill, decorator, Cython, cycler, cloudpickle, audioread, attrs, async-timeout, annotated-types, aiohappyeyeballs, absl-py, yarl, soxr, scipy, ruamel.yaml, requests-oauthlib, python-dateutil, pynini, pydantic, pyasn1-modules, pooch, omegaconf, multiprocess, markdown-it-py, lightning-utilities, lazy-loader, joblib, inflect, importlib-metadata, huggingface-hub, httpcore, grpcio-tools, contourpy, coloredlogs, cffi, beautifulsoup4, anyio, aiosignal, WeTextProcessing, torchmetrics, tokenizers, soundfile, scikit-learn, rich, pydantic-settings, pandas, onnxruntime, matplotlib, HyperPyYAML, hydra-core, httpx, gdown, diffusers, cryptography, conformer, aiohttp, transformers, librosa, google-auth, pytorch-lightning, google-auth-oauthlib, g2pw, datasets, tensorboard, lightning
@@ -44,8 +44,11 @@ Installing collected packages: ttsfrd-dependency, pytz, opencc-python-reimplemen
       Successfully uninstalled fsspec-2026.9.0
 
 Successfully installed Cython-3.3.2 HyperPyYAML-1.2.2 Pillow-12.3.0 PySocks-1.7.1 PyYAML-6.0.4 WeTextProcessing-1.0.3 absl-py-2.5.1 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 antlr4-python3-runtime-4.9.3 anyio-4.16.0 async-timeout-5.0.1 attrs-26.1.0 audioread-3.1.0 beautifulsoup4-4.15.0 cffi-2.1.1 cloudpickle-3.1.3 coloredlogs-15.0.1 conformer-0.3.2 contourpy-1.3.2 cryptography-51.0.1 cycler-0.12.1 datasets-5.0.1 decorator-5.3.2 diffusers-0.32.0 dill-0.4.1 einops-0.8.2 exceptiongroup-1.3.2 flatbuffers-25.12.19 fonttools-4.65.0 frozenlist-1.8.0 fsspec-2024.12.0 g2pw-0.1.2 gdown-5.1.0 google-auth-2.63.4 google-auth-oauthlib-1.0.0 grpcio-1.57.0 grpcio-tools-1.57.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 huggingface-hub-0.26.5 humanfriendly-10.1 hydra-core-1.3.2 importlib-metadata-9.0.1 importlib-resources-7.1.0 inflect-7.3.1 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 librosa-0.10.2 lightning-2.2.4 lightning-utilities-0.15.3 markdown-3.10.3 markdown-it-py-4.3.0 matplotlib-3.7.5 mdurl-0.1.2 msgpack-1.2.4 multidict-7.1.0 multiprocess-0.70.19 networkx-3.1 numpy-1.26.4 oauthlib-4.0.1 omegaconf-2.3.0 onnxruntime-1.16.0 opencc-python-reimplemented-0.1.7 packaging-24.2 pandas-2.3.3 platformdirs-4.12.4 pooch-1.9.0 propcache-0.5.4 protobuf-4.25.0 pyarrow-25.0.1 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.11 pydantic-2.7.0 pydantic-core-2.18.1 pydantic-settings-2.7.0 pygments-2.21.0 pynini-2.1.5 pyparsing-3.3.3 python-dateutil-2.9.0.post0 python-dotenv-1.2.4 pytorch-lightning-2.6.6 pytz-2026.6 requests-oauthlib-2.0.0 rich-13.7.1 ruamel.yaml-0.17.40 ruamel.yaml.clib-0.2.15 safetensors-0.8.0 scikit-learn-1.7.2 scipy-1.15.3 six-1.17.0 soundfile-0.12.1 soupsieve-2.10 soxr-1.2.0 tensorboard-2.14.0 tensorboard-data-server-0.7.2 threadpoolctl-3.8.0 tokenizers-0.19.1 torchmetrics-1.9.0 transformers-4.44.2 ttsfrd-0.3.9 ttsfrd-dependency-0.1 typeguard-4.7.0 tzdata-2026.6 werkzeug-3.1.9 xxhash-4.1.0 yarl-1.25.1 zipp-4.1.2
+Uninstalling ttsfrd-dependency-0.1:
+  Successfully uninstalled ttsfrd-dependency-0.1
+failed to import ttsfrd, use WeTextProcessing instead
 共 365 句，這次要做 5 句
-Fetching 154 files:   0%|          | 0/154 [00:00<?, ?it/s]Fetching 154 files:   5%|▌         | 8/154 [00:00<00:06, 22.06it/s]Fetching 154 files:  10%|█         | 16/154 [00:00<00:05, 27.56it/s]Fetching 154 files:  16%|█▌        | 24/154 [00:00<00:04, 28.99it/s]Fetching 154 files:  21%|██        | 32/154 [00:01<00:04, 29.91it/s]Fetching 154 files:  26%|██▌       | 40/154 [00:01<00:03, 30.92it/s]Fetching 154 files:  31%|███       | 48/154 [00:01<00:03, 31.61it/s]Fetching 154 files:  36%|███▋      | 56/154 [00:01<00:03, 32.21it/s]Fetching 154 files:  42%|████▏     | 64/154 [00:01<00:02, 32.30it/s]Fetching 154 files:  47%|████▋     | 72/154 [00:02<00:02, 32.68it/s]Fetching 154 files:  52%|█████▏    | 80/154 [00:02<00:02, 33.05it/s]Fetching 154 files:  57%|█████▋    | 88/154 [00:02<00:01, 33.43it/s]Fetching 154 files:  62%|██████▏   | 96/154 [00:02<00:01, 33.63it/s]Fetching 154 files:  68%|██████▊   | 104/154 [00:03<00:01, 32.61it/s]Fetching 154 files:  73%|███████▎  | 112/154 [00:03<00:01, 31.76it/s]Fetching 154 files:  78%|███████▊  | 120/154 [00:03<00:01, 30.96it/s]Fetching 154 files:  83%|████████▎ | 128/154 [00:04<00:00, 31.00it/s]Fetching 154 files:  88%|████████▊ | 136/154 [00:04<00:00, 30.65it/s]Fetching 154 files:  94%|█████████▎| 144/154 [00:04<00:00, 30.73it/s]Fetching 154 files:  99%|█████████▊| 152/154 [00:07<00:00, 21.16it/s]Fetching 154 files: 100%|██████████| 154/154 [00:10<00:00, 14.36it/s]
+Fetching 154 files:   0%|          | 0/154 [00:00<?, ?it/s]Fetching 154 files:   5%|▌         | 8/154 [00:00<00:06, 23.46it/s]Fetching 154 files:  10%|█         | 16/154 [00:00<00:03, 34.53it/s]Fetching 154 files:  16%|█▌        | 24/154 [00:00<00:03, 38.50it/s]Fetching 154 files:  21%|██        | 32/154 [00:00<00:02, 41.70it/s]Fetching 154 files:  26%|██▌       | 40/154 [00:00<00:02, 44.72it/s]Fetching 154 files:  31%|███       | 48/154 [00:01<00:02, 47.23it/s]Fetching 154 files:  36%|███▋      | 56/154 [00:01<00:01, 49.06it/s]Fetching 154 files:  42%|████▏     | 64/154 [00:01<00:01, 50.22it/s]Fetching 154 files:  47%|████▋     | 72/154 [00:01<00:01, 51.36it/s]Fetching 154 files:  52%|█████▏    | 80/154 [00:01<00:01, 52.37it/s]Fetching 154 files:  53%|█████▎    | 81/154 [00:01<00:01, 53.00it/s]Fetching 154 files:  58%|█████▊    | 90/154 [00:01<00:01, 54.17it/s]Fetching 154 files:  64%|██████▍   | 99/154 [00:01<00:01, 54.91it/s]Fetching 154 files:  70%|███████   | 108/154 [00:02<00:00, 53.59it/s]Fetching 154 files:  76%|███████▌  | 117/154 [00:02<00:00, 51.04it/s]Fetching 154 files:  82%|████████▏ | 126/154 [00:02<00:00, 49.44it/s]Fetching 154 files:  88%|████████▊ | 135/154 [00:02<00:00, 49.81it/s]Fetching 154 files:  94%|█████████▎| 144/154 [00:03<00:00, 47.56it/s]Fetching 154 files:  99%|█████████▉| 153/154 [00:07<00:00, 19.90it/s]Fetching 154 files: 100%|██████████| 154/154 [00:12<00:00, 12.80it/s]
 /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/torch/_jit_internal.py:739: FutureWarning: ignore(True) has been deprecated. TorchScript will now drop the function call on compilation. Use torch.jit.unused now. {}
   warnings.warn(
 /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
@@ -54,25 +57,60 @@ Successfully installed Cython-3.3.2 HyperPyYAML-1.2.2 Pillow-12.3.0 PySocks-1.7.
   warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
 /home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/cosyvoice/dataset/processor.py:24: UserWarning: torchaudio._backend.set_audio_backend has been deprecated. With dispatcher enabled, this function is no-op. You can remove the function call.
   torchaudio.set_audio_backend('soundfile')
-load leagacy transf breakmodel
-load leagacy transf breakmodel
-text.cc: festival_Text_init
-open voice lang map failed
-set used by tts frd
-Create TikTokenTokenizer with config_path=/home/runner/.cache/huggingface/hub/models--MediaTek-Research--BreezyVoice-300M/snapshots/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/CosyVoice-ttsfrd/resource/tokenizer/tiktoken.toml config_name=multilingual rank_path=/home/runner/.cache/huggingface/hub/models--MediaTek-Research--BreezyVoice-300M/snapshots/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/CosyVoice-ttsfrd/resource/tokenizer/multilingual.tiktoken
-failed to do test: failed to open file: /home/runner/.cache/huggingface/hub/models--MediaTek-Research--BreezyVoice-300M/snapshots/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/CosyVoice-ttsfrd/resource/tokenizer/tiktoken.toml
+2026-12-09 11:39:54,172 WETEXT INFO found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_tagger.fst
+INFO:wetext-zh_normalizer:found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_tagger.fst
+2026-12-09 11:39:54,172 WETEXT INFO                     /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_verbalizer.fst
+INFO:wetext-zh_normalizer:                    /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_verbalizer.fst
+2026-12-09 11:39:54,173 WETEXT INFO skip building fst for zh_normalizer ...
+INFO:wetext-zh_normalizer:skip building fst for zh_normalizer ...
+2026-12-09 11:39:54,470 WETEXT INFO found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_tagger.fst
+INFO:wetext-en_normalizer:found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_tagger.fst
+2026-12-09 11:39:54,470 WETEXT INFO                     /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_verbalizer.fst
+INFO:wetext-en_normalizer:                    /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_verbalizer.fst
+2026-12-09 11:39:54,470 WETEXT INFO skip building fst for en_normalizer ...
+INFO:wetext-en_normalizer:skip building fst for en_normalizer ...
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
 model /home/runner/.cache/huggingface/hub/models--MediaTek-Research--BreezyVoice-300M/snapshots/e33b502e0ac21c16b0ee0d00df66ac3fa737393d
-load tokenizer failed
-break model index not valid
-Traceback (most recent call last):
-  File "/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/build_voice.py", line 31, in <module>
-    conv = G2PWConverter()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/g2pw/api.py", line 75, in __init__
-    self.session_g2pw =  onnxruntime.InferenceSession(onnx_path, sess_options=sess_options)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 432, in __init__
-    raise e
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 419, in __init__
-    self._create_inference_session(providers, provider_options, disabled_optimizers)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 451, in _create_inference_session
-    raise ValueError(
-ValueError: This ORT build has ['AzureExecutionProvider', 'CPUExecutionProvider'] enabled. Since ORT 1.9, you are required to explicitly set the providers parameter when instantiating InferenceSession. For example, onnxruntime.InferenceSession(..., providers=['AzureExecutionProvider', 'CPUExecutionProvider'], ...)
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+[mp3 @ 0x563aef23bb00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 623 >= 74
+Content to be synthesized: 早安!今天谁[:ㄕㄨㄟ2]要跟我玩呀?
+Synthesizing: 早安!
+Synthesizing: 今天谁[:ㄕㄨㄟ2]要跟我玩呀?
+Elapsed time: 314.12126779556274
+Generated audio length: 4.167981859410431 seconds
+Generated voice saved to /tmp/v911c87964e.wav
+[1/5] 315s  早安！今天誰要跟我玩呀？
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+[mp3 @ 0x558282440340] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1775 >= 1070
+[mp3 @ 0x558282440340] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1775 >= 1646
+Content to be synthesized: 午安!今天谁[:ㄕㄨㄟ2]要跟我玩呀?
+Synthesizing: 午安!
+Synthesizing: 今天谁[:ㄕㄨㄟ2]要跟我玩呀?
+Elapsed time: 296.87905716896057
+Generated audio length: 3.9706122448979593 seconds
+Generated voice saved to /tmp/v1df75fd298.wav
+[2/5] 613s  午安！今天誰要跟我玩呀？
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 晚安!今天谁[:ㄕㄨㄟ2]要跟我玩呀?
+Synthesizing: 晚安!
+Synthesizing: 今天谁[:ㄕㄨㄟ2]要跟我玩呀?
+Elapsed time: 299.0915195941925
+Generated audio length: 3.924172335600907 seconds
+Generated voice saved to /tmp/v01e347e595.wav
+[3/5] 913s  晚安！今天誰要跟我玩呀？
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 答对[:ㄉㄨㄟ4]了!
+Synthesizing: 答对[:ㄉㄨㄟ4]了!
+Elapsed time: 124.29312324523926
+Generated audio length: 1.3583673469387756 seconds
+Generated voice saved to /tmp/v774ed3c93b.wav
+[4/5] 1039s  答對了！
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 好棒!
+Synthesizing: 好棒!
+Elapsed time: 95.43390536308289
+Generated audio length: 0.5456689342403628 seconds
+Generated voice saved to /tmp/vecd353b7e4.wav
+[5/5] 1135s  好棒！
+完成
