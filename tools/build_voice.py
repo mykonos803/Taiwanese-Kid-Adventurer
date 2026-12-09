@@ -1,0 +1,52 @@
+"""用 BreezyVoice（聯發科研究院，Apache 2.0）把 voice/lines.tsv 的固定句子做成音檔。
+在 GitHub Actions 裡執行，工作目錄是 BreezyVoice 的資料夾：
+    python build_voice.py <repo 路徑>
+已經做過的句子會跳過；每做完幾句就更新 voice/manifest.json（句子 → 音檔路徑）。
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+repo = os.path.abspath(sys.argv[1])
+sys.path.insert(0, os.getcwd())
+from g2pw import G2PWConverter  # noqa: E402
+from single_inference import CustomCosyVoice, single_inference  # noqa: E402
+
+PROMPT_WAV = os.environ.get('PROMPT_WAV', 'data/example.wav')
+PROMPT_TEXT = os.environ.get('PROMPT_TEXT', '在密碼學中，加密是將明文資訊改變為難以讀取的密文內容，使之不可讀的方法。只有擁有解密方法的對象，經由解密過程，才能將密文還原為正常可讀的內容。')
+LIMIT = int(os.environ.get('LIMIT', '0') or 0)
+
+vdir = os.path.join(repo, 'voice')
+lines = [l.rstrip('\n').split('\t', 1) for l in open(os.path.join(vdir, 'lines.tsv'), encoding='utf-8') if '\t' in l]
+man_path = os.path.join(vdir, 'manifest.json')
+man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
+todo = [(i, t) for i, t in lines if not os.path.exists(os.path.join(vdir, i + '.mp3'))]
+if LIMIT:
+    todo = todo[:LIMIT]
+print(f'共 {len(lines)} 句，這次要做 {len(todo)} 句', flush=True)
+
+model = CustomCosyVoice('MediaTek-Research/BreezyVoice-300M')
+conv = G2PWConverter()
+
+
+def save():
+    keep = {t: f'voice/{i}.mp3' for i, t in lines if os.path.exists(os.path.join(vdir, i + '.mp3'))}
+    json.dump(keep, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+
+
+t0 = time.time()
+for n, (i, t) in enumerate(todo, 1):
+    wav = f'/tmp/{i}.wav'
+    try:
+        single_inference(PROMPT_WAV, t, wav, model, conv, PROMPT_TEXT)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse',
+                        '-ac', '1', '-ar', '24000', '-b:a', '48k', os.path.join(vdir, i + '.mp3')], check=True)
+        print(f'[{n}/{len(todo)}] {time.time() - t0:.0f}s  {t}', flush=True)
+    except Exception as e:  # 單句失敗不影響其他句
+        print(f'[{n}/{len(todo)}] 失敗 {t}: {e}', flush=True)
+    if n % 10 == 0:
+        save()
+save()
+print('完成', flush=True)

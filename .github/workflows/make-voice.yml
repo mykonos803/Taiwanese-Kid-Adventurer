@@ -1,0 +1,67 @@
+name: 產生自然語音
+
+# 在 Actions 分頁手動按「Run workflow」。
+# 用 BreezyVoice（台灣口音國語語音合成，Apache 2.0）把 voice/lines.tsv 的句子做成 mp3，
+# 存進 voice/ 並更新 voice/manifest.json。只做還沒有音檔的句子，可以重複執行補做。
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '這次最多做幾句（0 = 全部）'
+        default: '0'
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: 安裝 ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: 下載 BreezyVoice
+        run: |
+          git clone https://github.com/mtkresearch/BreezyVoice.git bv
+          cd bv && git checkout d592c9d3e8927a0f53f68616387060dcd32a05ea
+
+      - name: 安裝套件（CPU 版）
+        working-directory: bv
+        run: |
+          python -m pip install --upgrade pip wheel
+          mkdir -p ../repo/voice
+          pip install torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3 | tee ../repo/voice/_build.log
+          grep -v -E '^(--extra-index-url|deepspeed|onnxruntime-gpu|torch==|torchaudio==|gradio|fastapi|tensorboard|lightning)' requirements.txt > req-cpu.txt
+          echo "onnxruntime==1.16.0" >> req-cpu.txt
+          pip install -r req-cpu.txt 2>&1 | tail -40 | tee -a ../repo/voice/_build.log
+
+      - name: 產生語音
+        working-directory: bv
+        env:
+          PYTHONUTF8: '1'
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          cp ../repo/tools/build_voice.py .
+          python build_voice.py ../repo 2>&1 | tee -a ../repo/voice/_build.log
+
+      - name: 存回 repo（失敗也會存紀錄）
+        if: always()
+        working-directory: repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tail -n 200 voice/_build.log > voice/_build.tmp 2>/dev/null && mv voice/_build.tmp voice/_build.log || true
+          git add voice
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -m "產生自然語音"
+          git pull --rebase origin main || true
+          git push
