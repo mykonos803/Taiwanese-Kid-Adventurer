@@ -38,6 +38,10 @@ man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) el
 todo = [(i, t) for i, t in lines if not os.path.exists(os.path.join(vdir, i + '.mp3'))]
 if LIMIT:
     todo = todo[:LIMIT]
+SHARD = os.environ.get('SHARD', '')
+if SHARD:
+    k, N = (int(x) for x in SHARD.split('/'))
+    todo = todo[k::N]
 print(f'共 {len(lines)} 句，這次要做 {len(todo)} 句', flush=True)
 
 model = CustomCosyVoice('MediaTek-Research/BreezyVoice-300M')
