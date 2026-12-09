@@ -50,7 +50,9 @@ jobs:
           echo "onnxruntime==1.16.0" >> req-cpu.txt
           # openai-whisper 舊版 setup.py 需要 pkg_resources：關掉隔離建置，用上面裝好的舊版 setuptools
           pip install --no-build-isolation "openai-whisper==20231117" "wget==3.2" 2>&1 | tail -3 | tee -a ../repo/voice/_build.log
-          pip install -r req-cpu.txt 2>&1 | tail -40 | tee -a ../repo/voice/_build.log
+          # 新版套件和 BreezyVoice 不相容：固定版本
+          printf 'ruamel.yaml==0.17.40\ntransformers==4.44.2\nhuggingface-hub==0.26.5\npython-dateutil==2.9.0.post0\n' > cons.txt
+          pip install -r req-cpu.txt -c cons.txt 2>&1 | tail -40 | tee -a ../repo/voice/_build.log
 
       - name: 產生語音
         working-directory: bv
@@ -88,7 +90,9 @@ jobs:
                   f.write('v' + hashlib.md5(t.encode()).hexdigest()[:10] + '\t' + t + '\n')
           print('新增句子：', add)
           PY
+          set -o pipefail
           python build_voice.py ../repo 2>&1 | tee -a ../repo/voice/_build.log
+          python3 -c "import json,sys;n=len(json.load(open('../repo/voice/manifest.json')));print('音檔數',n);sys.exit(0 if n else 1)"
 
       - name: 存回 repo（失敗也會存紀錄）
         if: always()
