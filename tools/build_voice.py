@@ -44,6 +44,19 @@ model = CustomCosyVoice('MediaTek-Research/BreezyVoice-300M')
 conv = G2PWConverter()
 
 
+def level(src, dst, target=-15.0):
+    """每個音檔量一次響度，再補到同樣大聲（短句也不會偏小），最後限制峰值避免破音。"""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', src, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True)
+    lufs = None
+    for ln in r.stderr.splitlines():
+        ln = ln.strip()
+        if ln.startswith('I:') and 'LUFS' in ln:
+            lufs = float(ln.split()[1])
+    gain = 0 if lufs is None or lufs < -60 else max(-6, min(18, target - lufs))
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-af', f'volume={gain:.1f}dB,alimiter=limit=0.89:level=false',
+                    '-ac', '1', '-ar', '24000', '-b:a', '48k', dst], check=True)
+
+
 def save():
     keep = {t: f'voice/{i}.mp3' for i, t in lines if os.path.exists(os.path.join(vdir, i + '.mp3'))}
     json.dump(keep, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
@@ -54,8 +67,9 @@ for n, (i, t) in enumerate(todo, 1):
     wav = f'/tmp/{i}.wav'
     try:
         single_inference(PROMPT_WAV, t, wav, model, conv, PROMPT_TEXT)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse',
-                        '-ac', '1', '-ar', '24000', '-b:a', '48k', os.path.join(vdir, i + '.mp3')], check=True)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7',
+                        '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
+        level(f'/tmp/_a.wav', os.path.join(vdir, i + '.mp3'))
         print(f'[{n}/{len(todo)}] {time.time() - t0:.0f}s  {t}', flush=True)
     except Exception as e:  # 單句失敗不影響其他句
         print(f'[{n}/{len(todo)}] 失敗 {t}: {e}', flush=True)

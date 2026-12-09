@@ -362,7 +362,11 @@ const hiIdx=()=>{const h=new Date().getHours();return h<11?0:h<18?1:2};
 function playClip(key,fallback){if(!HAS.has(key))return say(fallback);idb.get(key).then(b=>{if(!b)return say(fallback);stopClip();try{speechSynthesis.cancel()}catch(e){}playSrc(URL.createObjectURL(b),()=>{},()=>say(fallback))})}
 const greet=()=>playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);
 let AC=null;
-function sfx(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,180];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.12+.25);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.12);o.stop(AC.currentTime+i*.12+.3)})}catch(e){}}
+function chime(star){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.01,out=AC.createGain();out.gain.value=.9;out.connect(AC.destination);
+ const nt=(f,at,len,type,vol)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+at);g.gain.exponentialRampToValueAtTime(vol,t0+at+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+at+len);o.connect(g).connect(out);o.start(t0+at);o.stop(t0+at+len+.05)};
+ [[1046.5,0],[1318.5,.09],[1568,.18]].forEach(([f,at],i)=>{nt(f,at,i===2?.55:.3,'triangle',.32);nt(f*2,at,i===2?.4:.2,'sine',.08)});
+ if(star)[[2093,.34],[2637,.42],[3136,.5]].forEach(([f,at])=>nt(f,at,.25,'sine',.07))}catch(e){}}
+function sfx(ok){if(ok)return chime(true);try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,180];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.12+.25);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.12);o.stop(AC.currentTime+i*.12+.3)})}catch(e){}}
 function toast(t,ms=1300){const d=document.createElement('div');d.className='toast pop';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
 
 /* ---- 對話框 ---- */
@@ -562,7 +566,7 @@ function ansParts(q){if(q.ok)return q.ok;if(q.ansSay)return[q.ansSay];const ao=S
  if(/^[0-9]+$/.test(ao)||/^[\u4e00-\u9fff]+$/.test(ao))return[[ao]];if(/^[a-z]+$/i.test(ao))return[[ao,'en-US']];return[]}
 function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAdjacentHTML('beforeend',`<span class="mk">${ok?'✓':'✗'}</span>`)}
 function answer(i,el){if(G.lock||el.disabled)return;act();const q=G.q,p=P();
- if(i===q.ans){G.lock=true;mark(el,true);sfx(true);if(!q.tried&&!q.retry){G.right++;G.earned++;p.stars++;toast(pick(['答對了！','好棒！','太厲害了！'])+' ★+1')}else toast('答對了！');logItem(q.item,!q.tried);save();say([[pick(['答對了！','好棒！','太厲害了！'])],...ansParts(q)]);const g0=G,t0=Date.now();const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<4500)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,1200);return}
+ if(i===q.ans){G.lock=true;mark(el,true);const fresh=!q.tried&&!q.retry;chime(fresh);if(fresh){G.right++;G.earned++;p.stars++;toast(pick(['答對了！','好棒！','太厲害了！'])+' ★+1')}else toast('答對了！');logItem(q.item,!q.tried);save();const g0=G,t0=Date.now(),ap=ansParts(q);if(ap.length)setTimeout(()=>{if(G===g0&&cur==='play')say(ap)},650);const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<4500)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,1400);return}
  mark(el,false);el.disabled=true;sfx(false);
  G.fast=(Date.now()-G.shown<1500)?G.fast+1:0;
  if(!q.tried&&q.opts.length>2){q.tried=true;if(G.fast>=2){G.fast=0;say([['先聽完題目，再慢慢選喔']]);toast('先聽完再選喔',2000);const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.style.pointerEvents='none');setTimeout(()=>os.forEach(b=>b.style.pointerEvents=''),2200)}else say([['再想想看']]);return}
@@ -643,7 +647,7 @@ async function traceRun(){const s=G.list[G.i],ex=ZYEX[s];say([[ex?`${s}，${ex}�
  const check=()=>{const dd=dx.getImageData(0,0,d.width,d.height).data;let c=0,o=0;for(const i of pts)if(dd[i*4+3]>0)c++;for(const i of outs)if(dd[i*4+3]>0)o++;
   if(o>pts.length*2.5){dx.clearRect(0,0,d.width,d.height);say([['要描在字上面喔']]);toast('要描在字上面喔',1800);c=0}
   const ratio=pts.length?c/pts.length:0;const m=document.getElementById('tmeter');if(m)m.style.width=Math.min(100,ratio/.75*100)+'%';
-  if(ratio>=.75&&!done){done=true;sfx(true);P().stars++;G.right++;G.earned++;logItem('描 '+s,true);save();toast('描得好棒！★+1');say([['好棒！']]);const g0=G;setTimeout(()=>{if(G===g0&&cur==='trace')nextTrace()},1300)}};
+  if(ratio>=.75&&!done){done=true;sfx(true);P().stars++;G.right++;G.earned++;logItem('描 '+s,true);save();toast('描得好棒！★+1');const g0=G;setTimeout(()=>{if(G===g0&&cur==='trace')nextTrace()},1300)}};
  d.onpointerdown=e=>{drawing=true;act();[lx,ly]=pos(e);dx.beginPath();dx.arc(lx,ly,dx.lineWidth/2,0,7);dx.fillStyle=dx.strokeStyle;dx.fill();d.setPointerCapture(e.pointerId)};
  d.onpointermove=e=>{if(!drawing)return;const [x,y]=pos(e);dx.beginPath();dx.moveTo(lx,ly);dx.lineTo(x,y);dx.stroke();lx=x;ly=y};
  d.onpointerup=d.onpointercancel=()=>{if(!drawing)return;drawing=false;check()};
