@@ -159,7 +159,18 @@ h3{margin:22px 0 10px;font-size:20px}
 </style>
 
 <style>
-.entry{flex:1;position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:center;padding:36px 0 10px}
+.entry{flex:1;position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:center;align-content:start;padding:8px 0 10px}
+.brand{grid-column:1/-1;display:flex;justify-content:center;padding:0 52px 4px}
+.logo{width:min(560px,100%);height:auto;overflow:visible}
+.logo .t1{font:900 46px "Huninn","Noto Sans TC",sans-serif;stroke:var(--card);stroke-width:11px;stroke-linejoin:round;paint-order:stroke}
+.logo .sh{font:900 46px "Huninn","Noto Sans TC",sans-serif;fill:var(--line);stroke:var(--line);stroke-width:11px;stroke-linejoin:round}
+.logo .t2{font:600 19px "Fredoka",sans-serif;fill:var(--soft);letter-spacing:.05em}
+.logo .ring{fill:var(--card)}.logo .edge{stroke:var(--ink)}
+.logo .sky{fill:#bfe6ff}.logo .sun{fill:#ffc94d}.logo .m1{fill:#7cc95e}.logo .m2{fill:#3d7d2a}
+[data-skin=space] .logo .sky{fill:#2c2a6e}[data-skin=space] .logo .sun{fill:#fff3b0}[data-skin=space] .logo .m1{fill:#4d3f93}[data-skin=space] .logo .m2{fill:#3b3478}
+[data-skin=space] .logo .sh{fill:#0b0a22;stroke:#0b0a22}
+.logo .c1{fill:var(--zy)}.logo .c2{fill:var(--ma)}.logo .c3{fill:var(--en)}
+[data-skin=space] .logo .c1{fill:#ff8fb0}[data-skin=space] .logo .c2{fill:#8cc2ff}[data-skin=space] .logo .c3{fill:#6fdcb0}[data-skin=space] .logo .t1{stroke:#2c2a6e}
 .mo{display:grid;justify-items:center;gap:10px}
 .mo svg{width:180px;height:165px}
 .bubble{position:relative;background:var(--card);border-radius:22px;padding:14px 16px;font-size:21px;line-height:1.35;box-shadow:var(--shadow);text-align:center;display:grid;justify-items:center;gap:8px}
@@ -182,7 +193,7 @@ h3{margin:22px 0 10px;font-size:20px}
 .elock{position:absolute;right:0;top:0;width:46px;height:46px;border-radius:14px;background:var(--card);opacity:.6;overflow:hidden;font-size:18px;touch-action:none}
 .elock i{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--pri)}
 .elock.hold{opacity:1}.elock.hold i{width:100%;transition:width 1.5s linear}
-@media(max-width:640px){.entry{grid-template-columns:1fr;padding-top:50px}.mo{grid-template-columns:120px 1fr;align-items:center}.mo svg{width:120px;height:110px;order:-1}.bubble::after{left:-6px;top:50%;bottom:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.entry{grid-template-columns:1fr;padding-top:4px}.brand{padding:0 46px 0 0}.mo{grid-template-columns:120px 1fr;align-items:center}.mo svg{width:120px;height:110px;order:-1}.bubble::after{left:-6px;top:50%;bottom:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <style>
@@ -323,6 +334,23 @@ function cardHTML(p,mini){const d=day(p.id),lim=S.set.limit?(S.set.limit+d.bonus
  <b class="kn">${esc(p.name||'')}</b><div class="kr"><span>🔥 ${mini?0:streak(p.id)} 天</span><span>★ ${p.stars??5}</span></div>
  ${mini?`<div class="tl">${esc(p.petName||'')}</div>`:lk?'<div class="rest">💤 今天休息囉</div>':lim?`<div class="tbr"><i style="width:${left/lim*100}%"></i></div><div class="tl">還可以玩 ${Math.ceil(left/60)} 分鐘</div>`:''}</${mini?'div':'button'}>`}
 V.who=()=>`<div class="entry"><button class="elock" data-lockpress aria-label="家長區（長按）">🔒<i></i></button>
+ <div class="brand"><svg class="logo" viewBox="0 0 560 124" role="img" aria-label="台灣小孩冒險家 Taiwanese Kid Adventurer">
+ <defs><clipPath id="lgc"><circle cx="60" cy="62" r="48"/></clipPath></defs>
+ <circle class="ring" cx="60" cy="62" r="56"/>
+ <g clip-path="url(#lgc)">
+  <rect class="sky" x="0" y="0" width="120" height="124"/>
+  <circle class="sun" cx="84" cy="40" r="11"/>
+  <path class="m1" d="M8 96 L34 60 L48 74 L66 42 L98 88 L120 76 V124 H0Z"/>
+  <path d="M60 52 L66 42 L73 53 L68 51 L64 55Z" fill="#fff"/>
+  <path d="M66 42 V26" stroke="#3b3222" stroke-width="2.5" stroke-linecap="round"/><path d="M66 26 L80 31 L66 36Z" fill="#ef5da8"/>
+  <path class="m2" d="M0 100 Q38 86 68 98 T124 92 V124 H0Z"/>
+  <path d="M26 112 q14 -10 32 -5 t34 -8" stroke="#fff6dc" stroke-width="3.2" stroke-dasharray="4 5" fill="none" stroke-linecap="round"/>
+ </g>
+ <circle class="edge" cx="60" cy="62" r="48" fill="none" stroke-width="3"/>
+ <text class="sh" x="134" y="72">台灣小孩冒險家</text>
+ <text class="t1" x="131" y="67"><tspan class="c1">台灣</tspan><tspan class="c2">小孩</tspan><tspan class="c3">冒險家</tspan></text>
+ <text class="t2" x="134" y="104">Taiwanese Kid Adventurer</text>
+</svg></div>
  <div class="mo"><div class="bubble">${hiWord()}！<br>今天誰要跟我玩呀？<button class="spk2" data-hisay aria-label="再聽一次">🔊</button></div><svg viewBox="0 0 120 110"><use href="#mochi"/></svg></div>
  <div class="cards">${S.players.map(p=>cardHTML(p)).join('')}<button class="kc add" data-parent="new"><span>＋</span><b>新增小朋友</b><small>家長操作</small></button></div></div>`;
 
