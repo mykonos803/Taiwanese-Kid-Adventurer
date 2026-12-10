@@ -479,6 +479,9 @@ h3{margin:22px 0 10px;font-size:20px}
 .pgrp>summary::-webkit-details-marker{display:none}.pgrp>summary::after{content:'';margin-left:auto;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);opacity:.5;transition:transform .2s}
 .pgrp[open]>summary::after{transform:rotate(225deg)}.pgi{font-size:30px;width:44px;text-align:center}.pgrp summary b{display:block;font-size:20px}.pgrp summary small{display:block;font-size:14px;opacity:.65}
 .pgb{padding:0 18px 16px;border-top:1px dashed color-mix(in srgb,var(--ink) 15%,transparent)}.pgb .setrow:first-child{margin-top:14px}
+.holdbtn{position:relative;width:150px;height:150px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);margin:14px auto;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.holdbtn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.holdbtn circle{fill:none;stroke-width:10}.holdbtn .tr{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}.holdbtn .pr{stroke:var(--pri);stroke-linecap:round}
+.holdbtn span{font-size:22px;font-weight:800}.holdbtn.on{transform:scale(.96)}.pinans{letter-spacing:12px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mochi" viewBox="0 0 120 110">
@@ -662,10 +665,28 @@ function bakDue(){if(!bakDays()||S.bakAsk===dkey())return false;const since=S.la
 function bakCall(){S.bakAsk=dkey();save();dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>請去找爸爸或媽媽來！</h2><p class="muted" style="margin:0">小藍要幫你把星星、寵物和學習紀錄存起來，<br>換 iPad 或不小心刪掉也不怕不見。</p><div class="row"><button class="btn ghost" data-dlg="n">明天再說</button><button class="btn" data-dlg="y">爸爸媽媽來了</button></div>`,{n:closeDlg,y:()=>gate(bakPanel)});mountMascot(document.getElementById('ov'));xl([['小朋友，請去找爸爸或媽媽來一下'],['我們要幫你的星星和寵物存檔喔']])}
 function bakPanel(){const ago=bakAgo();dialog(`<h2>存檔</h2><p class="muted" style="margin:0;text-align:left">按「存檔」後，選<b>「儲存到檔案」</b>→<b>「iCloud 雲碟」</b>，存檔就會放在雲端。換 iPad 時，在家長區按「從存檔還原」選這個檔案就好。${ago===null?'':`<br>上次存檔：${ago?ago+' 天前':'今天'}`}</p><div class="row"><button class="btn ghost" data-dlg="n">先不要</button><button class="btn" data-dlg="y">存檔</button></div>`,{n:closeDlg,y:()=>saveBackup()})}
 function bakRestore(){dialog(`<h2>從存檔還原</h2><p class="muted" style="margin:0">選之前存的「台灣小孩冒險家-存檔」檔案（在「檔案」App 的 iCloud 雲碟或下載項目）。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><label class="btn" style="cursor:pointer">選擇存檔<input type="file" accept=".json,application/json" data-restore hidden></label></div>`,{n:closeDlg})}
-/* 家長門檻：乘法題＋數字鍵 */
-function gate(ok){const a=3+rnd(7),b=12+rnd(8);let v='';
- dialog(`<h2>家長請回答</h2><div class="muted">確認是大人在操作</div><div class="big" style="font:700 44px Fredoka">${a} × ${b} = ?</div><div class="ans" id="ga">　</div><div class="keys">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-dlg="k" data-k="${k}">${k}</button>`).join('')}</div><button class="btn ghost" data-dlg="x">取消</button>`,
- {x:closeDlg,k:t=>{const k=t.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(k==='✓'){if(+v===a*b){closeDlg();ok();return}else{v='';document.getElementById('ga').classList.add('shake')}}else if(v.length<4)v+=k;document.getElementById('ga').textContent=v||'　'}})}
+/* 家長門檻（家長區可選）：
+   hold = 按住圓圈 3 秒（只有文字說明，不唸出來；幼兒不識字也不會刻意按住）
+   pin  = 4 碼家長密碼（忘記密碼時回答兩位數乘法就能重設）
+   math = 乘法題 */
+const gateMode=()=>S.set.gate||'hold';
+function gate(ok){const m=gateMode();if(m==='pin'&&S.set.pin)return gatePin(ok);if(m==='math')return gateMath(ok);return gateHold(ok)}
+function gateHold(ok){let tm=null,t0=0,raf=0;
+ dialog(`<h2>家長請操作</h2><div class="muted">請<b>按住</b>下面的圓圈 3 秒不要放開</div><button class="holdbtn" data-dlg="h" id="hb" aria-label="按住 3 秒"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="pr" id="hp"/></svg><span>按住</span></button><button class="btn ghost" data-dlg="x">取消</button>`,{x:()=>{cancelAnimationFrame(raf);closeDlg()},h:()=>{}});
+ const b=document.getElementById('hb'),pr=document.getElementById('hp'),L=2*Math.PI*52;pr.style.strokeDasharray=L;pr.style.strokeDashoffset=L;
+ const stop=()=>{cancelAnimationFrame(raf);t0=0;pr.style.strokeDashoffset=L;b.classList.remove('on')};
+ const loop=()=>{const k=Math.min(1,(performance.now()-t0)/3000);pr.style.strokeDashoffset=L*(1-k);if(k>=1){stop();closeDlg();ok();return}raf=requestAnimationFrame(loop)};
+ const start=e=>{e.preventDefault();if(t0)return;t0=performance.now();b.classList.add('on');raf=requestAnimationFrame(loop)};
+ b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));b.addEventListener('contextmenu',e=>e.preventDefault())}
+function keypad(title,sub,check,extra=''){let v='';
+ dialog(`<h2>${title}</h2><div class="muted">${sub}</div><div class="ans pinans" id="ga">　</div><div class="keys">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-dlg="k" data-k="${k}">${k}</button>`).join('')}</div>${extra}<button class="btn ghost" data-dlg="x">取消</button>`,
+ {x:closeDlg,f:()=>gateMath(()=>{S.set.pin='';S.set.gate='hold';save();toast('密碼已清除，改回「按住 3 秒」',2600);show('parent')},true),k:t=>{const k=t.dataset.k,ga=document.getElementById('ga'),pw=title.includes('密碼');const submit=()=>{if(check(v))return true;v='';ga.classList.remove('shake');void ga.offsetWidth;ga.classList.add('shake');return false};
+  if(k==='⌫')v=v.slice(0,-1);else if(k==='✓'){if(submit())return}else if(v.length<4)v+=k;
+  if(pw&&v.length===4&&k!=='✓'){ga.textContent='●●●●';if(submit())return}
+  if(document.getElementById('ga'))ga.textContent=pw?('●'.repeat(v.length)||'　'):(v||'　')}})}
+function gatePin(ok){keypad('輸入家長密碼','4 碼數字',v=>{if(v===S.set.pin){closeDlg();ok();return true}return false},'<button class="linkbtn" data-dlg="f">忘記密碼</button>')}
+function gateMath(ok,hard){const a=hard?12+rnd(8):3+rnd(7),b=12+rnd(8);keypad('家長請回答',`確認是大人在操作<div class="big" style="font:700 44px Fredoka;margin-top:6px">${a} × ${b} = ?</div>`,v=>{if(+v===a*b){closeDlg();ok();return true}return false})}
+function setPin(){let first='';const ask=()=>keypad(first?'再輸入一次密碼':'設定家長密碼',first?'確認剛剛的 4 碼':'請輸入 4 碼數字，之後進家長區要用',v=>{if(v.length!==4)return false;if(!first){first=v;closeDlg();setTimeout(ask,50);return true}if(v===first){S.set.pin=v;S.set.gate='pin';save();closeDlg();toast('密碼設定好了',2000);show('parent');return true}first='';closeDlg();toast('兩次不一樣，請重新設定',2200);setTimeout(ask,50);return true});ask()}
 
 /* ---- 時間 ---- */
 let timer=null,writer=null,animT=null;
@@ -1600,8 +1621,11 @@ function pSet(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?'op
  <div class="note" style="margin-top:6px">上次存檔：${bakAgo()===null?'還沒存過':bakAgo()?bakAgo()+' 天前':'今天'}</div>
  <div class="setrow" style="margin:10px 0 0"><b>小藍提醒存檔</b><div class="chips">${[[7,'每週'],[14,'每兩週'],[0,'不提醒']].map(([k,n])=>`<button class="chip ${bakDays()===k?'on':''}" data-bakset="${k}">${n}</button>`).join('')}</div><span class="note">時間到了，小藍會請小朋友去找爸爸媽媽來存檔。</span></div></div>
 </div></details>
-<details class="pgrp" data-pg="look" ${PGO.has('look')?'open':''}><summary><span class="pgi">🎨</span><span><b>畫面</b><small>白天、夜晚</small></span></summary><div class="pgb">
+<details class="pgrp" data-pg="look" ${PGO.has('look')?'open':''}><summary><span class="pgi">🎨</span><span><b>畫面與家長進入</b><small>白天、夜晚、家長進入方式</small></span></summary><div class="pgb">
  <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">${ic("sun")}白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">${ic("moon")}夜晚・星空</button></div></div>
+
+ <div class="setrow"><b>家長進入方式</b><div class="chips">${[['hold','按住 3 秒'],['pin','家長密碼'],['math','乘法題']].map(([k,n])=>`<button class="chip ${gateMode()===k?'on':''}" data-gmode="${k}">${n}</button>`).join('')}</div>
+ <span class="note">${({hold:'畫面只用文字說「按住圓圈 3 秒」，不唸出來；小朋友不識字也不會刻意一直按著。',pin:S.set.pin?'進家長區要輸入 4 碼密碼。忘記密碼時，回答一題兩位數乘法就能清除密碼。':'還沒設定密碼。',math:'回答一題乘法（例如 7 × 15）。大一點的孩子可能會算。'})[gateMode()]}</span>${gateMode()==='pin'?`<div class="row"><button class="btn ghost" data-pinset>${S.set.pin?'更改密碼':'設定密碼'}</button></div>`:''}</div>
 </div></details>
  <p class="note">建議把網頁「加入主畫面」，並開啟 iPad 的「引導使用模式」把小朋友留在 App 裡。</p>`}
 
@@ -1693,6 +1717,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
  if(d.backup!==undefined)return saveBackup();
  if(d.bakrestore!==undefined)return gate(bakRestore);
+ if(d.gmode){if(d.gmode==='pin'&&!S.set.pin)return setPin();S.set.gate=d.gmode;save();return show('parent')}
+ if(d.pinset!==undefined)return setPin();
  if(d.bakset!==undefined){S.set.bak=+d.bakset;save();return show('parent')}
  if(d.begin!==undefined){act();return begin()}
  if(d.isay!==undefined)return say(introSay());
