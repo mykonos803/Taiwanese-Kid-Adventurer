@@ -482,6 +482,10 @@ h3{margin:22px 0 10px;font-size:20px}
 .holdbtn{position:relative;width:150px;height:150px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);margin:14px auto;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .holdbtn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.holdbtn circle{fill:none;stroke-width:10}.holdbtn .tr{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}.holdbtn .pr{stroke:var(--pri);stroke-linecap:round}
 .holdbtn span{font-size:22px;font-weight:800}.holdbtn.on{transform:scale(.96)}.pinans{letter-spacing:12px}
+.bfield{display:flex;align-items:center;gap:8px;font-weight:700;margin:6px 0}.sbands{width:100%;margin-top:6px;display:grid;gap:6px}.sbh{font-weight:800}.sbh small{font-weight:500;opacity:.7}.sbr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sbr>span{width:44px;font-weight:700}.chip.sm{padding:6px 10px;font-size:14px;min-height:40px}
+.wkl{display:grid;gap:8px;text-align:left;margin:8px 0}.wkr{background:var(--bg);border-radius:14px;padding:10px 12px;display:grid;gap:4px}.wkr b{font-size:18px}.wkr span{font-size:15px}.wkr.up{box-shadow:inset 4px 0 0 #43a047}.wkr.down{box-shadow:inset 4px 0 0 #fb8c00}.wkr.few{opacity:.7}.wkr .row{justify-content:flex-start;gap:8px;margin:2px 0 0}.btn.sm{min-height:46px;font-size:16px;padding:0 16px}.wkr .ok{color:#2e7d32;font-weight:700}
+.growl{display:grid;gap:12px}.grow .gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grow .gh b{font-size:22px}.gband{background:var(--bg);border-radius:999px;padding:4px 12px;font-weight:700}.gtag{border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700;color:#fff}.gtag.up{background:#43a047}.gtag.down{background:#fb8c00}
+.gbars{display:flex;gap:14px;align-items:flex-end;height:120px;margin:10px 0}.gwk{flex:1;display:grid;grid-template-rows:1fr auto auto;justify-items:center;height:100%}.gwk i{width:60%;align-self:end;border-radius:8px 8px 3px 3px;min-height:2px}.gwk small{font-weight:700}.gwk em{font-style:normal;font-size:12px;opacity:.6}.gmeta{font-size:15px;margin-top:4px}.gw{display:inline-block;background:var(--bg);border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mochi" viewBox="0 0 120 110">
@@ -508,7 +512,13 @@ const PETS=['🐶','🐱','🐰','🐼','🦊','🐧','🐻','🐨'];
 const PETN={'🐶':'小狗','🐱':'小貓','🐰':'兔子','🐼':'熊貓','🦊':'狐狸','🐧':'企鵝','🐻':'熊熊','🐨':'無尾熊'};
 const COLORS=[['#e8743b','橘色'],['#e0609a','粉紅色'],['#3d8fe0','藍色'],['#3aa66a','綠色'],['#8b6cf0','紫色'],['#e0a91c','黃色'],['#e0504a','紅色'],['#1fa3a3','青色']];
 const PNAMES=['麻糬','布丁','球球','豆豆','棉花糖','小可愛'];
-const LEVELS=[{id:0,n:'幼幼班',d:'3–4 歲'},{id:1,n:'大班',d:'5–6 歲'},{id:2,n:'國小',d:'一年級以上'}];
+/* 程度（班級）：0 幼幼班 1 小班 2 中班 3 大班 4 國小。每一科各自有程度（p.sl），沒設定的科目用 p.band。
+   出生年月 → 依台灣學年（9 月 1 日入學）算出班級 */
+const LEVELS=[{id:0,n:'幼幼班',d:'2–3 歲'},{id:1,n:'小班',d:'3–4 歲'},{id:2,n:'中班',d:'4–5 歲'},{id:3,n:'大班',d:'5–6 歲'},{id:4,n:'國小',d:'6 歲以上'}];
+const OLDLV=[0,0,1,1,2];/* 題目難度原本分三級（幼幼／大班／國小），班級對應過去 */
+function bandOfBirth(ym){if(!ym)return null;const [y,m]=ym.split('-').map(Number);const now=new Date(),sy=now.getMonth()>=8?now.getFullYear():now.getFullYear()-1;let age=sy-y-((m>9)?1:0);/* 9/1 當天的年齡 */return Math.max(0,Math.min(4,age-2))}
+const band=(p,sj)=>{p=p||P()||{};if(p.sl&&sj&&p.sl[sj]!==undefined)return p.sl[sj];return p.band!==undefined?p.band:[0,3,4][p.level||0]};
+const SUBJN={zy:'注音',ma:'數學',en:'英文',lo:'邏輯',li:'生活',hz:'生字'};
 const SUBJ=[{id:'zy',n:'注音',sym:'ㄅㄆㄇ',c:'var(--zy)'},{id:'ma',n:'數學',sym:'1+2',c:'var(--ma)'},{id:'en',n:'英文',sym:'ABC',c:'var(--en)'},{id:'lo',n:'邏輯',sym:'◆●▲',c:'var(--lo)'},{id:'hz',n:'生字',sym:'大小',c:'var(--hz)'},{id:'li',n:'生活',sym:'3:00',c:'var(--li)'}];
 const ZW=[['🍎','蘋果','ㄆㄧㄥˊ ㄍㄨㄛˇ'],['🍌','香蕉','ㄒㄧㄤ ㄐㄧㄠ'],['🐱','貓咪','ㄇㄠ ㄇㄧ'],['🐶','小狗','ㄒㄧㄠˇ ㄍㄡˇ'],['🐟','魚','ㄩˊ'],['🌙','月亮','ㄩㄝˋ ㄌㄧㄤˋ'],['☀️','太陽','ㄊㄞˋ ㄧㄤˊ'],['🚗','汽車','ㄑㄧˋ ㄔㄜ'],['🐯','老虎','ㄌㄠˇ ㄏㄨˇ'],['🐘','大象','ㄉㄚˋ ㄒㄧㄤˋ'],['🍉','西瓜','ㄒㄧ ㄍㄨㄚ'],['✈️','飛機','ㄈㄟ ㄐㄧ'],['🐢','烏龜','ㄨ ㄍㄨㄟ'],['🐸','青蛙','ㄑㄧㄥ ㄨㄚ'],['🍰','蛋糕','ㄉㄢˋ ㄍㄠ'],['🥛','牛奶','ㄋㄧㄡˊ ㄋㄞˇ'],['🐝','蜜蜂','ㄇㄧˋ ㄈㄥ'],['🐰','兔子','ㄊㄨˋ ˙ㄗ'],['🐼','熊貓','ㄒㄩㄥˊ ㄇㄠ'],['🦁','獅子','ㄕ ˙ㄗ'],['🐵','猴子','ㄏㄡˊ ˙ㄗ'],['🐷','小豬','ㄒㄧㄠˇ ㄓㄨ'],['🐄','乳牛','ㄖㄨˇ ㄋㄧㄡˊ'],['🐑','綿羊','ㄇㄧㄢˊ ㄧㄤˊ'],['🐓','公雞','ㄍㄨㄥ ㄐㄧ'],['🦆','鴨子','ㄧㄚ ˙ㄗ'],['🐧','企鵝','ㄑㄧˋ ㄜˊ'],['🦒','長頸鹿','ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ'],['🦓','斑馬','ㄅㄢ ㄇㄚˇ'],['🐻','熊','ㄒㄩㄥˊ'],['🐭','老鼠','ㄌㄠˇ ㄕㄨˇ'],['🐍','蛇','ㄕㄜˊ'],['🦋','蝴蝶','ㄏㄨˊ ㄉㄧㄝˊ'],['🐞','瓢蟲','ㄆㄧㄠˊ ㄔㄨㄥˊ'],['🐌','蝸牛','ㄨㄛ ㄋㄧㄡˊ'],['🦀','螃蟹','ㄆㄤˊ ㄒㄧㄝˋ'],['🐙','章魚','ㄓㄤ ㄩˊ'],['🐬','海豚','ㄏㄞˇ ㄊㄨㄣˊ'],['🐳','鯨魚','ㄐㄧㄥ ㄩˊ'],['🦈','鯊魚','ㄕㄚ ㄩˊ'],['🐴','馬','ㄇㄚˇ'],['🐿️','松鼠','ㄙㄨㄥ ㄕㄨˇ'],['🦉','貓頭鷹','ㄇㄠ ㄊㄡˊ ㄧㄥ'],['🐊','鱷魚','ㄜˋ ㄩˊ'],['🦖','恐龍','ㄎㄨㄥˇ ㄌㄨㄥˊ'],['🍇','葡萄','ㄆㄨˊ ˙ㄊㄠ'],['🍓','草莓','ㄘㄠˇ ㄇㄟˊ'],['🍊','橘子','ㄐㄩˊ ˙ㄗ'],['🍍','鳳梨','ㄈㄥˋ ㄌㄧˊ'],['🍑','桃子','ㄊㄠˊ ˙ㄗ'],['🥕','紅蘿蔔','ㄏㄨㄥˊ ㄌㄨㄛˊ ˙ㄅㄛ'],['🌽','玉米','ㄩˋ ㄇㄧˇ'],['🍆','茄子','ㄑㄧㄝˊ ˙ㄗ'],['🥚','雞蛋','ㄐㄧ ㄉㄢˋ'],['🍞','麵包','ㄇㄧㄢˋ ㄅㄠ'],['🍚','米飯','ㄇㄧˇ ㄈㄢˋ'],['🍜','麵條','ㄇㄧㄢˋ ㄊㄧㄠˊ'],['🍦','冰淇淋','ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ'],['🍬','糖果','ㄊㄤˊ ㄍㄨㄛˇ'],['🍪','餅乾','ㄅㄧㄥˇ ㄍㄢ'],['🍕','披薩','ㄆㄧ ㄙㄚˋ'],['🍔','漢堡','ㄏㄢˋ ㄅㄠˇ'],['🥟','水餃','ㄕㄨㄟˇ ㄐㄧㄠˇ'],['🍙','飯糰','ㄈㄢˋ ㄊㄨㄢˊ'],['🚲','腳踏車','ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ'],['🚌','公車','ㄍㄨㄥ ㄔㄜ'],['🚂','火車','ㄏㄨㄛˇ ㄔㄜ'],['🚁','直升機','ㄓˊ ㄕㄥ ㄐㄧ'],['⛵','帆船','ㄈㄢ ㄔㄨㄢˊ'],['🚀','火箭','ㄏㄨㄛˇ ㄐㄧㄢˋ'],['🏠','房子','ㄈㄤˊ ˙ㄗ'],['🌳','大樹','ㄉㄚˋ ㄕㄨˋ'],['🌸','花朵','ㄏㄨㄚ ㄉㄨㄛˇ'],['⭐','星星','ㄒㄧㄥ ㄒㄧㄥ'],['☁️','白雲','ㄅㄞˊ ㄩㄣˊ'],['🌈','彩虹','ㄘㄞˇ ㄏㄨㄥˊ'],['☂️','雨傘','ㄩˇ ㄙㄢˇ'],['⚽','足球','ㄗㄨˊ ㄑㄧㄡˊ'],['🎈','氣球','ㄑㄧˋ ㄑㄧㄡˊ'],['📚','書本','ㄕㄨ ㄅㄣˇ'],['✏️','鉛筆','ㄑㄧㄢ ㄅㄧˇ'],['✂️','剪刀','ㄐㄧㄢˇ ㄉㄠ'],['👕','衣服','ㄧ ˙ㄈㄨ'],['👟','鞋子','ㄒㄧㄝˊ ˙ㄗ'],['🧦','襪子','ㄨㄚˋ ˙ㄗ'],['🎒','書包','ㄕㄨ ㄅㄠ'],['🔑','鑰匙','ㄧㄠˋ ˙ㄕ'],['🪑','椅子','ㄧˇ ˙ㄗ'],['🛏️','床','ㄔㄨㄤˊ'],['👓','眼鏡','ㄧㄢˇ ㄐㄧㄥˋ'],['🎁','禮物','ㄌㄧˇ ㄨˋ'],['🥁','鼓','ㄍㄨˇ'],['🎹','鋼琴','ㄍㄤ ㄑㄧㄣˊ'],['🧸','玩具熊','ㄨㄢˊ ㄐㄩˋ ㄒㄩㄥˊ']];
 const BPMF='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
@@ -564,7 +574,7 @@ const KEY='tka-v1';
 let S={players:[],cur:null,skin:null,set:{limit:30,ratio:3,lessons:[0,1],book:'kang-1a',bl:[]},days:{},log:[]};
 try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}if(!S.firstUse)S.firstUse=Date.now();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const norm=p=>{if(p){p.inv=p.inv||{};['food','wear','toy','furn','room'].forEach(k=>p.inv[k]=p.inv[k]||{});p.place=p.place||{};p.room=p.room||'grass';for(const k in FOOD_MIG)if(p.inv.food[k]){p.inv.food[FOOD_MIG[k]]=(p.inv.food[FOOD_MIG[k]]||0)+p.inv.food[k];delete p.inv.food[k]}}return p};
+const norm=p=>{if(p){if(p.band===undefined)p.band=[0,3,4][p.level||0];if(p.birth){const bb=bandOfBirth(p.birth);if(bb!==null)p.band=bb}/* 有出生年月：每年 9 月自動升班 */p.sl=p.sl||{};p.level=OLDLV[p.band];p.inv=p.inv||{};['food','wear','toy','furn','room'].forEach(k=>p.inv[k]=p.inv[k]||{});p.place=p.place||{};p.room=p.room||'grass';for(const k in FOOD_MIG)if(p.inv.food[k]){p.inv.food[FOOD_MIG[k]]=(p.inv.food[FOOD_MIG[k]]||0)+p.inv.food[k];delete p.inv.food[k]}}return p};
 const P=()=>norm(S.players.find(p=>p.id===S.cur));
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -661,8 +671,26 @@ async function saveBackup(){const name=`台灣小孩冒險家-存檔-${dkey()}.j
 const bakDays=()=>S.set.bak===undefined?7:+S.set.bak;
 const bakAgo=()=>S.lastBak?Math.floor((Date.now()-S.lastBak)/864e5):null;
 function bakDue(){if(!bakDays()||S.bakAsk===dkey())return false;const since=S.lastBak||S.firstUse||Date.now();const prog=(S.log||[]).length>=5;return prog&&(Date.now()-since)/864e5>=bakDays()}
+/* ---- 每週學習檢查：分科建議升級／降級（家長決定） ---- */
+function subjStats(p,from,to){const o={};(S.log||[]).filter(l=>l.pid===p.id&&l.t>=from&&l.t<to).forEach(l=>{const x=o[l.s]=o[l.s]||{c:0,r:0,n:0,sec:0,g:{}};x.c++;x.sec+=l.sec||0;if(l.n){x.r+=l.r;x.n+=l.n}x.g[l.gid]=1});for(const k in o)o[k].acc=o[k].n?o[k].r/o[k].n:null;return o}
+function suggestions(p){const now=Date.now(),st=subjStats(p,now-7*864e5,now+1);const out=[];
+ for(const sj of SUBJ.map(x=>x.id)){const x=st[sj],b=band(p,sj);if(!x||x.c<4||x.acc===null){out.push({sj,b,kind:'few',x});continue}
+  const gs=Object.keys(x.g),maxed=gs.filter(g=>((p.gt||{})[g]??b)>=Math.min(6,b+2)).length/gs.length;
+  const kind=x.acc>=.88&&maxed>=.5&&b<4?'up':x.acc<.6&&b>0?'down':'keep';out.push({sj,b,kind,x})}
+ return out}
+const revDue=p=>{if(!p)return false;const last=p.revAt||S.firstUse||Date.now();const st=subjStats(p,Date.now()-7*864e5,Date.now()+1);return (Date.now()-last)/864e5>=7&&Object.values(st).reduce((a,x)=>a+x.c,0)>=4};
+function weeklyPanel(){const p=P();if(!p)return bakPanel();const sg=suggestions(p);p.revAt=Date.now();save();
+ const row=o=>{const nm=SUBJN[o.sj],bn=LEVELS[o.b].n,acc=o.x&&o.x.acc!==null?Math.round(o.x.acc*100):null;
+  if(o.kind==='up')return `<div class="wkr up"><b>${nm}</b><span>很厲害！最近 ${o.x.c} 關平均答對 ${acc}%</span><div class="row"><button class="btn sm" data-dlg="u" data-sj="${o.sj}">升到${LEVELS[o.b+1].n}</button><button class="btn ghost sm" data-dlg="w" data-sj="${o.sj}">再等等</button></div></div>`;
+  if(o.kind==='down')return `<div class="wkr down"><b>${nm}</b><span>有點吃力：最近 ${o.x.c} 關平均答對 ${acc}%</span><div class="row"><button class="btn sm" data-dlg="d" data-sj="${o.sj}">回到${LEVELS[o.b-1].n}</button><button class="btn ghost sm" data-dlg="w" data-sj="${o.sj}">維持${bn}</button></div></div>`;
+  if(o.kind==='keep')return `<div class="wkr"><b>${nm}</b><span>剛剛好（${acc}%），維持${bn}</span></div>`;
+  return `<div class="wkr few"><b>${nm}</b><span>這週玩得比較少，維持${bn}</span></div>`};
+ const act=(t,dir)=>{const sj=t.dataset.sj,b=band(p,sj),nb=b+dir;p.sl=p.sl||{};p.sl[sj]=nb;(p.bh=p.bh||[]).push({t:Date.now(),s:sj,to:nb,by:'每週建議'});
+  GAMES[sj].forEach(g=>{p.gt=p.gt||{};if(dir>0)p.gt[g.id]=Math.max(p.gt[g.id]??nb,nb);else p.gt[g.id]=Math.min(p.gt[g.id]??nb,nb)});save();const r=t.closest('.wkr');if(r){r.classList.add('done');r.querySelector('.row').innerHTML=`<span class="ok">✓ 已改成${LEVELS[nb].n}</span>`}};
+ dialog(`<h2>${esc(p.name)} 這週的學習</h2><div class="wkl">${sg.map(row).join('')}</div><p class="note" style="text-align:left">升級後題目會變難一點，每個遊戲還是會依孩子的表現自動微調。完整紀錄在家長區「成長」。</p><div class="row"><button class="btn ghost" data-dlg="n">完成</button><button class="btn" data-dlg="b">☁️ 順便存檔</button></div>`,
+  {u:t=>act(t,1),d:t=>act(t,-1),w:t=>{const r=t.closest('.wkr');if(r){r.classList.add('done');r.querySelector('.row').innerHTML='<span class="ok">下週再看看</span>'}},n:closeDlg,b:()=>saveBackup()})}
 /* 小藍請小朋友去找爸爸媽媽來存檔 */
-function bakCall(){S.bakAsk=dkey();save();dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>請去找爸爸或媽媽來！</h2><p class="muted" style="margin:0">小藍要幫你把星星、寵物和學習紀錄存起來，<br>換 iPad 或不小心刪掉也不怕不見。</p><div class="row"><button class="btn ghost" data-dlg="n">明天再說</button><button class="btn" data-dlg="y">爸爸媽媽來了</button></div>`,{n:closeDlg,y:()=>gate(bakPanel)});mountMascot(document.getElementById('ov'));xl([['小朋友，請去找爸爸或媽媽來一下'],['我們要幫你的星星和寵物存檔喔']])}
+function bakCall(){S.bakAsk=dkey();save();dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>請去找爸爸或媽媽來！</h2><p class="muted" style="margin:0">${revDue(P())?'小藍要跟爸爸媽媽說你這週學得怎麼樣，<br>還要幫你把星星和寵物存起來。':'小藍要幫你把星星、寵物和學習紀錄存起來，<br>換 iPad 或不小心刪掉也不怕不見。'}</p><div class="row"><button class="btn ghost" data-dlg="n">明天再說</button><button class="btn" data-dlg="y">爸爸媽媽來了</button></div>`,{n:closeDlg,y:()=>gate(revDue(P())?weeklyPanel:bakPanel)});mountMascot(document.getElementById('ov'));xl([['小朋友，請去找爸爸或媽媽來一下'],[revDue(P())?'我們要看看你這週學得怎麼樣，還要存檔喔':'我們要幫你的星星和寵物存檔喔']])}
 function bakPanel(){const ago=bakAgo();dialog(`<h2>存檔</h2><p class="muted" style="margin:0;text-align:left">按「存檔」後，選<b>「儲存到檔案」</b>→<b>「iCloud 雲碟」</b>，存檔就會放在雲端。換 iPad 時，在家長區按「從存檔還原」選這個檔案就好。${ago===null?'':`<br>上次存檔：${ago?ago+' 天前':'今天'}`}</p><div class="row"><button class="btn ghost" data-dlg="n">先不要</button><button class="btn" data-dlg="y">存檔</button></div>`,{n:closeDlg,y:()=>saveBackup()})}
 function bakRestore(){dialog(`<h2>從存檔還原</h2><p class="muted" style="margin:0">選之前存的「台灣小孩冒險家-存檔」檔案（在「檔案」App 的 iCloud 雲碟或下載項目）。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><label class="btn" style="cursor:pointer">選擇存檔<input type="file" accept=".json,application/json" data-restore hidden></label></div>`,{n:closeDlg})}
 /* 家長門檻（家長區可選）：
@@ -707,7 +735,7 @@ const MOVES=[['🙆','雙手舉高高，伸個懶腰'],['🙋','左手舉起來�
 function moveBreak(){S.brk=0;let k=0;dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>休息一下，動一動！</h2><div class="mv" id="mv"></div><div class="mvt" id="mvt"></div><div class="dlgb"><button class="btn ghost" data-dlg="x">先不要</button></div>`,{x:()=>closeDlg()});mountMascot(document.getElementById('ov'));
  const step=()=>{const o=document.getElementById('mv');if(!o)return;if(k>=MOVES.length){closeDlg();toast('精神變好了！');xl([['精神變好了，繼續加油！']]);return}const [e,t]=MOVES[k++];o.textContent=e;o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');document.getElementById('mvt').textContent=t;xl([[t]]);setTimeout(step,6000)};step()}
 function act(){if(!G)return;const n=Date.now();G.active+=Math.min(n-G.last,60000);G.last=n}
-function logItem(item,ok){const d=day();d.items[item]=(d.items[item]||0)+1;d.total++;if(ok)d.right++;else d.wrongs[item]=(d.wrongs[item]||0)+1}
+function logItem(item,ok){const d=day();d.items[item]=(d.items[item]||0)+1;d.total++;if(ok)d.right++;else{d.wrongs[item]=(d.wrongs[item]||0)+1;if(G&&G.subj){d.ws=d.ws||{};const w=d.ws[G.subj]=d.ws[G.subj]||{};w[item]=(w[item]||0)+1}}}
 function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.round(G.active/1000),d=day();d.study+=sec;d.subj[G.subj]=(d.subj[G.subj]||0)+sec;
  S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,gid:G.g.id,cu:G.g.custom||'',s:G.subj,r:G.right,n:G.g.custom==='mole'?0:(G.total||RN()),e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
 
@@ -751,7 +779,8 @@ V.new=()=>{const d=draft,dots=`<div class="wdots">${[0,1,2,3,4].map(i=>`<i class
  const head=t=>`<div class="top">${back}<h1></h1></div>${dots}`;
  if(d.step===0)return `${head()}<div class="wz"><div class="who2">家長填寫</div><div class="card">
   <div class="field"><label for="nm">小朋友的名字</label><input id="nm" maxlength="8" autocomplete="off" value="${esc(d.name)}"></div>
-  <div class="field" style="margin:0"><label>年紀</label><div class="chips">${LEVELS.map(l=>`<button class="chip ${l.id===d.level?'on':''}" data-lv="${l.id}">${l.n}<span class="muted"> ${l.d}</span></button>`).join('')}</div></div></div>
+  <div class="field" style="margin:0"><label>出生年月（用來算班級）</label><div class="row" style="justify-content:flex-start;gap:8px"><select class="pin" id="by" data-by>${[...Array(9)].map((_,i)=>new Date().getFullYear()-2-i).map(y=>`<option value="${y}" ${String(d.birth||'').startsWith(y)?'selected':''}>${y} 年</option>`).join('')}</select><select class="pin" id="bm" data-bm>${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${(d.birth||'').split('-')[1]==i+1?'selected':''}>${i+1} 月</option>`).join('')}</select></div>
+ <div class="note" id="bandinfo">${(()=>{const b=bandOfBirth(d.birth);return b===null?'':`這個學年是 <b>${LEVELS[b].n}</b>。之後可以在家長區分科調整。`})()}</div></div></div>
   <div class="wnav"><button class="btn" data-wz="next">請小朋友來選 ▶</button></div></div>`;
  const ask=`<div class="wask">${wzSay()}<button class="spk2" data-wzsay aria-label="再聽一次">${ic("spk")}</button></div>`;
  if(d.step===1)return `${head()}<div class="wz" style="--hc:${d.color}">${prev}${ask}<div class="swg">${COLORS.map(([c,n])=>`<button class="${c===d.color?'on':''}" style="--c:${c}" data-col="${c}" aria-label="${n}"></button>`).join('')}</div><div class="wnav"><button class="btn" data-wz="next">就是這個 ✓</button></div></div>`;
@@ -778,25 +807,27 @@ V.home=()=>{const p=P();return `${top(`<button class="whochip" data-swap aria-la
 /* ---- 遊戲定義：每題都有 say（自動唸）與 item（記錄用） ---- */
 const lvMax=()=>[5,10,20,30,50][LVX()];
 /* ---- 自動調整難度（每個小朋友、每個遊戲各自記）：一關答對九成以上就升一階，低於六成降一階；起點看年級。題型和數字範圍跟著階級變化，玩久了也不會太簡單 ---- */
-const TIER=(id=G&&G.g.id)=>{const p=P();p.gt=p.gt||{};const t=p.gt[id]!==undefined?p.gt[id]:p.level;return Math.max(0,Math.min(t,p.level+2,4))};
-function tierAdapt(id,acc){const p=P();p.gt=p.gt||{};const t=TIER(id);p.gt[id]=acc>=.9?Math.min(4,t+1):acc<.6?Math.max(0,t-1):t;if(p.gt[id]>t)G.tierUp=1}
+/* 階級 0～6：0 幼幼班 1 小班 2 中班 3 大班 4 國小 5、6 國小進階。起點是這一科的班級，最多往上兩階 */
+const TIER=(id=G&&G.g.id)=>{const p=P();p.gt=p.gt||{};const b=band(p,G&&G.subj);const t=p.gt[id]!==undefined?p.gt[id]:b;return Math.max(0,Math.min(t,b+2,6))};
+const T4=()=>[0,0,1,2,2,3,4][TIER()];/* 換算成題型用的舊階級 0～4 */
+function tierAdapt(id,acc){const p=P();p.gt=p.gt||{};const t=TIER(id),b=band(p,G.subj);p.gt[id]=acc>=.9?Math.min(6,b+2,t+1):acc<.6?Math.max(0,t-1):t;if(p.gt[id]>t)G.tierUp=1}
 /* 從題型清單挑：越接近目前階級的題型越常出現，舊題型偶爾出現當複習 */
-function pickFmt(list){const t=TIER();const ok=list.filter(f=>f.t<=t);const top=Math.max(...ok.map(f=>f.t));return Math.random()<.6?pick(ok.filter(f=>f.t>=top-1)):pick(ok)}
+function pickFmt(list){const t=T4();const ok=list.filter(f=>f.t<=t);const top=Math.max(...ok.map(f=>f.t));return Math.random()<.6?pick(ok.filter(f=>f.t>=top-1)):pick(ok)}
 /* 比大小的題型（t = 需要的階級）：
    數量比多少 → 大小陷阱（大象很大但只有 3 隻、螞蟻很小有 7 隻）→ 疏密陷阱（排很開的不一定比較多）→ 數字比大小 → 數字和點點混著比
    → 一樣多也是答案 → 三四個裡找最大最小 → 比某數多 1／少 1 → 用 >、<、= 符號 */
 const CMPF=[
- {t:0,f(){const m=lvMax()+TIER();let a=1+rnd(Math.min(m,10)),b;do{b=1+rnd(Math.min(m,10))}while(b===a);const more=Math.random()<.6,th=pick(THEMES),la=pick(['scat','row','grid']);const ans=(more?a>b:a<b)?0:1;
+ {t:0,f(){const m=lvMax()+T4();let a=1+rnd(Math.min(m,10)),b;do{b=1+rnd(Math.min(m,10))}while(b===a);const more=Math.random()<.6,th=pick(THEMES),la=pick(['scat','row','grid']);const ans=(more?a>b:a<b)?0:1;
   return{item:`比${more?'多':'少'} ${a}/${b}`,say:[[`哪一邊的${th[1]}比較${more?'多':'少'}？`]],prompt:`<div class="ask" style="font-size:30px">哪一邊的${th[1]}比較<b class="hl">${more?'多':'少'}</b>？</div>`,opts:[a,b],labels:[grp(a,th[0],la),grp(b,th[0],la)],ans,ok:[[`對，${Math.max(a,b)===[a,b][ans]?Math.max(a,b):Math.min(a,b)}個比較${more?'多':'少'}`]],why:`左邊 ${a} 個，右邊 ${b} 個，${[a,b][ans]} 比較${more?'多':'少'}`,whySay:[[`左邊${a}個，右邊${b}個`]]}}},
  {t:1,f(){let few=2+rnd(3),many=few+1+rnd(3);const big=pick([['🐘','大象'],['🦒','長頸鹿'],['🐳','鯨魚'],['🍉','西瓜']]),sm=pick([['🐜','螞蟻'],['🐞','瓢蟲'],['🫐','藍莓'],['⭐','星星']]);const L=Math.random()<.5;const g1=grp(few,big[0],'row',46),g2=grp(many,sm[0],'scat',18);
   return{item:`大小陷阱 ${few}/${many}`,say:[['哪一邊的數量比較多？'],['數一數，不要只看大小喔']],prompt:`<div class="ask" style="font-size:28px">哪一邊的<b class="hl">數量</b>比較多？</div><div class="hint">數一數，不要被大小騙了！</div>`,opts:L?[few,many]:[many,few],labels:L?[g1,g2]:[g2,g1],ans:L?1:0,ok:[[`對！${sm[1]}雖然小，可是有${many}隻，比較多`]],why:`${big[1]}<b>長得</b>很大，可是只有 ${few} 個；${sm[1]}長得很小，卻有 ${many} 個。<br>比<b>多少</b>要數個數，不是比誰長得大`,whySay:[[`${big[1]}只有${few}個，${sm[1]}有${many}個，${sm[1]}比較多`]]}}},
  {t:1,f(){const th=pick(THEMES);let a=3+rnd(4),b=a+(Math.random()<.35?0:1+rnd(2));const spreadFew=Math.random()<.5;const g1=`<span class="grp wide" style="font-size:30px">${[...Array(a)].map(()=>`<i>${th[0]}</i>`).join('')}</span>`,g2=`<span class="grp tight" style="font-size:22px">${[...Array(b)].map(()=>`<i>${th[0]}</i>`).join('')}</span>`;const L=spreadFew;const eq=a===b;
   return{item:`疏密陷阱 ${a}/${b}`,say:[['哪一排比較多？']],prompt:`<div class="ask" style="font-size:28px">哪一排的${th[1]}比較多？</div><div class="hint">排得比較長，不一定比較多</div>`,opts:L?['上面','下面','一樣多']:['上面','下面','一樣多'],labels:[`<b>上面</b>${L?g1:g2}`,`<b>下面</b>${L?g2:g1}`,'<b>一樣多</b>'],col:1,ans:eq?2:(L?1:0),ok:[[eq?'對，一樣多！':`對，${b}個比較多`]],why:eq?`兩排都是 ${a} 個，一樣多，只是一排排得比較開`:`排得開的那排只有 ${a} 個，擠在一起的有 ${b} 個`,whySay:[[eq?'兩排一樣多':`擠在一起的有${b}個，比較多`]]}}},
- {t:1,f(){const m=lvMax()*(1+TIER()*.5)|0;let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5;return{item:`數字 ${a}/${b}`,say:[[`哪個數字比較${big?'大':'小'}？`]],prompt:`<div class="ask" style="font-size:32px">哪個<b>數字</b>比較<b class="hl">${big?'大':'小'}</b>？</div><div class="hint">數字比較大，代表東西比較多</div>`,opts:[a,b],ans:(big?a>b:a<b)?0:1,ok:[[`${big?Math.max(a,b):Math.min(a,b)}比較${big?'大':'小'}`]],why:`<div class="cmpbox"><span>${grp(a,'●','grid',16)}<b>${a}</b></span><span>${grp(b,'●','grid',16)}<b>${b}</b></span></div>${Math.max(a,b)} 個東西比 ${Math.min(a,b)} 個<b>多</b>，所以數字 ${Math.max(a,b)} 比較<b>大</b>`,whySay:[[`${Math.max(a,b)}個比${Math.min(a,b)}個多，所以${Math.max(a,b)}比較大`]]}}},
+ {t:1,f(){const m=lvMax()*(1+T4()*.5)|0;let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5;return{item:`數字 ${a}/${b}`,say:[[`哪個數字比較${big?'大':'小'}？`]],prompt:`<div class="ask" style="font-size:32px">哪個<b>數字</b>比較<b class="hl">${big?'大':'小'}</b>？</div><div class="hint">數字比較大，代表東西比較多</div>`,opts:[a,b],ans:(big?a>b:a<b)?0:1,ok:[[`${big?Math.max(a,b):Math.min(a,b)}比較${big?'大':'小'}`]],why:`<div class="cmpbox"><span>${grp(a,'●','grid',16)}<b>${a}</b></span><span>${grp(b,'●','grid',16)}<b>${b}</b></span></div>${Math.max(a,b)} 個東西比 ${Math.min(a,b)} 個<b>多</b>，所以數字 ${Math.max(a,b)} 比較<b>大</b>`,whySay:[[`${Math.max(a,b)}個比${Math.min(a,b)}個多，所以${Math.max(a,b)}比較大`]]}}},
  {t:2,f(){const th=pick(THEMES);let a=2+rnd(8),b;do{b=2+rnd(8)}while(b===a);const ans=a>b?0:1;return{item:`數字vs點點 ${a}/${b}`,say:[['數字和東西，哪一邊比較多？']],prompt:`<div class="ask" style="font-size:28px">哪一邊比較<b class="hl">多</b>？</div>`,opts:[a,b],labels:[`<span style="font-size:56px;font-weight:800">${a}</span>`,grp(b,th[0],'grid',24)],ans,ok:[[`對，${Math.max(a,b)}比較多`]],why:`右邊數一數有 ${b} 個，跟 ${a} 比，${Math.max(a,b)} 比較多`,whySay:[[`右邊有${b}個`]]}}},
  {t:2,f(){const th=pick(THEMES);const a=2+rnd(6),r=Math.random(),b=r<.34?a:a+(r<.67?1:-1)*(1+rnd(2));const bb=Math.max(1,b);return{item:`一樣多 ${a}/${bb}`,say:[['兩邊比一比']],prompt:`<div class="cmpbox"><span>${grp(a,th[0],'grid',24)}</span><span>${grp(bb,th[0],'scat',24)}</span></div>`,opts:['左邊多','右邊多','一樣多'],ans:a===bb?2:a>bb?0:1,ok:[[a===bb?'對，一樣多':'答對了']],why:`左邊 ${a} 個，右邊 ${bb} 個`,whySay:[[`左邊${a}個，右邊${bb}個`]]}}},
- {t:2,f(){const m=lvMax()*(1+TIER()*.5)|0,n=3+(TIER()>=3?1:0);const set=new Set();while(set.size<n)set.add(rnd(m+1));const arr=[...set],big=Math.random()<.5,t=big?Math.max(...arr):Math.min(...arr);return{item:`最${big?'大':'小'} ${arr.join(',')}`,say:[[`哪個數字最${big?'大':'小'}？`]],prompt:`<div class="ask" style="font-size:32px">哪個數字<b class="hl">最${big?'大':'小'}</b>？</div>`,opts:arr,ans:arr.indexOf(t),ok:[[`${t}最${big?'大':'小'}`]],why:`排排看：${[...arr].sort((x,y)=>x-y).join(' < ')}`,whySay:[[`${t}最${big?'大':'小'}`]]}}},
- {t:3,f(){const m=lvMax()+5,x=2+rnd(m-2),more=Math.random()<.5,d=TIER()>=4?2:1,t=more?x+d:x-d;const w=new Set([x,more?x-d:x+d,t+(more?1:-1)]);w.delete(t);return{item:`比${x}${more?'多':'少'}${d}`,say:[[`哪個數字比${x}${more?'多':'少'}${d}？`]],prompt:`<div class="ask" style="font-size:30px">哪個比 <b>${x}</b> <b class="hl">${more?'多':'少'} ${d}</b>？</div>`,...opts(t,[...w].slice(0,2)),ok:[[`${t}比${x}${more?'多':'少'}${d}`]],why:`${x} ${more?'往後':'往前'}數 ${d} 個是 ${t}`,whySay:[[`${x}${more?'往後':'往前'}數${d}個是${t}`]]}}},
+ {t:2,f(){const m=lvMax()*(1+T4()*.5)|0,n=3+(T4()>=3?1:0);const set=new Set();while(set.size<n)set.add(rnd(m+1));const arr=[...set],big=Math.random()<.5,t=big?Math.max(...arr):Math.min(...arr);return{item:`最${big?'大':'小'} ${arr.join(',')}`,say:[[`哪個數字最${big?'大':'小'}？`]],prompt:`<div class="ask" style="font-size:32px">哪個數字<b class="hl">最${big?'大':'小'}</b>？</div>`,opts:arr,ans:arr.indexOf(t),ok:[[`${t}最${big?'大':'小'}`]],why:`排排看：${[...arr].sort((x,y)=>x-y).join(' < ')}`,whySay:[[`${t}最${big?'大':'小'}`]]}}},
+ {t:3,f(){const m=lvMax()+5,x=2+rnd(m-2),more=Math.random()<.5,d=T4()>=4?2:1,t=more?x+d:x-d;const w=new Set([x,more?x-d:x+d,t+(more?1:-1)]);w.delete(t);return{item:`比${x}${more?'多':'少'}${d}`,say:[[`哪個數字比${x}${more?'多':'少'}${d}？`]],prompt:`<div class="ask" style="font-size:30px">哪個比 <b>${x}</b> <b class="hl">${more?'多':'少'} ${d}</b>？</div>`,...opts(t,[...w].slice(0,2)),ok:[[`${t}比${x}${more?'多':'少'}${d}`]],why:`${x} ${more?'往後':'往前'}數 ${d} 個是 ${t}`,whySay:[[`${x}${more?'往後':'往前'}數${d}個是${t}`]]}}},
  {t:3,f(){const m=lvMax()*2;let a=rnd(m+1),b=Math.random()<.25?a:rnd(m+1);const r=a>b?'>':a<b?'<':'=';return{item:`符號 ${a}?${b}`,say:[[`${a}和${b}，中間要放哪個符號？`]],prompt:`<div class="ask" style="font-size:44px;font-weight:800">${a} <span class="blank">?</span> ${b}</div><div class="hint">鱷魚嘴巴（&gt; &lt;）張開吃比較大的數字</div>`,opts:['>','<','='],ans:['>','<','='].indexOf(r),ok:[[`對，${a}${r==='>'?'大於':r==='<'?'小於':'等於'}${b}`]],why:`${a} ${r} ${b}：開口朝向比較大的那邊`,whySay:[[`${a}${r==='>'?'大於':r==='<'?'小於':'等於'}${b}`]]}}}];
 const numOpts=(r,lo=0)=>opts(r,[...new Set([r+1,r-1,r+2,r-2,r+10,r-10].filter(x=>x>=lo&&x!==r))].sort(()=>Math.random()-.5).slice(0,NW()));
 const cnt=(n,e,from=0,cls='')=>[...Array(n)].map((_,k)=>`<span class="${cls}" style="animation-delay:${k*.25}s">${typeof e==='function'?e(k):e}<i>${from+k+1}</i></span>`).join('');
@@ -806,7 +837,7 @@ const CNTF=[
  {t:1,f(){const n=3+rnd(Math.min(lvMax(),12)-2),th=pick(THEMES);return{item:`亂放 ${n}`,ok:[[`一共有${n}個`]],say:[[`亂七八糟的${th[1]}，一共有幾個？`],['數過的可以用手指點一下']],prompt:`<div class="ask">一共有幾個${th[1]}？</div><div class="hint">東西亂放的時候，數過的要記住喔</div>${grp(n,th[0],'scat',34)}`,why:`一個一個數，不要重複數：<div class="cnt">${cnt(n,th[0])}</div>`,...numOpts(n,1)}}},
  {t:2,f(){const th=pick(THEMES),oth=pick(THEMES.filter(x=>x!==th)),n=2+rnd(6),m=2+rnd(5);const arr=shuffle([...Array(n)].map(()=>th[0]).concat([...Array(m)].map(()=>oth[0])));return{item:`只數${th[1]} ${n}`,ok:[[`${th[1]}有${n}個`]],say:[[`只數${th[1]}，有幾個？`]],prompt:`<div class="ask">只數 <b class="hl">${th[1]}</b> ${th[0]}，有幾個？</div><div class="hint">其他的不要算進去</div><span class="grp scat" style="font-size:34px">${arr.map(x=>`<i>${x}</i>`).join('')}</span>`,why:`${th[1]}有 ${n} 個，${oth[1]}有 ${m} 個，只要算${th[1]}：<div class="cnt">${cnt(n,th[0])}</div>`,...numOpts(n,1)}}},
  {t:3,f(){const a=pick(THEMES),b=pick(THEMES.filter(x=>x!==a)),n=2+rnd(6),m=2+rnd(6);return{item:`兩種 ${n}+${m}`,ok:[[`一共有${n+m}個`]],say:[[`${a[1]}和${b[1]}，一共有幾個？`]],prompt:`<div class="ask">${a[1]}和${b[1]}<b class="hl">一共</b>有幾個？</div>${grp(n,a[0],'row',30)}${grp(m,b[0],'row',30)}`,why:`${a[1]} ${n} 個，再接著數${b[1]}：<div class="cnt">${cnt(n,a[0])}${cnt(m,b[0],n)}</div>`,...numOpts(n+m,1)}}},
- {t:3,f(){const tens=1+rnd(LVX()>=4?4:2),ones=rnd(10),n=tens*10+ones;return{item:`十個一數 ${n}`,ok:[[`${tens}個十，和${ones}個一，是${n}`]],say:[['數數看，一共有幾顆？'],['十個一排，比較好數']],prompt:`<div class="ask">一共有幾顆？</div><div class="hint">一排是 10 顆</div><div class="tenrows">${[...Array(tens)].map(()=>`<div>${'🟡'.repeat(10)}</div>`).join('')}<div>${'🟡'.repeat(ones)}</div></div>`,why:`${tens} 排是 ${tens*10}，再加 ${ones} 顆，是 <b>${n}</b>`,...numOpts(n,1)}}}];
+ {t:3,f(){const tens=1+rnd(T4()>=4?4:2),ones=rnd(10),n=tens*10+ones;return{item:`十個一數 ${n}`,ok:[[`${tens}個十，和${ones}個一，是${n}`]],say:[['數數看，一共有幾顆？'],['十個一排，比較好數']],prompt:`<div class="ask">一共有幾顆？</div><div class="hint">一排是 10 顆</div><div class="tenrows">${[...Array(tens)].map(()=>`<div>${'🟡'.repeat(10)}</div>`).join('')}<div>${'🟡'.repeat(ones)}</div></div>`,why:`${tens} 排是 ${tens*10}，再加 ${ones} 顆，是 <b>${n}</b>`,...numOpts(n,1)}}}];
 /* 加法：看圖加 → 算式 → 故事題 → 空格在中間（3 + ? = 7）→ 湊十（8 + 5 先湊 10）→ 二位數 */
 const ADDF=[
  {t:0,f(){const m=Math.min(lvMax(),10);const a=1+rnd(m-1),b=1+rnd(Math.max(1,m-a)),r=a+b,x=pick(THEMES),y=pick(THEMES.filter(t=>t!==x));return{item:`看圖 ${a}+${b}`,ok:[[`${a}加${b}等於${r}`]],say:[[`${a}個${x[1]}，加${b}個${y[1]}，一共幾個？`]],prompt:`<div class="cmpbox"><span>${grp(a,x[0],'grid',30)}</span><b style="align-self:center;font-size:40px">＋</b><span>${grp(b,y[0],'grid',30)}</span></div><div class="ask">一共有幾個？</div>`,why:`合起來一起數：<div class="cnt">${cnt(a,x[0])}${cnt(b,y[0],a)}</div>`,...numOpts(r)}}},
@@ -861,7 +892,7 @@ const GAMES={
   {id:'z3',n:'聽聽看',ic:'@spk',gen(){const w=pick(zwPool());return{item:w[1],ansSay:[w[1]],rep:[[w[1]]],why:`${w[0]} 是「<b>${w[1]}</b>」`,say:[['聽聽看'],[w[1]],['在哪裡？']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(zwPool(),w,NW(),v=>v[0]).map(v=>v[0]))}}},
   {id:'tr',n:'注音照筆順寫',ic:'@pen',custom:'trace'},
   {id:'z1',n:'看圖選注音',ic:'ㄅㄆ',min:1,gen(){const w=pick(zwPool());const near=LV()>=2?zyNear(w[2]):[];return{item:w[1],ok:[[w[1]]],small:1,why:`${w[0]} <b>${w[1]}</b> 的注音是 <b>${w[2]}</b>`,say:[[w[1]],['哪一個注音是對的？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(w[2],near.length>=2?near.slice(0,NW()).concat(others(ZW,w,NW(),v=>v[2]).map(v=>v[2])).slice(0,NW()):others(ZW,w,NW(),v=>v[2]).map(v=>v[2]))}}},
-  {id:'z2',n:'第一個注音',ic:'ㄅ＿',min:1,gen(){const w=pick(zwPool());const f=zyOf(w)[0];const mix=TIER()>=2?ZMIX.filter(p=>p.includes(f)).flat().filter(x=>x!==f):[];return{item:w[1],ok:[[`${f}，${w[1]}的${f}`]],why:`<b>${w[1]}</b>（${w[2]}）最前面是 <b>${f}</b>`,say:[[w[1]],['第一個注音是哪一個？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(f,[...new Set(mix.concat(others(BPMF,f,3)))].filter(x=>x!==f).slice(0,3))}}},
+  {id:'z2',n:'第一個注音',ic:'ㄅ＿',min:1,gen(){const w=pick(zwPool());const f=zyOf(w)[0];const mix=T4()>=2?ZMIX.filter(p=>p.includes(f)).flat().filter(x=>x!==f):[];return{item:w[1],ok:[[`${f}，${w[1]}的${f}`]],why:`<b>${w[1]}</b>（${w[2]}）最前面是 <b>${f}</b>`,say:[[w[1]],['第一個注音是哪一個？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(f,[...new Set(mix.concat(others(BPMF,f,3)))].filter(x=>x!==f).slice(0,3))}}},
   {id:'mole',n:'注音打地鼠',ic:'@mallet',min:1,custom:'mole'}],
  ma:[
   {id:'ml',n:'認識數字',ic:'@book',custom:'learn'},
@@ -911,8 +942,8 @@ const GAMES={
 
 /* ====== 邏輯：規律、分類、序列、對應、空間（參考蒙特梭利：先具體再抽象，一次只換一個條件） ====== */
 /* 難度：遊戲中用「自動調整後的階級」（0～2 對應幼幼班～國小的題目），其他地方用家長設定的年級 */
-const LV=()=>{const p=P()||{};if(G&&G.g&&!G.ended)return Math.min(2,TIER());return p.level||0};
-const LVX=()=>G&&G.g&&!G.ended?TIER():((P()||{}).level||0);
+const LV=()=>{const p=P()||{};if(G&&G.g&&!G.ended)return Math.min(2,[0,0,1,1,2,2,2][TIER()]);return OLDLV[band(p,subj)]||0};
+const LVX=()=>G&&G.g&&!G.ended?T4():OLDLV[band(P(),subj)];
 // 規律：空格可以在最前、中間或最後；答錯時把「重複的那一組」框起來
 const PATS=[['AB',0],['AAB',0],['ABB',0],['ABC',1],['AABB',1],['ABCD',2],['ABAC',2]];
 const SETS=[['🔴','🔵','🟡','🟢'],['🐶','🐱','🐰','🐼'],['🍎','🍌','🍇','🍓'],['⬆️','➡️','⬇️','⬅️'],['🌞','🌙','⭐','☁️'],['🚗','🚌','🚲','✈️']];
@@ -1173,7 +1204,7 @@ function genTone(){const set=pick(TONES),t=rnd(4),c=set[t];const o=LV()?[0,1,2,3
  return{item:`聲調 ${c}`,rep:[[c]],say:[['聽聽看，是第幾聲？'],[c]],ok:[[`${c}，${['一','二','三','四'][t]}聲`]],prompt:`<div class="pic">${ic('spk')}</div><div class="ask">聽聽看，是第幾聲？</div><div class="tonehint">${set.map((x,k)=>`<span>${['ˉ','ˊ','ˇ','ˋ'][k]}</span>`).join('')}</div>`,
   why:`四個聲音：${set.map((x,k)=>`${x}（${['一','二','三','四'][k]}聲）`).join('、')}<br>剛剛是 <b>${c}</b>，${TONEL[t]}`,whySay:[[set.join('，')]],opts:o,ans:o.indexOf(t),labels:o.map(k=>TONEL[k])}}
 // 數的分與合
-function genSplit(){const lv=LV();if(TIER()>=3&&Math.random()<.5){const n=5+rnd(6),a=1+rnd(n-1),b=n-a;return{item:`合成 ${a}+${b}`,ok:[[`${a}和${b}合起來是${n}`]],say:[[`${a}和${b}合起來是多少？`]],prompt:`<div class="split"><div class="sn"><span class="hole hp">?</span></div><div class="sb"><span>${a}</span><span>${b}</span></div></div><div class="ask">${a} 和 ${b} 合起來是多少？</div>`,why:`${a} 和 ${b} 合起來是 <b>${n}</b>`,...numOpts(n,1)}}const n=lv>=2?6+rnd(5):lv?4+rnd(4):3+rnd(3);const a=1+rnd(n-1),b=n-a;const e=pick(['🍎','⭐','🐟','🍓']);
+function genSplit(){const lv=LV();if(T4()>=3&&Math.random()<.5){const n=5+rnd(6),a=1+rnd(n-1),b=n-a;return{item:`合成 ${a}+${b}`,ok:[[`${a}和${b}合起來是${n}`]],say:[[`${a}和${b}合起來是多少？`]],prompt:`<div class="split"><div class="sn"><span class="hole hp">?</span></div><div class="sb"><span>${a}</span><span>${b}</span></div></div><div class="ask">${a} 和 ${b} 合起來是多少？</div>`,why:`${a} 和 ${b} 合起來是 <b>${n}</b>`,...numOpts(n,1)}}const n=lv>=2?6+rnd(5):lv?4+rnd(4):3+rnd(3);const a=1+rnd(n-1),b=n-a;const e=pick(['🍎','⭐','🐟','🍓']);
  return{item:`${n} 分成 ${a} 和 ${b}`,ok:[[`${n}可以分成${a}和${b}`]],say:[[`${n}可以分成${a}和幾？`]],prompt:`<div class="split"><div class="sn">${n}</div><div class="sb"><span>${a}</span><span class="hole hp">?</span></div></div><div class="cnt">${[...Array(n)].map((_,k)=>`<span class="${k<a?'':'gone2'}">${e}</span>`).join('')}</div><div class="ask">${n} 可以分成 ${a} 和幾？</div>`,
   why:`${n} 個拿出 ${a} 個，剩下 <b>${b}</b> 個：${a} 和 ${b} 合起來是 ${n}`,...opts(b,[...new Set([b+1,b-1,b+2])].filter(x=>x>=0&&x!==b).slice(0,2))}}
 // 點點快閃（一眼看出有幾個，不用一個一個數）
@@ -1183,7 +1214,7 @@ function genFlash(){const lv=LV();const n=1+rnd(lv?9:5);const dots=lv?`<div clas
 // 大小寫配對
 /* 大小寫：階級高時出長得很像的字母（b d p q、m w、n u、i l j），也會反過來問「小寫的大寫是哪個」 */
 const LOOK={b:'dpq',d:'bpq',p:'qbd',q:'pbd',m:'wn',w:'mv',n:'uhm',u:'nv',i:'lj',l:'ij',j:'il',h:'nk',c:'eo',e:'co',o:'ca',a:'oe',f:'tk',t:'fl',v:'wu',y:'vg',g:'qy'};
-function genCase(){const t=TIER();if(t>=3&&Math.random()<.5){const l=String.fromCharCode(97+rnd(26)),U=l.toUpperCase();const w=shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==U&&(LOOK[l]||'').toUpperCase().includes(x)).concat(shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==U)))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,NW());return{item:`小寫找大寫 ${l}`,rep:[[U,'en-US']],say:[['小寫'],[U,'en-US'],['的大寫是哪一個？']],ok:[[U,'en-US']],prompt:`<div class="lbig abc">${l}</div><div class="ask">大寫是哪一個？</div>`,why:`小寫 <b>${l}</b>，大寫是 <b>${U}</b>`,...opts(U,w)}}
+function genCase(){const t=T4();if(t>=3&&Math.random()<.5){const l=String.fromCharCode(97+rnd(26)),U=l.toUpperCase();const w=shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==U&&(LOOK[l]||'').toUpperCase().includes(x)).concat(shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==U)))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,NW());return{item:`小寫找大寫 ${l}`,rep:[[U,'en-US']],say:[['小寫'],[U,'en-US'],['的大寫是哪一個？']],ok:[[U,'en-US']],prompt:`<div class="lbig abc">${l}</div><div class="ask">大寫是哪一個？</div>`,why:`小寫 <b>${l}</b>，大寫是 <b>${U}</b>`,...opts(U,w)}}
  const L=String.fromCharCode(65+rnd(26)),lo=L.toLowerCase();const near=t>=2?(LOOK[lo]||'').split(''):[];const w=[...new Set(near.concat(shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(x=>x!==lo))))].filter(x=>x!==lo).slice(0,NW());
  const _w=w;return{item:`大小寫 ${L}`,rep:[[L,'en-US']],say:[['大寫'],[L,'en-US'],['的小寫是哪一個？']],ok:[[L,'en-US']],prompt:`<div class="lbig abc">${L}</div><div class="ask">小寫是哪一個？</div>`,why:`大寫 <b>${L}</b>，小寫是 <b>${L.toLowerCase()}</b>`,...opts(L.toLowerCase(),w)}}
 // 顏色混混看（美感）
@@ -1199,14 +1230,14 @@ function genBody(){const lv=LV();const b=pick(BODY);const w=shuffle(BODY.filter(
  return{item:`身體 ${b[1]}`,say:[[`哪一個是${b[1]}？`]],ok:[[b[1]]],prompt:`<div class="ask big2">哪一個是<b>${b[1]}</b>？</div>`,why:`${b[0]} 是${b[1]}，用來${b[2]}`,opts:all.map(x=>x[0]),ans:all.indexOf(b)}}
 
 let subj=null,selGame=null;
-V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
+V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=OLDLV[band(P(),subj)];selGame=null;
  return `${top(s.n,'home')}
  <div class="gts">${GAMES[subj].filter(g=>!g.min||lv>=g.min).map(g=>`<button class="gt" data-pg="${g.id}" aria-label="${g.n}"><span class="ic">${gic(g)}</span><b>${g.n}</b><span class="go">▶</span></button>`).join('')}</div>
  <p class="hint">點一下聽名字，再點一次開始</p>`};
 
 /* ---- 一般題目引擎 ---- */
 /* 每關題數：家長可設定；自動＝依年級（幼幼班 6、大班 8、國小 10）。寫字類每個字比較久，用六成 */
-const ROUNDS=[6,8,10];const RN=()=>+S.set.round||ROUNDS[(P()||{}).level??1]||8;const WN=()=>Math.max(3,Math.round(RN()*.6));let G=null;
+const ROUNDS=[6,8,10];const RN=()=>+S.set.round||ROUNDS[OLDLV[band(P(),G&&G.subj||subj)]]||8;const WN=()=>Math.max(3,Math.round(RN()*.6));let G=null;
 /* ---- 每個遊戲的玩法說明：前 3 次先看說明（可跳過）；打地鼠每次都先介紹要打的符號 ---- */
 const RULES={
  z3:['仔細聽小藍說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
@@ -1301,7 +1332,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__lv=l=>{P().level=l};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
@@ -1457,7 +1488,7 @@ function refreshHome(p,extra){if(window.PET3D&&typeof PET3D.setRoom==='function'
 const hungry=p=>p.fed!==dkey();
 /* 學習優先：今天還沒學過一關，就先帶去學習，學完一關才提醒餵寵物 */
 const learned=p=>(day(p.id).study||0)>0;
-function recSubj(p){const d=day(p.id).subj||{};const ids=SUBJ.map(x=>x.id).filter(id=>id!=='hz'||p.level>=1);const m=Math.min(...ids.map(id=>d[id]||0));const id=pick(ids.filter(k=>(d[k]||0)===m));return SUBJ.find(x=>x.id===id)}
+function recSubj(p){const d=day(p.id).subj||{};const ids=SUBJ.map(x=>x.id).filter(id=>id!=='hz'||band(p,'hz')>=2);const m=Math.min(...ids.map(id=>d[id]||0));const id=pick(ids.filter(k=>(d[k]||0)===m));return SUBJ.find(x=>x.id===id)}
 function homeChips(p){let h='';
  if(!learned(p)){const r=recSubj(p);h+=`<button class="feedme learnme" data-subj="${r.id}" aria-label="今天先學${r.n}">${SEM[r.id]&&EMS&&EMS.has(emKey(SEM[r.id]))?emImg(SEM[r.id],'lm'):ic("play")}<span><b>今天先玩「${r.n}」</b><small>學完一關，再來餵${esc(p.petName)}</small></span><i class="arr">${ic("play")}</i></button>`}
  else if(hungry(p))h+=`<button class="feedme" data-house="food" aria-label="${esc(p.petName)}肚子餓了，點這裡去餵牠">${ic("food")}<span><b>${esc(p.petName)}肚子餓了</b><small>點這裡去餵牠</small></span><i class="arr">${ic("play")}</i></button>`;
@@ -1534,10 +1565,23 @@ V.parent=()=>{ppid=ppid&&S.players.some(p=>p.id===ppid)?ppid:(S.cur||S.players[0
  const pl=S.players.find(p=>p.id===ppid);
  const head=`${top('家長區',P()?'home':'who')}
  ${S.players.length&&ptab!=='set'?`<div class="chips" style="margin-bottom:12px">${S.players.map(p=>`<button class="chip ${p.id===ppid?'on':''}" data-pp="${p.id}">${p.pet} ${esc(p.name)}</button>`).join('')}</div>`:''}
- <div class="tabs">${[['set','設定'],['today','今天'],['review','回顧']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>`;
+ <div class="tabs">${[['set','設定'],['today','今天'],['grow','成長'],['review','回顧']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>`;
  if(ptab==='set')return head+pSet();
  if(!pl)return head+`<div class="card">還沒有玩家。</div>`;
- return head+(ptab==='today'?pToday(pl):pReview(pl))};
+ return head+(ptab==='today'?pToday(pl):ptab==='grow'?pGrow(pl):pReview(pl))};
+/* 成長報告：每一科的程度、最近四週答對率、玩了多久、最拿手和最常錯的題目、程度變化紀錄 */
+function pGrow(pl){const now=Date.now(),W=7*864e5;const weeks=[3,2,1,0].map(k=>subjStats(pl,now-(k+1)*W,now-k*W));
+ const wr={},rt={};for(let i=0;i<28;i++){const d=new Date(now-i*864e5),k=dkey(d),dd=((S.days||{})[pl.id]||{})[k];if(!dd)continue;for(const sj in (dd.ws||{}))for(const it in dd.ws[sj]){wr[sj]=wr[sj]||{};wr[sj][it]=(wr[sj][it]||0)+dd.ws[sj][it]}}
+ const sg=suggestions(pl);
+ return `<div class="growl">${SUBJ.map(sj=>{const b=band(pl,sj.id),ws=weeks.map(w=>w[sj.id]),tot=ws.reduce((a,x)=>a+(x?x.c:0),0),sec=ws.reduce((a,x)=>a+(x?x.sec:0),0);
+  const bars=ws.map((x,i)=>{const a=x&&x.acc!==null?Math.round(x.acc*100):null;return `<div class="gwk"><i style="height:${a===null?0:a}%;background:${a===null?'transparent':a>=85?'#43a047':a>=60?'#fbc02d':'#fb8c00'}"></i><small>${a===null?'—':a+'%'}</small><em>${['3週前','2週前','上週','這週'][i]}</em></div>`}).join('');
+  const top=Object.entries(wr[sj.id]||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);const g=sg.find(x=>x.sj===sj.id);
+  const hint=g.kind==='up'?'<span class="gtag up">可以考慮升級</span>':g.kind==='down'?'<span class="gtag down">有點吃力</span>':'';
+  const hist=(pl.bh||[]).filter(h=>h.s===sj.id).slice(-3).map(h=>{const d=new Date(h.t);return `${d.getMonth()+1}/${d.getDate()} 改成${LEVELS[h.to].n}（${h.by}）`}).join('、');
+  return `<div class="card grow"><div class="gh"><b style="color:var(--${sj.id})">${sj.n}</b><span class="gband">${LEVELS[b].n}</span>${hint}</div>
+   <div class="gbars">${bars}</div><div class="gmeta">最近四週玩了 <b>${tot}</b> 關，共 <b>${Math.round(sec/60)}</b> 分鐘</div>
+   ${top.length?`<div class="gmeta">最常錯：${top.map(([k,v])=>`<span class="gw">${esc(k)} ×${v}</span>`).join('')}</div>`:''}${hist?`<div class="gmeta muted">程度紀錄：${hist}</div>`:''}</div>`}).join('')}</div>
+  <p class="note">答對率：綠色 85% 以上很穩、黃色 60～85% 正在學、橘色低於 60% 比較吃力。每週小藍會請你來看一次，也可以在設定的「小朋友」裡分科調整程度。</p>`}
 /* 後台：每一關的用時、正確率、錯誤率 */
 const accOf=l=>l.cu==='mole'||l.cu==='anim'||!l.n?null:Math.round(l.r/l.n*100);
 const msec=t=>t<60?`${t} 秒`:`${Math.floor(t/60)} 分 ${pad(t%60)} 秒`;
@@ -1588,7 +1632,8 @@ async function recToggle(k){if(REC){const r=REC;REC=null;try{r.mr.stop()}catch(e
 const PGO=new Set(['kid','time']);
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('pgrp')){d.open?PGO.add(d.dataset.pg):PGO.delete(d.dataset.pg)}},true);
 function pSet(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?'open':''}><summary><span class="pgi">👧</span><span><b>小朋友</b><small>名字、寵物名字、年級、代表色</small></span></summary><div class="pgb">
- <div class="setrow">${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><div class="pedit"><label>小朋友<input class="pin" data-ename="${p.id}" maxlength="8" value="${esc(p.name)}"></label><label>寵物<input class="pin" data-epet="${p.id}" maxlength="8" value="${esc(p.petName)}"></label></div><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><div class="swr">${COLORS.map(([c,n])=>`<button class="sw1 ${p.color===c?'on':''}" style="background:${c}" data-pcol="${p.id}|${c}" aria-label="${n}"></button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
+ <div class="setrow">${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><div class="pedit"><label>小朋友<input class="pin" data-ename="${p.id}" maxlength="8" value="${esc(p.name)}"></label><label>寵物<input class="pin" data-epet="${p.id}" maxlength="8" value="${esc(p.petName)}"></label></div><label class="bfield">出生年月<input type="month" class="pin" data-pbirth="${p.id}" value="${p.birth||''}"></label>
+ <div class="sbands"><div class="sbh">各科程度 <small>（出生年月算出來是 ${LEVELS[band(p)].n}；孩子哪一科特別快或慢，可以單獨調）</small></div>${SUBJ.map(sj=>`<div class="sbr"><span>${SUBJN[sj.id]||sj.n}</span><div class="chips">${LEVELS.map(l=>`<button class="chip sm ${band(p,sj.id)===l.id?'on':''}" data-sband="${p.id}:${sj.id}:${l.id}">${l.n}</button>`).join('')}</div></div>`).join('')}</div><div class="swr">${COLORS.map(([c,n])=>`<button class="sw1 ${p.color===c?'on':''}" style="background:${c}" data-pcol="${p.id}|${c}" aria-label="${n}"></button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
  <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
 </div></details>
 <details class="pgrp" data-pg="time" ${PGO.has('time')?'open':''}><summary><span class="pgi">⏰</span><span><b>使用時間</b><small>每天多久、哪些算時間、動一動提醒</small></span></summary><div class="pgb">
@@ -1653,8 +1698,8 @@ app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress
 app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockpress]')){lpT=null;return}const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
  if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G&&cur!=='intro')endRound();return show(d.go)}
  if(d.leave!==undefined){return dialog(`<div class="big"><div class="mascot3d sm" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),mountMascot(document.getElementById('ov')),xl([['要離開這一關嗎？']])}
- if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='set';show('parent')}})}
- if(d.pick){S.cur=d.pick;save();show('home');welcome(P());if(bakDue())setTimeout(()=>{if(cur==='home'&&!document.getElementById('ov'))bakCall()},6500);return}
+ if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',birth:`${new Date().getFullYear()-5}-3`,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='set';show('parent')}})}
+ if(d.pick){S.cur=d.pick;save();show('home');welcome(P());if(bakDue()||(revDue(P())&&S.bakAsk!==dkey()))setTimeout(()=>{if(cur==='home'&&!document.getElementById('ov'))bakCall()},6500);return}
  if(d.swap!==undefined){S.cur=null;save();return show('who')}
  if(d.lv){draft.level=+d.lv;draft.name=document.getElementById('nm').value;app.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b===t));return}
  if(d.hisay!==undefined)return greet();
@@ -1667,7 +1712,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
   if(D.step===0){const v=document.getElementById('nm').value.trim();if(d.wz==='back')return show(S.cur&&P()?'parent':'who');if(!v){document.getElementById('nm').classList.add('shake');return}D.name=v}
   if(D.step===3){const v=document.getElementById('pn').value.trim();if(v)D.petName=v}
   if(d.wz==='back'){D.step=Math.max(0,D.step-1);return show('new')}
-  if(d.wz==='done'){const p={id:'p'+Date.now(),name:D.name,level:D.level,color:D.color,pet:D.pet,petName:D.petName||'小可愛',stars:5,love:0,wear:null,toy:null,tr:0,inv:{food:{},wear:{},toy:{},furn:{},room:{}},place:{},room:'grass'};S.players.push(p);S.cur=p.id;save();show('home');return welcome(p)}
+  if(d.wz==='done'){const bb=bandOfBirth(D.birth)??3;const p={id:'p'+Date.now(),name:D.name,birth:D.birth,band:bb,sl:{},level:OLDLV[bb],color:D.color,pet:D.pet,petName:D.petName||'小可愛',stars:5,love:0,wear:null,toy:null,tr:0,inv:{food:{},wear:{},toy:{},furn:{},room:{}},place:{},room:'grass'};S.players.push(p);S.cur=p.id;save();show('home');return welcome(p)}
   D.step++;show('new');if(D.step===4){confetti();sfx(true);say([[D.name],['這是你的專屬卡片！'],[D.petName],['會陪你一起學習']])}else say([[wzSay()]]);return}
  if(d.subj){subj=d.subj;say([[SUBJ.find(s=>s.id===subj).n]]);return show('subj')}
  if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[g.n],['再點一次開始']]);return}
@@ -1709,7 +1754,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
   if(window.PET3D){previewReset();if(shop.sel){if(k==='wear')PET3D.previewWear(d.si);else if(k==='toy'){if(owned(p,k,d.si))PET3D.previewToy(d.si);else PET3D.showcase(d.si)}else if(k==='furn')refreshHome(p,d.si);else if(k==='room')roomSet(p,d.si);else PET3D.act('beg')}}else if(shop.sel&&k==='room')roomSet(p,d.si)
   if(shop.sel){const own=owned(p,k,d.si);say([[own&&k!=='food'?`這是你的${it[1]}`:`${it[1]}，${it[2]}顆星星`]])}shopRefresh();return}
  if(d.sact)return shopAct(d.sact);
- if(d.newp!==undefined){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};return show('new')}
+ if(d.newp!==undefined){draft={step:0,name:'',birth:`${new Date().getFullYear()-5}-3`,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};return show('new')}
  if(d.pp){ppid=d.pp;return show('parent')}
  if(d.ptab){ptab=d.ptab;return show('parent')}
  if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
@@ -1717,6 +1762,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
  if(d.backup!==undefined)return saveBackup();
  if(d.bakrestore!==undefined)return gate(bakRestore);
+ if(d.sband){const [id,sj,l]=d.sband.split(':');const pl=S.players.find(x=>x.id===id);if(pl){pl.sl=pl.sl||{};pl.sl[sj]=+l;(pl.bh=pl.bh||[]).push({t:Date.now(),s:sj,to:+l,by:'家長'});save()}return show('parent')}
  if(d.gmode){if(d.gmode==='pin'&&!S.set.pin)return setPin();S.set.gate=d.gmode;save();return show('parent')}
  if(d.pinset!==undefined)return setPin();
  if(d.bakset!==undefined){S.set.bak=+d.bakset;save();return show('parent')}
@@ -1748,7 +1794,9 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
 {const rs=sessionStorage.getItem('tka-resume');sessionStorage.removeItem('tka-resume');show(rs&&S.cur&&P()?rs:'who')}
 loadBook();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-document.addEventListener('change',e=>{const ed=e.target.closest('[data-ename],[data-epet]');if(ed){const v=ed.value.trim();if(!v){show('parent');return}const p=S.players.find(x=>x.id===(ed.dataset.ename||ed.dataset.epet));if(ed.dataset.ename)p.name=v;else p.petName=v;save();refreshCustom();toast('改好了');return show('parent')}
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-by],[data-bm]')&&typeof draft==='object'&&draft){const y=document.getElementById('by').value,m=document.getElementById('bm').value;draft.birth=`${y}-${m}`;const b=bandOfBirth(draft.birth),bi=document.getElementById('bandinfo');if(bi)bi.innerHTML=`這個學年是 <b>${LEVELS[b].n}</b>。之後可以在家長區分科調整。`;return}
+ if(e.target.matches&&e.target.matches('[data-pbirth]')){const pl=S.players.find(x=>x.id===e.target.dataset.pbirth);if(pl){pl.birth=e.target.value.slice(0,7);const b=bandOfBirth(pl.birth);if(b!==null){pl.band=b;pl.level=OLDLV[b]}save();show('parent')}return}
+ const ed=e.target.closest('[data-ename],[data-epet]');if(ed){const v=ed.value.trim();if(!v){show('parent');return}const p=S.players.find(x=>x.id===(ed.dataset.ename||ed.dataset.epet));if(ed.dataset.ename)p.name=v;else p.petName=v;save();refreshCustom();toast('改好了');return show('parent')}
  const inp=e.target.closest('[data-restore]');if(!inp||!inp.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.players))throw 0;dialog(`<h2>還原這份備份？</h2><p class="muted" style="margin:0">裡面有 ${d.players.length} 位小朋友。目前這台 iPad 上的資料會被取代。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y">還原</button></div>`,{n:closeDlg,y:()=>{S=Object.assign(S,d);S.lastBak=Date.now();save();applySkin();closeDlg();toast('已還原');show(S.players.length?'who':'parent')}})}catch(err){toast('這不是正確的備份檔',2000)}};fr.readAsText(inp.files[0]);inp.value=''});
 /* 自動更新：每 10 分鐘、以及回到 App 時檢查新版；有新版就在「安全的畫面」（換人、首頁、科目）自動重新載入，不會打斷正在玩的遊戲 */
 let NEWV=false;const SAFEV=['who','home','subj'];
