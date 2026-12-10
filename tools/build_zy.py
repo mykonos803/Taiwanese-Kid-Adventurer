@@ -1,0 +1,30 @@
+"""產生 data/zy.json：App 裡出現的國字 → 注音。
+c：每個字最常用的讀音；r：原始碼裡整段詞句的讀音（處理破音字，例如 長大、重新）。
+用 pypinyin 依詞判斷讀音，再套用台灣教育部讀音的少數修正（OVR）。"""
+import re, json, sys, pathlib
+from collections import Counter, defaultdict
+from pypinyin import pinyin, Style, load_phrases_dict
+root = pathlib.Path(__file__).resolve().parent.parent
+OVR = {'垃圾': ['ㄌㄜˋ', 'ㄙㄜˋ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '星期': ['ㄒㄧㄥ', 'ㄑㄧˊ'], '期': None}
+def fix(z):  # 台灣寫法：輕聲符號放前面
+    return '˙' + z[:-1] if z.endswith('˙') else z
+src = (root / 'index.html').read_text()
+runs = set(re.findall(r'[一-鿿]{1,}', src))
+char = defaultdict(Counter); rmap = {}
+for r in runs:
+    zs = [fix(x[0]) for x in pinyin(r, style=Style.BOPOMOFO, heteronym=False)]
+    for k, v in OVR.items():
+        if v and k in r:
+            i = r.index(k); zs[i:i + len(k)] = v
+    for i, ch in enumerate(r):  # 課本標本調：一、不 標原本的聲調；的、得 當助詞讀輕聲
+        if ch == '一': zs[i] = 'ㄧ'
+        elif ch == '不': zs[i] = 'ㄅㄨˋ'
+        elif ch == '的' and not r[max(0, i - 1):i + 1] == '目的': zs[i] = '˙ㄉㄜ'
+        elif ch == '得' and r[i:i + 2] not in ('得到', '得獎', '得分'): zs[i] = '˙ㄉㄜ'
+    for ch, z in zip(r, zs): char[ch][z] += 1
+    rmap[r] = zs
+c = {ch: cnt.most_common(1)[0][0] for ch, cnt in char.items()}
+c.update({'期': 'ㄑㄧˊ', '著': '˙ㄓㄜ', '一': 'ㄧ', '不': 'ㄅㄨˋ', '的': '˙ㄉㄜ', '得': 'ㄉㄜˊ'})
+r = {k: v for k, v in rmap.items() if len(k) > 1 and any(c[ch] != z for ch, z in zip(k, v))}
+(root / 'data' / 'zy.json').write_text(json.dumps({'c': c, 'r': r}, ensure_ascii=False, separators=(',', ':')))
+print(len(c), 'chars', len(r), 'runs')
