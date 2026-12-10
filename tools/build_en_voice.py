@@ -20,8 +20,8 @@ LNAME = dict(A='ay', B='bee', C='see', D='dee', E='ee', F='eff', G='gee', H='ait
 PHON = dict(a='ˈæ', b='bə', c='kə', d='də', e='ˈɛ', f='fff', g='ɡə', h='hə', i='ˈɪ', j='ʤə', k='kə', l='lll', m='mmm', n='nnn', o='ˈɑ', p='pə', q='kwə', r='ɹɹɹ', s='sss', t='tə', u='ˈʌ', v='vvv', w='wə', x='ks', y='jə', z='zzz')
 # 母音和可以拉長的子音：從真正的單字裡把第一個（或指定的）音切出來，聲音比單獨合成自然（避免前面多出「阿～」）
 CUT = dict(a=('apple', 0, 1), e=('egg', 0, 1), i=('it', 0, 1), o=('octopus', 0, 1), u=('up', 0, 1), f=('fish', 0, 1), l=('lion', 0, 1), m=('moon', 0, 1),
-           n=('nose', 0, 1), r=('red', 0, 1), s=('sun', 0, 1), v=('van', 0, 1), z=('zoo', 0, 1), q=('queen', 0, 2), x=('fox', -2, 2))
-STRETCH = dict(a=0.42, e=0.42, i=0.4, o=0.45, u=0.4, f=0.5, l=0.45, m=0.5, n=0.5, r=0.45, s=0.55, v=0.5, z=0.55)
+           n=('nose', 0, 1), r=('red', 0, 1), s=('sun', 0, 1), v=('van', 0, 1), z=('zoo', 0, 1), q=('queen', 0, 2), x=('fox', -2, 2), h=('hug', 0, 2))
+STRETCH = dict(h=0.35, a=0.42, e=0.42, i=0.4, o=0.45, u=0.4, f=0.5, l=0.45, m=0.5, n=0.5, r=0.45, s=0.55, v=0.5, z=0.55)
 # 合成失敗時的退路：用接近的拼法
 PHON_TXT = dict(a='a', b='buh', c='kuh', d='duh', e='eh', f='fff', g='guh', h='huh', i='ih', j='juh', k='kuh', l='lll', m='mmm', n='nnn', o='aw', p='puh', q='kwuh', r='rrr', s='sss', t='tuh', u='uh', v='vvv', w='wuh', x='ks', y='yuh', z='zzz')
 

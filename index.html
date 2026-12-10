@@ -1500,7 +1500,7 @@ function pSet(){return `<div class="card">
 /* ========== 路由與事件 ========== */
 let cur='who';
 function mountMascot(root){const el=(root||document).querySelector('[data-mascot]:not(.on)');if(!el||!window.PET3D||!PET3D.mascot||!PET3D.ok)return;try{const m=PET3D.mascot(el,{onTap:()=>{stopClip();try{speechSynthesis.cancel()}catch(e){}magpie('call')}});if(m)el.classList.add('on')}catch(e){}}
-function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
+function show(v){setTimeout(()=>{try{maybeUpdate()}catch(e){}},400);if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
  stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
  if(v==='play')autoSay();
  if(v==='intro')say(introSay());
@@ -1610,12 +1610,18 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.del){const p=S.players.find(x=>x.id===d.del);return dialog(`<h2>刪除 ${esc(p.name)}？</h2><p class="muted" style="margin:0">星星、寵物和學習紀錄都會刪掉，無法復原。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y" style="background:var(--bad);color:#fff;box-shadow:none">刪除</button></div>`,{n:closeDlg,y:()=>{S.players=S.players.filter(x=>x.id!==p.id);delete S.days[p.id];S.log=S.log.filter(l=>l.pid!==p.id);if(S.cur===p.id)S.cur=null;save();show('parent')}})}
 });
 
-show(S.cur&&P()?'home':'who');
+/* 打開 App 一律從換人畫面開始；只有「自動更新後重新載入」才回到剛剛的首頁 */
+{const rs=sessionStorage.getItem('tka-resume');sessionStorage.removeItem('tka-resume');show(rs&&S.cur&&P()?rs:'who')}
 loadBook();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 document.addEventListener('change',e=>{const ed=e.target.closest('[data-ename],[data-epet]');if(ed){const v=ed.value.trim();if(!v){show('parent');return}const p=S.players.find(x=>x.id===(ed.dataset.ename||ed.dataset.epet));if(ed.dataset.ename)p.name=v;else p.petName=v;save();refreshCustom();toast('改好了');return show('parent')}
  const inp=e.target.closest('[data-restore]');if(!inp||!inp.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.players))throw 0;dialog(`<h2>還原這份備份？</h2><p class="muted" style="margin:0">裡面有 ${d.players.length} 位小朋友。目前這台 iPad 上的資料會被取代。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y">還原</button></div>`,{n:closeDlg,y:()=>{S=Object.assign(S,d);S.lastBak=Date.now();save();applySkin();closeDlg();toast('已還原');show(S.players.length?'who':'parent')}})}catch(err){toast('這不是正確的備份檔',2000)}};fr.readAsText(inp.files[0]);inp.value=''});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* 自動更新：每 10 分鐘、以及回到 App 時檢查新版；有新版就在「安全的畫面」（換人、首頁、科目）自動重新載入，不會打斷正在玩的遊戲 */
+let NEWV=false;const SAFEV=['who','home','subj'];
+function maybeUpdate(){if(!NEWV||!SAFEV.includes(cur)||document.getElementById('ov'))return;NEWV=false;try{sessionStorage.setItem('tka-resume',cur==='who'?'':(cur==='subj'?'home':cur))}catch(e){}location.reload()}
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,10*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;NEWV=true;maybeUpdate()})}
 }
 </script>
 </body>
