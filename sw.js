@@ -1,6 +1,6 @@
 // 台灣小孩冒險家：離線快取
 // 改版時把 VERSION 加 1，舊快取就會被清掉
-const VERSION = 'tka-93';
+const VERSION = 'tka-94';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'vendor/hanzi-writer.min.js', 'vendor/three.min.js', 'vendor/GLTFLoader.js', 'pet3d.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', ...[...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ'].map(c => 'vendor/zhuyin/' + encodeURIComponent(c) + '.json')];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   // 程式和資料（同網站的 js / json / css）：先拿網路上的新版，避免新舊版本混用；沒網路才用快取
-  if (url.origin === location.origin && !/\/(voice|models)\//.test(url.pathname) && !/\.(png|jpg|webp|mp3|glb)$/.test(url.pathname)) {
+  // 語音清單（voice/…/manifest.json）也要拿最新的，不然重做過的聲音會一直找到舊檔
+  if (url.origin === location.origin && (/\.json$/.test(url.pathname) || !/\/(voice|models)\//.test(url.pathname)) && !/\.(png|jpg|webp|mp3|glb)$/.test(url.pathname)) {
     e.respondWith(fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
