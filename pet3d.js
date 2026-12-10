@@ -461,15 +461,39 @@ window.PET3D = (function () {
 
   /* ---------- 代表角色：台灣藍鵲「小藍」 ---------- */
   function buildMagpie() {
-    const g = new T.Group(), BL = 0x2f6fd0, BK = 0x1d1d24, RD = 0xe23b2f; const body = new T.Group(); g.add(body);
-    body.add(sph(0.72, BL, [0.95, 0.9, 1.15], [0, 1.0, 0], 34)); body.add(sph(0.5, 0xdfe8f7, [0.9, 0.8, 0.7], [0, 0.88, 0.45], 24));
-    const head = new T.Group(); head.position.set(0, 1.72, 0.35); body.add(head); head.add(sph(0.48, BK, null, [0, 0, 0], 30)); head.add(sph(0.18, 0x2a2a33, [0.8, 0.8, 0.8], [0, 0.36, -0.15], 14));
-    const beak = new T.Mesh(new T.ConeGeometry(0.12, 0.42, 16), M(RD)); beak.rotation.x = Math.PI / 2; beak.position.set(0, -0.05, 0.55); beak.castShadow = true; head.add(beak);
-    const eyes = [-1, 1].map(sd => { const e = new T.Group(); e.add(sph(0.11, 0xfff6a8, [1, 1, 0.5], [0, 0, 0], 14)); e.add(sph(0.055, 0x1a1412, null, [0, 0, 0.06], 10)); e.position.set(sd * 0.22, 0.1, 0.38); head.add(e); return e; });
-    const scarf = new T.Mesh(new T.TorusGeometry(0.4, 0.09, 10, 24), M(0xffbf1f)); scarf.rotation.x = Math.PI / 2; scarf.position.set(0, 1.4, 0.2); body.add(scarf); body.add(box(0.16, 0.36, 0.08, 0xffbf1f, [0.22, 1.22, 0.58]));
-    const wings = [-1, 1].map(sd => { const w = new T.Group(); w.add(sph(0.45, BL, [0.25, 0.75, 1.1], [sd * 0.08, -0.1, -0.1], 20)); w.add(sph(0.2, 0xffffff, [0.2, 0.5, 0.6], [sd * 0.12, -0.35, -0.45], 12)); w.position.set(sd * 0.66, 1.15, 0); body.add(w); return w; });
-    const tail = new T.Group(); tail.position.set(0, 0.85, -0.7); body.add(tail); for (let i = 0; i < 3; i++) { const f = box(0.2, 0.06, 1.6, BL, [(i - 1) * 0.16, 0, -0.8]); f.rotation.y = (i - 1) * 0.12; tail.add(f); tail.add(box(0.21, 0.07, 0.3, 0xffffff, [(i - 1) * 0.35, 0, -1.6])); } tail.rotation.x = -0.35;
-    [-1, 1].forEach(sd => { body.add(cyl(0.04, 0.04, 0.45, RD, [sd * 0.2, 0.32, 0.1], 8)); body.add(box(0.22, 0.05, 0.26, RD, [sd * 0.2, 0.1, 0.18])); });
+    // 台灣藍鵲「小藍」：黑色大頭、黃色眼圈、紅嘴紅腳、藍色圓身體、白色肚子、黃圍巾、兩根長尾羽（黑帶白尖）
+    const g = new T.Group(), BL = 0x2f7fe4, BL2 = 0x2263c8, BL3 = 0x1a4aa6, BK = 0x2b2c36, RD = 0xe5473a, WH = 0xf4f5f8, YL = 0xf5c542;
+    const Mx = (c, r) => new T.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.62 : r, metalness: 0 });
+    const S = (r, mat, sc, p, seg) => { const m = new T.Mesh(new T.SphereGeometry(r, seg || 32, Math.round((seg || 32) * 0.75)), mat); if (sc) m.scale.set(...sc); m.position.set(...p); m.castShadow = true; return m; };
+    const mBL = Mx(BL), mBL2 = Mx(BL2), mBL3 = Mx(BL3), mBK = Mx(BK, 0.55), mRD = Mx(RD, 0.5), mWH = Mx(WH, 0.7), mYL = Mx(YL, 0.6);
+    const body = new T.Group(); g.add(body);
+    body.add(S(0.78, mBL, [1, 0.96, 1.02], [0, 1.0, 0], 40));
+    // 白肚子：幾顆扁圓疊成雲朵狀
+    [[0, 0.72, 0.62, 0.3], [-0.2, 0.78, 0.56, 0.22], [0.2, 0.78, 0.56, 0.22], [0, 0.92, 0.66, 0.2]].forEach(([x, y, z, r]) => body.add(S(r, mWH, [1.25, 0.8, 0.55], [x, y, z], 20)));
+    // 頭
+    const head = new T.Group(); head.position.set(0, 1.92, 0.12); body.add(head);
+    head.add(S(0.62, mBK, [1, 0.96, 0.98], [0, 0, 0], 40));
+    head.add(S(0.2, Mx(0x4a4c58, 0.5), [1.4, 0.6, 1], [-0.12, 0.42, 0.1], 18)); // 頭頂反光
+    [[0.02, 0.6, -0.12, 0.13], [0.14, 0.56, -0.24, 0.1]].forEach(([x, y, z, r]) => { const t = S(r, mBK, [0.7, 1.2, 1.4], [x, y, z], 14); t.rotation.x = -0.6; head.add(t); }); // 小冠羽
+    const beak = new T.Group(); beak.position.set(0, -0.1, 0.7); head.add(beak);
+    const bu = new T.Mesh(new T.ConeGeometry(0.16, 0.44, 20), mRD); bu.rotation.x = Math.PI / 2; bu.scale.set(1.25, 1, 0.75); bu.castShadow = true; beak.add(bu); beak.rotation.x = 0.15;
+    const eyes = [-1, 1].map(sd => { const e = new T.Group(); e.add(S(0.16, Mx(0xfff2c8, 0.45), [1, 1.06, 0.45], [0, 0, 0], 20)); e.add(S(0.1, Mx(0x3a2418, 0.35), [1, 1.06, 0.5], [0, -0.01, 0.05], 16)); e.add(S(0.03, Mx(0xffffff, 0.2), null, [-0.035, 0.04, 0.1], 8)); e.position.set(sd * 0.27, 0.08, 0.52); e.rotation.y = sd * 0.3; head.add(e); return e; });
+    // 黃圍巾＋小結
+    const scarf = new T.Mesh(new T.TorusGeometry(0.52, 0.1, 14, 36), mYL); scarf.rotation.x = Math.PI / 2 - 0.12; scarf.position.set(0, 1.42, 0.08); scarf.scale.set(1, 1, 0.8); body.add(scarf);
+    const knot = S(0.1, mYL, [1.2, 1, 0.8], [0.22, 1.36, 0.56], 14); body.add(knot); const tie = S(0.09, mYL, [0.7, 1.6, 0.5], [0.3, 1.2, 0.58], 12); tie.rotation.z = 0.4; body.add(tie);
+    // 翅膀：三片羽毛疊起來，最外面一片有白色尖端
+    const wings = [-1, 1].map(sd => { const w = new T.Group(); w.position.set(sd * 0.72, 1.18, -0.02);
+      [[0, 0, 0, mBL2, 0.5], [0, -0.16, -0.1, mBL3, 0.44], [0, -0.3, -0.18, mBL2, 0.36]].forEach(([x, y, z, m, r], k) => { const f = S(r, m, [0.24, 0.8, 1.05], [sd * (0.02 + k * 0.02), y - r * 0.4, z], 22); f.rotation.x = 0.25; w.add(f); });
+      w.add(S(0.14, mWH, [0.22, 0.55, 0.8], [sd * 0.08, -0.72, -0.3], 12)); body.add(w); return w; });
+    // 長尾巴：兩根長尾羽，末端黑色帶＋白色尖端
+    const tail = new T.Group(); tail.position.set(0, 0.86, -0.62); tail.rotation.x = -0.28; body.add(tail);
+    [-1, 1].forEach(sd => { const f = new T.Group(); f.rotation.y = sd * 0.1; f.rotation.z = sd * 0.04;
+      const seg = (len, z, m, w) => { const b = new T.Mesh(new T.CylinderGeometry(w, w * 0.92, len, 16), m); b.rotation.x = Math.PI / 2; b.scale.z = 0.62; b.position.set(sd * 0.1, 0, z); b.castShadow = true; f.add(b); };
+      seg(1.7, -0.85, mBL2, 0.15); seg(0.24, -1.82, mBK, 0.14); seg(0.26, -2.07, mWH, 0.135); f.add(S(0.135, mWH, [1, 0.35, 1], [sd * 0.1, 0, -2.2], 14)); tail.add(f); });
+    tail.add(S(0.22, mBL3, [1.3, 0.5, 1.2], [0, 0.02, -0.05], 18));
+    // 紅腳＋三根腳趾
+    [-1, 1].forEach(sd => { const lg = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.42, 10), mRD); lg.position.set(sd * 0.24, 0.3, 0.12); lg.castShadow = true; body.add(lg);
+      [-0.35, 0, 0.35].forEach(a => { const t = new T.Mesh(new T.CylinderGeometry(0.04, 0.035, 0.2, 8), mRD); t.rotation.x = Math.PI / 2; t.rotation.y = a; t.position.set(sd * 0.24 + Math.sin(a) * 0.08, 0.07, 0.2 + Math.cos(a) * 0.06); t.castShadow = true; body.add(t); }); });
     return { g, body, head, wings, tail, eyes };
   }
   function mascot(el, o) {
@@ -477,14 +501,14 @@ window.PET3D = (function () {
     const r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; el.appendChild(r.domElement);
     const scene = new T.Scene(); lights(scene); const gr = new T.Mesh(new T.CircleGeometry(2, 40), new T.ShadowMaterial({ opacity: 0.16 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; scene.add(gr);
     const m = buildMagpie(); m.g.rotation.y = 0.35; scene.add(m.g); const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
-    const size = () => { const w = el.clientWidth || 160, h = el.clientHeight || 160; r.setSize(w, h, false); cam.aspect = w / h; const f = o.frame || {}; cam.fov = f.fov || 30; cam.position.set(...(f.pos || [0, 2.2, 6.4])); cam.lookAt(...(f.look || [0, 1.15, 0])); cam.updateProjectionMatrix(); };
+    const size = () => { const w = el.clientWidth || 160, h = el.clientHeight || 160; r.setSize(w, h, false); cam.aspect = w / h; const f = o.frame || {}; cam.fov = f.fov || 30; cam.position.set(...(f.pos || [0, 2.2, 6.1])); cam.lookAt(...(f.look || [0, 1.3, 0])); cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(size); ro.observe(el); size();
     let excite = 0, blink = 2, alive = true, last = performance.now();
     const c = r.domElement; c.style.cursor = 'pointer'; c.addEventListener('click', () => { excite = 1.6; o.onTap && o.onTap(); });
     const loop = now => { if (!alive) return; if (!document.body.contains(el)) { stop(); return; } if (o.still) now = o.still * 1000; const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
       const hopT = excite > 0 ? t * 7 : t * 3.2; const hp = reduce ? 0 : Math.max(0, Math.sin(hopT)) * (excite > 0 ? 0.55 : (Math.sin(t * 0.7) > 0.2 ? 0.22 : 0));
       m.body.position.y = hp; m.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * ((excite > 0 || hp > 0.15) && !reduce ? Math.sin(t * 22) * 0.55 + 0.45 : 0.08); });
-      m.head.rotation.z = reduce ? 0 : (Math.sin(t * 0.8) > 0.55 ? 0.3 : 0); m.head.rotation.y = Math.sin(t * 0.5) * 0.25; m.tail.rotation.x = -0.35 + Math.sin(hopT) * 0.1; m.g.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.25;
+      m.head.rotation.z = reduce ? 0 : (Math.sin(t * 0.8) > 0.55 ? 0.3 : 0); m.head.rotation.y = Math.sin(t * 0.5) * 0.25; m.tail.rotation.x = 0.3 + Math.sin(hopT) * 0.08; m.g.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.25;
       blink -= dt; const bl = blink < 0 && blink > -0.14 ? 0.15 : 1; if (blink < -0.14) blink = 2 + Math.random() * 3; m.eyes.forEach(e => e.scale.y = bl);
       if (excite > 0) excite -= dt; r.render(scene, cam); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
