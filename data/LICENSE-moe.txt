@@ -1,0 +1,4 @@
+data/mini.json：教育部《國語小字典》（2008，20190331 版）內文資料，依「創用CC-姓名標示-禁止改作 臺灣3.0版」授權使用，
+解釋原文照錄、未修改（App 只在 1.、(1) 等編號前換行顯示）。來源：教育部國語辭典公眾授權網 https://resources.publicense.moe.edu.tw/
+（本次取得的檔案為 GitHub rust-han/data-guoyu-dict-revised 同步保存的官方原始檔）
+data/words.json：教育部《重編國語辭典修訂本》，同上授權。

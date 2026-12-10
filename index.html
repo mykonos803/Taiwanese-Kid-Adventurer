@@ -211,7 +211,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .wlist{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wlist small{font-size:14px;font-weight:800;color:var(--hz);margin-right:2px}
 .wword{display:inline-flex;align-items:flex-end;gap:4px;background:var(--bg);border-radius:14px;padding:4px 10px 6px;font-size:24px;font-weight:800;color:var(--ink);min-height:48px}
 .wword ruby{ruby-position:over}.wword rt{font-size:11px;font-weight:700;color:var(--soft);letter-spacing:0}.wword .i{width:18px;height:18px;color:var(--soft);margin-bottom:4px}
-.wsrc{font-size:12px;color:var(--soft)}
+.wmeta{font-size:16px;font-weight:700;color:var(--soft)}.wmeta b{color:var(--hz);font-size:20px}.wmini{background:var(--bg);border-radius:14px;padding:8px 12px}.wmini summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}.wmini p{margin:6px 0;font-size:16px;line-height:1.7}.wmini p i{font-style:normal;color:var(--hz);font-weight:800}.wmz{font-size:15px;color:var(--soft)}.wsrc{font-size:12px;color:var(--soft)}
 @media(max-width:520px){.wcard{flex-direction:column;align-items:center;text-align:center}.wlist{justify-content:center}}
 
 /* 家長區：每一關統計 */
@@ -1691,12 +1691,15 @@ const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(docu
 function hint3(n){if(G.hinting)return;G.hinting=1;const g0=G;let k=0;const go=()=>{if(G!==g0||!['write','trace'].includes(cur)||!writer){g0.hinting=0;return}writer.highlightStroke(n,{onComplete:()=>{if(++k<3)setTimeout(go,300);else g0.hinting=0}})};go()}
 V.write=()=>{G.chars=shuffle(strokePool()).slice(0,WN());G.total=G.chars.length;return wHTML()};
 /* ---- 生字小卡：解釋＋造詞（教育部《重編國語辭典修訂本》，見 tools/build_words.py） ---- */
-let WORDS=null;const loadWords=()=>WORDS?Promise.resolve(WORDS):fetch('data/words.json').then(r=>r.json()).then(d=>WORDS=d).catch(()=>({}));
-function wordCard(ch,zy){const e=WORDS&&WORDS[ch];if(!e)return '';
+let WORDS=null,MINI=null;const loadWords=()=>WORDS?Promise.resolve(WORDS):Promise.all([fetch('data/words.json').then(r=>r.json()),fetch('data/mini.json').then(r=>r.json()).catch(()=>({}))]).then(([d,m])=>{MINI=m;return WORDS=d}).catch(()=>({}));
+/* 《國語小字典》的解釋照原文顯示，只在 1. 2. 和 (1)(2) 前面換行，方便閱讀 */
+const miniHTML=t=>esc(t).replace(/(^|。|」)(\d+\.)/g,'$1<br><b>$2</b>').replace(/(\(\d+\))/g,'<br><i>$1</i>').replace(/^(<br>)+/,'');
+function wordCard(ch,zy){const e=WORDS&&WORDS[ch];if(!e)return '';const m=MINI&&MINI[ch];
  const z=x=>(x||'').split(' ').filter(Boolean);
- return `<div class="wcard pop"><div class="wch"><b>${ch}</b><span>${esc(e.z||zy||'')}</span></div>
- <div class="wbody">${e.d?`<p class="wdef">${esc(e.d)}</p>`:''}${e.w.length?`<div class="wlist"><small>造詞</small>${e.w.map(([w,wz])=>`<button class="wword" data-wsay="${esc(w)}">${[...w].map((x,i)=>`<ruby>${x}<rt>${z(wz)[i]||''}</rt></ruby>`).join('')}${ic('spk')}</button>`).join('')}</div>`:''}
- <small class="wsrc">資料來源：教育部《重編國語辭典修訂本》</small></div></div>`}
+ return `<div class="wcard pop"><div class="wch" data-nozy><b>${ch}</b><span>${esc(e.z||zy||'')}</span></div>
+ <div class="wbody">${m?`<div class="wmeta">部首 <b>${esc(m[0])}</b>・${m[1]} 畫</div>`:''}${e.d?`<p class="wdef">${esc(e.d)}</p>`:''}${e.w.length?`<div class="wlist"><small>造詞</small>${e.w.map(([w,wz])=>`<button class="wword" data-wsay="${esc(w)}">${[...w].map((x,i)=>`<ruby>${x}<rt>${z(wz)[i]||''}</rt></ruby>`).join('')}${ic('spk')}</button>`).join('')}</div>`:''}
+ ${m?`<details class="wmini" data-nozy><summary>📖 字典怎麼說</summary><div class="wmz">讀音：${esc(m[2])}</div><p>${miniHTML(m[3])}</p><small class="wsrc">教育部《國語小字典》（CC BY-ND 3.0 TW），原文照錄</small></details>`:''}
+ <small class="wsrc">資料來源：教育部《重編國語辭典修訂本》${m?'、《國語小字典》':''}</small></div></div>`}
 function showWordCard(ch,zy,speak){loadWords().then(()=>{const el=document.getElementById('wslot');if(!el||!WORDS||!WORDS[ch])return;el.innerHTML=wordCard(ch,zy);if(speak){const w=WORDS[ch].w.slice(0,2).map(x=>[x[0]]);say([[ch],...w])}})}
 const wHTML=()=>{const c=G.chars[G.i];return `${top('寫字練筆順','subj',1)}
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
