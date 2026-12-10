@@ -763,7 +763,7 @@ function moveBreak(){S.brk=0;RESTT=60;const d=day();d.rests=(d.rests||0)+1;save(
  say([['暫時休息一下。現在不能操作，休息一分鐘。']])}
 function restTick(){RESTT--;const n=document.getElementById('restn');if(n)n.textContent=RESTT;if(RESTT<=0){RESTT=0;closeDlg();say([['休息好了，可以繼續囉！']])}}
 function act(){if(!G)return;const n=Date.now();G.active+=Math.min(n-G.last,60000);G.last=n}
-function logItem(item,ok){const d=day();d.items[item]=(d.items[item]||0)+1;d.total++;if(ok)d.right++;else{d.wrongs[item]=(d.wrongs[item]||0)+1;if(G&&G.subj){d.ws=d.ws||{};const w=d.ws[G.subj]=d.ws[G.subj]||{};w[item]=(w[item]||0)+1}}}
+function logItem(item,ok,view){const d=day();d.items[item]=(d.items[item]||0)+1;if(view)return;/* 只是看、聽（看動畫、學筆順）：記下練過什麼，但不算答題 */d.total++;if(ok)d.right++;else{d.wrongs[item]=(d.wrongs[item]||0)+1;if(G&&G.subj){d.ws=d.ws||{};const w=d.ws[G.subj]=d.ws[G.subj]||{};w[item]=(w[item]||0)+1}}}
 function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.round(G.active/1000),d=day();d.study+=sec;d.subj[G.subj]=(d.subj[G.subj]||0)+sec;
  S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,gid:G.g.id,cu:G.g.custom||'',s:G.subj,r:G.right,n:['mole','learn'].includes(G.g.custom)?0:(G.total||RN()),e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
 
@@ -1770,7 +1770,7 @@ const aHTML=()=>{const c=G.chars[G.i];return `${top('看動畫學寫字','subj',
 function animRun(){const c=G.chars[G.i];const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined')return;const sz=box.clientWidth;
  writer=HanziWriter.create(box,c[0],Object.assign(hzOpts(),{width:sz,height:sz,showCharacter:false,strokeAnimationSpeed:.7,delayBetweenStrokes:450}));
  const w=writer;const loop=()=>{if(writer!==w)return;w.hideCharacter();w.animateCharacter({onComplete:()=>{animT=setTimeout(loop,1500)}})};loop();
- say([[c[0]],[c[2].replace('＿',c[0])]]);logItem(c[0],true);showWordCard(c[0],c[1],false)}
+ say([[c[0]],[c[2].replace('＿',c[0])]]);logItem(c[0],true,1);showWordCard(c[0],c[1],false)}
 
 /* ---- 注音描一描（所有年紀，不限筆順） ---- */
 V.trace=()=>{const p=P();p.tr=p.tr||0;G.list=[...Array(WN())].map((_,k)=>BPMF[(p.tr+k)%BPMF.length]);G.total=G.list.length;return tHTML()};
@@ -1797,7 +1797,7 @@ V.zlearn=()=>{const p=P();p.zs=p.zs||0;G.list=G.list||[...Array(WN())].map((_,k)
  <div class="ztable">${BPMF.map(b=>`<span class="${b===s?'on':''} ${(p.zseen||{})[b]?'seen':''}">${b}</span>`).join('')}</div>`};
 function zlearnRun(){const s=G.list[G.i],ex=ZYEX[s],p=P();const box=document.getElementById('hzbox');if(typeof HanziWriter==='undefined')return;writer=zyWriter(box,s,{showCharacter:false});G.zk=0;const g0=G,w=writer;
  HanziWriter.loadCharacterData(s,{charDataLoader:hzLoader}).then(d=>{G.zn=d.strokes.length;const n=document.getElementById('zsn');if(n)n.textContent=`一共 ${G.zn} 筆`;say([[ex?`${s}，${ex}的${s}`:s],[`一共${['','一','二','三','四'][G.zn]||G.zn}筆`]]);setTimeout(()=>zAll(g0,w),1800)}).catch(()=>{});
- p.zseen=p.zseen||{};p.zseen[s]=1;logItem(s,true);save()}
+ p.zseen=p.zseen||{};p.zseen[s]=1;logItem(s,true,1);save()}
 function zNum(k){const e=document.getElementById('snum');if(e){e.textContent=`第 ${k} 筆`;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 function zAll(g0,w){if(G!==g0||writer!==w||cur!=='zlearn')return;w.hideCharacter();let k=0;const nx=()=>{if(G!==g0||writer!==w)return;if(k>=G.zn){setTimeout(()=>{const e=document.getElementById('snum');if(e)e.textContent=`一共 ${G.zn} 筆`},500);return}zNum(k+1);ding(k);w.animateStroke(k++,{onComplete:()=>setTimeout(nx,500)})};nx()}
 function zStep(){if(!writer||!G.zn)return;if(G.zk===0||G.zk>=G.zn){writer.hideCharacter();G.zk=0}const k=G.zk++;zNum(k+1);ding(k);say([[`第${['一','二','三','四'][k]}筆`]]);writer.animateStroke(k)}
@@ -1885,13 +1885,13 @@ function shopAct(a){const p=P(),k=shop.tab,[e,n,pr]=itemOf(k,shop.sel)||[];if(!e
 /* ---- 時間到 ---- */
 /* 時間到：安靜、好看的結束畫面（沒有動畫），一句完整的語音 */
 V.lock=()=>{const p=P(),d=day();say([['今天的學習時間結束囉！我們明天再一起玩。']]);
- const t0=new Date();t0.setHours(0,0,0,0);const st=S.log.filter(x=>x.pid===S.cur&&x.t>=+t0).reduce((a,x)=>a+(x.e||0),0);
+ const t0=new Date();t0.setHours(0,0,0,0);const tl=S.log.filter(x=>x.pid===S.cur&&x.t>=+t0),st=tl.reduce((a,x)=>a+(x.e||0),0),rq=tl.filter(x=>x.n>0).reduce((a,x)=>a+(x.r||0),0);/* 答對題目：只算有題目的關卡 */
  const subs=SUBJ.filter(x=>(d.subj||{})[x.id]>=30);
  return `<div class="lockpg">
  <div class="lockcard">
   <div class="lockhd"><div class="mascot3d still" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div>
    <div><small class="lockk">今天的學習時間</small><h2>結束囉！</h2><p>${esc(p.name)}今天好認真，我們明天再一起玩。</p></div></div>
-  <div class="lockkpi"><div><b>${Math.max(1,Math.round(d.study/60))}</b><small>學習分鐘</small></div><div><b>${st}</b><small>拿到星星</small></div><div><b>${d.right||0}</b><small>答對題目</small></div></div>
+  <div class="lockkpi"><div><b>${Math.max(1,Math.round(d.study/60))}</b><small>學習分鐘</small></div><div><b>${st}</b><small>拿到星星</small></div><div><b>${rq}</b><small>答對題目</small></div></div>
   ${subs.length?`<div class="locksub"><small>今天練習了</small><div>${subs.map(x=>`<span style="--c:${x.c}">${x.n}</span>`).join('')}</div></div>`:''}
   <div class="lockrest"><small>休息的時候可以</small><div><span>💧 喝喝水</span><span>👀 看看遠方</span><span>🧸 收好玩具</span></div></div>
  </div>
