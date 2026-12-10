@@ -877,10 +877,51 @@ const CNTF=[
  {t:3,f(){const a=pick(THEMES),b=pick(THEMES.filter(x=>x!==a)),n=2+rnd(6),m=2+rnd(6);return{item:`兩種 ${n}+${m}`,ok:[[`一共有${n+m}個`]],say:[[`${a[1]}和${b[1]}，一共有幾個？`]],prompt:`<div class="ask">${a[1]}和${b[1]}<b class="hl">一共</b>有幾個？</div>${grp(n,a[0],'row',30)}${grp(m,b[0],'row',30)}`,why:`${a[1]} ${n} 個，再接著數${b[1]}：<div class="cnt">${cnt(n,a[0])}${cnt(m,b[0],n)}</div>`,...numOpts(n+m,1)}}},
  {t:3,f(){const tens=1+rnd(T4()>=4?4:2),ones=rnd(10),n=tens*10+ones;return{item:`十個一數 ${n}`,ok:[[`${tens}個十，和${ones}個一，是${n}`]],say:[['數數看，一共有幾顆？'],['十個一排，比較好數']],prompt:`<div class="ask">一共有幾顆？</div><div class="hint">一排是 10 顆</div><div class="tenrows">${[...Array(tens)].map(()=>`<div>${'🟡'.repeat(10)}</div>`).join('')}<div>${'🟡'.repeat(ones)}</div></div>`,why:`${tens} 排是 ${tens*10}，再加 ${ones} 顆，是 <b>${n}</b>`,...numOpts(n,1)}}}];
 /* 加法：看圖加 → 算式 → 故事題 → 空格在中間（3 + ? = 7）→ 湊十（8 + 5 先湊 10）→ 二位數 */
+/* ====== 加減應用題題庫：照台灣國小一年級課本的題型（合起來、添加、比多、拿走、比少、找錢），人物、東西、地點都隨機組合 ====== */
+const SPPL=['小明','小美','小華','安安','小文','阿傑','佳佳','小宇','欣欣','大雄'];
+const SFAM=[['哥哥','妹妹'],['姊姊','弟弟'],['爸爸','媽媽'],['爺爺','奶奶'],['小明','小美'],['老師','班長'],['小狗旺旺','小貓咪咪'],['安安','好朋友']];
+/* [東西, 量詞, 圖, 可以用的動作] 動作：buy 買、pick 摘撿、get 拿到、eat 吃掉、give 送人、fly 飛走游走 */
+const SITEM=[['糖果','顆','🍬','buy get eat give'],['彈珠','顆','🔵','buy get give'],['草莓','顆','🍓','buy pick eat give'],['蘋果','顆','🍎','buy pick eat give'],['橘子','顆','🍊','buy pick eat give'],
+ ['貼紙','張','⭐','buy get give'],['卡片','張','🃏','buy get give'],['鉛筆','枝','✏️','buy get give'],['彩色筆','枝','🖍️','buy get give'],['故事書','本','📕','buy get give'],
+ ['小魚','條','🐟','get fly'],['小鳥','隻','🐦','fly'],['青蛙','隻','🐸','fly'],['花','朵','🌸','pick give'],['氣球','顆','🎈','buy get fly'],
+ ['布丁','個','🍮','buy eat give'],['餅乾','片','🍪','buy eat give'],['葉子','片','🍃','pick'],['積木','塊','🧱','buy get'],['小汽車','輛','🚗','buy get give']];
+const SPLACE=['公園裡','教室裡','池塘邊','院子裡','操場上','桌子上','籃子裡','書包裡'];
+const stItem=act=>pick(SITEM.filter(x=>x[3].split(' ').includes(act)));
+const FLYPL={小魚:'池塘裡',小鳥:'樹上',青蛙:'池塘邊',氣球:'天空中'};
+const stLast={};
+/* 加法情境 */
+const ADDST=[
+ (a,b)=>{const [p,q]=pick(SFAM),it=stItem('get');return[`${p}有 ${a} ${it[1]}${it[0]}，${q}有 ${b} ${it[1]}，<br>兩個人一共有幾${it[1]}？`,it,'合起來']},
+ (a,b)=>{const p=pick(SPPL),it=stItem('buy');return[`${p}原本有 ${a} ${it[1]}${it[0]}，<br>今天又買了 ${b} ${it[1]}，現在有幾${it[1]}？`,it,'又買了']},
+ (a,b)=>{const it=stItem('fly'),pl=FLYPL[it[0]];return[`${pl}有 ${a} ${it[1]}${it[0]}，<br>又來了 ${b} ${it[1]}，現在有幾${it[1]}？`,it,'又來了']},
+ (a,b)=>{const p=pick(SPPL),it=stItem('pick');return[`${p}上午摘了 ${a} ${it[1]}${it[0]}，<br>下午又摘了 ${b} ${it[1]}，一共摘了幾${it[1]}？`,it,'又摘了']},
+ (a,b)=>{const it=stItem('get'),c=pick([['紅色','藍色'],['大','小'],['黃色','綠色']]);return[`${pick(SPLACE)}有${c[0]}的${it[0]} ${a} ${it[1]}、<br>${c[1]}的 ${b} ${it[1]}，全部有幾${it[1]}？`,it,'全部']},
+ (a,b)=>{const [p,q]=pick(SFAM),it=stItem('get');return[`${p}有 ${a} ${it[1]}${it[0]}，<br>${q}比${p}<b class="hl">多</b> ${b} ${it[1]}，${q}有幾${it[1]}？`,it,'比…多']},
+ (a,b)=>{const p=pick(SPPL),it=stItem('get');return[`${p}送給好朋友 ${a} ${it[1]}${it[0]}後，<br>自己還剩 ${b} ${it[1]}。${p}原本有幾${it[1]}？`,it,'原本有（送出去的＋剩下的）']},
+ (a,b)=>{const p=pick(SPPL);return[`排隊的時候，${p}前面有 ${a} 個人，<br>後面有 ${b} 個人。這一排一共有幾個人？`,['人','個','🧒'],'別忘了把自己也算進去',1]},
+ (a,b)=>{const x=pick(SITEM.filter(i=>i[3].includes('buy'))),y=pick(SITEM.filter(i=>i[3].includes('buy')&&i!==x));return[`${x[0]}一${x[1]} ${a} 元，${y[0]}一${y[1]} ${b} 元，<br>兩樣都買，一共要付幾元？`,['元','元','🪙'],'一共要付']}];
+/* 減法情境 */
+const SUBST=[
+ (a,b)=>{const p=pick(SPPL),it=stItem('eat');return[`${p}有 ${a} ${it[1]}${it[0]}，<br>吃掉了 ${b} ${it[1]}，還剩幾${it[1]}？`,it,'吃掉了']},
+ (a,b)=>{const it=stItem('fly'),pl=FLYPL[it[0]];return[`${pl}有 ${a} ${it[1]}${it[0]}，<br>${it[0]==='小魚'?'游走':it[0]==='青蛙'?'跳走':'飛走'}了 ${b} ${it[1]}，還剩幾${it[1]}？`,it,'走了']},
+ (a,b)=>{const [p,q]=pick(SFAM),it=stItem('give');return[`${p}有 ${a} ${it[1]}${it[0]}，<br>送給${q} ${b} ${it[1]}，${p}還剩幾${it[1]}？`,it,'送給']},
+ (a,b)=>{const [p,q]=pick(SFAM),it=stItem('get');return[`${p}有 ${a} ${it[1]}${it[0]}，${q}有 ${b} ${it[1]}，<br>${p}比${q}<b class="hl">多</b>幾${it[1]}？`,it,'比多幾個（相差）']},
+ (a,b)=>{const [p,q]=pick(SFAM),it=stItem('get');return[`${p}有 ${a} ${it[1]}${it[0]}，<br>${q}比${p}<b class="hl">少</b> ${b} ${it[1]}，${q}有幾${it[1]}？`,it,'比…少']},
+ (a,b)=>{const it=stItem('get');return[`${pick(SPLACE)}一共有 ${a} ${it[1]}${it[0]}，<br>其中 ${b} ${it[1]}是紅色的，其他是藍色的。藍色的有幾${it[1]}？`,it,'全部減掉一部分']},
+ (a,b)=>{const p=pick(SPPL),it=SITEM.filter(i=>i[3].includes('buy'))[rnd(10)];return[`${p}帶了 ${a} 元，買${it[0]}花了 ${b} 元，<br>還剩幾元？`,['元','元','🪙'],'花掉了']},
+ (a,b)=>{const p=pick(SPPL),it=stItem('buy');return[`${p}想要 ${a} ${it[1]}${it[0]}，已經有 ${b} ${it[1]}了，<br>還要再買幾${it[1]}？`,it,'還差幾個']}];
+function stPick(list,key){const ks=[...list.keys()].filter(k=>k!==stLast[key]);const k=pick(ks);stLast[key]=k;return list[k]}
+function storyQ2(op,m){
+ let a,b,r;if(op==='+'){a=1+rnd(Math.max(1,m-2));b=1+rnd(Math.max(1,m-a-1));r=a+b}else{a=3+rnd(Math.max(1,m-2));b=1+rnd(a-1);r=a-b}
+ const f=stPick(op==='+'?ADDST:SUBST,op);let [txt,it,hint,self]=f(a,b);if(self)r=a+b+1;
+ const unit=it[1]==='元'?'元':it[1];const ex=op==='+'?`${a} + ${b}${self?' + 1':''} = ${r}`:`${a} − ${b} = ${r}`;
+ return{item:`應用 ${op} ${hint} ${a},${b}`,ok:[[`${r}${unit}`]],say:[[txt.replace(/<[^>]+>/g,'').replace(/ /g,'')]],prompt:`<div class="pic">${it[2]}</div><div class="ask story">${txt}</div>`,why:`關鍵是「${hint}」：${ex}，答案是 <b>${r}</b> ${unit}`,whySay:[[ex.replace(/ \+ /g,'加').replace(/ − /g,'減').replace(/ = /g,'等於')]],...numOpts(r)}}
 const ADDF=[
  {t:0,f(){const m=Math.min(lvMax(),10);const a=1+rnd(m-1),b=1+rnd(Math.max(1,m-a)),r=a+b,x=pick(THEMES),y=pick(THEMES.filter(t=>t!==x));return{item:`看圖 ${a}+${b}`,ok:[[`${a}加${b}等於${r}`]],say:[[`${a}個${x[1]}，加${b}個${y[1]}，一共幾個？`]],prompt:`<div class="cmpbox"><span>${grp(a,x[0],'grid',30)}</span><b style="align-self:center;font-size:40px">＋</b><span>${grp(b,y[0],'grid',30)}</span></div><div class="ask">一共有幾個？</div>`,why:`合起來一起數：<div class="cnt">${cnt(a,x[0])}${cnt(b,y[0],a)}</div>`,...numOpts(r)}}},
  {t:1,f(){const m=lvMax();const a=1+rnd(m-1),b=1+rnd(Math.max(1,m-a)),r=a+b;return{item:`${a}+${b}`,ok:[[`${a}加${b}等於${r}`]],say:[[`${a}加${b}，等於多少？`]],prompt:`<div class="big">${a} + ${b} = ?</div>`,why:`${a} 再往後數 ${b} 個：${[...Array(b)].map((_,k)=>a+k+1).join('、')}，答案是 <b>${r}</b>`,whySay:[[`${a}，再往後數${b}個，是${r}`]],...numOpts(r)}}},
- {t:2,f(){const m=Math.min(lvMax(),20);const a=1+rnd(m-2),b=1+rnd(Math.max(1,m-a)),r=a+b,st=pick([[`樹上有 ${a} 隻小鳥，又飛來 ${b} 隻，現在有幾隻？`,'🐦'],[`盤子裡有 ${a} 個餅乾，媽媽又放了 ${b} 個，現在有幾個？`,'🍪'],[`公車上有 ${a} 個人，又上來 ${b} 個人，現在有幾個人？`,'🧑'],[`哥哥有 ${a} 顆糖，妹妹有 ${b} 顆，兩個人一共有幾顆？`,'🍬']]);return{item:`故事 ${a}+${b}`,ok:[[`${a}加${b}等於${r}`]],say:[[st[0].replace(/ /g,'')]],prompt:`<div class="ask story">${st[0]}</div>`,why:`「又來了、一共」要用加法：${a} + ${b} = <b>${r}</b>`,whySay:[[`${a}加${b}等於${r}`]],...numOpts(r)}}},
+ {t:2,f(){return storyQ2('+',Math.min(lvMax(),20))}},
+ {t:2,f(){return storyQ2('+',Math.min(lvMax(),20))}},
+ {t:4,f(){return storyQ2('+',Math.max(20,lvMax()))}},
  {t:2,f(){const m=Math.min(lvMax(),20);const r=3+rnd(m-2),a=1+rnd(r-1),b=r-a;return{item:`${a}+?=${r}`,ok:[[`${a}加${b}等於${r}`]],say:[[`${a}加多少，等於${r}？`]],prompt:`<div class="big">${a} + <span class="hole hp">?</span> = ${r}</div><div class="hint">從 ${a} 往後數，數到 ${r} 要數幾下？</div>`,why:`從 ${a} 數到 ${r}：${[...Array(b)].map((_,k)=>a+k+1).join('、')}，數了 <b>${b}</b> 下`,whySay:[[`從${a}數到${r}，數了${b}下`]],...numOpts(b)}}},
  {t:3,f(){const a=6+rnd(4),b=11-a+rnd(a-1)+0,r=a+b,need=10-a;return{item:`湊十 ${a}+${b}`,ok:[[`${a}加${b}等於${r}`]],say:[[`${a}加${b}，等於多少？`],[`先湊成十`]],prompt:`<div class="big">${a} + ${b} = ?</div><div class="hint">先把 ${a} 湊成 10，要從 ${b} 拿 ${need} 過來</div>`,why:`${a} + ${need} = 10，${b} 還剩 ${b-need}，10 + ${b-need} = <b>${r}</b>`,whySay:[[`${a}加${need}湊成十，再加${b-need}，是${r}`]],...numOpts(r)}}},
  {t:4,f(){const a=10+rnd(40),b=1+rnd(Math.min(40,99-a)),r=a+b;return{item:`二位數 ${a}+${b}`,ok:[[`${a}加${b}等於${r}`]],say:[[`${a}加${b}，等於多少？`]],prompt:`<div class="big">${a} + ${b} = ?</div><div class="hint">十位和十位加，個位和個位加</div>`,why:`個位：${a%10} + ${b%10} = ${a%10+b%10}；十位：${a-a%10} + ${b-b%10} = ${a-a%10+b-b%10}；合起來是 <b>${r}</b>`,...numOpts(r)}}}];
@@ -888,7 +929,9 @@ const ADDF=[
 const SUBF=[
  {t:0,f(){const m=Math.min(lvMax(),10);const a=2+rnd(m-1),b=1+rnd(a-1),r=a-b,th=pick(THEMES);return{item:`拿走 ${a}-${b}`,ok:[[`${a}減${b}等於${r}`]],say:[[`有${a}個${th[1]}，拿走${b}個，還剩幾個？`]],prompt:`<div class="ask">拿走 ${b} 個，還剩幾個？</div><div class="cnt">${[...Array(a)].map((_,k)=>`<span class="${k>=r?'gone':''}">${th[0]}</span>`).join('')}</div>`,why:`${a} 個，打叉的 ${b} 個拿走了，剩下沒打叉的 <b>${r}</b> 個`,...numOpts(r)}}},
  {t:1,f(){const m=lvMax();const a=2+rnd(m-1),b=1+rnd(a-1),r=a-b;return{item:`${a}-${b}`,ok:[[`${a}減${b}等於${r}`]],say:[[`${a}減${b}，等於多少？`]],prompt:`<div class="big">${a} − ${b} = ?</div>`,why:`從 ${a} 往前數 ${b} 個：${[...Array(b)].map((_,k)=>a-k-1).join('、')}，答案是 <b>${r}</b>`,whySay:[[`${a}，往前數${b}個，是${r}`]],...numOpts(r)}}},
- {t:2,f(){const m=Math.min(lvMax(),20);const a=3+rnd(m-2),b=1+rnd(a-1),r=a-b,st=pick([[`樹上有 ${a} 隻小鳥，飛走了 ${b} 隻，還剩幾隻？`],[`盤子裡有 ${a} 個餅乾，吃掉 ${b} 個，還剩幾個？`],[`有 ${a} 顆氣球，破了 ${b} 顆，還剩幾顆？`]]);return{item:`故事 ${a}-${b}`,ok:[[`${a}減${b}等於${r}`]],say:[[st[0].replace(/ /g,'')]],prompt:`<div class="ask story">${st[0]}</div>`,why:`「飛走、吃掉、還剩」要用減法：${a} − ${b} = <b>${r}</b>`,whySay:[[`${a}減${b}等於${r}`]],...numOpts(r)}}},
+ {t:2,f(){return storyQ2('-',Math.min(lvMax(),20))}},
+ {t:2,f(){return storyQ2('-',Math.min(lvMax(),20))}},
+ {t:4,f(){return storyQ2('-',Math.max(20,lvMax()))}},
  {t:2,f(){const th=pick(THEMES),oth=pick(THEMES.filter(x=>x!==th)),a=3+rnd(6),b=1+rnd(a-1);return{item:`相差 ${a}-${b}`,ok:[[`多${a-b}個`]],say:[[`${th[1]}比${oth[1]}多幾個？`]],prompt:`<div class="ask">${th[1]}比${oth[1]}<b class="hl">多幾個</b>？</div><div class="pairrows"><div>${[...Array(a)].map(()=>`<i>${th[0]}</i>`).join('')}</div><div>${[...Array(b)].map(()=>`<i>${oth[0]}</i>`).join('')}</div></div><div class="hint">一個對一個，多出來的有幾個？</div>`,why:`一個對一個排好，${th[1]}多出 <b>${a-b}</b> 個：${a} − ${b} = ${a-b}`,whySay:[[`${a}減${b}，多${a-b}個`]],...numOpts(a-b)}}},
  {t:3,f(){const r=1+rnd(9),b=1+rnd(9),a=r+b;return{item:`${a}-?=${r}`,ok:[[`${a}減${b}等於${r}`]],say:[[`${a}減多少，等於${r}？`]],prompt:`<div class="big">${a} − <span class="hole hp">?</span> = ${r}</div><div class="hint">想一想：${r} 加多少會變成 ${a}？</div>`,why:`${r} + ${b} = ${a}，所以 ${a} − <b>${b}</b> = ${r}`,whySay:[[`${r}加${b}等於${a}，所以要減${b}`]],...numOpts(b,1)}}},
  {t:4,f(){const a=11+rnd(8),b=a-9+rnd(Math.max(1,18-a)),bb=Math.min(9,Math.max(2,b)),r=a-bb;return{item:`退位 ${a}-${bb}`,ok:[[`${a}減${bb}等於${r}`]],say:[[`${a}減${bb}，等於多少？`]],prompt:`<div class="big">${a} − ${bb} = ?</div><div class="hint">個位不夠減，先從 10 拿</div>`,why:`把 ${a} 分成 10 和 ${a-10}：10 − ${bb} = ${10-bb}，再加 ${a-10}，是 <b>${r}</b>`,...numOpts(r)}}}];
