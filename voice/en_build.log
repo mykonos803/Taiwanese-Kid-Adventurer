@@ -5,7 +5,7 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   WeightNorm.apply(module, name, dim)
 Collecting en-core-web-sm==3.8.0
   Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 68.6 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 32.7 MB/s  0:00:00
 Installing collected packages: en-core-web-sm
 Successfully installed en-core-web-sm-3.8.0
 
@@ -18,21 +18,21 @@ Successfully installed en-core-web-sm-3.8.0
 WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
 [38;5;2m✔ Download and installation successful[0m
 You can now load the package via spacy.load('en_core_web_sm')
-ok L-a 0.95s
+ok L-a 0.42s
 ok L-b 1.50s
 ok L-c 1.50s
 ok L-d 1.45s
 ok L-e 1.48s
 ok L-f 1.38s
 ok L-g 1.48s
-ok L-h 1.52s
-ok L-i 0.95s
+ok L-h 0.49s
+ok L-i 0.44s
 ok L-j 1.48s
 ok L-k 1.32s
 ok L-l 1.50s
 ok L-m 1.52s
 ok L-n 1.52s
-ok L-o 0.93s
+ok L-o 0.40s
 ok L-p 1.60s
 ok L-q 1.62s
 ok L-r 1.32s
