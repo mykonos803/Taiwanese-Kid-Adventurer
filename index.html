@@ -81,6 +81,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .tile{border-radius:var(--r);padding:16px 14px;color:#fff;text-align:left;display:grid;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.22);min-height:124px}
 .tile .sym{font-size:36px;font-weight:800;line-height:1.1}.tile b{font-size:24px}
 .foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.top h1:has(.whochip){overflow:visible;display:flex}
+.whochip{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:5px 18px 5px 5px;box-shadow:var(--shadow);border:0;cursor:pointer;max-width:100%;transition:transform .15s}
+.whochip:active{transform:scale(.96)}.whochip .me{margin:0;width:48px;height:48px}
+.whochip .wn{display:grid;text-align:left;line-height:1.1;min-width:0}.whochip b{font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whochip small{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--pri);opacity:.9}.whochip small svg{width:14px;height:14px}
+.parbtn{display:grid;place-items:center;gap:1px;width:56px;height:56px;border-radius:18px;border:0;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 10%,transparent);color:color-mix(in srgb,var(--ink) 60%,transparent);cursor:pointer;flex:none}
+@media(max-width:480px){.whochip{padding-right:10px;gap:6px}.whochip .me{width:40px;height:40px}.whochip b{font-size:17px}.whochip small{font-size:12px}.parbtn{width:46px;height:46px;border-radius:15px}.top .pill.tm{min-width:0;padding:6px 9px}.top .pill.tm span{font-size:18px}.top .pill{font-size:17px}}.parbtn svg{width:20px;height:20px}.parbtn small{font-size:11px;font-weight:700;letter-spacing:.05em}.parbtn:active{transform:scale(.94)}
 .foot .btn{min-height:52px;font-size:17px;padding:8px 16px}
 @media(max-width:600px){.room{grid-template-columns:1fr;text-align:center}.room .row,.love{justify-content:center}}
 </style>
@@ -625,7 +632,7 @@ function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.roun
  S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,gid:G.g.id,cu:G.g.custom||'',s:G.subj,r:G.right,n:G.g.custom==='mole'?0:(G.total||RN()),e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
 
 const mmss=t=>`${pad(Math.floor(t/60))}:${pad(Math.floor(t%60))}`;
-const top=(title,back,game)=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回">←</button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&cur!=='parent'?`<div class="pill tm ${limitSec()-day().app<=120?'low':''}" id="tm" aria-label="剩下時間"><b style="transform:scaleX(${Math.max(0,limitSec()-day().app)/limitSec()})"></b><span>${mmss(Math.max(0,limitSec()-day().app))}</span></div>`:''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}</div>`};
+const top=(title,back,game,extra='')=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回">←</button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&cur!=='parent'?`<div class="pill tm ${limitSec()-day().app<=120?'low':''}" id="tm" aria-label="剩下時間"><b style="transform:scaleX(${Math.max(0,limitSec()-day().app)/limitSec()})"></b><span>${mmss(Math.max(0,limitSec()-day().app))}</span></div>`:''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}${extra}</div>`};
 
 /* ========== 畫面 ========== */
 const V={};
@@ -678,14 +685,15 @@ function confetti(){const cs=COLORS.map(c=>c[0]);for(let i=0;i<40;i++){const c=d
 const face=(pet,wear,sz)=>{const u=window.PET3D&&PET3D.snapshot(pet,wear,'face',sz||200);return u?`<img class="pf" src="${u}" alt="">`:pet};
 const petHTML=(p,big)=>`<div class="pet3d ${big?'big':''}" data-pet3d>`+petEmoji(p)+'</div>';
 const petEmoji=p=>`<div class="pet float"><span class="body">${p.pet}</span>${p.wear?`<span class="wear">${p.wear}</span>`:''}${p.toy?`<span class="toy">${p.toy}</span>`:''}</div>`;
-V.home=()=>{const p=P();return `${top(`<span class="me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span>${esc(p.name)}`)}
+/* 首頁上方：左邊是「我是誰」名牌（點了換人），右邊是星星和家長鎖；底下不再放按鈕，畫面更乾淨 */
+V.home=()=>{const p=P();return `${top(`<button class="whochip" data-swap aria-label="換人，現在是${esc(p.name)}"><span class="me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><span class="wn"><b>${esc(p.name)}</b><small>${ic("swap")}換人</small></span></button>`,0,0,`<button class="parbtn" data-parent="parent" aria-label="家長區"><span>${ic("lock")}</span><small>家長</small></button>`)}
  <div class="room ${roomCls(p)}">${petHTML(p)}
   <div><h2>${esc(p.petName)}</h2><div style="opacity:.85">Lv.${1+Math.floor(p.love/5)} 好朋友</div><div class="pstat" id="pstat"></div>
   <div class="love" aria-label="親密度">${ic('heart').repeat(p.love%5)}${ic('heart0').repeat(5-p.love%5)}</div>
   ${homeChips(p)}<div class="row"><button class="btn" data-house>${ic("home")}${esc(p.petName)}的小屋</button></div></div>
  </div>
  <div class="tiles">${SUBJ.map(s=>`<button class="tile" style="background:${s.c}" data-subj="${s.id}" aria-label="${s.n}">${EMS&&EMS.has(emKey(SEM[s.id]))?emImg(SEM[s.id],"st"):`<span class="sym">${s.sym}</span>`}<b>${s.n}</b></button>`).join('')}</div>
- <div class="foot"><button class="btn ghost" data-swap>${ic("swap")}換人</button><button class="btn ghost" data-parent="parent">${ic("parent")}家長</button></div>`};
+ `};
 
 /* ---- 遊戲定義：每題都有 say（自動唸）與 item（記錄用） ---- */
 const lvMax=()=>[5,10,20][P().level];
