@@ -1,0 +1,28 @@
+name: 下載英文字母真人錄音（維基共享資源）
+
+# 從維基詞典找 26 個英文字母名稱的真人錄音，只收開放授權的檔案，存成 voice/en/L4-*.mp3。
+# 手動執行：Actions → 下載英文字母真人錄音 → Run workflow。之後在家長區「聲音」可以選「真人錄音」。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安裝 ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: 下載並轉檔
+        run: python3 tools/fetch_letters.py
+      - name: 存回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice/en
+          git diff --cached --quiet && echo "沒有變更" && exit 0
+          git commit -m "下載英文字母真人錄音"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
