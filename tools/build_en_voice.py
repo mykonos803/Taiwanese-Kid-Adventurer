@@ -64,6 +64,17 @@ def wav_ps(ps, speed=0.8):
     return np.concatenate([np.asarray(r.audio) for r in pipe.generate_from_tokens(ps, voice=VOICE, speed=speed)])
 
 
+def wav_word(val, kind, speed=0.8):
+    """單字：只留下音標真正的那一段。Kokoro 唸單一個字時，開頭常多出一個「a」的音（家長聽到 a bread、a sheep），
+    用模型自己的每個音長度（pred_dur）把開頭那段切掉。"""
+    rs = list(pipe.generate_from_tokens(val, voice=VOICE, speed=speed) if kind == 'ps' else pipe(val, voice=VOICE, speed=speed))
+    if len(rs) != 1 or rs[0].pred_dur is None: return np.concatenate([np.asarray(r.audio) for r in rs])
+    r = rs[0]; audio = np.asarray(r.audio).astype(np.float32); dur = [int(x) for x in r.pred_dur]
+    spf = len(audio) / sum(dur); a0 = max(0, int(dur[0] * spf) - 480); a1 = min(len(audio), int((sum(dur) - dur[-1]) * spf) + 1200)
+    seg = audio[a0:a1].copy(); f = min(240, len(seg) // 8); seg[:f] *= np.linspace(0, 1, f)
+    return seg
+
+
 def cut_from_word(word, start, n):
     rs = list(pipe(word, voice=VOICE, speed=0.8)); r = rs[0]
     audio = np.asarray(r.audio); ps = r.phonemes; dur = [int(x) for x in r.pred_dur]
@@ -120,7 +131,7 @@ for key, kind, val in jobs:
                 print('切音失敗，改用音標', key, e); a = wav_ps(val)
         else:
             # 單字和句子唸慢一點、字和字分開一點（家長回報太快、有點黏音）：句子 0.72 倍速、單字 0.8 倍速
-            a = wav_ps(val) if kind == 'ps' else wav_text(val, 0.72 if key.startswith('S-') else 0.8)
+            a = wav_word(val, kind) if key.startswith('W-') else wav_ps(val) if kind == 'ps' else wav_text(val, 0.72)
     except Exception as e:
         print('音標合成失敗，改用拼法', key, e)
         a = (wav_text(LNAME[key[2:].upper()]) if key.startswith('L-') else wav_text(PHON_TXT[key[2:]])) if kind == 'ps' else None
