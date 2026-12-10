@@ -545,9 +545,11 @@ let VOICE={};try{fetch('voice/manifest.json').then(r=>r.ok?r.json():{}).then(j=>
 const AU=new Audio();AU.preload='auto';let CLIP=null;
 const VQ={id:0,busy:false};
 function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
-function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
-function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
-function say(parts){stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
+/* 小藍（鳥）的聲音：同一段語音把音調拉高、稍微快一點，聽起來像小鳥在說話 */
+let BIRD=false;
+function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=BIRD?1.02:.9;if(BIRD)u.pitch=1.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
+function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;try{AU.preservesPitch=AU.mozPreservesPitch=AU.webkitPreservesPitch=!BIRD}catch(e){}AU.playbackRate=BIRD?1.3:1;AU.defaultPlaybackRate=AU.playbackRate;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
+function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
  const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const t=zh?speakText(t0):t0;const file=zh&&(CUST[t0]||VOICE[t]);
   if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else tts(t,lang,next)};
  next()}
@@ -558,8 +560,15 @@ let HAS=new Set();const CUST={};
 function refreshCustom(){for(const k in CUST)delete CUST[k];['ok-0','ok-1'].forEach(k=>{if(HAS.has(k))idb.get(k).then(b=>{if(b)CUST['#'+k]=URL.createObjectURL(b)})});(S.players||[]).forEach(p=>{const k='pn-'+p.id;if(HAS.has(k)&&p.petName)idb.get(k).then(b=>{if(b)CUST[p.petName]=URL.createObjectURL(b)})})}
 idb.keys().then(k=>{HAS=new Set(k||[]);refreshCustom()});
 const hiIdx=()=>{const h=new Date().getHours();return h<11?0:h<18?1:2};
-function playClip(key,fallback){if(!HAS.has(key))return say(fallback);idb.get(key).then(b=>{if(!b)return say(fallback);stopClip();try{speechSynthesis.cancel()}catch(e){}playSrc(URL.createObjectURL(b),()=>{},()=>say(fallback))})}
-const greet=()=>playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);
+function playClip(key,fallback){BIRD=false;if(!HAS.has(key))return say(fallback);idb.get(key).then(b=>{if(!b)return say(fallback);stopClip();try{speechSynthesis.cancel()}catch(e){}playSrc(URL.createObjectURL(b),()=>{},()=>say(fallback))})}
+/* 台灣藍鵲叫聲（用聲音合成，不用錄音檔）：kind='call' 是「嘎嘎嘎」加一聲口哨，'chirp' 是說話前的兩聲輕快鳥叫 */
+function magpie(kind='call'){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.02,out=AC.createGain();out.gain.value=.55;out.connect(AC.destination);
+ const note=(t,f1,f2,d,type,vol,bp)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);let n=o;if(bp){const b=AC.createBiquadFilter();b.type='bandpass';b.frequency.value=bp;b.Q.value=2.5;o.connect(b);n=b}n.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02)};
+ const rough=(t,d)=>{const len=Math.floor(AC.sampleRate*d),buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const src=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;b.type='bandpass';b.frequency.value=2200;b.Q.value=1.2;g.gain.value=.35;src.connect(b);b.connect(g);g.connect(out);src.start(t)};
+ if(kind==='chirp'){note(t0,2600,3600,.09,'sine',.5);note(t0+.13,2800,3900,.1,'sine',.5);return 300}
+ const n=2+rnd(3),gap=.15+Math.random()*.03;for(let k=0;k<n;k++){const t=t0+k*gap,f=1500+Math.random()*250;note(t,f,f*.62,.11,'sawtooth',.38,1900);note(t,f*1.5,f*.95,.09,'square',.12,2600);rough(t,.06)}
+ const tw=t0+n*gap+.08;if(Math.random()<.7){note(tw,1700,2900,.22,'sine',.45);note(tw+.26,2900,2100,.16,'sine',.35)}return (n*gap+.6)*1000}catch(e){return 0}}
+const greet=()=>{if(HAS.has('hi-'+hiIdx()))return playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);const w=magpie('chirp');setTimeout(()=>say([[`${hiWord()}！今天誰要跟我玩呀？`]],true),w)};
 let AC=null;
 /* 答對時：家長區可選「只有音效／音效＋語音／音效＋家長錄音」；之後都會再唸一次答案 */
 function praiseParts(q){const ap=ansParts(q),m=S.set.praise||'sfx';if(m==='voice')return [[pick(['答對了！','好棒！','太厲害了！'])],...ap];if(m==='rec'){const ks=['#ok-0','#ok-1'].filter(k=>CUST[k]);if(ks.length)return [[pick(ks)],...ap]}return ap}
@@ -1436,7 +1445,7 @@ function pSet(){return `<div class="card">
 
 /* ========== 路由與事件 ========== */
 let cur='who';
-function mountMascot(root){const el=(root||document).querySelector('[data-mascot]:not(.on)');if(!el||!window.PET3D||!PET3D.mascot||!PET3D.ok)return;try{const m=PET3D.mascot(el,{onTap:()=>{say(['我是小藍，台灣藍鵲！'])}});if(m)el.classList.add('on')}catch(e){}}
+function mountMascot(root){const el=(root||document).querySelector('[data-mascot]:not(.on)');if(!el||!window.PET3D||!PET3D.mascot||!PET3D.ok)return;try{const m=PET3D.mascot(el,{onTap:()=>{stopClip();try{speechSynthesis.cancel()}catch(e){}magpie('call')}});if(m)el.classList.add('on')}catch(e){}}
 function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
  stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
  if(v==='play')autoSay();
