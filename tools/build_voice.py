@@ -67,11 +67,22 @@ def save():
     json.dump(keep, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 
 
+# 注音符號照台灣小朋友的習慣唸（家長確認）：ㄅㄆㄇㄈ、ㄉㄊㄋㄌㄍㄎㄏ 帶ㄜ、ㄐㄑㄒ 帶ㄧ，都唸一聲；
+# 用 BreezyVoice 的手動注音標記「字[:注音聲調]」指定讀音，前面的字只是佔位
+SYM = {c: c + 'ㄜ' for c in 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏ'}
+SYM.update({c: c + 'ㄧ' for c in 'ㄐㄑㄒ'})
+SYM.update({c: c for c in 'ㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'})
+
+
+def mark(t):
+    return ''.join(f'他[:{SYM[ch]}1]' if ch in SYM else ch for ch in t)
+
+
 t0 = time.time()
 for n, (i, t) in enumerate(todo, 1):
     wav = f'/tmp/{i}.wav'
     try:
-        single_inference(PROMPT_WAV, t + ('。' if t[-1:] in '？?！!' else ''), wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，語氣詞才不會被吞掉
+        single_inference(PROMPT_WAV, mark(t) + ('。' if t[-1:] in '？?！!' else ''), wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，語氣詞才不會被吞掉
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7',
                         '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
         level(f'/tmp/_a.wav', os.path.join(vdir, i + '.mp3'))

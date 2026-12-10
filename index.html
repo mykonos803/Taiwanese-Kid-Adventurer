@@ -570,6 +570,8 @@ function zyIn(root){if(!root||!zyOn())return;if(cur==='who'&&root.nodeType===1&&
  ns.forEach(n=>{const sp=document.createElement('z-w');sp.innerHTML=zyHTML(n.nodeValue);n.replaceWith(sp)})}
 new MutationObserver(ms=>{if(!zyOn())return;ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1&&x.tagName!=='Z-W')zyIn(x);else if(x.nodeType===3)zyIn(x)}))}).observe(document.getElementById('app'),{childList:true,subtree:true});
 /* 給語音引擎的文字：注音換成代唸字；單獨一個破音字換成同音字（乾→肝）；「乾」一律唸ㄍㄢ */
+/* 有注音符號的句子：音檔用「保留符號」的文字當索引（語音工具會把每個符號標成台灣習慣的唸法，例如 ㄅ 唸 ㄅㄜ） */
+const symKey=t=>t.replace(/[ˊˇˋ˙]/g,'').replace(/乾(?![坤隆])/g,'甘');
 const speakText=t=>{if(t.length===1&&HOMO[t])return HOMO[t];return t.replace(/[\u3105-\u3129]/g,m=>ZYC[m]||m).replace(/[ˊˇˋ˙]/g,'').replace(/乾(?![坤隆])/g,'甘')};
 const EW=[['🍎','apple'],['🍌','banana'],['🐱','cat'],['🐶','dog'],['🐟','fish'],['☀️','sun'],['🌙','moon'],['🚗','car'],['🥚','egg'],['🐝','bee'],['🐸','frog'],['🍰','cake'],['🥛','milk'],['⭐','star'],['🌳','tree'],['⚽','ball'],['🐷','pig'],['🦆','duck'],['🐰','rabbit'],['🐼','panda'],['🦁','lion'],['🐵','monkey'],['🐄','cow'],['🐑','sheep'],['🐴','horse'],['🐦','bird'],['🐻','bear'],['🐭','mouse'],['🐍','snake'],['🐯','tiger'],['🐘','elephant'],['🦒','giraffe'],['🦓','zebra'],['🐧','penguin'],['🐳','whale'],['🐬','dolphin'],['🐔','chicken'],['🦉','owl'],['🐢','turtle'],['🦋','butterfly'],['🍇','grape'],['🍊','orange'],['🍑','peach'],['🍋','lemon'],['🥕','carrot'],['🌽','corn'],['🍞','bread'],['🍚','rice'],['🍕','pizza'],['🍪','cookie'],['🍬','candy'],['🧃','juice'],['💧','water'],['📖','book'],['🖊️','pen'],['🎒','bag'],['🎩','hat'],['👟','shoe'],['🧦','sock'],['🛏️','bed'],['🪑','chair'],['🚪','door'],['🔑','key'],['🚌','bus'],['🚲','bike'],['🚂','train'],['⛵','boat'],['✈️','plane'],['🚀','rocket'],['🏠','house'],['🌸','flower'],['🌧️','rain'],['☁️','cloud'],['🌈','rainbow'],['❄️','snow'],['🪁','kite'],['🥁','drum'],['🎹','piano'],['🎁','gift'],['⏰','clock'],['☕','cup'],['🔔','bell'],['👑','crown'],['✋','hand'],['🦶','foot'],['👁️','eye'],['👃','nose'],['👂','ear']];
 const CAT={動物:['🐶','🐱','🐰','🐼','🦁','🐸','🐷','🐵'],水果:['🍎','🍌','🍇','🍉','🍓','🍊','🍑','🍍'],交通:['🚗','🚌','🚲','✈️','🚀','🚂','🚁','⛵']};
@@ -629,7 +631,7 @@ function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;C
 function djb(t){let h=5381;for(const c of t)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(16)}
 function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
  const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?'L-'+t0.toLowerCase():/\s/.test(t0.trim())?'S-'+djb(t0.trim()):'W-'+t0.toLowerCase();
-  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const file=zh?(CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:VOICE[t])):ENV[ek];
+  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const file=zh?(CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t])):ENV[ek];
   if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else tts(t,lang,next)};
  next()}
 const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tka-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
