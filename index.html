@@ -600,6 +600,18 @@ function magpie(kind='call'){try{AC=AC||new (window.AudioContext||window.webkitA
  if(kind==='chirp'){note(t0,2600,3600,.09,'sine',.5);note(t0+.13,2800,3900,.1,'sine',.5);return 300}
  const n=2+rnd(3),gap=.15+Math.random()*.03;for(let k=0;k<n;k++){const t=t0+k*gap,f=1500+Math.random()*250;note(t,f,f*.62,.11,'sawtooth',.38,1900);note(t,f*1.5,f*.95,.09,'square',.12,2600);rough(t,.06)}
  const tw=t0+n*gap+.08;if(Math.random()<.7){note(tw,1700,2900,.22,'sine',.45);note(tw+.26,2900,2100,.16,'sine',.35)}return (n*gap+.6)*1000}catch(e){return 0}}
+/* 寵物的叫聲（聲音合成，不用錄音）：狗汪汪、貓喵～、兔子和無尾熊吱吱、企鵝嘎嘎、熊和熊貓呼嚕、狐狸嗷嗚 */
+function petSound(e){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const k=(window.PET3D&&PET3D.KIND[e])||'dog',t0=AC.currentTime+.02,out=AC.createGain();out.gain.value=.5;out.connect(AC.destination);
+ const tone=(t,f1,f2,d,type,vol,filt,fq,vib)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);if(Array.isArray(f2))f2.forEach(([f,at])=>o.frequency.linearRampToValueAtTime(f,t+at));else o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=vib;lg.gain.value=f1*.04;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+d)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.setValueAtTime(vol,t+d*.6);g.gain.exponentialRampToValueAtTime(.001,t+d);let n=o;if(filt){const b=AC.createBiquadFilter();b.type=filt;b.frequency.value=fq;b.Q.value=1.5;o.connect(b);n=b}n.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)};
+ const n2=1+rnd(2);
+ if(k==='dog')for(let i=0;i<n2;i++){const t=t0+i*.26;tone(t,420,210,.16,'sawtooth',.45,'lowpass',1400);tone(t,840,420,.12,'square',.08,'bandpass',1800)}
+ else if(k==='cat'){tone(t0,520,[[760,.18],[880,.3],[560,.62]],.66,'triangle',.4,'bandpass',1500,6);tone(t0,1040,[[1520,.18],[1700,.3],[1100,.62]],.62,'sine',.1)}
+ else if(k==='penguin')for(let i=0;i<n2+1;i++)tone(t0+i*.2,380,300,.14,'square',.25,'lowpass',1600);
+ else if(k==='bear'||k==='panda'){tone(t0,140,[[180,.25],[120,.55]],.6,'sawtooth',.4,'lowpass',500,9)}
+ else if(k==='fox'){tone(t0,600,[[900,.25],[700,.55]],.6,'triangle',.35,'bandpass',1300,7)}
+ else for(let i=0;i<n2+1;i++)tone(t0+i*.13,1300,1900,.09,'sine',.35)}catch(e){}}
 const greet=()=>{if(HAS.has('hi-'+hiIdx()))return playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);const w=magpie('chirp');setTimeout(()=>say([[`${hiWord()}！今天誰要跟我玩呀？`]],true),w)};
 let AC=null;
 /* 答對時：家長區可選「只有音效／音效＋語音／音效＋家長錄音」；之後都會再唸一次答案 */
@@ -1570,7 +1582,7 @@ function show(v){setTimeout(()=>{try{maybeUpdate()}catch(e){}},400);if(timeUp()&
  if(v==='learn')learnRun();if(v==='cset')csetRun();
  if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();if(v==='zlearn')zlearnRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
-  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onSleepTap:n=>{toast(`噓…${p.petName}睡得好熟（再點 ${4-n} 下會醒來）`,2000);if(n===1)say([['噓'],[p.petName],['在睡覺']])},onWake:()=>{say([[p.petName],['醒來了！']]);toast(`${p.petName}醒來了！`)},onTap:()=>{if(v==='home'&&hungry(p)&&!learned(p)){say([[p.petName],['想看你先學一關，學完再來吃點心']]);return}if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}if(Math.random()<.5)say(pick([[[p.petName],['好開心']],[['嘿嘿']]]))}});
+  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onSleepTap:n=>{toast(`噓…${p.petName}睡得好熟（再點 ${4-n} 下會醒來）`,2000);if(n===1)say([['噓'],[p.petName],['在睡覺']])},onWake:()=>{say([[p.petName],['醒來了！']]);toast(`${p.petName}醒來了！`)},onTap:()=>{if(v==='home'&&hungry(p)&&!learned(p)){say([[p.petName],['想看你先學一關，學完再來吃點心']]);return}if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}stopClip();try{speechSynthesis.cancel()}catch(e){}petSound(p.pet);if(Math.random()<.4)toast(pick([`${p.petName}很開心`,`${p.petName}在跟你撒嬌`,`${p.petName}喜歡你摸摸牠`,`${p.petName}想跟你玩`]),1600)}});
   if(v==='home'&&hungry(p)&&learned(p)){setTimeout(()=>{if(cur==='home')PET3D.act('beg')},900);const k=dkey()+p.id;if(hungrySaid!==k){hungrySaid=k;setTimeout(()=>{if(cur==='home')say([[p.petName],['肚子餓了，點黃色的按鈕去餵牠吧']])},1600)}}}}
 let hungrySaid=null;
 
