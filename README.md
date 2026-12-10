@@ -56,7 +56,7 @@ App 裡固定會講的句子（招呼、鼓勵、遊戲說明、單字…）可�
 | `pet3d.js` | 3D 寵物（8 種動物、帽子眼鏡、玩具、散步／睡覺／玩球等生活動作、頭像截圖）；裝置不支援 3D 時自動改用 emoji |
 | `vendor/three.min.js` | 3D 繪圖元件（[three.js](https://threejs.org) r128，MIT 授權） |
 | `vendor/hanzi-writer.min.js` | 寫字和筆順動畫元件（[Hanzi Writer](https://hanziwriter.org)，MIT 授權） |
-| `img/coins/` | 新臺幣硬幣圖片（[中央銀行](https://www.cbc.gov.tw)網站，[政府資料開放授權條款－第1版](https://data.gov.tw/license)） |
+| `img/coins/` | 新臺幣硬幣圖片（[中央銀行](https://www.cbc.gov.tw)網站、[券幣數位博物館](https://museum.cbc.gov.tw)，[政府資料開放授權條款－第1版](https://data.gov.tw/license)） |
 | `sw.js` | 離線快取。改版後把裡面的 `VERSION` 加 1，iPad 才會拿到新版 |
 | `manifest.webmanifest`、`icons/` | 加到主畫面用的名稱和圖示 |
 | `.github/workflows/fetch-textbooks.yml` | 下載 36 冊題庫的自動流程 |

@@ -1541,7 +1541,7 @@ const COIN={1:['#c9894a',72],5:['#c4c8ce',79],10:['#c4c8ce',94],50:['#e3bb4c',10
 /* 擬真硬幣：照實際直徑比例（1元20mm、5元22mm、10元26mm、50元28mm），金屬漸層＋齒邊，不直接放鈔幣照片（央行圖樣有複製限制） */
 const CMET={1:['#f3c48a','#b87333','#7a4320'],5:['#f4f6f8','#b9bec5','#7d838b'],10:['#ffffff','#c7ccd3','#858b93'],50:['#fff0b3','#d9a93a','#8a6414']};
 /* 真的硬幣圖片（中央銀行網站，政府資料開放授權條款），大小照實際直徑比例 */
-const coin=v=>`<span class="coin" style="width:${COIN[v][1]}px;height:${COIN[v][1]}px"><img src="img/coins/${v}.webp?v=3" alt="${v}元" draggable="false"></span>`;
+const coin=v=>`<span class="coin" style="width:${COIN[v][1]}px;height:${COIN[v][1]}px"><img src="img/coins/${v}.webp?v=4" alt="${v}元" draggable="false"></span>`;
 function genCoin(){const lv=LV();
  if(lv===0||Math.random()<.25){const v=pick([1,5,10,50]);return{item:`${v} 元`,say:[['這是幾元？']],ok:[[`${v}元`]],prompt:`<div class="coins big">${coin(v)}</div><div class="ask">這是幾元？</div>`,why:`硬幣上寫著 <b>${v}</b>，就是 ${v} 元`,
   ...(()=>{const o=shuffle([v,...shuffle([1,5,10,50].filter(x=>x!==v)).slice(0,2)]);return{opts:o,ans:o.indexOf(v),labels:o.map(x=>`${x} 元`)}})()}}
@@ -1712,7 +1712,7 @@ V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole
  return `${top(g.n,'subj',0)}
  <div class="card intro" style="--hc:${s.c}">
   ${mole?`<div class="itarget"><div class="ihole"><span>${G.target}</span></div><div><small>這次的目標</small><b>${G.target}</b>${ZYEX[G.target]?`<em>${ZYEX[G.target]}的 ${G.target}</em>`:''}</div></div>`:`<div class="iic">${gic(g)}</div>`}
-  <p class="irule">${esc(r[0])}</p>${r[1]?`<div class="iex"><small>例如</small>${esc(r[1])}</div>`:''}${G.g.id==='c4'?'<p class="icred" data-nozy>硬幣圖片：中央銀行（政府資料開放授權條款－第1版）</p>':''}
+  <p class="irule">${esc(r[0])}</p>${r[1]?`<div class="iex"><small>例如</small>${esc(r[1])}</div>`:''}${G.g.id==='c4'?'<p class="icred" data-nozy>硬幣圖片：中央銀行、中央銀行券幣數位博物館（政府資料開放授權條款－第1版）</p>':''}
   <button class="spk2" data-isay aria-label="再聽一次">${ic("spk")}</button>
  </div>
  <div class="row" style="margin-top:16px"><button class="btn" data-begin style="flex:2;min-height:68px;font-size:24px">▶ 開始玩</button><button class="btn ghost" data-begin style="flex:1">跳過說明</button></div>`};
