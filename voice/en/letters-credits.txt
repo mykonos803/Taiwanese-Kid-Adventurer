@@ -1,13 +1,27 @@
 英文字母真人錄音（L4-*.mp3）來自維基共享資源 Wikimedia Commons，依各檔案的開放授權使用，音量和頭尾靜音經過調整：
 
-A：en-us-a.ogg｜Public domain｜No machine-readable author provided. Xnux assumed (based on copyright claims).｜https://commons.wikimedia.org/wiki/File:en-us-a.ogg
-B：en-uk-b.ogg｜Public domain｜No machine-readable author provided. Tomhannen assumed (based on copyright claims).｜https://commons.wikimedia.org/wiki/File:en-uk-b.ogg
-C：en-uk-c.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-c.ogg
-D：en-uk-d.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-d.ogg
-E：en-us-e.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-us-e.ogg
-F：en-uk-f.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-f.ogg
-G：en-uk-g.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-g.ogg
-H：en-uk-h.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-h.ogg
-I：en-us-I.ogg｜Public domain｜｜https://commons.wikimedia.org/wiki/File:en-us-I.ogg
-J：en-uk-j.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-j.ogg
-K：en-us-k.ogg｜CC BY-SA 3.0｜Neskaya｜https://commons.wikimedia.org/wiki/File:en-us-k.ogg
+A：en-us-a.ogg｜Public domain｜No machine-readable author provided. Xnux assumed (based on copyright claims).｜https://commons.wikimedia.org/wiki/File:en-us-a.ogg｜162Hz
+B：en-uk-b.ogg｜Public domain｜No machine-readable author provided. Tomhannen assumed (based on copyright claims).｜https://commons.wikimedia.org/wiki/File:en-uk-b.ogg｜133Hz
+C：en-uk-c.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-c.ogg｜125Hz
+D：en-uk-d.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-d.ogg｜137Hz
+E：en-us-e.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-us-e.ogg｜150Hz
+F：en-uk-f.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-f.ogg｜130Hz
+G：en-uk-g.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-g.ogg｜139Hz
+H：en-uk-h.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-h.ogg｜128Hz
+I：en-us-I.ogg｜Public domain｜｜https://commons.wikimedia.org/wiki/File:en-us-I.ogg｜105Hz
+J：en-uk-j.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-j.ogg｜151Hz
+K：en-us-k.ogg｜CC BY-SA 3.0｜Neskaya｜https://commons.wikimedia.org/wiki/File:en-us-k.ogg｜229Hz
+L：En-us-L.ogg｜CC BY-SA 3.0｜Twocs｜https://commons.wikimedia.org/wiki/File:En-us-L.ogg｜166Hz
+M：en-uk-m.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:en-uk-m.ogg｜113Hz
+N：en-us-n.ogg｜CC BY-SA 3.0｜Dvortygirl｜https://commons.wikimedia.org/wiki/File:en-us-n.ogg｜180Hz
+O：en-us-o.ogg｜CC BY-SA 3.0｜Twocs｜https://commons.wikimedia.org/wiki/File:en-us-o.ogg｜161Hz
+P：en-us-p.ogg｜CC BY-SA 3.0｜Dvortygirl｜https://commons.wikimedia.org/wiki/File:en-us-p.ogg｜198Hz
+Q：en-us-q.ogg｜CC BY-SA 3.0｜Twocs｜https://commons.wikimedia.org/wiki/File:en-us-q.ogg｜184Hz
+R：En-us-r.ogg｜CC BY-SA 3.0｜Logictheo｜https://commons.wikimedia.org/wiki/File:En-us-r.ogg｜110Hz
+S：en-us-S-letter.ogg｜CC BY-SA 4.0｜Sylvanmoon｜https://commons.wikimedia.org/wiki/File:en-us-S-letter.ogg｜124Hz
+T：en-us-t.ogg｜CC BY-SA 3.0｜Twocs｜https://commons.wikimedia.org/wiki/File:en-us-t.ogg｜157Hz
+V：en-us-v.ogg｜CC BY-SA 3.0｜Twocs｜https://commons.wikimedia.org/wiki/File:en-us-v.ogg｜147Hz
+W：en-au-W.ogg｜CC BY-SA 4.0｜Commander Keane｜https://commons.wikimedia.org/wiki/File:en-au-W.ogg｜116Hz
+X：en-us-X.ogg｜CC BY-SA 4.0｜Sylvanmoon｜https://commons.wikimedia.org/wiki/File:en-us-X.ogg｜126Hz
+Y：En-us-y.ogg｜CC BY-SA 3.0｜Twocs｜https://commons.wikimedia.org/wiki/File:En-us-y.ogg｜151Hz
+Z：en-us-z.ogg｜CC BY-SA 3.0｜Dvortygirl｜https://commons.wikimedia.org/wiki/File:en-us-z.ogg｜182Hz
