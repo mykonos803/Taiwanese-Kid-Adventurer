@@ -295,6 +295,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .posbox .thing{z-index:1}.who.bhd{z-index:0}
 .seq.rt .si{display:grid;justify-items:center;font-size:52px}.seq.rt small{font-size:15px;font-weight:800;color:var(--soft)}
 .slab{font-size:24px;font-weight:800;margin-top:-6px}
+
+.v3d{width:min(78vw,420px);height:min(60vh,380px);margin:8px auto;border-radius:22px;background:linear-gradient(#e6f4fb,#fffaf0);touch-action:none}
+[data-skin=space] .v3d{background:linear-gradient(#2a2558,#3a3470)}
+.vbtn{margin-right:8px}.th .te{position:relative;display:grid;place-items:center;width:100%;height:100%;font-size:48px}.th .te img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* 10 個新房間 */
+.room.bg-forest,.sw.bg-forest{background:var(--dim),radial-gradient(ellipse at 15% 58%,#2f7d3a 0 14%,transparent 15%),radial-gradient(ellipse at 40% 56%,#3a8f45 0 12%,transparent 13%),radial-gradient(ellipse at 80% 57%,#2f7d3a 0 16%,transparent 17%),linear-gradient(#cfeedd 0 58%,#6fb35a 58%)}
+.room.bg-autumn,.sw.bg-autumn{background:var(--dim),radial-gradient(ellipse at 20% 50%,#e0763a 0 13%,transparent 14%),radial-gradient(ellipse at 78% 48%,#d9502f 0 15%,transparent 16%),radial-gradient(ellipse at 50% 54%,#f0a43a 0 10%,transparent 11%),linear-gradient(#fde8c8 0 58%,#c9a15a 58%)}
+.room.bg-garden,.sw.bg-garden{background:var(--dim),radial-gradient(circle,#ff8fb1 0 4px,transparent 5px) 0 100%/38px 30px,radial-gradient(circle,#ffd54f 0 4px,transparent 5px) 19px 100%/38px 34px,linear-gradient(#e3f4ff 0 58%,#7fc46a 58%)}
+.room.bg-ocean,.sw.bg-ocean{background:var(--dim),radial-gradient(circle at 20% 30%,#fff6 0 5px,transparent 6px),radial-gradient(circle at 70% 20%,#fff6 0 7px,transparent 8px),linear-gradient(#5ec8e8 0%,#1f7fb8 70%,#e8d49a 70%);--room-ink:#fff8ec}
+.room.bg-sunmoon,.sw.bg-sunmoon{background:var(--dim),radial-gradient(ellipse at 30% 50%,#4f8f6a 0 22%,transparent 23%),radial-gradient(ellipse at 75% 52%,#3f7f5a 0 25%,transparent 26%),linear-gradient(#d4ecf7 0 46%,#5aa7c8 46% 62%,#8cc66b 62%)}
+.room.bg-alishan,.sw.bg-alishan{background:var(--dim),radial-gradient(circle at 50% 48%,#ffd36b 0 30px,#ffb04a55 31px 60px,transparent 61px),radial-gradient(ellipse at 20% 62%,#6a7f9e 0 28%,transparent 29%),radial-gradient(ellipse at 78% 64%,#55698a 0 30%,transparent 31%),linear-gradient(#ffcf9e 0 40%,#f7e1c8 40% 62%,#5f8f5a 62%)}
+.room.bg-nightmarket,.sw.bg-nightmarket{background:var(--dim),radial-gradient(circle,#ff5a3a 0 9px,#ff5a3a55 10px 16px,transparent 17px) 0 18%/64px 40px repeat-x,linear-gradient(#2b2350 0 58%,#6b4a3a 58%);--room-ink:#fff8ec}
+.room.bg-taipei101,.sw.bg-taipei101{background:var(--dim),linear-gradient(#5b6aa8,#5b6aa8) 52% 58%/14px 62% no-repeat,linear-gradient(#4a5890,#4a5890) 20% 58%/34px 26% no-repeat,linear-gradient(#4a5890,#4a5890) 78% 58%/40px 20% no-repeat,radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/40px 34px,linear-gradient(#1c1f4a 0 58%,#2f3a2a 58%);--room-ink:#fff8ec}
+.room.bg-castle,.sw.bg-castle{background:var(--dim),linear-gradient(#f7c6e0,#f7c6e0) 50% 58%/120px 30% no-repeat,linear-gradient(#e8a8d0,#e8a8d0) 30% 58%/34px 44% no-repeat,linear-gradient(#e8a8d0,#e8a8d0) 70% 58%/34px 44% no-repeat,linear-gradient(90deg,#ff9a9a,#ffd36b,#9ae6a0,#8fc8ff,#c9a2ff) 0 20%/100% 10px no-repeat,linear-gradient(#e9f3ff 0 58%,#9ed08a 58%)}
+.room.bg-space,.sw.bg-space{background:var(--dim),radial-gradient(circle at 78% 26%,#f2a65a 0 22px,transparent 23px),radial-gradient(circle,#fff 0 1px,transparent 1.5px) 0 0/28px 26px,radial-gradient(circle,#fff9 0 1px,transparent 1.5px) 13px 11px/36px 30px,linear-gradient(#12103a 0 58%,#8a8aa0 58%);--room-ink:#fff8ec}
 </style>
 
 <style>
@@ -420,8 +435,8 @@ h3{margin:22px 0 10px;font-size:20px}
 <div id="app"><div class="top"><h1>台灣小孩冒險家 載入中…</h1></div></div>
 
 <script src="vendor/hanzi-writer.min.js"></script>
-<script src="vendor/three.min.js"></script>
-<script src="pet3d.js?v=29"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
+<script src="pet3d.js?v=31"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -448,11 +463,16 @@ const SHAPES=['🔴','🔵','🟡','🟢','🟣','⭐','❤️','🔺'];
 const LESSONS=[
  {n:'示範 第一課',c:[['大','ㄉㄚˋ','＿象的鼻子好長。'],['小','ㄒㄧㄠˇ','樹上有一隻＿鳥。'],['山','ㄕㄢ','爸爸帶我去爬＿。'],['水','ㄕㄨㄟˇ','口渴了要多喝＿。'],['火','ㄏㄨㄛˇ','＿車開進山洞了。'],['木','ㄇㄨˋ','這張桌子是＿頭做的。']]},
  {n:'示範 第二課',c:[['人','ㄖㄣˊ','公園裡有很多＿。'],['口','ㄎㄡˇ','我在門＿等媽媽。'],['手','ㄕㄡˇ','吃飯前要先洗＿。'],['日','ㄖˋ','早上看＿出好美。'],['月','ㄩㄝˋ','晚上的＿亮好圓。'],['天','ㄊㄧㄢ','藍＿上有白雲。']]}];
-const SHOP={food:[['🍎','蘋果',4],['🍖','肉肉',6],['🍪','餅乾',4],['🍦','冰淇淋',8],['🦴','骨頭',6]],
- wear:[['🎀','蝴蝶結',30],['👑','王冠',120],['🎩','紳士帽',60],['🕶️','太陽眼鏡',45],['🎓','博士帽',80]],
- toy:[['⚽','足球',35],['🧸','小熊娃娃',60],['🪀','溜溜球',25],['🚀','火箭',100],['🪁','風箏',50]],
- furn:[['home','寵物的家',120],['shelf','展示櫃',100],['box','玩具箱',60],['bed','小床',80],['rug','地毯',40],['plant','盆栽',30],['lamp','檯燈',50]],
- room:[['grass','草地',0],['wood','木頭小房間',100],['beach','海邊',150],['snow','雪地',150],['candy','糖果屋',200]]};
+/* 商店：點心／衣櫃／玩具各 20、家具 15、房間 15。食物和部分玩具用 Kenney 的 CC0 3D 模型（models/kenney） */
+const SHOP={food:[['apple','蘋果',4],['banana','香蕉',4],['orange','橘子',4],['carrot','紅蘿蔔',4],['cookie','餅乾',4],['strawberry','草莓',5],['grapes','葡萄',5],['cherries','櫻桃',5],['corn','玉米',5],['egg-cooked','荷包蛋',5],['watermelon','西瓜',6],['rice-ball','飯糰',6],['fish','魚',6],['donut-sprinkles','甜甜圈',6],['dim-sum','小籠包',7],['meat-cooked','肉排',7],['cupcake','杯子蛋糕',7],['pancakes','鬆餅',8],['ice-cream','冰淇淋',8],['cake-birthday','生日蛋糕',12]],
+ wear:[['🎀','蝴蝶結',30],['scarf','圍巾',30],['bowtie','領結',30],['party','生日帽',30],['cap','棒球帽',35],['beanie','毛線帽',35],['bell','鈴鐺項圈',35],['straw','草帽',40],['helmet','安全帽',40],['🕶️','太陽眼鏡',45],['flower','花圈',45],['chef','廚師帽',50],['santa','聖誕帽',50],['🎩','紳士帽',60],['cowboy','牛仔帽',60],['pirate','海盜帽',70],['🎓','博士帽',80],['wizard','魔法帽',90],['cape','超人披風',100],['👑','王冠',120]],
+ toy:[['candycane','拐杖糖',20],['🪀','溜溜球',25],['dreidel','陀螺',25],['gingerbread','薑餅人',30],['lantern','小燈籠',30],['⚽','足球',35],['present','禮物盒',35],['truck','小卡車',40],['sled','雪橇',40],['suv','吉普車',45],['snowman','雪人',45],['🪁','風箏',50],['racer','賽車',50],['vintage','老爺車',55],['nutcracker','玩具兵',55],['🧸','小熊娃娃',60],['reindeer','小馴鹿',65],['monster','怪獸卡車',70],['train','小火車',80],['🚀','火箭',100]],
+ furn:[['home','寵物的家',120],['plant','盆栽',30],['rug','地毯',40],['lamp','檯燈',50],['box','玩具箱',60],['table','小桌子',60],['bed','小床',80],['sandbox','沙坑',80],['sofa','沙發',90],['xtree','聖誕樹',90],['shelf','展示櫃',100],['tent','帳篷',100],['aquarium','魚缸',110],['swing','鞦韆',120],['slide','溜滑梯',140]],
+ room:[['grass','草地',0],['wood','木頭小房間',100],['beach','海邊',150],['snow','雪地',150],['forest','森林',150],['autumn','秋天楓葉',150],['garden','花園',160],['candy','糖果屋',200],['ocean','海底世界',200],['sunmoon','日月潭',200],['alishan','阿里山日出',220],['nightmarket','夜市',220],['taipei101','台北101夜景',250],['castle','彩虹城堡',250],['space','外太空',300]]};
+// 沒有縮圖時先顯示的小圖
+const ITEM_EMO={apple:'🍎',banana:'🍌',orange:'🍊',carrot:'🥕',cookie:'🍪',strawberry:'🍓',grapes:'🍇',cherries:'🍒',corn:'🌽','egg-cooked':'🍳',watermelon:'🍉','rice-ball':'🍙',fish:'🐟','donut-sprinkles':'🍩','dim-sum':'🥟','meat-cooked':'🍖',cupcake:'🧁',pancakes:'🥞','ice-cream':'🍦','cake-birthday':'🎂',candycane:'🍭',dreidel:'🌀',gingerbread:'🍪',lantern:'🏮',present:'🎁',truck:'🚚',sled:'🛷',suv:'🚙',snowman:'⛄',racer:'🏎️',vintage:'🚗',nutcracker:'💂',reindeer:'🦌',monster:'🛻',train:'🚂'};
+// 舊版的點心（emoji）換成新的品項
+const FOOD_MIG={'🍎':'apple','🍖':'meat-cooked','🍪':'cookie','🍦':'ice-cream','🦴':'fish'};
 const SHELF_N=6,BOX_N=3;
 
 /* ========== 狀態 ========== */
@@ -460,7 +480,7 @@ const KEY='tka-v1';
 let S={players:[],cur:null,skin:null,set:{limit:30,ratio:3,lessons:[0,1],book:'kang-1a',bl:[]},days:{},log:[]};
 try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const norm=p=>{if(p){p.inv=p.inv||{};['food','wear','toy','furn','room'].forEach(k=>p.inv[k]=p.inv[k]||{});p.place=p.place||{};p.room=p.room||'grass'}return p};
+const norm=p=>{if(p){p.inv=p.inv||{};['food','wear','toy','furn','room'].forEach(k=>p.inv[k]=p.inv[k]||{});p.place=p.place||{};p.room=p.room||'grass';for(const k in FOOD_MIG)if(p.inv.food[k]){p.inv.food[FOOD_MIG[k]]=(p.inv.food[FOOD_MIG[k]]||0)+p.inv.food[k];delete p.inv.food[k]}}return p};
 const P=()=>norm(S.players.find(p=>p.id===S.cur));
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -513,7 +533,7 @@ function toast(t,ms=1300){const d=document.createElement('div');d.className='toa
 /* ---- 對話框 ---- */
 let dlgCb={};
 function dialog(html,cbs){closeDlg();dlgCb=cbs||{};const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="dlg pop">${html}</div>`;document.body.appendChild(o)}
-function closeDlg(){const o=document.getElementById('ov');if(o)o.remove();dlgCb={}}
+function closeDlg(){const o=document.getElementById('ov');if(o)o.remove();dlgCb={};if(typeof VW!=='undefined'&&VW){VW.destroy();VW=null}}
 document.body.addEventListener('click',e=>{const t=e.target.closest('#ov button');if(!t)return;const k=t.dataset.dlg;if(k&&dlgCb[k])dlgCb[k](t)});
 /* 家長門檻：乘法題＋數字鍵 */
 function gate(ok){const a=3+rnd(7),b=12+rnd(8);let v='';
@@ -1149,11 +1169,12 @@ function homeChips(p){let h='';
  if(hungry(p))h+=`<button class="feedme" data-house="food" aria-label="${esc(p.petName)}肚子餓了，點這裡去餵牠">${ic("food")}<span><b>${esc(p.petName)}肚子餓了</b><small>點這裡去餵牠</small></span><i class="arr">${ic("play")}</i></button>`;
  if(p.goal){const it=SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);if(it){const ok=p.stars>=it[2];h+=`<button class="chipx goal ${ok?'ready':''}" data-house="${SHOP.wear.includes(it)?'wear':'toy'}" data-sel="${it[0]}"><span>目標 ${it[0]} ${esc(it[1])}</span><i class="gb"><b style="width:${Math.min(100,p.stars/it[2]*100)}%"></b></i><span>${ok?'可以買了！':`${p.stars}/${it[2]} ★`}</span></button>`}}
  return h?`<div class="chips2">${h}</div>`:''}
-function thumb(p,k,e){if(k==='room')return `<span class="sw ${roomCls(p,e)||'bg-grass'}"></span>`;if(k==='wear')return face(p.pet,e,160);if(k==='toy'||k==='furn'){const u=window.PET3D&&PET3D.snapItem(e,160,p.pet);return u?`<img class="pf" src="${u}" alt="">`:e}return e}
+function thumb(p,k,e){if(k==='room')return `<span class="sw ${roomCls(p,e)||'bg-grass'}"></span>`;if(k==='wear')return face(p.pet,e,160);if(ITEM_EMO[e])return `<span class="te">${ITEM_EMO[e]}<img class="pf" src="models/thumbs/${e}.png" alt="" onerror="this.remove()"></span>`;if(k==='toy'||k==='furn'){const u=window.PET3D&&PET3D.snapItem(e,160,p.pet);return u?`<img class="pf" src="${u}" alt="">`:e}return e}
 function cardHTML2(p,k,[e,n,pr]){const own=owned(p,k,e),on=k!=='food'&&p[k]===e,sel=shop.sel===e,poor=!own&&p.stars<pr;
  return `<button class="item ${sel?'sel':''} ${poor?'poor':''}" data-si="${e}" aria-label="${n}"><span class="th">${thumb(p,k,e)}</span><b>${n}</b>
  <span class="badge ${on||(k==='room'&&p.room===e)?'on':own?'own':''}">${k==='room'?(p.room===e?'使用中':own?'✓ 我的':`★ ${pr}`):on?(k==='wear'?'穿著中':'玩著中'):own?(k==='food'?`有 ${own} 個`:k==='furn'?'擺好了':p.place[e]?'在'+placeName[p.place[e]]:k==='wear'?'收在衣櫃':'收起來了'):`★ ${pr}`}</span>${p.goal===e?'<span class="gl">★ 目標</span>':''}</button>`}
-function actHTML(p){const k=shop.tab;if(!shop.sel)return `<p class="ahint">點一個看看${k==='wear'?'，可以先試穿':k==='toy'?'，會放到地上':k==='furn'?'，會先擺進小屋給你看':k==='room'?'，會先換給你看':''}</p>`;
+function actHTML(p){const k=shop.tab;const vb=shop.sel&&k!=='room'?`<button class="btn ghost vbtn" data-view>${ic('cube')} 3D 看看</button>`:'';if(shop.sel)return vb+actHTML0(p);return actHTML0(p)}
+function actHTML0(p){const k=shop.tab;if(!shop.sel)return `<p class="ahint">點一個看看${k==='wear'?'，可以先試穿':k==='toy'?'，會放到地上':k==='furn'?'，會先擺進小屋給你看':k==='room'?'，會先換給你看':''}</p>`;
  const [e,n,pr]=itemOf(k,shop.sel),own=owned(p,k,e),on=k!=='food'&&p[k]===e;
  if(shop.confirm)return `<p class="aq">要用 <b>★ ${pr}</b> ${k==='food'?'買':'買下'}${esc(n)}嗎？</p><button class="btn" data-sact="yes">✓ 要</button><button class="btn ghost" data-sact="no">✗ 不要</button>`;
  if(k==='food')return own?`<button class="btn" data-sact="eat">餵牠吃${esc(n)}（有 ${own} 個）</button>`:p.stars>=pr?`<button class="btn" data-sact="buy">★ ${pr} 餵牠吃${esc(n)}</button>`:needHTML(p,pr,null);
@@ -1169,6 +1190,10 @@ const PACTS=[['pat','摸摸頭'],['shake','握手'],['spin','轉圈圈'],['dance
 const PSAY={pat:'好舒服喔',shake:'握手！',spin:'轉圈圈！',dance:'一起跳舞！',roll:'打滾滾！',fetch:'去撿球！'};
 function petAct(k){const p=P();act();if(!window.PET3D)return;const r=PET3D.act(k);if(r==='sleeping'){toast(`噓…${p.petName}在睡覺`,2000);return say([['噓'],[p.petName],['在睡覺，等牠睡醒再玩']])}
  say([[PSAY[k]]]);const d=dkey();if(p.ild!==d){p.ild=d;p.ilc=0}p.ilc++;if(p.ilc%3===0&&p.ilc<=9){p.love++;toast('陪伴 +1');save();const e=app.querySelector('.pstat.lv');if(e)e.innerHTML=`${ic('heart')}陪伴 ${p.love}`}}
+function openViewer(){const p=P(),k=shop.tab,[e,n]=itemOf(k,shop.sel);act();
+ dialog(`<h2>${esc(n)}</h2><div class="v3d" id="v3d"></div><p class="muted">用手指轉轉看</p><div class="dlgb"><button class="btn" data-dlg="x">關閉</button></div>`,{x:()=>closeDlg()});
+ setTimeout(()=>{const el=document.getElementById('v3d');if(el&&window.PET3D&&PET3D.viewer)VW=PET3D.viewer(el,{k,id:e,pet:p.pet})},60);say([[n]])}
+let VW=null;
 V.pet=()=>{const p=P();return `${top(`${esc(p.petName)}的小屋`,'home')}
  <div class="room house ${roomCls(p)}" id="hroom">${petHTML(p,1)}<div class="hbar"><span class="pstat" id="pstat"></span><span class="pstat lv">${ic("heart")}陪伴 ${p.love}</span><button class="pstat rn" data-rename>${ic("pen")}改名字</button></div></div>
  <div class="ibar">${PACTS.map(([k,n])=>`<button data-pact="${k}">${n}</button>`).join('')}</div>
@@ -1181,7 +1206,7 @@ function shopRefresh(){const p=P();const g=document.getElementById('sgrid'),a=do
  app.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('on',b.dataset.stab===shop.tab))}
 function roomSet(p,r){const el=document.getElementById('hroom');if(!el)return;el.className=el.className.replace(/\s*bg-\w+/g,'');const c=roomCls(p,r);if(c)el.classList.add(c)}
 function previewReset(){const p=P();roomSet(p);if(!window.PET3D)return;PET3D.previewWear(p.wear);PET3D.previewToy(p.toy);refreshHome(p)}
-function feed(p,e){p.fed=dkey();p.love++;save();if(window.PET3D)PET3D.act('feed');say([[`好好吃！謝謝你`]]);toast('好好吃！親密度 +1');levelUp(p)}
+function feed(p,e){p.fed=dkey();p.love++;save();if(window.PET3D)PET3D.act('feed',e);say([[`好好吃！謝謝你`]]);toast('好好吃！親密度 +1');levelUp(p)}
 function levelUp(p){if(p.love&&p.love%5===0){setTimeout(()=>{confetti();sfx(true);toast(`${p.petName} 升到 Lv.${1+p.love/5} 了！`,2200);say([[`${p.petName}升級了！`]])},1200)}}
 function shopAct(a){const p=P(),k=shop.tab,[e,n,pr]=itemOf(k,shop.sel)||[];if(!e)return;act();
  if(a==='buy'){shop.confirm=true;shopRefresh();return say([[`要用${pr}顆星星買${n}嗎？`]])}
@@ -1335,6 +1360,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.cnext!==undefined){act();G.i++;if(G.i>=G.total){if(G.right<Math.ceil(G.total*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned;endRound();return show('result')}return show('cset')}
  if(d.csay!==undefined){act();return say([[`把時鐘撥到${tSay(G.tg.h,G.tg.m)}`]])}
  if(d.pact)return petAct(d.pact);
+ if(d.view!==undefined)return openViewer();
  if(d.lnext!==undefined){act();return learnNext()}
  if(d.lprev!==undefined){act();if(G.jump!==undefined)G.jump=undefined;else if(G.i>0)G.i--;return show('learn')}
  if(d.lsay!==undefined){act();return say(G.card.say)}

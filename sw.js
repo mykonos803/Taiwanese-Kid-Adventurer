@@ -1,7 +1,7 @@
 // 台灣小孩冒險家：離線快取
 // 改版時把 VERSION 加 1，舊快取就會被清掉
-const VERSION = 'tka-30';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'vendor/hanzi-writer.min.js', 'vendor/three.min.js', 'pet3d.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', ...[...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ'].map(c => 'vendor/zhuyin/' + encodeURIComponent(c) + '.json')];
+const VERSION = 'tka-31';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'vendor/hanzi-writer.min.js', 'vendor/three.min.js', 'vendor/GLTFLoader.js', 'pet3d.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', ...[...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ'].map(c => 'vendor/zhuyin/' + encodeURIComponent(c) + '.json')];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
