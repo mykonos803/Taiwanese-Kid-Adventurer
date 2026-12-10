@@ -17,6 +17,8 @@ html = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
 
 # 字母名稱：用一般英文拼法，語音會唸成字母本身（不會唸成 Capital A）
 LNAME = dict(A='ay', B='bee', C='see', D='dee', E='ee', F='eff', G='gee', H='aitch', I='eye', J='jay', K='kay', L='ell', M='em', N='en', O='oh', P='pee', Q='cue', R='are', S='ess', T='tee', U='you', V='vee', W='double you', X='ex', Y='why', Z='zee')
+# 這幾個字母用拼法會被唸錯（家長回報 A、H、I、O 怪），改用音標直接指定：A=eɪ、I=aɪ、O=oʊ（misaki 音標）
+LPS = dict(A='ˈA', H='ˈAʧ', I='ˈI', O='ˈO')
 # 自然發音：短母音＋子音本音（塞音後面帶很輕的 ə，持續音拉長一點）
 PHON = dict(a='ˈæ', b='bə', c='kə', d='də', e='ˈɛ', f='fff', g='ɡə', h='hə', i='ˈɪ', j='ʤə', k='kə', l='lll', m='mmm', n='nnn', o='ˈɑ', p='pə', q='kwə', r='ɹɹɹ', s='sss', t='tə', u='ˈʌ', v='vvv', w='wə', x='ks', y='jə', z='zzz')
 # 母音和可以拉長的子音：從真正的單字裡把第一個（或指定的）音切出來，聲音比單獨合成自然（避免前面多出「阿～」）
@@ -90,13 +92,13 @@ def save(key, audio):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_n.wav', '-af', f'volume={-1.5 - mx:.1f}dB', '-b:a', '48k', os.path.join(out, key + '.mp3')], check=True)
 
 
-jobs = [(f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
+jobs = [(f'L-{k.lower()}', 'ps', LPS[k]) if k in LPS else (f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
 for key, kind, val in jobs:
     redo = REDO or (ONLY and key.startswith(ONLY))
     if not redo and os.path.exists(os.path.join(out, key + '.mp3')):
         continue
     try:
-        if kind == 'ps' and key[2:] in CUT:
+        if kind == 'ps' and key.startswith('P-') and key[2:] in CUT:
             try:
                 w, st, n = CUT[key[2:]]; a = cut_from_word(w, st, n)
                 if key[2:] in STRETCH: a = stretch(a, STRETCH[key[2:]])
@@ -106,7 +108,7 @@ for key, kind, val in jobs:
             a = wav_ps(val) if kind == 'ps' else wav_text(val)
     except Exception as e:
         print('音標合成失敗，改用拼法', key, e)
-        a = wav_text(PHON_TXT[key[2:]]) if kind == 'ps' else None
+        a = (wav_text(LNAME[key[2:].upper()]) if key.startswith('L-') else wav_text(PHON_TXT[key[2:]])) if kind == 'ps' else None
     if a is None or len(a) < 600:
         print('沒有聲音', key); continue
     save(key, a); print('ok', key, f'{len(a) / 24000:.2f}s', flush=True)
