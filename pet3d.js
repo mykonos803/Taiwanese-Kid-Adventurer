@@ -280,7 +280,17 @@ window.PET3D = (function () {
   }
   Stage.prototype.setToy = function (emoji) {
     if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
-    this.toy = makeToy(emoji); this.toy.position.set(0.95, 0, 0.45); this.world.add(this.toy);
+    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.3); this.toy.position.set(0.95, 0, 0.45); this.world.add(this.toy);
+  };
+  // 商店裡選了還沒買的玩具：放在旁邊的小展示台上、放大、慢慢自轉；寵物先坐到另一邊，不會跟商品疊在一起
+  Stage.prototype.showcase = function (e) {
+    const S = this; if (S.sc) { S.world.remove(S.sc); S.sc = null; }
+    if (!e) { if (S.showing) { S.showing = false; S.go('idle', 1); } return; }
+    const g = new T.Group(); g.add(cyl(0.5, 0.56, 0.14, 0xfff6e6, [0, 0.07, 0], 40)); g.add(cyl(0.53, 0.53, 0.03, 0xf2c94c, [0, 0.15, 0], 40));
+    const it = makeToy(e); it.scale.setScalar(2.3); it.position.y = 0.16; g.add(it); g.userData.item = it;
+    const th = S.rotY || 0, loc = (x, z) => [x * Math.cos(th) - z * Math.sin(th), x * Math.sin(th) + z * Math.cos(th)]; // 世界會轉向鏡頭：換算成畫面上的左右
+    const [gx, gz] = loc(1.5, 0.35); g.position.set(gx, 0, gz); S.world.add(g); S.sc = g; S.showing = true;
+    const p = S.pet, [px, pz] = loc(-1.35, -0.1); p.x = px; p.z = pz; S.go('sit', 3600);
   };
   Stage.prototype.setRoom = function (h) {
     const S = this; h = h || {}; if (S.home) S.world.remove(S.home); S.home = new T.Group(); S.F = {}; S.world.add(S.home);
@@ -337,7 +347,7 @@ window.PET3D = (function () {
   Stage.prototype.tick = function (now) {
     const S = this, p = S.pet, B = S.B, world = S.world;
     const dt = Math.min(0.05, (now - S.last) / 1000); S.last = now; const t = now / 1000;
-    world.rotation.y += (S.rotY - world.rotation.y) * 0.2; B.t += dt;
+    world.rotation.y += (S.rotY - world.rotation.y) * 0.2; B.t += dt; if (S.sc) S.sc.userData.item.rotation.y += dt * 0.9;
     let bodyY = 0, lean = 0, headX = 0, headYaw = 0, eyesOpen = true, breath = 2.2, amp = 1, legPhase = null, tailSpeed = p.kind === 'dog' ? 9 : 2.5, hop = 0, headDY = 0;
     const faceCam = -world.rotation.y;
     const walkTo = (x, z, stop, speed) => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz), want = Math.atan2(dx, dz); p.hd += angTo(p.hd, want) * 0.13; if (d > stop && Math.abs(angTo(p.hd, want)) < 0.7) { const sp = Math.min(d - stop, speed * dt); p.x += dx / d * sp; p.z += dz / d * sp; legPhase = t * (speed > 1.2 ? 13 : 9); } return d; };
@@ -444,7 +454,7 @@ window.PET3D = (function () {
       else if (o.id === '🪀') anim = t => { obj.children[0].position.y = 0.24 + (1 + Math.sin(t * 4)) * 0.35; obj.children[0].rotation.z = t * 10; };
       else if (o.id === '🪁') anim = t => { obj.userData.kite.position.y = 0.9 + Math.sin(t * 1.3) * 0.15; obj.userData.kite.rotation.z = Math.sin(t * 1.7) * 0.25; };
       else if (o.id === '🚀') anim = t => { obj.position.y = Math.max(0, Math.sin(t * 1.5)) * 0.6; };
-      else if (CARS.includes(o.id)) anim = t => { obj.position.set(Math.sin(t) * 0.6, 0, Math.cos(t) * 0.6); obj.rotation.y = t + Math.PI / 2; };
+      else if (CARS.includes(o.id)) anim = t => { obj.position.y = Math.abs(Math.sin(t * 3)) * 0.03; };
       else if (o.id === 'dreidel') anim = t => { obj.rotation.y = t * 9; obj.rotation.z = Math.sin(t * 2) * 0.08; };
       else if (o.k === 'food') anim = t => { obj.position.y = 0.1 + Math.sin(t * 2) * 0.06; };
       else anim = t => { obj.position.y = Math.abs(Math.sin(t * 2.2)) * 0.12; }; }
@@ -517,6 +527,7 @@ window.PET3D = (function () {
   }
   function previewWear(e) { if (active) setWear(active.pet, e); }
   function previewToy(e) { if (active) active.setToy(e); }
+  function showcase(e) { if (active) active.showcase(e); }
   function setRoom(h) { if (active) active.setRoom(h); }
-  return { _a: () => active, viewer, mascot, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, setRoom, KIND, HOME_NAME, ok: true };
+  return { _a: () => active, viewer, mascot, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, showcase, setRoom, KIND, HOME_NAME, ok: true };
 })();

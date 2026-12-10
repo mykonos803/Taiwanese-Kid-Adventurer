@@ -472,7 +472,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
-<script src="pet3d.js?v=34"></script>
+<script src="pet3d.js?v=35"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -1384,7 +1384,7 @@ function shopRefresh(){const p=P();const g=document.getElementById('sgrid'),a=do
  app.querySelectorAll('.top .pill:not(.tm)').forEach(x=>x.innerHTML=`<i>★</i>${p.stars}`);
  app.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('on',b.dataset.stab===shop.tab))}
 function roomSet(p,r){const el=document.getElementById('hroom');if(!el)return;el.className=el.className.replace(/\s*bg-\w+/g,'');const c=roomCls(p,r);if(c)el.classList.add(c)}
-function previewReset(){const p=P();roomSet(p);if(!window.PET3D)return;PET3D.previewWear(p.wear);PET3D.previewToy(p.toy);refreshHome(p)}
+function previewReset(){const p=P();roomSet(p);if(!window.PET3D)return;PET3D.previewWear(p.wear);PET3D.showcase&&PET3D.showcase(null);PET3D.previewToy(p.toy);refreshHome(p)}
 function feed(p,e){p.fed=dkey();p.love++;save();if(window.PET3D)PET3D.act('feed',e);say([[`好好吃！謝謝你`]]);toast('好好吃！親密度 +1');levelUp(p)}
 function levelUp(p){if(p.love&&p.love%5===0){setTimeout(()=>{confetti();sfx(true);toast(`${p.petName} 升到 Lv.${1+p.love/5} 了！`,2200);say([[`${p.petName}升級了！`]])},1200)}}
 function shopAct(a){const p=P(),k=shop.tab,[e,n,pr]=itemOf(k,shop.sel)||[];if(!e)return;act();
@@ -1571,10 +1571,10 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.zall!==undefined){act();return zAll(G,writer)}
  if(d.znext!==undefined){act();const p=P();p.zs=((p.zs||0)+1)%BPMF.length;save();G.i++;writer=null;if(G.i>=G.total){G.right=G.total;G.earned=1;P().stars+=1;endRound();return show('result')}return show('zlearn')}
  if(d.tskip!==undefined){logItem('描 '+G.list[G.i],false);return nextTrace()}
- if(d.house!==undefined){shop={tab:(d.house&&TABS.some(x=>x[0]===d.house))?d.house:(hungry(P())?'food':'wear'),sel:d.sel||null,confirm:false};show('pet');if(shop.sel&&window.PET3D){shop.tab==='wear'?PET3D.previewWear(shop.sel):PET3D.previewToy(shop.sel)}return}
+ if(d.house!==undefined){shop={tab:(d.house&&TABS.some(x=>x[0]===d.house))?d.house:(hungry(P())?'food':'wear'),sel:d.sel||null,confirm:false};show('pet');if(shop.sel&&window.PET3D){shop.tab==='wear'?PET3D.previewWear(shop.sel):owned(P(),shop.tab,shop.sel)?PET3D.previewToy(shop.sel):PET3D.showcase(shop.sel)}return}
  if(d.stab){shop.tab=d.stab;shop.sel=null;shop.confirm=false;previewReset();shopRefresh();return}
  if(d.si){const p=P(),k=shop.tab,it=itemOf(k,d.si);shop.sel=shop.sel===d.si&&k!=='food'?null:d.si;shop.confirm=false;
-  if(window.PET3D){previewReset();if(shop.sel){if(k==='wear')PET3D.previewWear(d.si);else if(k==='toy')PET3D.previewToy(d.si);else if(k==='furn')refreshHome(p,d.si);else if(k==='room')roomSet(p,d.si);else PET3D.act('beg')}}else if(shop.sel&&k==='room')roomSet(p,d.si)
+  if(window.PET3D){previewReset();if(shop.sel){if(k==='wear')PET3D.previewWear(d.si);else if(k==='toy'){if(owned(p,k,d.si))PET3D.previewToy(d.si);else PET3D.showcase(d.si)}else if(k==='furn')refreshHome(p,d.si);else if(k==='room')roomSet(p,d.si);else PET3D.act('beg')}}else if(shop.sel&&k==='room')roomSet(p,d.si)
   if(shop.sel){const own=owned(p,k,d.si);say([[own&&k!=='food'?`這是你的${it[1]}`:`${it[1]}，${it[2]}顆星星`]])}shopRefresh();return}
  if(d.sact)return shopAct(d.sact);
  if(d.newp!==undefined){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};return show('new')}
