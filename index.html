@@ -552,7 +552,7 @@ const xl=parts=>say(parts,true);
 function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=BIRD?1.02:.9;if(BIRD)u.pitch=1.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
 function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;try{AU.preservesPitch=AU.mozPreservesPitch=AU.webkitPreservesPitch=!BIRD}catch(e){}AU.playbackRate=BIRD?1.3:1;AU.defaultPlaybackRate=AU.playbackRate;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
 function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
- const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const t=zh?speakText(t0):t0;const file=zh&&(CUST[t0]||VOICE[t]);
+ const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const t=zh?speakText(t0):t0;const file=zh&&(CUST[t0]||(!VOICE._tail&&/[嗎呢吧呀喔囉啊]\s*[？?！!。]?$/.test(t0)?null:VOICE[t]));
   if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else tts(t,lang,next)};
  next()}
 const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tka-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));

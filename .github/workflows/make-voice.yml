@@ -12,6 +12,9 @@ on:
       books:
         description: '要做哪幾冊的生字和例句，用逗號分開（例：kang-1a,kang-1b）；留空就不做'
         default: ''
+      redo:
+        description: '全部重做（yes = 舊音檔也重新產生，修正句尾「嗎」「呢」被切掉；要比較久）'
+        default: 'no'
       extra:
         description: '另外要做的句子或名字，用逗號分開（例：小丸子,芝麻）。會存進公開 repo，孩子真名建議用家長錄音'
         default: ''
@@ -69,6 +72,7 @@ jobs:
           EXTRA: ${{ github.event.inputs.extra }}
           BOOKS: ${{ github.event.inputs.books }}
           SHARD: ${{ matrix.shard }}/20
+          REDO: ${{ github.event.inputs.redo }}
         run: |
           set -o pipefail
           mkdir -p ../repo/voice
@@ -102,6 +106,7 @@ jobs:
           PYTHONUTF8: '1'
           EXTRA: ${{ github.event.inputs.extra }}
           BOOKS: ${{ github.event.inputs.books }}
+          REDO: ${{ github.event.inputs.redo }}
         run: |
           mkdir -p art voice
           REPO=. python3 tools/add_lines.py
@@ -111,6 +116,8 @@ jobs:
           import json, os
           lines = [l.rstrip('\n').split('\t', 1) for l in open('voice/lines.tsv', encoding='utf-8') if '\t' in l]
           keep = {t: f'voice/{i}.mp3' for i, t in lines if os.path.exists(f'voice/{i}.mp3')}
+          old = json.load(open('voice/manifest.json', encoding='utf-8')) if os.path.exists('voice/manifest.json') else {}
+          if old.get('_tail') or os.environ.get('REDO') == 'yes': keep['_tail'] = 1  # 句尾已用新方式保留
           json.dump(keep, open('voice/manifest.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
           print('音檔數', len(keep), '/', len(lines))
           PY

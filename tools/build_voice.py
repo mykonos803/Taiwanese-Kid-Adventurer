@@ -35,7 +35,7 @@ vdir = os.path.join(repo, 'voice')
 lines = [l.rstrip('\n').split('\t', 1) for l in open(os.path.join(vdir, 'lines.tsv'), encoding='utf-8') if '\t' in l]
 man_path = os.path.join(vdir, 'manifest.json')
 man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
-todo = [(i, t) for i, t in lines if not os.path.exists(os.path.join(vdir, i + '.mp3'))]
+todo = [(i, t) for i, t in lines if os.environ.get('REDO') == 'yes' or not os.path.exists(os.path.join(vdir, i + '.mp3'))]
 if LIMIT:
     todo = todo[:LIMIT]
 SHARD = os.environ.get('SHARD', '')
@@ -63,6 +63,7 @@ def level(src, dst, target=-15.0):
 
 def save():
     keep = {t: f'voice/{i}.mp3' for i, t in lines if os.path.exists(os.path.join(vdir, i + '.mp3'))}
+    if man.get('_tail') or os.environ.get('REDO') == 'yes': keep['_tail'] = 1
     json.dump(keep, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 
 
@@ -70,8 +71,8 @@ t0 = time.time()
 for n, (i, t) in enumerate(todo, 1):
     wav = f'/tmp/{i}.wav'
     try:
-        single_inference(PROMPT_WAV, t, wav, model, conv, PROMPT_TEXT)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7',
+        single_inference(PROMPT_WAV, t + ('。' if t[-1:] in '？?！!' else ''), wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，語氣詞才不會被吞掉
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7',
                         '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
         level(f'/tmp/_a.wav', os.path.join(vdir, i + '.mp3'))
         print(f'[{n}/{len(todo)}] {time.time() - t0:.0f}s  {t}', flush=True)
