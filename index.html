@@ -87,7 +87,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .whochip .wn{display:grid;text-align:left;line-height:1.1;min-width:0}.whochip b{font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .whochip small{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--pri);opacity:.9}.whochip small svg{width:14px;height:14px}
 .parbtn{display:grid;place-items:center;gap:1px;width:56px;height:56px;border-radius:18px;border:0;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 10%,transparent);color:color-mix(in srgb,var(--ink) 60%,transparent);cursor:pointer;flex:none}
-@media(max-width:480px){.whochip{padding-right:10px;gap:6px}.whochip .me{width:40px;height:40px}.whochip b{font-size:17px}.whochip small{font-size:12px}.parbtn{width:46px;height:46px;border-radius:15px}.top .pill.tm{min-width:0;padding:6px 9px}.top .pill.tm span{font-size:18px}.top .pill{font-size:17px}}.parbtn svg{width:20px;height:20px}.feedme.learnme{background:var(--pri);color:#fff}.feedme.learnme small{color:#fff;opacity:.9}.em3.lm{width:40px;height:40px;flex:none}.lpw{border:0;background:none;font:inherit;cursor:pointer;padding:0}.lhint{display:block;font-size:13px;opacity:.6;margin-top:2px}.v3d canvas{width:100%!important;height:100%!important;display:block}.parbtn small{font-size:11px;font-weight:700;letter-spacing:.05em}.parbtn:active{transform:scale(.94)}
+@media(max-width:480px){.whochip{padding-right:10px;gap:6px}.whochip .me{width:40px;height:40px}.whochip b{font-size:17px}.whochip small{font-size:12px}.parbtn{width:46px;height:46px;border-radius:15px}.top .pill.tm{min-width:0;padding:6px 9px}.top .pill.tm span{font-size:18px}.top .pill{font-size:17px}}.parbtn svg{width:20px;height:20px}.feedme.learnme{background:var(--pri);color:#fff}.feedme.learnme small{color:#fff;opacity:.9}.em3.lm{width:40px;height:40px;flex:none}.linkbtn{display:block;margin:14px auto 0;border:0;background:none;color:var(--pri);font-weight:700;font-size:16px;text-decoration:underline;cursor:pointer}.lpw{border:0;background:none;font:inherit;cursor:pointer;padding:0}.lhint{display:block;font-size:13px;opacity:.6;margin-top:2px}.v3d canvas{width:100%!important;height:100%!important;display:block}.parbtn small{font-size:11px;font-weight:700;letter-spacing:.05em}.parbtn:active{transform:scale(.94)}
 .foot .btn{min-height:52px;font-size:17px;padding:8px 16px}
 @media(max-width:600px){.room{grid-template-columns:1fr;text-align:center}.room .row,.love{justify-content:center}}
 </style>
@@ -525,7 +525,7 @@ const SHELF_N=6,BOX_N=3;
 /* ========== 狀態 ========== */
 const KEY='tka-v1';
 let S={players:[],cur:null,skin:null,set:{limit:30,ratio:3,lessons:[0,1],book:'kang-1a',bl:[]},days:{},log:[]};
-try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}if(!S.firstUse)S.firstUse=Date.now();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const norm=p=>{if(p){p.inv=p.inv||{};['food','wear','toy','furn','room'].forEach(k=>p.inv[k]=p.inv[k]||{});p.place=p.place||{};p.room=p.room||'grass';for(const k in FOOD_MIG)if(p.inv.food[k]){p.inv.food[FOOD_MIG[k]]=(p.inv.food[FOOD_MIG[k]]||0)+p.inv.food[k];delete p.inv.food[k]}}return p};
 const P=()=>norm(S.players.find(p=>p.id===S.cur));
@@ -604,6 +604,18 @@ let dlgCb={};
 function dialog(html,cbs){closeDlg();dlgCb=cbs||{};const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="dlg pop">${html}</div>`;document.body.appendChild(o)}
 function closeDlg(){const o=document.getElementById('ov');if(o)o.remove();dlgCb={};if(typeof VW!=='undefined'&&VW){VW.destroy();VW=null}}
 document.body.addEventListener('click',e=>{const t=e.target.closest('#ov button');if(!t)return;const k=t.dataset.dlg;if(k&&dlgCb[k])dlgCb[k](t)});
+/* ---- 存檔（備份）：iPad 上用「分享」存到 iCloud 雲碟；不支援就直接下載 ---- */
+async function saveBackup(){const name=`台灣小孩冒險家-存檔-${dkey()}.json`,txt=JSON.stringify(S);let ok=false;
+ try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'台灣小孩冒險家 存檔'});ok=true}}catch(e){if(e&&e.name==='AbortError'){toast('沒有存到，等一下再試',2000);return}}
+ if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+ S.lastBak=Date.now();save();closeDlg();toast('存檔好了！',2200);if(cur==='parent')show('parent')}
+const bakDays=()=>S.set.bak===undefined?7:+S.set.bak;
+const bakAgo=()=>S.lastBak?Math.floor((Date.now()-S.lastBak)/864e5):null;
+function bakDue(){if(!bakDays()||S.bakAsk===dkey())return false;const since=S.lastBak||S.firstUse||Date.now();const prog=(S.log||[]).length>=5;return prog&&(Date.now()-since)/864e5>=bakDays()}
+/* 小藍請小朋友去找爸爸媽媽來存檔 */
+function bakCall(){S.bakAsk=dkey();save();dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>請去找爸爸或媽媽來！</h2><p class="muted" style="margin:0">小藍要幫你把星星、寵物和學習紀錄存起來，<br>換 iPad 或不小心刪掉也不怕不見。</p><div class="row"><button class="btn ghost" data-dlg="n">明天再說</button><button class="btn" data-dlg="y">爸爸媽媽來了</button></div>`,{n:closeDlg,y:()=>gate(bakPanel)});mountMascot(document.getElementById('ov'));xl([['小朋友，請去找爸爸或媽媽來一下'],['我們要幫你的星星和寵物存檔喔']])}
+function bakPanel(){const ago=bakAgo();dialog(`<h2>存檔</h2><p class="muted" style="margin:0;text-align:left">按「存檔」後，選<b>「儲存到檔案」</b>→<b>「iCloud 雲碟」</b>，存檔就會放在雲端。換 iPad 時，在家長區按「從存檔還原」選這個檔案就好。${ago===null?'':`<br>上次存檔：${ago?ago+' 天前':'今天'}`}</p><div class="row"><button class="btn ghost" data-dlg="n">先不要</button><button class="btn" data-dlg="y">存檔</button></div>`,{n:closeDlg,y:()=>saveBackup()})}
+function bakRestore(){dialog(`<h2>從存檔還原</h2><p class="muted" style="margin:0">選之前存的「台灣小孩冒險家-存檔」檔案（在「檔案」App 的 iCloud 雲碟或下載項目）。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><label class="btn" style="cursor:pointer">選擇存檔<input type="file" accept=".json,application/json" data-restore hidden></label></div>`,{n:closeDlg})}
 /* 家長門檻：乘法題＋數字鍵 */
 function gate(ok){const a=3+rnd(7),b=12+rnd(8);let v='';
  dialog(`<h2>家長請回答</h2><div class="muted">確認是大人在操作</div><div class="big" style="font:700 44px Fredoka">${a} × ${b} = ?</div><div class="ans" id="ga">　</div><div class="keys">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-dlg="k" data-k="${k}">${k}</button>`).join('')}</div><button class="btn ghost" data-dlg="x">取消</button>`,
@@ -662,7 +674,7 @@ V.who=()=>`<div class="entry"><button class="elock" data-lockpress aria-label="�
  <text class="t2" x="134" y="104">Taiwanese Kid Adventurer</text>
 </svg></div>
  <div class="mo"><div class="bubble">${hiWord()}！<br>今天誰要跟我玩呀？<button class="spk2" data-hisay aria-label="再聽一次">${ic("spk")}</button></div><div class="mascot3d" data-mascot title="小藍"><svg viewBox="0 0 120 110"><use href="#mochi"/></svg></div></div>
- <div class="cards">${S.players.map(p=>cardHTML(p)).join('')}<button class="kc add" data-parent="new"><span>＋</span><b>新增小朋友</b><small>家長操作</small></button></div></div>`;
+ <div class="cards">${S.players.map(p=>cardHTML(p)).join('')}<button class="kc add" data-parent="new"><span>＋</span><b>新增小朋友</b><small>家長操作</small></button></div>${S.players.length?'':'<button class="linkbtn" data-bakrestore>之前有存檔？按這裡還原</button>'}</div>`;
 
 let draft={};
 const wzSay=()=>({1:'選一個你最喜歡的顏色',2:'選一隻小夥伴陪你玩',3:'幫牠取一個名字吧',4:'這是你的專屬卡片'})[draft.step];
@@ -1469,8 +1481,10 @@ function pSet(){return `<div class="card">
  ${bookSet()}
  <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><div class="pedit"><label>小朋友<input class="pin" data-ename="${p.id}" maxlength="8" value="${esc(p.name)}"></label><label>寵物<input class="pin" data-epet="${p.id}" maxlength="8" value="${esc(p.petName)}"></label></div><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><div class="swr">${COLORS.map(([c,n])=>`<button class="sw1 ${p.color===c?'on':''}" style="background:${c}" data-pcol="${p.id}|${c}" aria-label="${n}"></button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
  <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
- <div class="card" style="margin-top:14px"><div class="setrow" style="margin:0"><b>備份與還原</b><span class="note">資料只存在這台 iPad。沒有加到主畫面的話，Safari 可能在一段時間沒打開後清掉網站資料，建議偶爾備份一次。</span>
- <div class="row"><button class="btn ghost" data-backup>⬇️ 下載備份檔</button><label class="btn ghost" style="cursor:pointer">⬆️ 從備份還原<input type="file" accept=".json,application/json" data-restore hidden></label></div></div></div>
+ <div class="card" style="margin-top:14px"><div class="setrow" style="margin:0"><b>存檔與還原</b><span class="note">資料存在這台 iPad 上。按「存檔到 iCloud」選「儲存到檔案」→「iCloud 雲碟」，換 iPad 或重新加入主畫面時就能還原。</span>
+ <div class="row"><button class="btn" data-backup>☁️ 存檔到 iCloud</button><label class="btn ghost" style="cursor:pointer">⬆️ 從存檔還原<input type="file" accept=".json,application/json" data-restore hidden></label></div>
+ <div class="note" style="margin-top:6px">上次存檔：${bakAgo()===null?'還沒存過':bakAgo()?bakAgo()+' 天前':'今天'}</div>
+ <div class="setrow" style="margin:10px 0 0"><b>小藍提醒存檔</b><div class="chips">${[[7,'每週'],[14,'每兩週'],[0,'不提醒']].map(([k,n])=>`<button class="chip ${bakDays()===k?'on':''}" data-bakset="${k}">${n}</button>`).join('')}</div><span class="note">時間到了，小藍會請小朋友去找爸爸媽媽來存檔。</span></div></div></div>
  <p class="note">建議把網頁「加入主畫面」，並開啟 iPad 的「引導使用模式」把小朋友留在 App 裡。</p>`}
 
 /* ========== 路由與事件 ========== */
@@ -1498,7 +1512,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G&&cur!=='intro')endRound();return show(d.go)}
  if(d.leave!==undefined){return dialog(`<div class="big"><div class="mascot3d sm" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),mountMascot(document.getElementById('ov')),xl([['要離開這一關嗎？']])}
  if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='set';show('parent')}})}
- if(d.pick){S.cur=d.pick;save();show('home');return welcome(P())}
+ if(d.pick){S.cur=d.pick;save();show('home');welcome(P());if(bakDue())setTimeout(()=>{if(cur==='home'&&!document.getElementById('ov'))bakCall()},6500);return}
  if(d.swap!==undefined){S.cur=null;save();return show('who')}
  if(d.lv){draft.level=+d.lv;draft.name=document.getElementById('nm').value;app.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b===t));return}
  if(d.hisay!==undefined)return greet();
@@ -1558,7 +1572,9 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
  if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
- if(d.backup!==undefined){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`台灣小孩冒險家-備份-${dkey()}.json`;document.body.appendChild(a);a.click();a.remove();return toast('備份檔已下載')}
+ if(d.backup!==undefined)return saveBackup();
+ if(d.bakrestore!==undefined)return gate(bakRestore);
+ if(d.bakset!==undefined){S.set.bak=+d.bakset;save();return show('parent')}
  if(d.begin!==undefined){act();return begin()}
  if(d.isay!==undefined)return say(introSay());
  if(d.msay!==undefined)return say([[`目標是${zySay(G.target)}`]]);
@@ -1586,8 +1602,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
 show(S.cur&&P()?'home':'who');
 loadBook();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-app.addEventListener('change',e=>{const ed=e.target.closest('[data-ename],[data-epet]');if(ed){const v=ed.value.trim();if(!v){show('parent');return}const p=S.players.find(x=>x.id===(ed.dataset.ename||ed.dataset.epet));if(ed.dataset.ename)p.name=v;else p.petName=v;save();refreshCustom();toast('改好了');return show('parent')}
- const inp=e.target.closest('[data-restore]');if(!inp||!inp.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.players))throw 0;dialog(`<h2>還原這份備份？</h2><p class="muted" style="margin:0">裡面有 ${d.players.length} 位小朋友。目前這台 iPad 上的資料會被取代。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y">還原</button></div>`,{n:closeDlg,y:()=>{S=Object.assign(S,d);save();applySkin();toast('已還原');show('parent')}})}catch(err){toast('這不是正確的備份檔',2000)}};fr.readAsText(inp.files[0]);inp.value=''});
+document.addEventListener('change',e=>{const ed=e.target.closest('[data-ename],[data-epet]');if(ed){const v=ed.value.trim();if(!v){show('parent');return}const p=S.players.find(x=>x.id===(ed.dataset.ename||ed.dataset.epet));if(ed.dataset.ename)p.name=v;else p.petName=v;save();refreshCustom();toast('改好了');return show('parent')}
+ const inp=e.target.closest('[data-restore]');if(!inp||!inp.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.players))throw 0;dialog(`<h2>還原這份備份？</h2><p class="muted" style="margin:0">裡面有 ${d.players.length} 位小朋友。目前這台 iPad 上的資料會被取代。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><button class="btn" data-dlg="y">還原</button></div>`,{n:closeDlg,y:()=>{S=Object.assign(S,d);S.lastBak=Date.now();save();applySkin();closeDlg();toast('已還原');show(S.players.length?'who':'parent')}})}catch(err){toast('這不是正確的備份檔',2000)}};fr.readAsText(inp.files[0]);inp.value=''});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
