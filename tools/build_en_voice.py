@@ -21,6 +21,8 @@ html = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
 LNAME = dict(A='ay', B='bee', C='see', D='dee', E='ee', F='eff', G='gee', H='aitch', I='eye', J='jay', K='kay', L='ell', M='em', N='en', O='oh', P='pee', Q='cue', R='are', S='ess', T='tee', U='you', V='vee', W='double you', X='ex', Y='why', Z='zee')
 # 這幾個字母單獨合成會唸錯、聲音也短（家長回報 A、H、I、O 怪，拼法和音標都試過）：
 # 改成從真正的單字裡切出那個音，再拉長一點：A ← eight、I ← ice、O ← oak、H ← Rachel 的「eɪtʃ」
+# 單字唸錯時，直接指定音標（misaki 美式音標；A=eɪ I=aɪ O=oʊ W=aʊ Y=ɔɪ）；家長回報或語音辨識檢查出來的加在這裡
+WPS = dict(peach='pˈiʧ')
 LCUT = dict(A=('eight', 0, 1), I=('ice', 0, 1), O=('oak', 0, 1), H=('Rachel', 1, 2))
 LPS = dict(A='ˈA', H='ˈAʧ', I='ˈI', O='ˈO')  # 切音失敗時的退路
 # 自然發音：短母音＋子音本音（塞音後面帶很輕的 ə，持續音拉長一點）
@@ -99,7 +101,7 @@ def save(key, audio):
 
 jobs = [(f'L-{k.lower()}', 'ps', LPS[k]) if k in LPS else (f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()]
 # A、H、I、O 多做兩個版本讓家長在 App 裡試聽挑選：L2 = 音標合成、L3 = 拼法合成（L = 從單字切出來）
-jobs += [(f'L2-{k.lower()}', 'ps', LPS[k]) for k in LPS] + [(f'L3-{k.lower()}', 'text', LNAME[k]) for k in LPS] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
+jobs += [(f'L2-{k.lower()}', 'ps', LPS[k]) for k in LPS] + [(f'L3-{k.lower()}', 'text', LNAME[k]) for k in LPS] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'ps', WPS[w]) if w in WPS else (f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
 for key, kind, val in jobs:
     redo = REDO or (ONLY and key.startswith(ONLY))
     if not redo and os.path.exists(os.path.join(out, key + '.mp3')):
