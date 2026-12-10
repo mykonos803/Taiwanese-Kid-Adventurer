@@ -311,7 +311,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.front = function (id, d) { const sp = SPOT[id]; return [sp[0] + Math.sin(sp[2]) * d, sp[1] + Math.cos(sp[2]) * d]; };
   Stage.prototype.status = function (name) { this.o.onStatus && this.o.onStatus(`${this.o.name || ''}${LABEL[name] || ''}`); };
   Stage.prototype.go = function (name, dur) {
-    const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2, lab: 0, rz: 0, stir: 0 });
+    const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2, lab: 0, rz: 0, stir: 0, ry: 0, rxo: 0 });
     const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while ((Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min || (S.block || []).some(b => Math.hypot(Math.cos(a) * r - b[0], Math.sin(a) * r - b[1]) < 1.2)) && n < 30); return [Math.cos(a) * r, Math.sin(a) * r]; };
     if (name === 'walk') [B.tx, B.tz] = spot(0.6);
     if (name === 'ball' || name === 'toy') { B.kicks = 0; B.roll = 1; }
@@ -331,7 +331,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (S.F && S.F.swing) w.push(['ride', 0.6]); if (S.F && S.F.sandbox) w.push(['sand', 0.6]);
     if (S.boxFull) w.push(['box', 0.9]); if (S.shelfFull) w.push(['shelf', 0.7]); if (nap && S.F && (S.F.bed || S.F.home)) w.push(['sleep', 0.3]);
     let r = Math.random() * w.reduce((a, b) => a + b[1], 0);
-    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 2.2, zoom: 4 }[n] || 3);
+    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
   };
   Stage.prototype.doAct = function (a, x) {
     if (a === 'feed') { this.feedId = x; return this.go('eat', 3.2); }
@@ -341,7 +341,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (a === 'pat') { this.act = 'pet'; this.actT = 0; this.hearts(5); this.go('sit', 3); return; }
     if (a === 'spin') { this.go('spin', 1.8); this.hearts(2); return; }
     if (a === 'dance') { this.go('dance', 3.2); this.hearts(3); return; }
-    if (a === 'roll') { this.go('roll', 2.2); this.hearts(2); return; }
+    if (a === 'roll') { this.go('roll', 3.2); this.hearts(2); return; }
     if (a === 'shake') { this.go('shake', 2.6); this.hearts(2); return; }
     if (a === 'fetch') { const S = this; if (S.fball) S.world.remove(S.fball); const bl = sph(0.17, 0xff5a5f, null, [0, 0.2, 0], 16); S.world.add(bl); S.fball = bl; const sp = S.B.spot ? S.B.spot(1.4) : [1.2, -0.6]; S.go('fetch', 30); Object.assign(S.B, { ph: 0, k: 0, from: [0, 2.4], to: sp }); return; }
     if (this.B.name === 'sleep' && this.o.mood !== 'sleep') this.go('idle', 1.2);
@@ -370,7 +370,15 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       case 'stretch': p.hd += angTo(p.hd, faceCam) * 0.05; { const k = Math.sin(Math.min(1, B.t / B.dur) * Math.PI); lean = 0.38 * k; bodyY = -0.06 * k; headX = -0.25 * k; eyesOpen = k < 0.6; tailSpeed *= 0.5; } if (B.t > B.dur) S.go('look', 2); break;
       case 'scratch': p.hd += angTo(p.hd, faceCam) * 0.05; bodyY = -0.1; lean = -0.12; headYaw = 0.35; headX = 0.1; if (p.legs[3]) { p.legs[3].position.y = p.legs[3].userData.y + 0.25 + Math.abs(Math.sin(B.t * 22)) * 0.12; } eyesOpen = Math.sin(B.t * 3) > -0.3; if (B.t > B.dur) S.go('idle', 1.2); break;
       case 'chase': p.hd -= dt * 5.5; headYaw = -0.6; hop = Math.abs(Math.sin(B.t * 11)) * 0.08; tailSpeed *= 3; legPhase = t * 12; if (B.t > B.dur) S.go('sit', 2.5); break;
-      case 'roll': { const k = Math.min(1, B.t / B.dur); B.rz = Math.sin(k * Math.PI) * Math.PI * 0.95; bodyY = -0.1; tailSpeed *= 2.5; if (B.t > B.dur) { B.rz = 0; S.go('idle', 1.2); } break; }
+      case 'roll': { // 打滾：先趴低 → 以身體中心為軸側滾一整圈（翻到肚子朝上時腳踢一踢）→ 站起來甩一甩
+        const k = Math.min(1, B.t / B.dur), H = 0.95, e = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        const rk = Math.max(0, Math.min(1, (k - 0.18) / 0.64)); const th = e(rk) * Math.PI * 2;
+        p.hd += angTo(p.hd, faceCam + Math.PI / 2) * 0.2; // 側身對著小朋友，看得到肚子翻上來
+        if (k < 0.18) { bodyY = -0.18 * (k / 0.18); lean = 0.15 * (k / 0.18); }
+        else if (k < 0.82) { bodyY = -0.18; legPhase = Math.abs(Math.sin(th / 2)) > 0.8 ? t * 18 : null; }
+        else { const q = (k - 0.82) / 0.18; bodyY = -0.18 * (1 - q); headYaw = Math.sin(q * Math.PI * 6) * 0.35 * (1 - q); }
+        const hc = H - 0.25 * Math.pow(Math.sin(th / 2), 2); B.rz = th; B.ry = hc - H * Math.cos(th); B.rxo = H * Math.sin(th); tailSpeed *= 2.5;
+        if (B.t > B.dur) { B.rz = 0; B.ry = 0; B.rxo = 0; S.go('idle', 1.2); } break; }
       case 'zoom': { const tp = B.pts[0]; if (!tp) { S.go('sit', 2.5); break; } if (walkTo(tp[0], tp[1], 0.05, 2.6) < 0.08) B.pts.shift(); hop = Math.abs(Math.sin(t * 15)) * 0.14; tailSpeed *= 2.5; break; }
       case 'fetch': { const bl = S.fball; if (!bl) { S.go('idle', 1); break; } if (B.ph === 0) { B.k = Math.min(1, B.k + dt * 1.1); const e = B.k; bl.position.set(B.from[0] + (B.to[0] - B.from[0]) * e, Math.sin(e * Math.PI) * 1.6 + 0.2, B.from[1] + (B.to[1] - B.from[1]) * e); if (e >= 1) B.ph = 1; } if (B.ph <= 1) { const d = walkTo(bl.position.x, bl.position.z, 0.55, 2.4); hop = Math.abs(Math.sin(t * 14)) * 0.12; tailSpeed *= 2.5; if (B.ph === 1 && d < 0.6) B.ph = 2; } if (B.ph === 2) { const d = walkTo(0, 1.2, 0.05, 1.6); bl.position.set(p.x + Math.sin(p.hd) * 0.75, 0.85, p.z + Math.cos(p.hd) * 0.75); if (d < 0.1) { B.ph = 3; B.t = 0; S.status('fetchok'); } } if (B.ph === 3) { p.hd += angTo(p.hd, faceCam) * 0.12; bl.position.set(p.x + Math.sin(p.hd) * 0.85, 0.15, p.z + Math.cos(p.hd) * 0.85); hop = Math.abs(Math.sin(t * 9)) * 0.1; tailSpeed *= 3; if (B.t > 2) { S.world.remove(bl); S.fball = null; S.go('sit', 2.5); } } break; }
       case 'dance': p.hd += angTo(p.hd, faceCam) * 0.1; hop = Math.abs(Math.sin(B.t * 7)) * 0.22; B.rz = Math.sin(B.t * 7) * 0.22; headYaw = Math.sin(B.t * 3.5) * 0.4; tailSpeed *= 3; if (B.t > B.dur) { B.rz = 0; S.go('idle', 1.5); } break;
@@ -388,7 +396,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (S.F) for (const k in S.F) { const a = S.F[k].userData.anim; if (a) a(t); }
     if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
     // 套用姿勢
-    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; p.root.position.set(p.x + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed ? 0.26 * KR('bed') : 0, p.z + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.y = p.hd; p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
+    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; const ro = B.rxo || 0; p.root.position.set(p.x + Math.cos(p.hd) * ro + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), (B.ry || 0) + (S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed ? 0.26 * KR('bed') : 0), p.z - Math.sin(p.hd) * ro + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.y = p.hd; p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
     const br = reduce ? 0 : Math.sin(t * breath);
     p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);
     p.body.position.y = bodyY + hop; p.body.rotation.x = lean + (B.name === 'sleep' ? 0.12 : 0);
