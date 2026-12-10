@@ -393,7 +393,7 @@ h3{margin:22px 0 10px;font-size:20px}
 [data-skin=space] .logo .c1{fill:#ff8fb0}[data-skin=space] .logo .c2{fill:#8cc2ff}[data-skin=space] .logo .c3{fill:#6fdcb0}[data-skin=space] .logo .t1{stroke:#2c2a6e}
 .mo{display:grid;justify-items:center;gap:10px}
 .mo svg{width:180px;height:165px}
-.mascot3d{width:190px;height:190px;display:grid;place-items:center}.mascot3d canvas{width:100%!important;height:100%!important;display:block}.mascot3d.on svg{display:none}
+.mascot3d{width:190px;height:190px;display:grid;place-items:center}.mascot3d canvas{width:100%!important;height:100%!important;display:block}.mascot3d.on svg{display:none}.mascot3d.sm{width:130px;height:130px;margin:0 auto}
 .bubble{position:relative;background:var(--card);border-radius:22px;padding:14px 16px;font-size:21px;line-height:1.35;box-shadow:var(--shadow);text-align:center;display:grid;justify-items:center;gap:8px}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-10px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg)}
 .spk2{width:52px;height:52px;border-radius:50%;background:var(--pri);color:var(--btn-ink);font-size:22px;box-shadow:var(--btnsh)}
@@ -1394,7 +1394,7 @@ function pSet(){return `<div class="card">
 
 /* ========== 路由與事件 ========== */
 let cur='who';
-function mountMascot(){const el=document.querySelector('[data-mascot]');if(!el||!window.PET3D||!PET3D.mascot||!PET3D.ok)return;try{const m=PET3D.mascot(el,{onTap:()=>{say(['我是小藍，台灣藍鵲！'])}});if(m)el.classList.add('on')}catch(e){}}
+function mountMascot(root){const el=(root||document).querySelector('[data-mascot]:not(.on)');if(!el||!window.PET3D||!PET3D.mascot||!PET3D.ok)return;try{const m=PET3D.mascot(el,{onTap:()=>{say(['我是小藍，台灣藍鵲！'])}});if(m)el.classList.add('on')}catch(e){}}
 function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
  stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
  if(v==='play')say(G.q.say);
@@ -1415,7 +1415,7 @@ app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(lpT&&lpT!=='fired')clearTimeout(lpT);app.querySelectorAll('.elock.hold').forEach(b=>b.classList.remove('hold'))}));
 app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockpress]')){lpT=null;return}const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
  if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G&&cur!=='intro')endRound();return show(d.go)}
- if(d.leave!==undefined){return dialog(`<div class="big"><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),say([['要離開這一關嗎？']])}
+ if(d.leave!==undefined){return dialog(`<div class="big"><div class="mascot3d sm" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),mountMascot(document.getElementById('ov')),say([['要離開這一關嗎？']])}
  if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='today';show('parent')}})}
  if(d.pick){S.cur=d.pick;save();show('home');return playClip('nm-'+S.cur,[['嗨'],[P().name]])}
  if(d.swap!==undefined){S.cur=null;save();return show('who')}
