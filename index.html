@@ -938,7 +938,7 @@ const LEARN={
    say:[[String(n)],...(n?[[ [...Array(n)].map((_,k)=>CN(k+1)).join('、')],[`一共${CN(n)}個`]]:[['零，一個都沒有']])]}},
   chip:n=>n},
  el:{t:'ABC 字母',all:()=>ABC,key:'el',
-  card:a=>({big:`${a[0]}<small>${a[0].toLowerCase()}</small>`,cls:'abc',tag:'',pic:`<button class="lpw" data-wsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字</small>`,say:[[a[0],'en-US'],[a[0],'en-US'],[`/${a[0].toLowerCase()}/`,'en-US'],[`/${a[0].toLowerCase()}/`,'en-US'],[a[1],'en-US']]}),
+  card:a=>({big:`<button class="lpw" data-phon="${a[0]}" aria-label="${a[0]} 的發音">${a[0]}<small>${a[0].toLowerCase()}</small></button>`,cls:'abc',tag:'',pic:`<button class="lpw" data-wsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字・點大字母聽字母的聲音</small>`,say:[[a[0],'en-US']]}),
   chip:a=>a[0]}};
 V.learn=()=>{const L=LEARN[G.g.id],all=L.all(),p=P();p.lp=p.lp||{};const at=p.lp[L.key]||0;
  if(!G.list){const n=Math.min(all.length,WN()+2);G.list=[...Array(n)].map((_,k)=>all[(at+k)%all.length]);G.total=n}
@@ -1540,6 +1540,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.lnext!==undefined){act();return learnNext()}
  if(d.lprev!==undefined){act();if(G.jump!==undefined)G.jump=undefined;else if(G.i>0)G.i--;return show('learn')}
  if(d.wsay){act();return say([[d.wsay,'en-US']])}
+ if(d.phon){act();const l=d.phon.toLowerCase();return say([[d.phon,'en-US'],[`/${l}/`,'en-US'],[`/${l}/`,'en-US']])}
  if(d.lsay!==undefined){act();return say(G.card.say)}
  if(d.ljump!==undefined){act();G.jump=+d.ljump;return show('learn')}
  if(d.bin!==undefined)return sortTap(+d.bin,t);
