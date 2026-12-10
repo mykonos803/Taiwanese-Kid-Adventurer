@@ -474,6 +474,11 @@ h3{margin:22px 0 10px;font-size:20px}
 .bg-taipei101,.sw.bg-taipei101{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/taipei101.svg) center 58%/cover no-repeat!important}
 .bg-castle,.sw.bg-castle{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/castle.svg) center 58%/cover no-repeat!important}
 .bg-space,.sw.bg-space{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/space.svg) center 58%/cover no-repeat!important}
+.pgrp{background:var(--card);border-radius:22px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.pgrp>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;min-height:64px}
+.pgrp>summary::-webkit-details-marker{display:none}.pgrp>summary::after{content:'';margin-left:auto;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);opacity:.5;transition:transform .2s}
+.pgrp[open]>summary::after{transform:rotate(225deg)}.pgi{font-size:30px;width:44px;text-align:center}.pgrp summary b{display:block;font-size:20px}.pgrp summary small{display:block;font-size:14px;opacity:.65}
+.pgb{padding:0 18px 16px;border-top:1px dashed color-mix(in srgb,var(--ink) 15%,transparent)}.pgb .setrow:first-child{margin-top:14px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mochi" viewBox="0 0 120 110">
@@ -1507,7 +1512,7 @@ const mm=s=>Math.round(s/60);
 V.parent=()=>{ppid=ppid&&S.players.some(p=>p.id===ppid)?ppid:(S.cur||S.players[0]?.id);
  const pl=S.players.find(p=>p.id===ppid);
  const head=`${top('家長區',P()?'home':'who')}
- ${S.players.length?`<div class="chips" style="margin-bottom:12px">${S.players.map(p=>`<button class="chip ${p.id===ppid?'on':''}" data-pp="${p.id}">${p.pet} ${esc(p.name)}</button>`).join('')}</div>`:''}
+ ${S.players.length&&ptab!=='set'?`<div class="chips" style="margin-bottom:12px">${S.players.map(p=>`<button class="chip ${p.id===ppid?'on':''}" data-pp="${p.id}">${p.pet} ${esc(p.name)}</button>`).join('')}</div>`:''}
  <div class="tabs">${[['set','設定'],['today','今天'],['review','回顧']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>`;
  if(ptab==='set')return head+pSet();
  if(!pl)return head+`<div class="card">還沒有玩家。</div>`;
@@ -1558,32 +1563,46 @@ async function recToggle(k){if(REC){const r=REC;REC=null;try{r.mr.stop()}catch(e
   mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(rt);REC=null;const b=new Blob(chunks,{type:mr.mimeType||type||'audio/mp4'});if(b.size>800){await idb.set(k,b);HAS.add(k);refreshCustom();toast('錄好了')}if(cur==='parent')show('parent')};
   REC={key:k,mr};mr.start();const rt=setTimeout(()=>{if(REC&&REC.mr===mr){REC=null;mr.stop()}},8000);show('parent')}
  catch(e){REC=null;toast('無法使用麥克風，請允許麥克風權限',2200)}}
-function pSet(){return `<div class="card">
+/* 設定分成六組，可以收合；記住哪幾組是打開的，改設定重畫時不會跳回去 */
+const PGO=new Set(['kid','time']);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('pgrp')){d.open?PGO.add(d.dataset.pg):PGO.delete(d.dataset.pg)}},true);
+function pSet(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?'open':''}><summary><span class="pgi">👧</span><span><b>小朋友</b><small>名字、寵物名字、年級、代表色</small></span></summary><div class="pgb">
+ <div class="setrow">${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><div class="pedit"><label>小朋友<input class="pin" data-ename="${p.id}" maxlength="8" value="${esc(p.name)}"></label><label>寵物<input class="pin" data-epet="${p.id}" maxlength="8" value="${esc(p.petName)}"></label></div><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><div class="swr">${COLORS.map(([c,n])=>`<button class="sw1 ${p.color===c?'on':''}" style="background:${c}" data-pcol="${p.id}|${c}" aria-label="${n}"></button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
+ <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
+</div></details>
+<details class="pgrp" data-pg="time" ${PGO.has('time')?'open':''}><summary><span class="pgi">⏰</span><span><b>使用時間</b><small>每天多久、哪些算時間、動一動提醒</small></span></summary><div class="pgb">
  <div class="setrow"><b>每天可以玩多久</b><div class="chips">${[15,20,30,45,60,0].map(m=>`<button class="chip ${S.set.limit===m?'on':''}" data-limit="${m}">${m?m+' 分':'不限'}</button>`).join('')}</div><span class="note">時間到會顯示休息畫面，家長回答問題後可以再加 10 分鐘。</span></div>
  <div class="setrow"><b>哪些時間要算進去</b><div class="chips">${[['all','全部都算'],['nohome','主畫面不算'],['play','只算玩遊戲']].map(([k,n])=>`<button class="chip ${(S.set.count||'all')===k?'on':''}" data-cnt="${k}">${n}</button>`).join('')}</div>
  <span class="note">${({all:'只要打開 App 就開始算，包含首頁和選遊戲的畫面。',nohome:'停在首頁或選遊戲的畫面不算，玩遊戲才算。',play:'只有在遊戲中才算，其他畫面都不算。'})[S.set.count||'all']}</span></div>
  <div class="setrow"><b>照顧寵物（餵食、買東西）</b><div class="chips">${[[true,'算時間'],[false,'不算時間']].map(([k,n])=>`<button class="chip ${(S.set.petTime!==false)===k?'on':''}" data-pett="${k?1:0}">${n}</button>`).join('')}</div>
  <span class="note">${S.set.petTime===false?'在寵物小屋裡（餵食、買東西、換裝）不會扣學習時間。':'在寵物小屋裡（餵食、買東西、換裝）也會扣學習時間。'}</span></div>
- <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
- <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「小藍的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
- <div class="setrow"><b>國字加注音</b><div class="chips">${[['on','加注音'],['off','不加']].map(([k,n])=>`<button class="chip ${(S.set.zy||'on')===k?'on':''}" data-zyset="${k}">${n}</button>`).join('')}</div><span class="note">題目、選項、解說的國字上方標注音，還不太識字的小朋友也看得懂。注音和寫字遊戲的題目本身不加，免得直接看到答案。</span></div>
- <div class="setrow"><b>題目說明的語音</b><div class="chips">${[['two','同樣的說明只唸前兩題'],['all','每一題都唸']].map(([k,n])=>`<button class="chip ${(S.set.rep||'two')===k?'on':''}" data-rep="${k}">${n}</button>`).join('')}</div><span class="note">選「只唸前兩題」時，之後的題目不會再重複同一句說明，小朋友可以按喇叭再聽。</span></div>
  <div class="setrow"><b>每 10 分鐘動一動</b><div class="chips">${[[true,'提醒'],[false,'不提醒']].map(([k,n])=>`<button class="chip ${(S.set.brk!==false)===k?'on':''}" data-brk="${k?1:0}">${n}</button>`).join('')}</div>
  <span class="note">連續使用 10 分鐘後，在換遊戲的空檔帶孩子站起來伸展 30 秒，對眼睛和身體都好。</span></div>
+ <div class="setrow"><b>平板時間換算</b><span class="note">累積學習時間換成自由玩平板的時間。</span><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
+</div></details>
+<details class="pgrp" data-pg="learn" ${PGO.has('learn')?'open':''}><summary><span class="pgi">📚</span><span><b>學習內容</b><small>題數、注音、課本</small></span></summary><div class="pgb">
  <div class="setrow"><b>每一關的題數</b><div class="chips">${[[0,'自動'],[5,'5 題'],[8,'8 題'],[10,'10 題'],[15,'15 題']].map(([k,n])=>`<button class="chip ${(+S.set.round||0)===k?'on':''}" data-rnd="${k}">${n}</button>`).join('')}</div>
  <span class="note">${+S.set.round?`每關 ${S.set.round} 題；寫字、描注音、看動畫是 ${Math.max(3,Math.round(S.set.round*.6))} 個字。`:'依年級：幼幼班 6 題、大班 8 題、國小 10 題；寫字類用六成（每個字比較花時間）。'}</span></div>
- <div class="setrow"><b>平板時間換算</b><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
+ <div class="setrow"><b>國字加注音</b><div class="chips">${[['on','加注音'],['off','不加']].map(([k,n])=>`<button class="chip ${(S.set.zy||'on')===k?'on':''}" data-zyset="${k}">${n}</button>`).join('')}</div><span class="note">題目、選項、解說的國字上方標注音，還不太識字的小朋友也看得懂。注音和寫字遊戲的題目本身不加，免得直接看到答案。</span></div>
+ ${bookSet()}
+</div></details>
+<details class="pgrp" data-pg="snd" ${PGO.has('snd')?'open':''}><summary><span class="pgi">🔊</span><span><b>聲音</b><small>答對的聲音、說明語音、家長錄音</small></span></summary><div class="pgb">
+ <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
+ <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「小藍的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
+ <div class="setrow"><b>題目說明的語音</b><div class="chips">${[['two','同樣的說明只唸前兩題'],['all','每一題都唸']].map(([k,n])=>`<button class="chip ${(S.set.rep||'two')===k?'on':''}" data-rep="${k}">${n}</button>`).join('')}</div><span class="note">選「只唸前兩題」時，之後的題目不會再重複同一句說明，小朋友可以按喇叭再聽。</span></div>
  <div class="setrow"><b>小藍的聲音（家長錄音）</b><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
  ${recRows().map(([k,lab,txt])=>`<div class="prow"><b style="min-width:84px">${lab}</b><span style="flex:1;min-width:160px">「${esc(txt)}」</span><button class="chip ${REC&&REC.key===k?'on':''}" data-rec="${k}">${REC&&REC.key===k?'■ 停止':'● 錄音'}</button>${HAS.has(k)?`<button class="chip" data-play="${k}">▶ 聽</button><button class="chip" data-rdel="${k}">刪除</button>`:''}</div>`).join('')}
  <span class="note">想讓沒錄音的部分也更好聽：iPad「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣）」下載「美佳（增強版）」。</span></div>
- <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">${ic("sun")}白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">${ic("moon")}夜晚・星空</button></div></div>
- ${bookSet()}
- <div class="setrow"><b>玩家</b>${S.players.map(p=>`<div class="prow"><span class="f me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><div class="pedit"><label>小朋友<input class="pin" data-ename="${p.id}" maxlength="8" value="${esc(p.name)}"></label><label>寵物<input class="pin" data-epet="${p.id}" maxlength="8" value="${esc(p.petName)}"></label></div><div class="chips">${LEVELS.map(l=>`<button class="chip ${p.level===l.id?'on':''}" data-plv="${p.id}:${l.id}">${l.n}</button>`).join('')}</div><div class="swr">${COLORS.map(([c,n])=>`<button class="sw1 ${p.color===c?'on':''}" style="background:${c}" data-pcol="${p.id}|${c}" aria-label="${n}"></button>`).join('')}</div><button class="chip" data-del="${p.id}">刪除</button></div>`).join('')}
- <button class="btn ghost" data-newp style="margin-top:10px">＋ 新增小朋友</button></div></div>
- <div class="card" style="margin-top:14px"><div class="setrow" style="margin:0"><b>存檔與還原</b><span class="note">資料存在這台 iPad 上。按「存檔到 iCloud」選「儲存到檔案」→「iCloud 雲碟」，換 iPad 或重新加入主畫面時就能還原。</span>
+</div></details>
+<details class="pgrp" data-pg="bak" ${PGO.has('bak')?'open':''}><summary><span class="pgi">☁️</span><span><b>存檔</b><small>存到 iCloud、還原、提醒</small></span></summary><div class="pgb">
+ <div class="setrow" style="margin:0"><span class="note">資料存在這台 iPad 上。按「存檔到 iCloud」選「儲存到檔案」→「iCloud 雲碟」，換 iPad 或重新加入主畫面時就能還原。</span>
  <div class="row"><button class="btn" data-backup>☁️ 存檔到 iCloud</button><label class="btn ghost" style="cursor:pointer">⬆️ 從存檔還原<input type="file" accept=".json,application/json" data-restore hidden></label></div>
  <div class="note" style="margin-top:6px">上次存檔：${bakAgo()===null?'還沒存過':bakAgo()?bakAgo()+' 天前':'今天'}</div>
- <div class="setrow" style="margin:10px 0 0"><b>小藍提醒存檔</b><div class="chips">${[[7,'每週'],[14,'每兩週'],[0,'不提醒']].map(([k,n])=>`<button class="chip ${bakDays()===k?'on':''}" data-bakset="${k}">${n}</button>`).join('')}</div><span class="note">時間到了，小藍會請小朋友去找爸爸媽媽來存檔。</span></div></div></div>
+ <div class="setrow" style="margin:10px 0 0"><b>小藍提醒存檔</b><div class="chips">${[[7,'每週'],[14,'每兩週'],[0,'不提醒']].map(([k,n])=>`<button class="chip ${bakDays()===k?'on':''}" data-bakset="${k}">${n}</button>`).join('')}</div><span class="note">時間到了，小藍會請小朋友去找爸爸媽媽來存檔。</span></div></div>
+</div></details>
+<details class="pgrp" data-pg="look" ${PGO.has('look')?'open':''}><summary><span class="pgi">🎨</span><span><b>畫面</b><small>白天、夜晚</small></span></summary><div class="pgb">
+ <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">${ic("sun")}白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">${ic("moon")}夜晚・星空</button></div></div>
+</div></details>
  <p class="note">建議把網頁「加入主畫面」，並開啟 iPad 的「引導使用模式」把小朋友留在 App 裡。</p>`}
 
 /* ========== 路由與事件 ========== */
