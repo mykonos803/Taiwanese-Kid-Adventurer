@@ -10,7 +10,7 @@ on:
         description: '全部重做（yes / no）'
         default: 'no'
       only:
-        description: '只重做某一類（P- = 字母聲音，L- = 字母名稱，W- = 單字）；留空就不指定'
+        description: '只重做某一類（P- = 字母聲音，L- = 字母名稱，W- = 單字，S- = 句子；可用逗號分開，例：W-,S-）；留空就不指定'
         default: ''
       voice:
         description: '聲音（af_heart 溫柔女聲；af_bella、am_michael 等也可以）'

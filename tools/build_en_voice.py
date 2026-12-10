@@ -12,7 +12,7 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'
 out = os.path.join(R, 'voice', 'en'); os.makedirs(out, exist_ok=True)
 VOICE = os.environ.get('EN_VOICE', 'af_heart')
 REDO = os.environ.get('REDO') == 'yes'
-ONLY = os.environ.get('ONLY', '').strip()  # 例如 P- 只重做字母聲音
+ONLY = tuple(x.strip() for x in os.environ.get('ONLY', '').replace('，', ',').split(',') if x.strip())  # 例如 P- 只重做字母聲音；可以逗號分隔多個：W-,S-
 html = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
 
 # 字母名稱：用一般英文拼法，語音會唸成字母本身（不會唸成 Capital A）
@@ -114,7 +114,8 @@ for key, kind, val in jobs:
             except Exception as e:
                 print('切音失敗，改用音標', key, e); a = wav_ps(val)
         else:
-            a = wav_ps(val) if kind == 'ps' else wav_text(val)
+            # 單字和句子唸慢一點、字和字分開一點（家長回報太快、有點黏音）：句子 0.72 倍速、單字 0.8 倍速
+            a = wav_ps(val) if kind == 'ps' else wav_text(val, 0.72 if key.startswith('S-') else 0.8)
     except Exception as e:
         print('音標合成失敗，改用拼法', key, e)
         a = (wav_text(LNAME[key[2:].upper()]) if key.startswith('L-') else wav_text(PHON_TXT[key[2:]])) if kind == 'ps' else None
