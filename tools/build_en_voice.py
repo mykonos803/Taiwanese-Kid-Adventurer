@@ -94,7 +94,9 @@ def save(key, audio):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_n.wav', '-af', f'volume={-1.5 - mx:.1f}dB', '-b:a', '48k', os.path.join(out, key + '.mp3')], check=True)
 
 
-jobs = [(f'L-{k.lower()}', 'ps', LPS[k]) if k in LPS else (f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
+jobs = [(f'L-{k.lower()}', 'ps', LPS[k]) if k in LPS else (f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()]
+# A、H、I、O 多做兩個版本讓家長在 App 裡試聽挑選：L2 = 音標合成、L3 = 拼法合成（L = 從單字切出來）
+jobs += [(f'L2-{k.lower()}', 'ps', LPS[k]) for k in LPS] + [(f'L3-{k.lower()}', 'text', LNAME[k]) for k in LPS] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
 for key, kind, val in jobs:
     redo = REDO or (ONLY and key.startswith(ONLY))
     if not redo and os.path.exists(os.path.join(out, key + '.mp3')):
