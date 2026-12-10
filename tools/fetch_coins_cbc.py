@@ -14,7 +14,7 @@ for lang, idx in [('en', '/en/np-775-2.html'), ('tw', '/tw/np-775-1.html')]:
     except Exception as e: print('idx fail', idx, e); continue
     print('index size', len(h), 'cp links:', sorted(set(re.findall(r'cp-[0-9]+-[0-9]+-[0-9A-Za-z]+-[0-9]\.html', h)))[:80], flush=True)
     pages = sorted(set(re.findall(r'cp-775-[0-9]+-[0-9A-Za-z]+-[0-9]\.html', h)))
-    if lang == 'en': pages = sorted(set(pages) | {'cp-775-26914-1A4D8-2.html'})
+    if lang == 'en': pages = sorted(set(pages) | {'cp-775-26908-6E769-2.html', 'cp-775-26909-F48DD-2.html', 'cp-775-26910-961DB-2.html', 'cp-775-26914-1A4D8-2.html'})
     print(lang, len(pages), pages, flush=True)
     for p in pages:
         u = p if p.startswith('http') else B + (p if p.startswith('/') else f'/{lang}/' + p)
