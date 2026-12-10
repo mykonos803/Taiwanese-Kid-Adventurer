@@ -1101,15 +1101,18 @@ function answer(i,el){if(G.lock||el.disabled||el.classList.contains('wait'))retu
   const g0=G,t0=Date.now(),ap=praiseParts(q),late=q.tried&&!q.retry;
   if(late){app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));q.onWhy&&q.onWhy();setTimeout(()=>{if(G===g0&&cur==='play')say(q.whySay?[...ap,...q.whySay]:ap)},650)}
   else if(ap.length)setTimeout(()=>{if(G===g0&&cur==='play')say(ap)},650);
-  const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<7000)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,late?DWELL:1400);return}
+  if(late){whyNext(g0);return}
+  const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<7000)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,1400);return}
  mark(el,false);el.disabled=true;sfx(false);
  if(!q.tried&&q.opts.length>2){q.tried=true;say(q.hintSay||[['再想想看，慢慢選']]);toast(q.hint||'再想想看',2200);lockOpts(LOCK1);return}
  G.lock=true;q.tried=true;logItem(q.item,false);if(!q.retry)G.res.push({it:q.item,ok:false});revAdd(q);const ok=app.querySelectorAll('.opt')[q.ans];mark(ok,true);
  const ap=ansParts(q);say([...(ap.length?[['答案是'],...ap]:[['答案是這一個，記住它喔']]),...(q.whySay||[])]);
  G.retry=G.retry||[];if(!q.retry&&G.retry.length<3)G.retry.push(q);
  app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));q.onWhy&&q.onWhy();
- app.insertAdjacentHTML('beforeend',`<button class="btn next pop cd" data-next disabled style="--cd:${LOCK2}ms"><span>看清楚了，下一題 ▶</span></button>`);
- const g0=G;setTimeout(()=>{if(G!==g0)return;const b=app.querySelector('[data-next]');if(b){b.disabled=false;b.classList.remove('cd')}},LOCK2)}
+ whyNext(G)}
+/* 解說一定停住：講完話、且至少 LOCK2 秒後，才能按「看清楚了，下一題」，不會自動跳走 */
+function whyNext(g0){app.insertAdjacentHTML('beforeend',`<button class="btn next pop cd" data-next disabled style="--cd:${LOCK2}ms"><span>看清楚了，下一題 ▶</span></button>`);
+ const t0=Date.now(),en=()=>{if(G!==g0)return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if((sp&&Date.now()-t0<15000)||Date.now()-t0<LOCK2)return setTimeout(en,250);const b=app.querySelector('[data-next]');if(b){b.disabled=false;b.classList.remove('cd')}};setTimeout(en,LOCK2)}
 function finish(){const tot=G.total||RN();if(!G.g.custom){if(G.right===tot)G.earned+=2;if(G.right<Math.ceil(tot*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned}endRound();save();show('result')}
 V.result=()=>{const p=P(),tot=G.total||RN(),cu=G.g.custom,all=G.right===tot&&!cu,res=G.res||[],miss=[...new Set(res.filter(r=>!r.ok).map(r=>r.it))];
  const sec=Math.max(1,Math.round(G.active/1000)),tm=sec<60?`${sec} 秒`:`${Math.floor(sec/60)} 分 ${String(sec%60).padStart(2,'0')} 秒`;
