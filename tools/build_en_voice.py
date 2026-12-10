@@ -70,8 +70,9 @@ def wav_word(val, kind, speed=0.8):
     rs = list(pipe.generate_from_tokens(val, voice=VOICE, speed=speed) if kind == 'ps' else pipe(val, voice=VOICE, speed=speed))
     if len(rs) != 1 or rs[0].pred_dur is None: return np.concatenate([np.asarray(r.audio) for r in rs])
     r = rs[0]; audio = np.asarray(r.audio).astype(np.float32); dur = [int(x) for x in r.pred_dur]
-    spf = len(audio) / sum(dur); a0 = max(0, int(dur[0] * spf) - 480); a1 = min(len(audio), int((sum(dur) - dur[-1]) * spf) + 1200)
-    seg = audio[a0:a1].copy(); f = min(240, len(seg) // 8); seg[:f] *= np.linspace(0, 1, f)
+    spf = len(audio) / sum(dur); a0 = max(0, int(dur[0] * spf) - 1440);  # 往前多留 60ms：切太緊會把 h、sh 這類輕的開頭音切掉（hat 變 cat）
+    a1 = min(len(audio), int((sum(dur) - dur[-1]) * spf) + 1200)
+    seg = audio[a0:a1].copy(); f = min(720, len(seg) // 8); seg[:f] *= np.linspace(0, 1, f)
     return seg
 
 
