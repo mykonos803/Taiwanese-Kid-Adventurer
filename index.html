@@ -560,7 +560,17 @@ let HAS=new Set();const CUST={};
 function refreshCustom(){for(const k in CUST)delete CUST[k];['ok-0','ok-1'].forEach(k=>{if(HAS.has(k))idb.get(k).then(b=>{if(b)CUST['#'+k]=URL.createObjectURL(b)})});(S.players||[]).forEach(p=>{const k='pn-'+p.id;if(HAS.has(k)&&p.petName)idb.get(k).then(b=>{if(b)CUST[p.petName]=URL.createObjectURL(b)})})}
 idb.keys().then(k=>{HAS=new Set(k||[]);refreshCustom()});
 const hiIdx=()=>{const h=new Date().getHours();return h<11?0:h<18?1:2};
-function playClip(key,fallback){BIRD=false;if(!HAS.has(key))return say(fallback);idb.get(key).then(b=>{if(!b)return say(fallback);stopClip();try{speechSynthesis.cancel()}catch(e){}playSrc(URL.createObjectURL(b),()=>{},()=>say(fallback))})}
+function playClip(key,fallback,then){BIRD=false;if(!HAS.has(key))return say(then?[...fallback,...then]:fallback);idb.get(key).then(b=>{if(!b)return say(then?[...fallback,...then]:fallback);stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;playSrc(URL.createObjectURL(b),()=>{if(then&&VQ.id===id)say(then)},()=>say(then?[...fallback,...then]:fallback))})}
+/* 選好小朋友進來時：叫名字問好，再說寵物現在的狀態（看時間、多久沒來、餓不餓、第一次見面） */
+function welcome(p){const pet=p.petName||'寵物',h=new Date().getHours(),last=p.lastIn||(S.log||[]).filter(l=>l.pid===p.id).reduce((m,l)=>Math.max(m,l.t||0),0),gap=last?(Date.now()-last)/864e5:-1;let line;
+ if(gap<0)line=`我是${pet}，很高興認識你！`;
+ else if(hungry(p)){line=`${pet}肚子餓了，在等你餵牠喔`;hungrySaid=dkey()+p.id}
+ else if(gap>=2)line=`${pet}等你好久囉，好想你！`;
+ else if(h<10)line=pick([`${pet}剛睡飽，精神好好`,`${pet}跟你說早安`]);
+ else if(h>=19)line=pick([`${pet}有點想睡了，我們玩一下下就休息喔`,`${pet}跟你說晚安前，再一起玩一下`]);
+ else line=pick([`${pet}今天也很開心`,`${pet}想跟你一起玩`,`${pet}在等你喔`,`${pet}跟你說${hiWord()}`]);
+ p.lastIn=Date.now();save();setTimeout(()=>{if(cur==='home')toast(line,2600)},300);
+ playClip('nm-'+p.id,[[p.name]],[[`${hiWord()}！`],[line]])}
 /* 台灣藍鵲叫聲（用聲音合成，不用錄音檔）：kind='call' 是「嘎嘎嘎」加一聲口哨，'chirp' 是說話前的兩聲輕快鳥叫 */
 function magpie(kind='call'){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.02,out=AC.createGain();out.gain.value=.55;out.connect(AC.destination);
  const note=(t,f1,f2,d,type,vol,bp)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);let n=o;if(bp){const b=AC.createBiquadFilter();b.type='bandpass';b.frequency.value=bp;b.Q.value=2.5;o.connect(b);n=b}n.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02)};
@@ -1138,7 +1148,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__games=()=>GAMES;window.__lv=l=>{P().level=l};window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__lv=l=>{P().level=l};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
@@ -1468,7 +1478,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G&&cur!=='intro')endRound();return show(d.go)}
  if(d.leave!==undefined){return dialog(`<div class="big"><div class="mascot3d sm" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),mountMascot(document.getElementById('ov')),say([['要離開這一關嗎？']])}
  if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='today';show('parent')}})}
- if(d.pick){S.cur=d.pick;save();show('home');return playClip('nm-'+S.cur,[['嗨'],[P().name]])}
+ if(d.pick){S.cur=d.pick;save();show('home');return welcome(P())}
  if(d.swap!==undefined){S.cur=null;save();return show('who')}
  if(d.lv){draft.level=+d.lv;draft.name=document.getElementById('nm').value;app.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b===t));return}
  if(d.hisay!==undefined)return greet();
@@ -1481,7 +1491,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
   if(D.step===0){const v=document.getElementById('nm').value.trim();if(d.wz==='back')return show(S.cur&&P()?'parent':'who');if(!v){document.getElementById('nm').classList.add('shake');return}D.name=v}
   if(D.step===3){const v=document.getElementById('pn').value.trim();if(v)D.petName=v}
   if(d.wz==='back'){D.step=Math.max(0,D.step-1);return show('new')}
-  if(d.wz==='done'){const p={id:'p'+Date.now(),name:D.name,level:D.level,color:D.color,pet:D.pet,petName:D.petName||'小可愛',stars:5,love:0,wear:null,toy:null,tr:0,inv:{food:{},wear:{},toy:{},furn:{},room:{}},place:{},room:'grass'};S.players.push(p);S.cur=p.id;save();return show('home')}
+  if(d.wz==='done'){const p={id:'p'+Date.now(),name:D.name,level:D.level,color:D.color,pet:D.pet,petName:D.petName||'小可愛',stars:5,love:0,wear:null,toy:null,tr:0,inv:{food:{},wear:{},toy:{},furn:{},room:{}},place:{},room:'grass'};S.players.push(p);S.cur=p.id;save();show('home');return welcome(p)}
   D.step++;show('new');if(D.step===4){confetti();sfx(true);say([[D.name],['這是你的專屬卡片！'],[D.petName],['會陪你一起學習']])}else say([[wzSay()]]);return}
  if(d.subj){subj=d.subj;say([[SUBJ.find(s=>s.id===subj).n]]);return show('subj')}
  if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[g.n],['再點一次開始']]);return}

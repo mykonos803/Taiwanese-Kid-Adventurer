@@ -47,7 +47,11 @@ jobs:
             if [ "$n" -gt 0 ]; then
               find /tmp/k -iname '*.glb' -exec cp {} "$out"/ \;
               # GLB 的顏色在旁邊的 Textures/colormap.png，一起存
-              t=$(find /tmp/k -iname '*.glb' | head -1 | xargs dirname); [ -d "$t/Textures" ] && cp -r "$t/Textures" "$out"/ && echo "貼圖：$(ls "$t/Textures" | tr '\n' ' ')" | tee -a $LOG
+              # 壓縮檔裡貼圖的位置每包不同：GLB 旁邊、上一層，或別的資料夾；優先找跟 GLB 同一個格式資料夾裡的
+              g=$(find /tmp/k -iname '*.glb' | head -1 | xargs dirname)
+              c=$(find "$g" "$g/.." -maxdepth 2 -iname 'colormap.png' 2>/dev/null | head -1)
+              [ -z "$c" ] && c=$(find /tmp/k -iname 'colormap.png' | head -1)
+              if [ -n "$c" ]; then mkdir -p "$out/Textures"; cp "$c" "$out/Textures/colormap.png"; echo "貼圖：$c" | tee -a $LOG; else echo "找不到 colormap.png；壓縮檔內的 png：$(find /tmp/k -iname '*.png' | head -5 | tr '\n' ' ')" | tee -a $LOG; fi
             else
               # 舊的包只有 OBJ：轉成 GLB
               find /tmp/k -iname '*.obj' | while read f; do obj2gltf -i "$f" -o "$out/$(basename "${f%.*}").glb" --binary >/dev/null 2>&1 || true; done

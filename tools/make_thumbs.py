@@ -1,0 +1,17 @@
+"""商店縮圖：用 App 本身的 3D 預覽（PET3D.viewer）把每個有 Kenney 模型的商品拍成 models/thumbs/<id>.png。
+用法：在 repo 根目錄先跑 python3 -m http.server 8765，再跑 python3 tools/make_thumbs.py"""
+import json, pathlib, sys
+from playwright.sync_api import sync_playwright
+root = pathlib.Path(__file__).resolve().parent.parent
+out = root / 'models' / 'thumbs'; out.mkdir(parents=True, exist_ok=True)
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+    pg = b.new_page(viewport={'width': 400, 'height': 400}, device_scale_factor=1)
+    pg.goto('http://localhost:8765/'); pg.wait_for_timeout(1500)
+    items = pg.evaluate("(()=>{const S=__shop(),G=PET3D.GLB||{};const o=[];for(const k of ['food','toy'])for(const [id] of S[k])if(G[id])o.push([k,id]);return o})()")
+    print(len(items), 'items')
+    for k, id in items:
+        pg.evaluate("([k,id])=>{document.body.innerHTML='<div id=tv style=\"width:320px;height:320px;background:transparent\"></div>';document.body.style.background='transparent';window.__v&&window.__v.destroy();window.__v=PET3D.viewer(document.getElementById('tv'),{k,id})}", [k, id])
+        pg.wait_for_timeout(2500)
+        pg.locator('#tv canvas').screenshot(path=str(out / f'{id}.png'), omit_background=True)
+    b.close()
