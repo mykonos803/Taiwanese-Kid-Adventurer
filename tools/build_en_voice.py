@@ -17,8 +17,10 @@ html = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
 
 # 字母名稱：用一般英文拼法，語音會唸成字母本身（不會唸成 Capital A）
 LNAME = dict(A='ay', B='bee', C='see', D='dee', E='ee', F='eff', G='gee', H='aitch', I='eye', J='jay', K='kay', L='ell', M='em', N='en', O='oh', P='pee', Q='cue', R='are', S='ess', T='tee', U='you', V='vee', W='double you', X='ex', Y='why', Z='zee')
-# 這幾個字母用拼法會被唸錯（家長回報 A、H、I、O 怪），改用音標直接指定：A=eɪ、I=aɪ、O=oʊ（misaki 音標）
-LPS = dict(A='ˈA', H='ˈAʧ', I='ˈI', O='ˈO')
+# 這幾個字母單獨合成會唸錯、聲音也短（家長回報 A、H、I、O 怪，拼法和音標都試過）：
+# 改成從真正的單字裡切出那個音，再拉長一點：A ← eight、I ← ice、O ← oak、H ← Rachel 的「eɪtʃ」
+LCUT = dict(A=('eight', 0, 1), I=('ice', 0, 1), O=('oak', 0, 1), H=('Rachel', 1, 2))
+LPS = dict(A='ˈA', H='ˈAʧ', I='ˈI', O='ˈO')  # 切音失敗時的退路
 # 自然發音：短母音＋子音本音（塞音後面帶很輕的 ə，持續音拉長一點）
 PHON = dict(a='ˈæ', b='bə', c='kə', d='də', e='ˈɛ', f='fff', g='ɡə', h='hə', i='ˈɪ', j='ʤə', k='kə', l='lll', m='mmm', n='nnn', o='ˈɑ', p='pə', q='kwə', r='ɹɹɹ', s='sss', t='tə', u='ˈʌ', v='vvv', w='wə', x='ks', y='jə', z='zzz')
 # 母音和可以拉長的子音：從真正的單字裡把第一個（或指定的）音切出來，聲音比單獨合成自然（避免前面多出「阿～」）
@@ -98,7 +100,12 @@ for key, kind, val in jobs:
     if not redo and os.path.exists(os.path.join(out, key + '.mp3')):
         continue
     try:
-        if kind == 'ps' and key.startswith('P-') and key[2:] in CUT:
+        if key.startswith('L-') and key[2:].upper() in LCUT:
+            try:
+                w, st, n = LCUT[key[2:].upper()]; a = stretch(cut_from_word(w, st, n), 0.5)
+            except Exception as e:
+                print('切音失敗，改用音標', key, e); a = wav_ps(val)
+        elif kind == 'ps' and key.startswith('P-') and key[2:] in CUT:
             try:
                 w, st, n = CUT[key[2:]]; a = cut_from_word(w, st, n)
                 if key[2:] in STRETCH: a = stretch(a, STRETCH[key[2:]])
