@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .cov-sw .cvb::after{content:'';position:absolute;bottom:-4px;left:8px;border:5px solid transparent;border-top-color:var(--en);border-bottom:0}
 .cov-sw .b1{left:2px;top:2px;font-size:16px}.cov-sw .b2{left:44px;top:0;background:#e8a33d;box-shadow:0 2px 0 #b57a22}.cov-sw .b2::after{border-top-color:#e8a33d}.cov-sw .b3{left:10px;top:34px;background:#4a90c8;box-shadow:0 2px 0 #2f6a99}.cov-sw .b3::after{border-top-color:#4a90c8}
 .cov-sw .cve{position:absolute;right:0;bottom:0;width:44px;height:44px}
-.xpask{display:block;width:100%;min-height:72px;margin-bottom:12px;border-radius:20px;background:var(--pri);color:#fff;font-size:24px;font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 60%,#000)}.shd{filter:brightness(0) opacity(.85);font-size:56px;line-height:1}.peek{position:relative;width:150px;height:150px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 4px var(--line)}.peek span{position:absolute;font-size:340px;line-height:1}.oclk svg{width:110px;height:110px;display:block;margin:0 auto}.posbox.mini{display:block;width:120px;height:100px;transform:none}.posbox.mini .thing{font-size:48px}.posbox.mini .who{font-size:26px}.posbox.mini .who.in{font-size:18px}.posbox.mini .who.frt{font-size:30px}.posbox.mini .who.bhd{font-size:20px}.coins.sm{gap:4px;margin:0}.coins.sm .coin{transform:scale(.8)}
+.xpask{display:block;width:100%;min-height:72px;margin-bottom:12px;border-radius:20px;background:var(--pri);color:#fff;font-size:24px;font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 60%,#000)}.ewz{display:block;font-size:24px;font-weight:800;color:var(--soft);margin-top:2px}.zhsw{position:relative;z-index:1;margin-left:auto;margin-right:12px;min-height:44px;min-width:96px;border-radius:999px;font-weight:800;font-size:16px;background:var(--bg);color:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}.zhsw.on{background:var(--en);color:#fff;box-shadow:none}.zhsw.on::before{content:'🔊 '}.shd{filter:brightness(0) opacity(.85);font-size:56px;line-height:1}.peek{position:relative;width:150px;height:150px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 4px var(--line)}.peek span{position:absolute;font-size:340px;line-height:1}.oclk svg{width:110px;height:110px;display:block;margin:0 auto}.posbox.mini{display:block;width:120px;height:100px;transform:none}.posbox.mini .thing{font-size:48px}.posbox.mini .who{font-size:26px}.posbox.mini .who.in{font-size:18px}.posbox.mini .who.frt{font-size:30px}.posbox.mini .who.bhd{font-size:20px}.coins.sm{gap:4px;margin:0}.coins.sm .coin{transform:scale(.8)}
 .blank{display:inline-flex;align-items:center;margin:0 .12em;vertical-align:middle;color:#8a4b00}.blank .bx{display:inline-block;width:1.15em;height:1.15em;border-radius:10px;background:#fff1c4;border:3px dashed #e0b44a;box-sizing:border-box}.blank z-b{font-size:.5em;line-height:1.05;opacity:1;color:#8a4b00}
 .zy{writing-mode:vertical-rl;font-size:.9em;letter-spacing:-.05em}
 .spk .i,.spk2 .i{width:58%;height:58%;vertical-align:middle}.rmochi{width:120px;height:110px;margin:0 auto;display:block;animation:pop .9s infinite alternate}
@@ -1440,6 +1440,8 @@ const CN=n=>{const d='零一二三四五六七八九';if(n<=10)return n===10?'�
 let ENV={};fetch('voice/en/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>ENV=d||{}).catch(()=>{});
 const PHT={a:'a',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fff',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',o:'aw',p:'puh',q:'kwuh',r:'rrr',s:'sss',t:'tuh',u:'uh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
 const LNAME={A:'ay',B:'bee',C:'see',D:'dee',E:'ee',F:'eff',G:'gee',H:'aitch',I:'eye',J:'jay',K:'kay',L:'ell',M:'em',N:'en',O:'oh',P:'pee',Q:'cue',R:'are',S:'ess',T:'tee',U:'you',V:'vee',W:'double you',X:'ex',Y:'why',Z:'zee'};
+/* 英文單字的中文（看圖學單字唸完英文可以接著唸中文，家長可關） */
+const EWZ={apple:'蘋果',banana:'香蕉',cat:'貓',dog:'狗',fish:'魚',sun:'太陽',moon:'月亮',car:'汽車',egg:'蛋',bee:'蜜蜂',frog:'青蛙',cake:'蛋糕',milk:'牛奶',star:'星星',tree:'樹',ball:'球',pig:'豬',duck:'鴨子',rabbit:'兔子',panda:'熊貓',lion:'獅子',monkey:'猴子',cow:'牛',sheep:'羊',horse:'馬',bird:'鳥',bear:'熊',mouse:'老鼠',snake:'蛇',tiger:'老虎',elephant:'大象',giraffe:'長頸鹿',zebra:'斑馬',penguin:'企鵝',whale:'鯨魚',dolphin:'海豚',chicken:'雞',owl:'貓頭鷹',turtle:'烏龜',butterfly:'蝴蝶',grape:'葡萄',orange:'橘子',peach:'桃子',lemon:'檸檬',carrot:'紅蘿蔔',corn:'玉米',bread:'麵包',rice:'飯',pizza:'披薩',cookie:'餅乾',candy:'糖果',juice:'果汁',water:'水',book:'書',pen:'筆',bag:'包包',hat:'帽子',shoe:'鞋子',sock:'襪子',bed:'床',chair:'椅子',door:'門',key:'鑰匙',bus:'公車',bike:'腳踏車',train:'火車',boat:'船',plane:'飛機',rocket:'火箭',house:'房子',flower:'花',rain:'雨',cloud:'雲',rainbow:'彩虹',snow:'雪',kite:'風箏',drum:'鼓',piano:'鋼琴',gift:'禮物',clock:'時鐘',cup:'杯子',bell:'鈴鐺',crown:'皇冠',hand:'手',foot:'腳',eye:'眼睛',nose:'鼻子',ear:'耳朵'};
 const LEARN={
  zl:{t:'認識注音',all:()=>BPMF,key:'zl',
   card:s=>({big:s,cls:'zy',tag:ZYGRP(s),pic:ZYPIC[s]||'',sub:ZYEX[s]?`${ZYEX[s]}的 ${s}`:'',say:[[s],...(ZYEX[s]?[[`${ZYEX[s]}的${s}`]]:[])]}),
@@ -1449,10 +1451,10 @@ const LEARN={
    say:[[String(n)],...(n>20?[[`${CN(Math.floor(n/10))}個十，${n%10?CN(n%10)+'個一':'沒有一'}`]]:n?[[ [...Array(n)].map((_,k)=>CN(k+1)).join('、')],[`一共${CN(n)}個`]]:[['零，一個都沒有']])]}},
   chip:n=>n},
  ew:{t:'看圖學單字',all:()=>ewPool(),key:'ew',
-  card:w=>({big:`<button class="lpw" data-ewsay="${w[1]}" aria-label="${w[1]}">${w[0]}</button>`,cls:'ewp',tag:'',sub:`<button class="lpw ewd" data-ewsay="${w[1]}">${w[1]}</button><span class="ewl">${w[1].split('').join(' ')}</span><small class="lhint">點圖片或單字再聽一次</small>`,say:[[w[1],'en-US']]}),
+  card:w=>({big:`<button class="lpw" data-ewsay="${w[1]}" aria-label="${w[1]}">${w[0]}</button>`,cls:'ewp',tag:'',sub:`<button class="lpw ewd" data-ewsay="${w[1]}">${w[1]}</button><span class="ewl">${w[1].split('').join(' ')}</span>${EWZ[w[1]]?`<span class="ewz">${EWZ[w[1]]}</span>`:''}<small class="lhint">點圖片或單字再聽一次</small>`,say:[[w[1],'en-US'],...(S.set.ewzh!==false&&EWZ[w[1]]?[[EWZ[w[1]]]]:[])]}),
   chip:w=>w[0]},
  sw:{t:'聽常見字',all:()=>DOLCH.slice(0,Math.min(4,Math.max(0,TIER()-3))+1).flat(),key:'sw',
-  card:w=>{const x=SWS.find(r=>new RegExp('\\b'+w+'\\b','i').test(r[1]));return{big:`<button class="lpw" data-ewsay="${esc(w)}">${esc(w)}</button>`,cls:'abc swb',tag:DOLCHZ[w]||'',pic:x?x[0]:'',sub:x?`<button class="lpw ews" data-ewsay="${esc(x[1])}">${esc(x[1])}</button><small class="lhint">${x[3]}</small>`:'',say:[[w,'en-US'],...(DOLCHZ[w]?[[zhSay(DOLCHZ[w])]]:[]),...(x?[[x[1],'en-US'],[x[3]]]:[])]}},
+  card:w=>{const x=SWS.find(r=>new RegExp('\\b'+w+'\\b','i').test(r[1]));return{big:`<button class="lpw" data-ewsay="${esc(w)}">${esc(w)}</button>`,cls:'abc swb',tag:DOLCHZ[w]||'',pic:x?x[0]:'',sub:x?`<button class="lpw ews" data-ewsay="${esc(x[1])}">${esc(x[1])}</button><small class="lhint">${x[3]}</small>`:'',say:[[w,'en-US'],...(S.set.ewzh!==false&&DOLCHZ[w]?[[zhSay(DOLCHZ[w])]]:[]),...(x?[[x[1],'en-US'],...(S.set.ewzh!==false?[[x[3]]]:[])]:[])]}},
   chip:w=>w},
  el:{t:'ABC 字母',all:()=>ABC,key:'el',
   card:a=>({big:`<button class="lpw" data-phon="${a[0]}" aria-label="${a[0]} 的發音">${a[0]}<small>${a[0].toLowerCase()}</small></button>`,cls:'abc',tag:'',pic:`<button class="lpw" data-ewsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字・點大字母聽字母的聲音</small>`,say:[[a[0],'en-US']]}),
@@ -1468,7 +1470,7 @@ V.learn=()=>{const L=LEARN[G.g.id],all=L.all(),p=P();p.lp=p.lp||{};
  if(G.k===undefined){G.k=(p.lp[L.key]||0)%all.length;G.xl=Date.now();G.xtap=Date.now();G.total=0}
  const it=all[G.k],c=L.card(it);G.card=c;
  return `${top(L.t,'subj',1)}
- ${G.ask?`<button class="xpask" data-lask>還在聽嗎？點這裡繼續 ▶</button>`:''}<div class="xpbar"><span>🎧 自由練習・想聽幾次都可以</span><b>⭐ ${G.earned||0}</b><i style="width:${((G.xs||0)%XPSEC)/XPSEC*100}%"></i></div>
+ ${G.ask?`<button class="xpask" data-lask>還在聽嗎？點這裡繼續 ▶</button>`:''}<div class="xpbar"><span>🎧 自由練習・想聽幾次都可以</span>${['ew','sw'].includes(G.g.id)?`<button class="zhsw ${S.set.ewzh!==false?'on':''}" data-ewzh aria-label="唸中文">${S.set.ewzh!==false?'唸中文 開':'唸中文 關'}</button>`:''}<b>⭐ ${G.earned||0}</b><i style="width:${((G.xs||0)%XPSEC)/XPSEC*100}%"></i></div>
  <div class="card lcard"><div class="lbig ${c.cls}">${c.big}</div>${c.tag?`<span class="ltag">${c.tag}</span>`:''}${c.pic?`<div class="lpic">${c.pic}</div>`:''}${c.sub?`<p class="lsub">${c.sub}</p>`:''}${G.auto?'':c.extra||''}
   <button class="spk" data-lsay aria-label="再聽一次">${ic('spk')}</button></div>
  <div class="ctl"><button class="btn ghost" data-lprev aria-label="上一個">◀ 上一個</button><button class="btn ${G.auto?'ghost':''}" data-lauto aria-label="${G.auto?'停':'照順序唸'}">${G.auto?'⏸ 停':'▶ 照順序唸'}</button><button class="btn" data-lnext aria-label="下一個">下一個 ▶</button></div>
@@ -2182,6 +2184,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.view!==undefined)return openViewer();
  if(d.lnext!==undefined)return learnNext();
  if(d.lauto!==undefined)return learnAuto();
+ if(d.ewzh!==undefined){S.set.ewzh=S.set.ewzh===false;save();xpStop();return show('learn')}
  if(d.lask!==undefined){G.ask=0;G.xl=Date.now();return learnAuto()}
  if(d.lprev!==undefined){xpCredit(true);return learnGo(G.k-1)}
  if(d.ewsay){if(cur==='learn')xpCredit(true);else act();return say([[d.ewsay,'en-US']])}
