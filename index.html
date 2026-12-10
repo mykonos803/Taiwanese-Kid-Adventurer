@@ -621,7 +621,7 @@ function pickVoices(){try{const vs=speechSynthesis.getVoices();const sc=v=>(/pre
  const best=l=>vs.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(l)).sort((a,b)=>sc(b)-sc(a))[0];VOICES={zh:best('zh-tw')||best('zh-hk')||best('zh'),en:best('en-us')||best('en')}}catch(e){}}
 pickVoices();try{speechSynthesis.onvoiceschanged=pickVoices}catch(e){}
 /* 預錄的自然語音（BreezyVoice 產生，voice/manifest.json：句子 → 音檔）；同一個 audio 元件重複使用，iPad 才不會擋播放 */
-let VOICE={};try{fetch('voice/manifest.json').then(r=>r.ok?r.json():{}).then(j=>{VOICE=j||{}}).catch(()=>{})}catch(e){}
+let VOICE={};try{fetch('voice/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{VOICE=j||{}}).catch(()=>{})}catch(e){}
 const AU=new Audio();AU.preload='auto';let CLIP=null;
 const VQ={id:0,busy:false};
 function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
@@ -1382,7 +1382,7 @@ const ABC=[['A','apple','🍎'],['B','ball','⚽'],['C','cat','🐱'],['D','dog'
 const CN=n=>{const d='零一二三四五六七八九';if(n<=10)return n===10?'十':d[n];if(n<20)return '十'+d[n%10];return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')};
 /* 字母只唸名字（用拼音寫法，iPad 才不會唸成「Capital A」）；單字另外點圖片才唸，一次只聽一個 */
 /* 英文語音：voice/en/（Kokoro 產生）。L-字母名稱、P-自然發音、W-單字；沒有音檔時用裝置語音和近似拼法 */
-let ENV={};fetch('voice/en/manifest.json').then(r=>r.ok?r.json():{}).then(d=>ENV=d||{}).catch(()=>{});
+let ENV={};fetch('voice/en/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>ENV=d||{}).catch(()=>{});
 const PHT={a:'a',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fff',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',o:'aw',p:'puh',q:'kwuh',r:'rrr',s:'sss',t:'tuh',u:'uh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
 const LNAME={A:'ay',B:'bee',C:'see',D:'dee',E:'ee',F:'eff',G:'gee',H:'aitch',I:'eye',J:'jay',K:'kay',L:'ell',M:'em',N:'en',O:'oh',P:'pee',Q:'cue',R:'are',S:'ess',T:'tee',U:'you',V:'vee',W:'double you',X:'ex',Y:'why',Z:'zee'};
 const LEARN={
@@ -2037,7 +2037,8 @@ function pSetAll(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?
 
 </div></details>
 <details class="pgrp" data-pg="snd" ${PGO.has('snd')?'open':''}><summary><span class="pgi">🔊</span><span><b>聲音</b><small>答對的聲音、說明語音、家長錄音</small></span></summary><div class="pgb">
- <div class="srow"><b>英文字母的唸法</b><div class="chips">${[['ahio','A、H、I、O 用真人錄音'],['all','全部字母用真人錄音'],['none','都用合成語音']].map(([v,n])=>`<button class="chip sm ${(S.set.lreal===true?'all':S.set.lreal===false?'none':(S.set.lreal||'ahio'))===v?'on':''}" data-lreal="${v}">${n}</button>`).join('')}</div><b style="margin-top:8px;display:block">A、H、I、O 個別選</b><span class="note" style="display:block">這四個字母有幾種不同的聲音，點一下試聽，選聽起來最正確的（會套用到所有遊戲）</span>
+ <div class="srow"><b>聲音不對、或剛重做過聲音？</b><span class="note" style="display:block">iPad 會把聲音存起來方便離線使用。按這裡會清掉存著的舊聲音，重新下載最新的。</span><button class="btn ghost" data-sndreset style="margin:6px 0 14px">🔄 更新聲音</button>
+ <b>英文字母的唸法</b><div class="chips">${[['ahio','A、H、I、O 用真人錄音'],['all','全部字母用真人錄音'],['none','都用合成語音']].map(([v,n])=>`<button class="chip sm ${(S.set.lreal===true?'all':S.set.lreal===false?'none':(S.set.lreal||'ahio'))===v?'on':''}" data-lreal="${v}">${n}</button>`).join('')}</div><b style="margin-top:8px;display:block">A、H、I、O 個別選</b><span class="note" style="display:block">這四個字母有幾種不同的聲音，點一下試聽，選聽起來最正確的（會套用到所有遊戲）</span>
  ${['a','h','i','o'].map(l=>`<div class="lvrow"><b class="lvl">${l.toUpperCase()}</b>${[['L4','真人錄音'],['L','聲音 1'],['L2','聲音 2'],['L3','聲音 3'],['tts','iPad 語音']].map(([v,n])=>`<button class="chip sm ${((S.set.lvar||{})[l]||(realOn(l)?'L4':'L'))===v?'on':''}" data-lvar="${l}:${v}" ${v!=='tts'&&!ENV[v+'-'+l]?'disabled':''}>${n}</button>`).join('')}</div>`).join('')}</div>
  <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
  <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「小藍的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
@@ -2106,6 +2107,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.stpg!==undefined&&cur==='story'){G.sp=Math.max(0,+d.stpg);show('story');stSay();return}
  if(t.matches&&t.matches('[data-stsay]')||d.stsay!==undefined){stSay();return}
  if(d.stq!==undefined){stQuestions();return}
+ if(d.sndreset!==undefined){(async()=>{try{for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())if(/\/voice\//.test(r.url))await c.delete(r)}}catch(e){}toast('已清除舊聲音，重新載入中…',1500);setTimeout(()=>location.reload(),1200)})();return}
  if(d.lreal!==undefined){S.set.lreal=d.lreal;save();return show('parent')}
  if(d.lvar){const [l,v]=d.lvar.split(':');S.set.lvar=S.set.lvar||{};S.set.lvar[l]=v;save();say([[l.toUpperCase(),'en-US']]);return show('parent')}
  if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[g.n],['再點一次開始']]);return}
