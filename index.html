@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .cov-sw .cvb::after{content:'';position:absolute;bottom:-4px;left:8px;border:5px solid transparent;border-top-color:var(--en);border-bottom:0}
 .cov-sw .b1{left:2px;top:2px;font-size:16px}.cov-sw .b2{left:44px;top:0;background:#e8a33d;box-shadow:0 2px 0 #b57a22}.cov-sw .b2::after{border-top-color:#e8a33d}.cov-sw .b3{left:10px;top:34px;background:#4a90c8;box-shadow:0 2px 0 #2f6a99}.cov-sw .b3::after{border-top-color:#4a90c8}
 .cov-sw .cve{position:absolute;right:0;bottom:0;width:44px;height:44px}
-.shd{filter:brightness(0) opacity(.85);font-size:56px;line-height:1}.peek{position:relative;width:150px;height:150px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 4px var(--line)}.peek span{position:absolute;font-size:340px;line-height:1}.oclk svg{width:110px;height:110px;display:block;margin:0 auto}.posbox.mini{display:block;width:120px;height:100px;transform:none}.posbox.mini .thing{font-size:48px}.posbox.mini .who{font-size:26px}.posbox.mini .who.in{font-size:18px}.posbox.mini .who.frt{font-size:30px}.posbox.mini .who.bhd{font-size:20px}.coins.sm{gap:4px;margin:0}.coins.sm .coin{transform:scale(.8)}
+.xpask{display:block;width:100%;min-height:72px;margin-bottom:12px;border-radius:20px;background:var(--pri);color:#fff;font-size:24px;font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 60%,#000)}.shd{filter:brightness(0) opacity(.85);font-size:56px;line-height:1}.peek{position:relative;width:150px;height:150px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 4px var(--line)}.peek span{position:absolute;font-size:340px;line-height:1}.oclk svg{width:110px;height:110px;display:block;margin:0 auto}.posbox.mini{display:block;width:120px;height:100px;transform:none}.posbox.mini .thing{font-size:48px}.posbox.mini .who{font-size:26px}.posbox.mini .who.in{font-size:18px}.posbox.mini .who.frt{font-size:30px}.posbox.mini .who.bhd{font-size:20px}.coins.sm{gap:4px;margin:0}.coins.sm .coin{transform:scale(.8)}
 .blank{display:inline-flex;align-items:center;margin:0 .12em;vertical-align:middle;color:#8a4b00}.blank .bx{display:inline-block;width:1.15em;height:1.15em;border-radius:10px;background:#fff1c4;border:3px dashed #e0b44a;box-sizing:border-box}.blank z-b{font-size:.5em;line-height:1.05;opacity:1;color:#8a4b00}
 .zy{writing-mode:vertical-rl;font-size:.9em;letter-spacing:-.05em}
 .spk .i,.spk2 .i{width:58%;height:58%;vertical-align:middle}.rmochi{width:120px;height:110px;margin:0 auto;display:block;animation:pop .9s infinite alternate}
@@ -1412,8 +1412,8 @@ const LEARN={
  el:{t:'ABC 字母',all:()=>ABC,key:'el',
   card:a=>({big:`<button class="lpw" data-phon="${a[0]}" aria-label="${a[0]} 的發音">${a[0]}<small>${a[0].toLowerCase()}</small></button>`,cls:'abc',tag:'',pic:`<button class="lpw" data-ewsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字・點大字母聽字母的聲音</small>`,say:[[a[0],'en-US']]}),
   chip:a=>a[0]}};
-/* 自由練習（認識注音／數字／ABC）：想聽幾次都可以、沒有「完成」；認真聽的時間慢慢換星星。
-   每次點按最多算 15 秒；照順序自動唸時，1 分鐘沒有點畫面就自動停（避免開著不管也一直算） */
+/* 自由練習（認識注音／數字／ABC／單字／常見字）：想聽幾次都可以、沒有「完成」；認真聽的時間算學習時間，也慢慢換星星。
+   每次點按最多算 15 秒；照順序自動唸的時間全部算，但每 3 分鐘問一次「還在聽嗎？」，沒回應就暫停、不再計時（避免開著不管也一直算） */
 const XPSEC=120,XPCAP=5;
 function xpCredit(manual){if(!G||G.ended)return;const n=Date.now();if(manual)G.xtap=n;const gap=Math.min(n-(G.xl||n),15000);G.xl=n;G.last=n;G.xs=(G.xs||0)+gap/1000;G.active=G.xs*1000;
  const d=day();d.xp=d.xp||{};while(G.xs>=(G.xn||XPSEC)){G.xn=(G.xn||XPSEC)+XPSEC;if((d.xp[G.g.id]||0)<XPCAP){d.xp[G.g.id]=(d.xp[G.g.id]||0)+1;P().stars++;G.earned=(G.earned||0)+1;save();toast('⭐ 認真聽了 2 分鐘，得到一顆星！',2200)}}
@@ -1423,7 +1423,7 @@ V.learn=()=>{const L=LEARN[G.g.id],all=L.all(),p=P();p.lp=p.lp||{};
  if(G.k===undefined){G.k=(p.lp[L.key]||0)%all.length;G.xl=Date.now();G.xtap=Date.now();G.total=0}
  const it=all[G.k],c=L.card(it);G.card=c;
  return `${top(L.t,'subj',1)}
- <div class="xpbar"><span>🎧 自由練習・想聽幾次都可以</span><b>⭐ ${G.earned||0}</b><i style="width:${((G.xs||0)%XPSEC)/XPSEC*100}%"></i></div>
+ ${G.ask?`<button class="xpask" data-lask>還在聽嗎？點這裡繼續 ▶</button>`:''}<div class="xpbar"><span>🎧 自由練習・想聽幾次都可以</span><b>⭐ ${G.earned||0}</b><i style="width:${((G.xs||0)%XPSEC)/XPSEC*100}%"></i></div>
  <div class="card lcard"><div class="lbig ${c.cls}">${c.big}</div>${c.tag?`<span class="ltag">${c.tag}</span>`:''}${c.pic?`<div class="lpic">${c.pic}</div>`:''}${c.sub?`<p class="lsub">${c.sub}</p>`:''}${G.auto?'':c.extra||''}
   <button class="spk" data-lsay aria-label="再聽一次">${ic('spk')}</button></div>
  <div class="ctl"><button class="btn ghost" data-lprev aria-label="上一個">◀ 上一個</button><button class="btn ${G.auto?'ghost':''}" data-lauto aria-label="${G.auto?'停':'照順序唸'}">${G.auto?'⏸ 停':'▶ 照順序唸'}</button><button class="btn" data-lnext aria-label="下一個">下一個 ▶</button></div>
@@ -1432,9 +1432,9 @@ function learnRun(){const L=LEARN[G.g.id],p=P();say(G.auto?[G.card.say[0]]:G.car
  const on=document.querySelector('.ztable .on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
 function learnGo(k){const L=LEARN[G.g.id],n=L.all().length,p=P();G.k=(k+n)%n;p.lp=p.lp||{};p.lp[L.key]=G.k;show('learn')}
 function learnNext(){xpCredit(true);learnGo(G.k+1)}
-function learnAuto(){xpCredit(true);if(G.auto){xpStop();return show('learn')}const g0=G;
+function learnAuto(){G.ask=0;xpCredit(true);if(G.auto){xpStop();return show('learn')}const g0=G;
  G.auto=setInterval(()=>{if(G!==g0||cur!=='learn'){clearInterval(g0.auto);g0.auto=null;return}
-  if(Date.now()-G.xtap>60000){xpStop();show('learn');toast('先停一下，要再聽就點「照順序唸」',2600);return}
+  if(Date.now()-G.xtap>180000){xpStop();G.ask=1;show('learn');say([['還在聽嗎？點一下就繼續。']]);return}
   xpCredit(false);learnGo(G.k+1)},G.g.id==='el'?1700:2000);show('learn')}
 // 聽音選注音（反過來：聽聲音，選注音符號）
 function genZyListen(){const s=pick(BPMF);const w=shuffle(BPMF.filter(x=>x!==s&&ZYGRP(x)===ZYGRP(s))).slice(0,LV()?3:2);
@@ -2137,6 +2137,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.view!==undefined)return openViewer();
  if(d.lnext!==undefined)return learnNext();
  if(d.lauto!==undefined)return learnAuto();
+ if(d.lask!==undefined){G.ask=0;G.xl=Date.now();return learnAuto()}
  if(d.lprev!==undefined){xpCredit(true);return learnGo(G.k-1)}
  if(d.ewsay){if(cur==='learn')xpCredit(true);else act();return say([[d.ewsay,'en-US']])}
  if(d.phon){if(cur==='learn')xpCredit(true);else act();const l=d.phon.toLowerCase();return say([[d.phon,'en-US'],[`/${l}/`,'en-US'],[`/${l}/`,'en-US']])}
