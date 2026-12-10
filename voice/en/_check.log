@@ -2,30 +2,30 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 ok W-about  聽到：about
 ok W-after  聽到：after
 ok W-again  聽到：again
-ok W-all  聽到：all
+?? W-all  聽到：style
 ok W-always  聽到：always
 ?? W-am  聽到：m
-?? W-an  聽到：a single english word for children
-ok W-and  聽到：and
-?? W-any  聽到：annie
+?? W-an  聽到：and
+?? W-and  聽到：end
+?? W-any  聽到：sanny
 ok W-apple  聽到：apple
-?? W-are  聽到：a single english word for child
-ok W-around  聽到：around
-?? W-as  聽到：a single english word for children is
+?? W-are  聽到：r
+ok W-around  聽到：a round
+ok W-as  聽到：as
 ok W-ask  聽到：ask
-?? W-at  聽到：a single english word for child is a single english word for child
-?? W-ate  聽到：
-ok W-away  聽到：go away
-ok W-bag  聽到：a bag
+?? W-at  聽到：that
+ok W-ate  聽到：eight
+?? W-away  聽到：the way
+ok W-bag  聽到：bag
 ok W-ball  聽到：ball
 ok W-banana  聽到：banana
-ok W-be  聽到：b
+?? W-be  聽到：the
 ok W-bear  聽到：bear
 ok W-because  聽到：because
-?? W-bed  聽到：a single english word for children is a single english word for child
-ok W-bee  聽到：b
-?? W-been  聽到：ben
-ok W-before  聽到：before
+?? W-bed  聽到：that
+?? W-bee  聽到：the
+?? W-been  聽到：then
+?? W-before  聽到：the four
 ok W-bell  聽到：bell
 ok W-best  聽到：best
 ok W-better  聽到：better
@@ -39,21 +39,21 @@ ok W-book  聽到：book
 ok W-both  聽到：both
 ok W-box  聽到：box
 ok W-bread  聽到：bread
-?? W-bring  聽到：spring
+ok W-bring  聽到：bring
 ok W-brown  聽到：brown
 ok W-bus  聽到：bus
 ?? W-but  聽到：butt
 ok W-butterfly  聽到：butterfly
 ok W-buy  聽到：bye
 ok W-by  聽到：bye
-?? W-cake  聽到：take
+ok W-cake  聽到：cake
 ok W-call  聽到：call
 ?? W-came  聽到：tam
 ok W-can  聽到：can
 ok W-candy  聽到：candy
 ok W-car  聽到：car
 ok W-carrot  聽到：carrot
-?? W-carry  聽到：carrie
+ok W-carry  聽到：carry
 ok W-cat  聽到：cat
 ok W-chair  聽到：chair
 ok W-chicken  聽到：chicken
@@ -67,9 +67,9 @@ ok W-corn  聽到：corn
 ok W-could  聽到：could
 ok W-cow  聽到：cow
 ok W-crown  聽到：crown
-?? W-cup  聽到：copy
+?? W-cup  聽到：a single english word for children
 ok W-cut  聽到：cut
-ok W-did  聽到：did
+?? W-did  聽到：dead
 ok W-do  聽到：do
 ok W-does  聽到：does
 ok W-dog  聽到：dog
@@ -82,24 +82,24 @@ ok W-draw  聽到：draw
 ok W-drink  聽到：drink
 ok W-drum  聽到：drum
 ok W-duck  聽到：duck
-?? W-ear  聽到：here
-?? W-eat  聽到：feet
-ok W-egg  聽到：egg
-?? W-eight  聽到：
+?? W-ear  聽到：dear
+?? W-eat  聽到：wheat
+?? W-egg  聽到：seg
+?? W-eight  聽到：mate
 ok W-elephant  聽到：elephant
 ok W-every  聽到：every
-?? W-eye  聽到：hi
+?? W-eye  聽到：night
 ok W-fall  聽到：fall
 ok W-far  聽到：far
 ok W-fast  聽到：fast
 ok W-find  聽到：find
 ok W-first  聽到：first
-ok W-fish  聽到：fish
+?? W-fish  聽到：this
 ok W-five  聽到：five
 ok W-flower  聽到：flower
 ok W-fly  聽到：fly
 ok W-foot  聽到：foot
-?? W-for  聽到：
+ok W-for  聽到：four
 ok W-found  聽到：found
 ok W-four  聽到：four
 ok W-frog  聽到：frog
@@ -119,39 +119,39 @@ ok W-got  聽到：got
 ok W-grape  聽到：grape
 ok W-grapes  聽到：grapes
 ok W-green  聽到：green
-?? W-grow  聽到：bro
-?? W-had  聽到：cad
+ok W-grow  聽到：grow
+ok W-had  聽到：had
 ok W-hand  聽到：hand
-?? W-has  聽到：caz
-?? W-hat  聽到：cat
-?? W-have  聽到：caves
-?? W-he  聽到：
+ok W-has  聽到：has
+ok W-hat  聽到：hat
+ok W-have  聽到：have
+ok W-he  聽到：he
 ok W-help  聽到：help
-?? W-her  聽到：a word
+?? W-her  聽到：a fern
 ok W-here  聽到：here
 ok W-him  聽到：him
 ok W-his  聽到：his
 ok W-hold  聽到：hold
-ok W-horse  聽到：a horse
+ok W-horse  聽到：horse
 ?? W-hot  聽到：heart
 ok W-house  聽到：house
 ok W-how  聽到：how
 ok W-hurt  聽到：hurt
 ok W-ice cream  聽到：ice cream
-?? W-if  聽到：yes
+?? W-if  聽到：f
 ok W-in  聽到：in
 ok W-into  聽到：into
 ok W-is  聽到：is
 ok W-it  聽到：it
 ok W-its  聽到：it's
-ok W-juice  聽到：juice
-ok W-jump  聽到：jump it
+?? W-juice  聽到：jewess
+?? W-jump  聽到：jumping
 ok W-just  聽到：just
-?? W-keep  聽到：cube
-?? W-key  聽到：see you
+ok W-keep  聽到：keep
+?? W-key  聽到：it
 ok W-kind  聽到：kind
 ok W-kite  聽到：kite
-?? W-know  聽到：in and out
+?? W-know  聽到：na na
 ok W-laugh  聽到：laugh
 ok W-lemon  聽到：lemon
 ok W-let  聽到：let
@@ -177,46 +177,46 @@ ok W-my  聽到：my
 ok W-myself  聽到：myself
 ok W-never  聽到：never
 ?? W-new  聽到：now
-?? W-no  聽到：in and out
+?? W-no  聽到：na na
 ok W-nose  聽到：nose
 ok W-not  聽到：not
 ok W-now  聽到：now
 ok W-of  聽到：of
 ?? W-off  聽到：us
 ok W-old  聽到：old
-ok W-on  聽到：on
+?? W-on  聽到：fun
 ok W-once  聽到：once
 ok W-one  聽到：one
-ok W-only  聽到：only
-ok W-open  聽到：open
-?? W-or  聽到：a single english word for children
+?? W-only  聽到：thonley
+?? W-open  聽到：lopen
+?? W-or  聽到：war
 ?? W-orange  聽到：foreign
-?? W-our  聽到：hour
+?? W-our  聽到：power
 ok W-out  聽到：out
-ok W-over  聽到：over
-?? W-owl  聽到：cowl
-ok W-own  聽到：own
+?? W-over  聽到：slover
+ok W-owl  聽到：owl
+?? W-own  聽到：stone
 ok W-panda  聽到：panda
-?? W-peach  聽到：heret
+?? W-peach  聽到：theat
 ok W-pen  聽到：pen
 ok W-penguin  聽到：penguin
-ok W-piano  聽到：a piano
-?? W-pick  聽到：heck
-ok W-pig  聽到：pig
+ok W-piano  聽到：piano
+ok W-pick  聽到：pick
+?? W-pig  聽到：peg
 ok W-pizza  聽到：pizza
 ?? W-plane  聽到：plan
 ok W-play  聽到：play
 ok W-please  聽到：please
 ok W-pretty  聽到：pretty
 ok W-pull  聽到：pull
-ok W-put  聽到：put
+?? W-put  聽到：but
 ok W-queen  聽到：queen
 ok W-rabbit  聽到：rabbit
 ok W-rain  聽到：rain
 ok W-rainbow  聽到：rainbow
 ok W-ran  聽到：ran
 ok W-read  聽到：read
-?? W-red  聽到：bread
+ok W-red  聽到：red
 ok W-rice  聽到：rice
 ok W-ride  聽到：ride
 ok W-right  聽到：right
@@ -224,22 +224,22 @@ ok W-rocket  聽到：rocket
 ok W-round  聽到：round
 ok W-run  聽到：run
 ok W-said  聽到：said
-?? W-saw  聽到：it's all
+ok W-saw  聽到：saw
 ok W-say  聽到：say
 ok W-see  聽到：see
 ok W-seven  聽到：seven
 ?? W-shall  聽到：ciao
-?? W-she  聽到：see
+?? W-she  聽到：c
 ?? W-sheep  聽到：cheap
-?? W-shoe  聽到：two
-?? W-show  聽到：joe
+?? W-shoe  聽到：choo
+?? W-show  聽到：ciao
 ok W-sing  聽到：sing
 ?? W-sit  聽到：set
 ok W-six  聽到：six
 ok W-sleep  聽到：sleep
 ok W-small  聽到：small
 ok W-snake  聽到：snake
-?? W-snow  聽到：it's now
+ok W-snow  聽到：snow
 ok W-so  聽到：so
 ok W-sock  聽到：sock
 ok W-some  聽到：some
@@ -250,38 +250,38 @@ ok W-stop  聽到：stop
 ?? W-sun  聽到：son
 ok W-take  聽到：take
 ok W-tell  聽到：tell
-?? W-ten  聽到：
+ok W-ten  聽到：ten
 ok W-thank  聽到：thank
 ok W-that  聽到：that
-?? W-the  聽到：that
+ok W-the  聽到：the
 ok W-their  聽到：there
 ok W-them  聽到：them
 ok W-then  聽到：then
 ok W-there  聽到：there
 ok W-these  聽到：these
-?? W-they  聽到：a single english word for children
+ok W-they  聽到：they have
 ok W-think  聽到：think
 ok W-this  聽到：this
 ok W-those  聽到：those
 ok W-three  聽到：three
 ok W-tiger  聽到：tiger
-?? W-to  聽到：dua
+?? W-to  聽到：tuo
 ok W-today  聽到：today
 ok W-together  聽到：together
-ok W-too  聽到：two
+?? W-too  聽到：
 ok W-train  聽到：train
 ok W-tree  聽到：tree
 ok W-try  聽到：try
 ok W-turtle  聽到：turtle
-ok W-two  聽到：two
+?? W-two  聽到：a single english word for children
 ok W-umbrella  聽到：umbrella
-ok W-under  聽到：under
-?? W-up  聽到：copy
+?? W-under  聽到：thunder
+?? W-up  聽到：happy
 ?? W-upon  聽到：a pun
 ok W-us  聽到：us
 ok W-use  聽到：use
 ok W-very  聽到：very
-?? W-violin  聽到：file in
+ok W-violin  聽到：violin
 ok W-walk  聽到：walk
 ok W-want  聽到：want
 ok W-warm  聽到：warm
@@ -291,7 +291,7 @@ ok W-water  聽到：water
 ok W-we  聽到：we
 ok W-well  聽到：well
 ok W-went  聽到：went
-ok W-were  聽到：were
+?? W-were  聽到：word
 ok W-whale  聽到：whale
 ok W-what  聽到：what
 ok W-when  聽到：when
@@ -306,12 +306,12 @@ ok W-with  聽到：with
 ok W-work  聽到：work
 ?? W-would  聽到：what
 ok W-write  聽到：right
-?? W-yellow  聽到：yeah love though
+?? W-yellow  聽到：yeah hello though
 ok W-yes  聽到：yes
 ok W-you  聽到：you
 ok W-your  聽到：your
 ok W-zebra  聽到：zebra
-ok S-135dac0b  I buy an apple.  聽到：i buy an apple
+ok S-135dac0b  I buy an apple.  聽到：so i buy an apple
 ok S-139e4fc1  Let us walk.  聽到：and let us walk
 ok S-15cdb154  I am first.  聽到：i am first
 ok S-16d88d28  She is white.  聽到：and she is white
@@ -338,7 +338,7 @@ ok S-64da7f1c  Please help me.  聽到：please help me
 ok S-6c8c1d46  Put it on.  聽到：they put it on
 ok S-720234ec  What is this?  聽到：what is this
 ok S-773395a3  I want a cake.  聽到：i want a cake
-ok S-7761cb1c  I ride a bike.  聽到：as i ride a bike
+ok S-7761cb1c  I ride a bike.  聽到：i ride a bike
 ok S-80bd9f48  Clean the room.  聽到：clean the room
 ok S-834f0793  The apple is red.  聽到：the apple is red
 ?? S-83701485  The leaf will fall.  聽到：a leaf will fall
@@ -346,7 +346,7 @@ ok S-8441d071  The bird is yellow.  聽到：the bird is yellow
 ok S-8bdfa4e3  Look at the ball.  聽到：they look at the ball
 ok S-8ed4947b  I drink milk.  聽到：i drink milk
 ok S-8f1eb76e  I can draw.  聽到：i can draw
-ok S-931d2ba9  It can fly.  聽到：as it can fly
+ok S-931d2ba9  It can fly.  聽到：it can fly
 ok S-97559b37  Yes, I am here.  聽到：yes i am here
 ok S-99e82089  The ball is round.  聽到：the ball is round
 ok S-a1118b3a  He is brown.  聽到：he is brown
