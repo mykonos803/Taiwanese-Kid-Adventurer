@@ -113,7 +113,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .q .seq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:46px}
 .q .seq .hole{width:64px;height:64px;border-radius:16px;border:4px dashed var(--pri);display:grid;place-items:center;font-size:34px;color:var(--pri)}
 .q .sent{font-size:32px;font-weight:800;line-height:1.8}
-.blank{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;margin:0 .15em;border-radius:12px;background:#fff1c4;color:#8a4b00;font-size:.62em;vertical-align:middle;padding:0 .2em}
+.blank{display:inline-flex;align-items:center;margin:0 .12em;vertical-align:middle;color:#8a4b00}.blank .bx{display:inline-block;width:1.15em;height:1.15em;border-radius:10px;background:#fff1c4;border:3px dashed #e0b44a;box-sizing:border-box}.blank z-b{font-size:.5em;line-height:1.05;opacity:1;color:#8a4b00}
 .zy{writing-mode:vertical-rl;font-size:.9em;letter-spacing:-.05em}
 .spk .i,.spk2 .i{width:58%;height:58%;vertical-align:middle}.rmochi{width:120px;height:110px;margin:0 auto;display:block;animation:pop .9s infinite alternate}
 .spk{position:absolute;right:12px;top:12px;width:64px;height:64px;border-radius:50%;background:var(--pri);color:var(--btn-ink);font-size:28px;box-shadow:var(--btnsh)}
@@ -550,9 +550,12 @@ new MutationObserver(ms=>{if(!EMS)return;ms.forEach(m=>m.addedNodes.forEach(x=>{
 let ZYD=null;fetch('data/zy.json').then(r=>r.json()).then(d=>{ZYD=d;try{zyIn(document.getElementById('app'))}catch(e){}}).catch(()=>{});
 const ZYV=['who','subj','intro','play','sort','memo','maze','cset','result','learn'],ZYSKIP='script,style,z-c,svg,textarea,input,.top,.chip,.prog,[data-nozy]';
 function zyOn(){return ZYD&&S.set.zy!=='off'&&ZYV.includes(cur)}
-function zyHTML(t){const R=ZYD.r,C=ZYD.c;let o='',i=0;const ru=(ch,z)=>{if(!z)return ch;const nt=z[0]==='˙',tm=/[ˊˇˋ]$/.test(z)?z.slice(-1):'',core=z.replace(/^˙/,'').replace(/[ˊˇˋ]$/,'');
+function zyBopo(z){const nt=z[0]==='˙',tm=/[ˊˇˋ]$/.test(z)?z.slice(-1):'',core=z.replace(/^˙/,'').replace(/[ˊˇˋ]$/,'');
   const cs=[...core],rows=cs.length+(nt?1:0);
-  return `<z-c><z-h>${ch}</z-h><z-b aria-hidden="true">${nt?'<z-n style="grid-row:1">˙</z-n>':''}${cs.map((x,k)=>`<z-i style="grid-row:${k+1+(nt?1:0)}">${x}</z-i>`).join('')}<z-t style="grid-row:${tm?Math.max(1,rows-1):1}/span ${tm&&rows>1?2:1}">${tm}</z-t></z-b></z-c>`};
+  return `<z-b aria-hidden="true">${nt?'<z-n style="grid-row:1">˙</z-n>':''}${cs.map((x,k)=>`<z-i style="grid-row:${k+1+(nt?1:0)}">${x}</z-i>`).join('')}<z-t style="grid-row:${tm?Math.max(1,rows-1):1}/span ${tm&&rows>1?2:1}">${tm}</z-t></z-b>`}
+function blankZy(z){z=(z||'').replace(/\s/g,'');return `<span class="blank"><span class="bx"></span>${z?zyBopo(z):''}</span>`}
+function zyHTML(t){const R=ZYD.r,C=ZYD.c;let o='',i=0;const ru=(ch,z)=>{if(!z)return ch;
+  return `<z-c><z-h>${ch}</z-h>${zyBopo(z)}</z-c>`};
  while(i<t.length){const ch=t[i];if(!/[\u4e00-\u9fff]/.test(ch)){o+=esc(ch);i++;continue}let j=i;while(j<t.length&&/[\u4e00-\u9fff]/.test(t[j]))j++;const run=t.slice(i,j);
   let k=0;while(k<run.length){let hit=0;for(let L=Math.min(14,run.length-k);L>1;L--){const z=R[run.substr(k,L)];if(z){for(let m=0;m<L;m++)o+=ru(run[k+m],z[m]);k+=L;hit=1;break}}if(!hit){o+=ru(run[k],C[run[k]]);k++}}i=j}return o}
 function zyIn(root){if(!root||!zyOn())return;if(cur==='who'&&root.nodeType===1&&!root.closest('.bubble')){root.querySelectorAll('.bubble').forEach(zyIn);return}const skipQ=['zy','hz'].includes(G&&G.subj)&&cur!=='result';const sk=ZYSKIP+(skipQ?',.card.q,.opt,.word,.pic':'');
@@ -956,7 +959,7 @@ const GAMES={
   {id:'ha',n:'看動畫學寫字',ic:'@play',custom:'anim'},
   {id:'h1',n:'寫字練筆順',ic:'@pen',min:1,custom:'write'},
   {id:'h3',n:'聽音選字',ic:'@spk',min:1,gen(){const c=pick(pool());const w=others(allChars(),c,2,v=>v[0]);return{ok:[[c[0]]],item:c[0],why:`<b>${c[0]}</b> 唸 ${c[1]}`,rep:[[c[0]]],say:[[c[0]],['是哪一個字？']],prompt:`<div class="big" style="font-size:44px">${c[1]}</div><div class="ask">是哪一個字？</div>`,...opts(c[0],w.map(v=>v[0]))}}},
-  {id:'h2',n:'看句子填空',ic:'字＿',min:2,gen(){if(BOOK){const q=bookQ(),z=(q.z||BOOK.zy[q.a]||'').replace(/\s/g,'');const s=esc(q.s).replace('___',`<span class="blank"><span class="zy">${z}</span></span>`);return{item:q.a,say:[['空格裡要填哪一個字？']],ansSay:[q.s.replace('___',q.a)],prompt:`<div class="sent">${s}</div>`,...opts(q.a,q.d.slice(0,3))}}const c=pick(pool());const w=others(LESSONS.flatMap(l=>l.c),c,2,v=>v[0]);const s=esc(c[2]).replace('＿',`<span class="blank"><span class="zy">${c[1].replace(/\s/g,'')}</span></span>`);return{item:c[0],say:[['空格裡要填哪一個字？']],ansSay:[c[2].replace('＿',c[0])],prompt:`<div class="sent">${s}</div>`,...opts(c[0],w.map(v=>v[0]))}}}]};
+  {id:'h2',n:'看詞語填空',ic:'字＿',min:2,gen(){if(BOOK){const q=bookQ(),z=(q.z||BOOK.zy[q.a]||'').replace(/\s/g,'');const s=esc(q.s).replace('___',blankZy(z));return{item:q.a,say:[['空格裡要填哪一個字？']],ansSay:[q.s.replace('___',q.a)],prompt:`<div class="sent">${s}</div>`,...opts(q.a,q.d.slice(0,3))}}const c=pick(pool());const w=others(LESSONS.flatMap(l=>l.c),c,2,v=>v[0]);const s=esc(c[2]).replace('＿',blankZy(c[1]));return{item:c[0],say:[['空格裡要填哪一個字？']],ansSay:[c[2].replace('＿',c[0])],prompt:`<div class="sent">${s}</div>`,...opts(c[0],w.map(v=>v[0]))}}}]};
 
 
 /* ====== 邏輯：規律、分類、序列、對應、空間（參考蒙特梭利：先具體再抽象，一次只換一個條件） ====== */
@@ -1310,7 +1313,7 @@ const RULES={
  ha:['看小藍寫字，一筆一筆跟著看，看完按「下一個字」。',''],
  h1:['照著灰色的字一筆一筆寫，寫錯兩次會出現提示。',''],
  h3:['聽聲音、看注音，選出正確的字。','ㄕㄢ → 山'],
- h2:['讀讀句子，空格裡要填哪一個字？','我去爬＿ → 山']};
+ h2:['讀讀看這個詞，空格裡要填哪一個字？看空格旁邊的注音找找看。','我去爬＿ → 山']};
 const zySay=t=>ZYEX[t]?`${t}，${ZYEX[t]}的${t}`:t;
 function startGame(id){const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0,res:[],total:RN()};
  if(id==='mole')G.target=pick(BPMF.slice(0,21));
