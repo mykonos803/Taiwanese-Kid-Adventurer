@@ -1,7 +1,8 @@
 """用 Kokoro-82M（Apache 2.0，美式英文語音）產生英文音檔，放在 voice/en/。
 - L-a … L-z：字母名稱（A、B、C…）
 - P-a … P-z：自然發音（Phonics）的字母聲音，用音標直接合成，例如 B 是 /b/、C 是 /k/
-- W-<單字>：遊戲裡所有英文單字（從 index.html 的 EW 和 ABC 清單抓）
+- W-<單字>：遊戲裡所有英文單字（從 index.html 的 EW、ABC 和 DOLCH 常見字清單抓）
+- S-<雜湊>：常見字遊戲的看圖句子（SWS）
 已經有的檔案會跳過；REDO=yes 全部重做。最後寫 voice/en/manifest.json。"""
 import os, re, json, subprocess, sys
 import numpy as np, soundfile as sf
@@ -28,7 +29,21 @@ PHON_TXT = dict(a='a', b='buh', c='kuh', d='duh', e='eh', f='fff', g='guh', h='h
 words = set()
 for m in re.finditer(r"const (?:EW|ABC)=\[(.*?)\];", html, re.S):
     words |= {w.lower() for w in re.findall(r"'([A-Za-z][a-z ]+)'", m.group(1)) if len(w) > 1}
+m = re.search(r"const DOLCH=\[(.*?)\]\.map", html, re.S)
+if m:
+    for line in re.findall(r'"([^"]+)"', m.group(1)):
+        words |= {w.lower() for w in line.split() if len(w) > 1}
+# 常見字的看圖句子：檔名用 djb2 雜湊（和 index.html 的 djb() 一樣）
+def djb(t):
+    h = 5381
+    for c in t: h = ((h * 33) ^ ord(c)) & 0xffffffff
+    return format(h, 'x')
+sents = {}
+m = re.search(r"const SWS=\[(.*?)\];", html, re.S)
+if m:
+    for sen in re.findall(r"\['[^']*','([^']+)'", m.group(1)): sents['S-' + djb(sen)] = sen
 print('單字', len(words))
+print('句子', len(sents))
 
 pipe = KPipeline(lang_code='a')
 
@@ -75,7 +90,7 @@ def save(key, audio):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_n.wav', '-af', f'volume={-1.5 - mx:.1f}dB', '-b:a', '48k', os.path.join(out, key + '.mp3')], check=True)
 
 
-jobs = [(f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)]
+jobs = [(f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
 for key, kind, val in jobs:
     redo = REDO or (ONLY and key.startswith(ONLY))
     if not redo and os.path.exists(os.path.join(out, key + '.mp3')):
