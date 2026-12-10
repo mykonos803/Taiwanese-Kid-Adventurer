@@ -114,6 +114,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .q .seq .hole{width:64px;height:64px;border-radius:16px;border:4px dashed var(--pri);display:grid;place-items:center;font-size:34px;color:var(--pri)}
 .q .sent{font-size:32px;font-weight:800;line-height:1.8}
 .b10{display:flex;gap:14px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin:6px 0 10px}.b10 .g{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;max-width:260px}.b10 .os{display:grid;grid-template-columns:repeat(5,14px);gap:3px}.b10 .ten{display:block;width:14px;height:142px;border-radius:3px;background:repeating-linear-gradient(#6aa7e8 0 12px,#2f6db3 12px 14.2px);box-shadow:0 2px 0 #24548a}.b10 .one{display:block;width:14px;height:14px;border-radius:3px;background:#f2a93b;box-shadow:0 2px 0 #b9771a}.b10 .hun{display:block;width:72px;height:72px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 6px,#2a8a5a 6px 7.2px),repeating-linear-gradient(#7fcf9f 0 6px,#2a8a5a 6px 7.2px);box-shadow:0 2px 0 #1d6b43}.vert{display:inline-grid;justify-items:end;font:700 30px/1.25 'Fredoka',var(--font);margin:6px auto 8px;padding:6px 14px;background:#fff;border-radius:12px;position:relative}.vert>div{display:flex}.vert i{font-style:normal;width:.7em;text-align:center}.vert b{margin-right:.3em}.vert .vl{border-top:3px solid currentColor}.vert .vn{font-size:13px;color:var(--pri);font-weight:800}.mgrp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.mgrp .plate{background:#fff4dd;border-radius:50%;padding:12px;box-shadow:inset 0 -3px 0 #e8d3a8}
+.shd{filter:brightness(0) opacity(.85);font-size:56px;line-height:1}.peek{position:relative;width:150px;height:150px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 4px var(--line)}.peek span{position:absolute;font-size:340px;line-height:1}.oclk svg{width:110px;height:110px;display:block;margin:0 auto}.posbox.mini{display:block;width:120px;height:100px;transform:none}.posbox.mini .thing{font-size:48px}.posbox.mini .who{font-size:26px}.posbox.mini .who.in{font-size:18px}.posbox.mini .who.frt{font-size:30px}.posbox.mini .who.bhd{font-size:20px}.coins.sm{gap:4px;margin:0}.coins.sm .coin{transform:scale(.8)}
 .blank{display:inline-flex;align-items:center;margin:0 .12em;vertical-align:middle;color:#8a4b00}.blank .bx{display:inline-block;width:1.15em;height:1.15em;border-radius:10px;background:#fff1c4;border:3px dashed #e0b44a;box-sizing:border-box}.blank z-b{font-size:.5em;line-height:1.05;opacity:1;color:#8a4b00}
 .zy{writing-mode:vertical-rl;font-size:.9em;letter-spacing:-.05em}
 .spk .i,.spk2 .i{width:58%;height:58%;vertical-align:middle}.rmochi{width:120px;height:110px;margin:0 auto;display:block;animation:pop .9s infinite alternate}
@@ -1009,6 +1010,154 @@ const GAMES={
   {id:'h1',n:'寫字練筆順',ic:'@pen',min:1,custom:'write'},
   {id:'h3',n:'聽音選字',ic:'@spk',min:1,gen(){const c=pick(pool());const w=others(allChars(),c,2,v=>v[0]);return{ok:[[c[0]]],item:c[0],why:`<b>${c[0]}</b> 唸 ${c[1]}`,rep:[[c[0]]],say:[[c[0]],['是哪一個字？']],prompt:`<div class="big" style="font-size:44px">${c[1]}</div><div class="ask">是哪一個字？</div>`,...opts(c[0],w.map(v=>v[0]))}}},
   {id:'h2',n:'看詞語填空',ic:'字＿',min:2,gen(){if(BOOK){const q=bookQ(),z=(q.z||BOOK.zy[q.a]||'').replace(/\s/g,'');const s=esc(q.s).replace('___',blankZy(z));return{item:q.a,say:[['空格裡要填哪一個字？']],ansSay:[q.s.replace('___',q.a)],prompt:`<div class="sent">${s}</div>`,...opts(q.a,q.d.slice(0,3))}}const c=pick(pool());const w=others(LESSONS.flatMap(l=>l.c),c,2,v=>v[0]);const s=esc(c[2]).replace('＿',blankZy(c[1]));return{item:c[0],say:[['空格裡要填哪一個字？']],ansSay:[c[2].replace('＿',c[0])],prompt:`<div class="sent">${s}</div>`,...opts(c[0],w.map(v=>v[0]))}}}]};
+/* ====== 題型變化：同一個難度，換不同的問法（反過來問、判斷對不對、找錯、記憶、比較），每個遊戲都不會只有一種題目 ======
+   每個遊戲原本的題型＋下面的變化題型一起輪流出，不會連續出同一種；t = 需要的階級（0～4，跟 pickFmt 一樣） */
+const OX=(truth)=>{const o=['對','不對'];return{opts:o,ans:truth?0:1,labels:['⭕ 對','❌ 不對']}};
+const zySyl=w=>w[2].split(/\s+/);
+const toneOf=z=>z.includes('ˊ')?1:z.includes('ˇ')?2:z.includes('ˋ')?3:z.includes('˙')?4:0;
+const TN=['一聲','二聲','三聲','四聲','輕聲'];
+const NOPE=()=>{throw 0};
+const VAR={
+ /* 注音 */
+ z4:[
+  {t:0,f(){const s=pick(BPMF.slice(0,21).filter(x=>zwPool().some(w=>zyOf(w)[0]===x)));const ok=pick(zwPool().filter(w=>zyOf(w)[0]===s));const w=others(zwPool().filter(v=>zyOf(v)[0]!==s),ok,NW(),v=>v[0]);
+   return{item:`${s} 開頭 ${ok[1]}`,rep:[[s]],say:[[s]],ok:[[`${ok[1]}，${s}`]],prompt:`<div class="lbig zy">${s}</div><div class="ask">哪一個東西是 <b>${s}</b> 開頭的？</div>`,why:`${ok[0]} <b>${ok[1]}</b>（${ok[2]}），第一個注音是 <b>${s}</b>`,...opts(ok[0],w.map(v=>v[0]))}}},
+  {t:1,f(){const pr=pick(ZMIX),s=pick(pr),o=pr.find(x=>x!==s);const k=rnd(4),cells=[0,1,2,3].map(i=>i===k?o:s);const o4=cells.map((x,i)=>i);
+   return{item:`找不同 ${s}${o}`,say:[['哪一個跟別人不一樣？']],ok:[[`這個是${o}`]],prompt:`<div class="ask big2">哪一個注音跟別人<b class="hl">不一樣</b>？</div>`,why:`其他都是 <b>${s}</b>，這個是 <b>${o}</b>，兩個長得很像，要看仔細`,opts:o4,ans:k,labels:cells.map(x=>`<span style="font-size:52px">${x}</span>`)}}}],
+ z5:[
+  {t:0,f(){const w=pick(zwPool());const o=[w,...others(zwPool(),w,NW(),v=>v[0])];const s=shuffle(o);
+   return{item:`讀注音 ${w[1]}`,say:[['讀讀看，是哪一個？']],ok:[[w[1]]],small:0,prompt:`<div class="word" style="font-size:36px;letter-spacing:.02em">${w[2]}</div><div class="ask">讀讀看這個注音，是哪一個東西？</div>`,why:`<b>${w[2]}</b> 唸「${w[1]}」，是 ${w[0]}`,whySay:[[w[1]]],opts:s.map(x=>x[0]),ans:s.indexOf(w)}}},
+  {t:1,f(){const [z,c]=pick(PIN.filter(x=>x[0].length===2));const hide=rnd(2),r=z[hide],near=(ZMIX.find(p=>p.includes(r))||[]).filter(x=>x!==r);const pool=hide?'ㄚㄛㄜㄞㄟㄠㄡㄢㄣㄤㄥㄧㄨ':'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒ';
+   const w=[...new Set([...near,...shuffle(pool.split('').filter(x=>x!==r))])].filter(x=>x!==r).slice(0,NW());const shown=[...z].map((x,i)=>i===hide?'<span class="hole hp">?</span>':`<span>${x}</span>`).join('');
+   return{item:`少一個 ${z}`,rep:[[c]],say:[['聽聽看'],[c],['少了哪一個注音？']],ok:[[`${[...z].join('，')}，${c}`]],prompt:`<div class="seq">${shown}</div><div class="ask">聽聽看，少了哪一個注音？</div>`,why:`${[...z].map(x=>`<b>${x}</b>`).join(' ＋ ')} → ${c}`,...opts(r,w)}}}],
+ z6:[
+  {t:0,f(){const set=pick(TONES),t=rnd(4),c=set[t],z=(ZYD&&ZYD.c[c])||NOPE();const o=LV()?[0,1,2,3]:shuffle([t,...shuffle([0,1,2,3].filter(x=>x!==t)).slice(0,2)]).sort();
+   return{item:`看聲調 ${c}`,say:[['看看注音，是第幾聲？']],ok:[[`${c}，${TN[t]}`]],prompt:`<div class="lbig zy" style="font-size:90px">${z}</div><div class="ask">看看聲調符號，是第幾聲？</div>`,why:`${t?`右上角有 <b>${['','ˊ','ˇ','ˋ'][t]}</b>`:'上面沒有符號'}，是<b>${TN[t]}</b>`,whySay:[[c]],opts:o,ans:o.indexOf(t),labels:o.map(k=>TONEL[k])}}},
+  {t:1,f(){const set=pick(TONES),t=rnd(4);const zs=set.map(c=>(ZYD&&ZYD.c[c])||NOPE());const o=[0,1,2,3];
+   return{item:`找${TN[t]} ${set[t]}`,say:[[`哪一個是${TN[t]}？`]],ok:[[set[t]]],prompt:`<div class="ask big2">哪一個是 <b class="hl">${TN[t]}</b>？</div>`,why:`${set.map((c,k)=>`${zs[k]}（${TN[k]}）`).join('、')}`,whySay:[[set.join('，')]],opts:o,ans:t,labels:zs.map(z=>`<span style="font-size:34px">${z}</span>`)}}},
+  {t:2,f(){const w=pick(zwPool().filter(w=>zySyl(w).length===2));const sy=zySyl(w),k=rnd(2),t=toneOf(sy[k]);if(t>3)NOPE();const o=[0,1,2,3];
+   return{item:`詞的聲調 ${w[1]}${k}`,rep:[[w[1]]],say:[['聽聽看'],[w[1]],[`第${k?'二':'一'}個字是第幾聲？`]],ok:[[`${w[1][k]}，${TN[t]}`]],prompt:`<div class="pic">${w[0]}</div><div class="ask">「${w[1]}」的<b class="hl">第${k?'二':'一'}個字</b>是第幾聲？</div>`,why:`${w[1]}：${w[2]}，${w[1][k]} 是 <b>${TN[t]}</b>`,opts:o,ans:t,labels:o.map(x=>TONEL[x])}}}],
+ z3:[
+  {t:0,f(){const w=pick(zwPool()),yes=Math.random()<.5,said=yes?w:pick(zwPool().filter(v=>v!==w));
+   return{item:`對不對 ${w[1]}`,rep:[[said[1]]],say:[['我說'],[said[1]],['對不對？']],ok:[[yes?`對，是${w[1]}`:`不對，這是${w[1]}`]],prompt:`<div class="pic">${w[0]}</div><div class="ask">我說的對不對？</div>`,why:yes?`對，這是 <b>${w[1]}</b>`:`剛剛說的是「${said[1]}」，可是這是 <b>${w[1]}</b>`,...OX(yes)}}},
+  {t:1,f(){const two=shuffle(zwPool()).slice(0,2),k=rnd(2),r=two[k];const w=others(zwPool(),r,NW()-1,v=>v[0]).filter(v=>v!==two[1-k]);
+   return{item:`記兩個 ${two[0][1]}${two[1][1]}${k}`,rep:[[two[0][1]],[two[1][1]]],say:[['聽兩個'],[two[0][1]],[two[1][1]],[`${k?'第二個':'第一個'}是哪一個？`]],ok:[[r[1]]],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽兩個東西，<b class="hl">${k?'第二個':'第一個'}</b>是哪一個？</div>`,why:`剛剛說：${two[0][1]}、${two[1][1]}，${k?'第二個':'第一個'}是 <b>${r[1]}</b>`,...opts(r[0],[two[1-k][0],...w.map(v=>v[0])])}}}],
+ z1:[
+  {t:1,f(){const w=pick(zwPool());const near=zyNear(w[2]);const ws=[...new Set([...near,...others(zwPool(),w,NW(),v=>v[2]).map(v=>v[2])])].filter(x=>x!==w[2]).slice(0,NW());
+   return{item:`只看圖 ${w[1]}`,ok:[[w[1]]],small:1,say:[['這是什麼？選出對的注音']],prompt:`<div class="pic">${w[0]}</div><div class="ask">沒有字了，選出對的注音</div>`,why:`${w[0]} 是 <b>${w[1]}</b>，注音是 <b>${w[2]}</b>`,...opts(w[2],ws)}}},
+  {t:0,f(){return VAR.z5[0].f()}}],
+ z2:[
+  {t:0,f(){return VAR.z4[0].f()}},
+  {t:1,f(){const w=pick(zwPool());const z=zyOf(w),l=z[z.length-1];const ws=shuffle('ㄚㄛㄜㄞㄟㄠㄡㄢㄣㄤㄥㄧㄨㄩ'.split('').filter(x=>x!==l)).slice(0,NW());
+   return{item:`最後一個 ${w[1]}`,rep:[[w[1]]],say:[[w[1]]],ok:[[`${l}，${w[1]}`]],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div><div class="ask"><b class="hl">最後一個</b>注音是哪一個？</div>`,why:`<b>${w[1]}</b>（${w[2]}）最後面是 <b>${l}</b>`,...opts(l,ws)}}}],
+ /* 數學 */
+ m5:[
+  {t:0,f(){const a=1+rnd(6);let b=1+rnd(6);if(b===a)b=a<6?a+1:a-1;
+   return{item:`快閃比多 ${a}/${b}`,ok:[[`${a>b?'左':'右'}邊比較多`]],say:[['看清楚，哪一邊比較多？']],prompt:`<div class="cmpbox flash"><span><div class="dice d${a}">${'<i></i>'.repeat(a)}</div></span><span><div class="dice d${b}">${'<i></i>'.repeat(b)}</div></span></div><div class="ask">看清楚，哪一邊比較多？</div>`,why:`左邊 ${a} 個、右邊 ${b} 個，<b>${a>b?'左':'右'}邊</b>比較多`,
+   onShow:()=>setTimeout(()=>{const f=app.querySelector('.flash');if(f)f.classList.add('hide')},[1800,1700,1400,1100,900][LVX()]),onWhy:()=>{const f=app.querySelector('.flash');if(f)f.classList.remove('hide')},opts:['左','右'],ans:a>b?0:1,labels:['⬅️ 左邊','右邊 ➡️']}}},
+  {t:1,f(){const n=1+rnd(9),r=10-n;
+   return{item:`湊十快閃 ${n}`,ok:[[`再${r}個就滿十個`]],say:[['看清楚，再幾個就滿十格？']],prompt:`<div class="tenf flash">${[...Array(10)].map((_,k)=>`<span>${k<n?'<b>●</b>':''}</span>`).join('')}</div><div class="ask">再幾個就把十格裝滿？</div>`,why:`有 ${n} 個，空格有 <b>${r}</b> 個：${n} + ${r} = 10`,
+   onShow:()=>setTimeout(()=>{const f=app.querySelector('.flash');if(f)f.classList.add('hide')},[1800,1700,1500,1200,1000][LVX()]),onWhy:()=>{const f=app.querySelector('.flash');if(f)f.classList.remove('hide')},...opts(r,[...new Set([r+1,r-1,n])].filter(x=>x>=0&&x!==r&&x<=10).slice(0,2))}}},
+  {t:2,f(){const a=1+rnd(6),b=1+rnd(6),r=a+b;
+   return{item:`兩顆骰子 ${a}+${b}`,ok:[[`一共${r}個`]],say:[['兩顆骰子，一共幾個點？']],prompt:`<div class="cmpbox flash"><span><div class="dice d${a}">${'<i></i>'.repeat(a)}</div></span><span><div class="dice d${b}">${'<i></i>'.repeat(b)}</div></span></div><div class="ask">兩顆骰子一共幾個點？</div>`,why:`${a} + ${b} = <b>${r}</b>`,
+   onShow:()=>setTimeout(()=>{const f=app.querySelector('.flash');if(f)f.classList.add('hide')},[2400,2200,2000,1600,1300][LVX()]),onWhy:()=>{const f=app.querySelector('.flash');if(f)f.classList.remove('hide')},...numOpts(r,2)}}}],
+ /* 英文 */
+ e4:[
+  {t:0,f(){const L=String.fromCharCode(65+rnd(26)),l=L.toLowerCase();const near=(LOOK[l]||'').split('');const w=[...new Set([...near,...shuffle('abcdefghijklmnopqrstuvwxyz'.split(''))])].filter(x=>x!==l).slice(0,NW());
+   return{item:`聽字母 ${L}`,rep:[[L,'en-US']],say:[['聽聽看'],[L,'en-US'],['小寫是哪一個？']],ok:[[L,'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪一個<b class="hl">小寫</b>字母？</div>`,why:`<b>${L}</b> 的小寫是 <b>${l}</b>`,...opts(l,w)}}},
+  {t:1,f(){const up=Math.random()<.5,i=rnd(23),seq=[0,1,2,3].map(k=>String.fromCharCode((up?65:97)+i+k)),h=1+rnd(3),r=seq[h];const w=[...new Set([String.fromCharCode(r.charCodeAt(0)+1),String.fromCharCode(r.charCodeAt(0)-1),String.fromCharCode(r.charCodeAt(0)+2),...shuffle((up?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'abcdefghijklmnopqrstuvwxyz').split(''))])].filter(x=>x!==r&&!seq.includes(x)&&/[a-zA-Z]/.test(x)).slice(0,NW());
+   return{item:`字母順序 ${seq.join('')}`,say:[['ABC 的順序，空格是哪一個字母？']],ok:[[r.toUpperCase(),'en-US']],prompt:`<div class="seq nums" style="font-family:Fredoka">${seq.map((x,k)=>k===h?'<span class="hole hp">?</span>':`<span>${x}</span>`).join('')}</div><div class="ask">照 ABC 的順序，空格是哪一個？</div>`,why:`${seq.join(' ')}，空格是 <b>${r}</b>`,...opts(r,w)}}}],
+ e2:[
+  {t:0,f(){const w=pick(ewPool()),yes=Math.random()<.5,said=yes?w:pick(ewPool().filter(v=>v!==w));
+   return{item:`英文對不對 ${w[1]}`,rep:[[said[1],'en-US']],say:[['我說'],[said[1],'en-US'],['對不對？']],ok:[[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="ask">我說的對不對？</div>`,why:yes?`對，${w[0]} 是 <b>${w[1]}</b>`:`剛剛說的是 ${said[1]}，${w[0]} 是 <b>${w[1]}</b>`,...OX(yes)}}},
+  {t:1,f(){const L=pick([...new Set(ewPool().map(w=>w[1][0]))]);const ok=pick(ewPool().filter(w=>w[1][0]===L));const w=others(ewPool().filter(v=>v[1][0]!==L),ok,NW(),v=>v[0]);
+   return{item:`${L} 開頭 ${ok[1]}`,rep:[[L.toUpperCase(),'en-US']],say:[['哪一個是'],[L.toUpperCase(),'en-US'],['開頭的？']],ok:[[ok[1],'en-US']],prompt:`<div class="lbig abc">${L.toUpperCase()} ${L}</div><div class="ask">哪一個的英文是 <b>${L}</b> 開頭？</div>`,why:`${ok[0]} 是 <b>${ok[1]}</b>，第一個字母是 ${L}`,...opts(ok[0],w.map(v=>v[0]))}}}],
+ e1:[
+  {t:1,f(){const P2=ewPool(),w=pick(P2);const sim=shuffle(P2.filter(v=>v!==w&&(v[1][0]===w[1][0]||v[1].length===w[1].length))).slice(0,NW());const ws=(sim.length>=NW()?sim:others(P2,w,NW())).map(v=>v[1]);
+   return{item:`聽選字 ${w[1]}`,small:1,rep:[[w[1],'en-US']],say:[['聽聽看，是哪一個字？'],[w[1],'en-US']],ok:[[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪一個英文字？</div>`,why:`<b>${w[1]}</b> 是 ${w[0]}`,...opts(w[1],ws)}}},
+  {t:2,f(){const w=pick(ewPool().filter(v=>v[1].length>=3&&v[1].length<=5));const i=1+rnd(w[1].length-1),r=w[1][i];const ws=[...new Set([...(LOOK[r]||'').split(''),...shuffle('aeioubcdgmnpst'.split(''))])].filter(x=>x!==r).slice(0,NW());
+   return{item:`缺字母 ${w[1]}`,rep:[[w[1],'en-US']],say:[[w[1],'en-US'],['少了哪一個字母？']],ok:[[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word" style="font-family:Fredoka">${w[1].split('').map((c,k)=>k===i?'_':c).join('')}</div><div class="ask">少了哪一個字母？</div>`,why:`<b>${w[1]}</b>，少的是 <b>${r}</b>`,...opts(r,ws)}}}],
+ e3:[
+  {t:1,f(){const w=pick(ewPool());const f=w[1][0].toUpperCase();return{item:`聽首字母 ${w[1]}`,rep:[[w[1],'en-US']],say:[['聽聽看'],[w[1],'en-US'],['是哪個字母開頭？']],ok:[[f,'en-US'],[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪個字母開頭？</div>`,why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}},
+  {t:2,f(){const w=pick(ewPool());const l=w[1].slice(-1).toUpperCase();return{item:`最後字母 ${w[1]}`,rep:[[w[1],'en-US']],say:[[w[1],'en-US'],['最後一個字母是哪一個？']],ok:[[l,'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word" style="font-family:Fredoka">${w[1].slice(0,-1)}_</div><div class="ask"><b class="hl">最後一個</b>字母是哪一個？</div>`,why:`<b>${w[1]}</b> 最後是 <b>${l.toLowerCase()}</b>`,...opts(l,others('ABDEGHKLMNPRSTY'.split(''),l,3)),lab:x=>`${x} ${x.toLowerCase()}`}}}],
+ /* 邏輯 */
+ l6:[
+  {t:0,f(){const r=pick(SHAD),w=shuffle(SHAD.filter(x=>x!==r)).slice(0,LV()?3:2);
+   const o=opts(r,w);return{item:`找影子 ${r}`,say:[['它的影子是哪一個？']],prompt:`<div class="pic">${r}</div><div class="ask">它的影子是哪一個？</div>`,why:`${r} 的影子形狀一模一樣<div class="pic sm">${r}<span class="shadow">${r}</span></div>`,...o,labels:o.opts.map(x=>`<span class="shd">${x}</span>`)}}},
+  {t:1,f(){const r=pick(SHAD),w=shuffle(SHAD.filter(x=>x!==r)).slice(0,3);const x=20+rnd(40),y=20+rnd(40);
+   return{item:`猜猜看 ${r}`,say:[['只看到一小部分，這是什麼？']],prompt:`<div class="peek"><span style="left:-${x}%;top:-${y}%">${r}</span></div><div class="ask">只看到一小部分，這是什麼？</div>`,why:`整個是 ${r}<div class="pic">${r}</div>`,...opts(r,w)}}}],
+ l5:[
+  {t:0,f(){const big=Math.random()<.5,e=pick(['🐻','🍎','⭐','🌲','🏠','🐳','🎈','🐟','🌸']);const sz=shuffle([30,46,62,80].slice(0,LV()?4:3));const k=big?sz.indexOf(Math.max(...sz)):sz.indexOf(Math.min(...sz));
+   return{item:`最${big?'大':'小'} ${e}`,say:[[`哪一個最${big?'大':'小'}？`]],ok:[[`這個最${big?'大':'小'}`]],prompt:`<div class="ask big2">哪一個<b class="hl">最${big?'大':'小'}</b>？</div>`,why:`一個一個比，這個最${big?'大':'小'}`,opts:sz,ans:k,labels:sz.map(z=>`<span style="font-size:${z}px;line-height:1">${e}</span>`)}}},
+  {t:1,f(){const big=Math.random()<.5,e=pick(['🐻','🍎','⭐','🌲','🐳','🎈']);const sz=shuffle([28,42,58,76]);const sorted=sz.slice().sort((a,b)=>big?b-a:a-b),r=sorted[1];
+   return{item:`第二${big?'大':'小'} ${e}`,say:[[`哪一個是第二${big?'大':'小'}的？`]],ok:[[`對，第二${big?'大':'小'}`]],prompt:`<div class="ask big2">哪一個是<b class="hl">第二${big?'大':'小'}</b>的？</div><div class="hint">先找最${big?'大':'小'}的，再找下一個</div>`,why:`最${big?'大':'小'}的先拿走，剩下的裡面最${big?'大':'小'}的就是第二${big?'大':'小'}`,opts:sz,ans:sz.indexOf(r),labels:sz.map(z=>`<span style="font-size:${z}px;line-height:1">${e}</span>`)}}}],
+ l2:[
+  {t:0,f(){const S2=[['🔴','🔵','顏色'],['🟥','🔴','形狀'],['⬆️','⬇️','方向'],['🟡','🟨','形狀'],['🍎','🍏','顏色'],['🐟','🐠','花紋']];const [a,b,why]=pick(S2);const k=rnd(4);const cells=[0,1,2,3].map(i=>i===k?b:a);
+   return{item:`找不同 ${a}${b}`,say:[['哪一個跟別人不一樣？']],prompt:`<div class="ask" style="font-size:34px">哪一個不一樣？</div><div class="hint">看仔細：${why}</div>`,why:`其他都是 ${a}，這個的<b>${why}</b>不一樣`,opts:[0,1,2,3],ans:k,labels:cells.map(x=>`<span style="font-size:52px">${x}</span>`)}}},
+  {t:1,f(){const n=2+rnd(3),k=rnd(4),e=pick(THEMES)[0];const cnts=[0,1,2,3].map(i=>i===k?n+(Math.random()<.5?1:-1):n);
+   return{item:`哪組不一樣多 ${n}`,say:[['哪一組的數量跟別人不一樣？']],ok:[[`這組有${cnts[k]}個`]],prompt:`<div class="ask">哪一組的<b class="hl">數量</b>跟別人不一樣？</div>`,why:`其他每組都是 ${n} 個，這組有 <b>${cnts[k]}</b> 個`,opts:[0,1,2,3],ans:k,labels:cnts.map(c=>`<span style="font-size:24px;line-height:1.2">${e.repeat(c)}</span>`)}}}],
+ l8:[
+  {t:0,f(){const o=pick(PAIR);const w=shuffle(PAIR.filter(x=>x!==o&&x[1]!==o[1])).map(x=>x[0]).filter((x,i,A)=>x!==o[0]&&A.indexOf(x)===i).slice(0,NW());
+   return{item:`反配對 ${o[2]}`,say:[['它跟哪一個是一對？']],prompt:`<div class="pic">${o[1]}</div><div class="ask">跟哪一個是一對？</div>`,why:`${o[0]} ${o[1]}：${o[2]}`,whySay:[[o[2]]],...opts(o[0],w)}}},
+  {t:1,f(){const ps=shuffle(PAIR).slice(0,4);const k=rnd(4);const sw=ps[(k+1)%4];const shown=ps.map((p,i)=>i===k?[p[0],sw[1]]:[p[0],p[1]]);if(PAIR.some(p=>p[0]===shown[k][0]&&p[1]===shown[k][1]))NOPE();
+   return{item:`哪一對錯 ${ps[k][2]}`,say:[['哪一對配錯了？']],ok:[[`${ps[k][0]}要配${ps[k][1]}`]],prompt:`<div class="ask big2">哪一對<b class="hl">配錯了</b>？</div>`,why:`${ps[k][0]} 應該配 ${ps[k][1]}：${ps[k][2]}`,whySay:[[ps[k][2]]],opts:[0,1,2,3],ans:k,labels:shown.map(p=>`<span style="font-size:40px;display:inline-flex;align-items:center;gap:6px">${p[0]}<i style="display:inline-block;width:22px;height:4px;border-radius:2px;background:currentColor;opacity:.4"></i>${p[1]}</span>`)}}}],
+ l3:[
+  {t:0,f(){const e=pick(THEMES)[0],st=pick([1,1,2]),a=1;const seq=[0,1,2,3].map(k=>a+k*st),r=seq[3];
+   return{item:`長大規律 ${st}`,say:[['一次多幾個？下一個是幾個？']],ok:[[`${r}個`]],prompt:`<div class="seq" style="align-items:flex-end;gap:16px">${seq.slice(0,3).map(n=>`<span style="font-size:22px;display:grid;grid-template-columns:repeat(${Math.min(n,4)},auto);line-height:1">${e.repeat(n)}</span>`).join('<em>→</em>')}<em>→</em><span class="hole hp">?</span></div><div class="ask">下一個會有幾個？</div>`,why:`每次多 <b>${st}</b> 個：${seq.join('、')}`,...opts(r,[...new Set([r+1,r-1,r+st,seq[2]])].filter(x=>x>0&&x!==r).slice(0,NW()))}}},
+  {t:1,f(){const st=pick([1,2,5,10]),a=rnd(10)*(st===10?1:1),n=5,seq=[...Array(n)].map((_,k)=>a+k*st),k=1+rnd(n-2),bad=seq[k]+pick([1,-1])*(st===1?2:1);if(bad<0)NOPE();const show=seq.map((x,i)=>i===k?bad:x);
+   return{item:`放錯的數 ${st}`,say:[['哪一個數放錯了？']],ok:[[`${bad}放錯了，應該是${seq[k]}`]],prompt:`<div class="ask">每次加一樣多，<b class="hl">哪一個放錯了</b>？</div>`,why:`每次加 ${st}：${seq.join('、')}，${bad} 應該是 <b>${seq[k]}</b>`,opts:show.map((x,i)=>i),ans:k,labels:show.map(x=>`<span style="font-family:Fredoka">${x}</span>`)}}}],
+ l1:[
+  {t:1,f(){const set=shuffle(pick(SETS)).slice(0,2),unit=pick([[0,1],[0,0,1],[0,1,1]]),len=unit.length*3,full=[...Array(len)].map((_,k)=>set[unit[k%unit.length]]);const k=unit.length+rnd(len-unit.length);const shown=full.slice();shown[k]=set[unit[k%unit.length]===0?1:0];
+   return{item:`規律找錯 ${unit.join('')}`,say:[['哪一個排錯了？']],ok:[['找到了']],prompt:`<div class="ask">規律裡<b class="hl">哪一個排錯了</b>？點它</div>`,why:`${unit.map(i=>set[i]).join(' ')} 一直重複，第 ${k+1} 個應該是 ${full[k]}`,opts:shown.map((x,i)=>i),ans:k,labels:shown.map(x=>`<span style="font-size:30px">${x}</span>`),col:0}}}],
+ /* 生活 */
+ c2:[
+  {t:0,f(){const ms=clkLv();const h=1+rnd(12),m=pick(ms);const w=[];while(w.length<2){const h2=1+rnd(12),m2=pick(ms);if((h2!==h||m2!==m)&&!w.some(x=>x[0]===h2&&x[1]===m2))w.push([h2,m2])}const all=shuffle([[h,m],...w]);
+   return{item:`找時鐘 ${tTxt(h,m)}`,say:[[`哪一個是${tSay(h,m)}？`]],ok:[[tSay(h,m)]],prompt:`<div class="ask big2">哪一個時鐘是 <b class="hl">${tTxt(h,m)}</b>？</div>`,why:clkWhy(h,m),opts:all.map(x=>x.join(':')),ans:all.findIndex(x=>x[0]===h&&x[1]===m),labels:all.map(([a,b])=>`<span class="oclk">${clockSVG(a,b)}</span>`)}}},
+  {t:1,f(){const h=1+rnd(12),d=pick([1,2,3]),later=Math.random()<.6,h2=((h-1+(later?d:-d)+12)%12)+1;const w=[...new Set([((h2)%12)+1,((h2+10)%12)+1,h])].filter(x=>x!==h2).slice(0,2);const all=shuffle([h2,...w]);
+   return{item:`${later?'過':'前'}${d}小時 ${h}`,say:[[`現在${HN(h)}點，${later?`再過${d}個小時`:`${d}個小時以前`}是幾點？`]],ok:[[`${HN(h2)}點`]],prompt:`${clockSVG(h,0)}<div class="ask">${later?`再過 <b class="hl">${d} 個小時</b>`:`<b class="hl">${d} 個小時以前</b>`}是幾點？</div>`,why:`短針${later?'往前':'往回'}走 ${d} 格：${h} 點 → <b>${h2} 點</b>`,opts:all,ans:all.indexOf(h2),labels:all.map(x=>`${x} 點`)}}}],
+ c6:[
+  {t:0,f(){const ps=LV()?POS:POS.slice(0,5);const [n,c]=pick(ps);const who=pick(['🐱','🐶','🐰','🐻']),thing=pick([['📦','箱子'],['🪑','椅子'],['🌳','樹']]);const w=shuffle(ps.filter(x=>x[0]!==n)).slice(0,2);const all=shuffle([[n,c],...w]);
+   return{item:`放哪裡 ${n}`,say:[[`哪一張是小動物在${thing[1]}的${n}？`]],ok:[[`在${thing[1]}的${n}`]],prompt:`<div class="ask big2">哪一張是 ${who} 在${thing[1]}的<b class="hl">${n}</b>？</div>`,why:`${who} 在${thing[1]}的<b>${n}</b>`,opts:all.map(x=>x[0]),ans:all.findIndex(x=>x[0]===n),labels:all.map(([_,cc])=>`<span class="posbox mini"><span class="thing">${thing[0]}</span><span class="who ${cc}">${who}</span></span>`)}}},
+  {t:1,f(){const sp=shuffle(POS.slice(0,4)).slice(0,3),an=shuffle(['🐱','🐶','🐰','🐻','🐸']).slice(0,3),k=rnd(3);const thing=pick([['📦','箱子'],['🌳','樹'],['🏠','房子']]);
+   return{item:`誰在${sp[k][0]}`,say:[[`誰在${thing[1]}的${sp[k][0]}？`]],ok:[[`對，在${sp[k][0]}`]],prompt:`<div class="posbox"><span class="thing">${thing[0]}</span>${sp.map((p,i)=>`<span class="who ${p[1]}">${an[i]}</span>`).join('')}</div><div class="ask">誰在${thing[1]}的<b class="hl">${sp[k][0]}</b>？</div>`,why:`${an[k]} 在${thing[1]}的<b>${sp[k][0]}</b>${'左邊右邊'.includes(sp[k][0])?'（從你看過去的方向）':''}`,...opts(an[k],an.filter((_,i)=>i!==k))}}}],
+ c7:[
+  {t:0,f(){const [e,f]=pick(EMO);const w=shuffle(EMO.filter(x=>x[1]!==f&&!(EMOX[f]||[]).includes(x[1]))).slice(0,2).map(x=>x[0]);
+   return{item:`找表情 ${f}`,say:[[`哪一個是${f}的臉？`]],ok:[[f]],prompt:`<div class="ask big2">哪一個是 <b class="hl">${f}</b> 的臉？</div>`,why:`${e} 是${f}：看看眼睛和嘴巴`,...opts(e,w)}}}],
+ c8:[
+  {t:0,f(){const [e,q,a,w0]=pick(TRF);const yes=Math.random()<.5,ans=yes?a:pick(w0);
+   return{item:`交通對不對 ${q}`,say:[[q],[ans],['這樣對不對？']],ok:[[yes?'對，這樣很安全':`不對，要${a}`]],prompt:`<div class="pic">${e}</div><div class="ask">${q}</div><div class="ask big2">「${ans}」</div><div class="ask">這樣對不對？</div>`,why:yes?`對，<b>${a}</b>才安全`:`不對！要<b>${a}</b>才安全`,whySay:[[`要${a}，這樣才安全`]],...OX(yes)}}}],
+ c9:[
+  {t:0,f(){const [n,st]=pick(ROUT);const em=x=>x.split('|')[0],lb=x=>x.split('|')[1];const first=Math.random()<.5,r=first?st[0]:st[st.length-1];const all=shuffle(st.slice());
+   return{item:`${first?'第一':'最後'}步 ${n}`,say:[[`${n}的時候，${first?'第一步':'最後一步'}是什麼？`]],ok:[[lb(r)]],prompt:`<div class="ask big2">${n}的時候，<b class="hl">${first?'第一步':'最後一步'}</b>是什麼？</div>`,why:`${n}：${st.map(lb).join(' → ')}`,whySay:[[st.map(lb).join('，然後')]],opts:all,ans:all.indexOf(r),labels:all.map(x=>`${em(x)} ${lb(x)}`),small:1}}},
+  {t:1,f(){const [n,st]=pick(ROUT);const em=x=>x.split('|')[0],lb=x=>x.split('|')[1];const sw=[[1,0,2],[0,2,1],[2,1,0],[1,2,0]];const ws=shuffle(sw).slice(0,2).map(p=>p.map(i=>st[i]));const all=shuffle([st,...ws]);
+   return{item:`哪個順序對 ${n}`,say:[[`${n}，哪一個順序是對的？`]],ok:[['對，順序是這樣']],prompt:`<div class="ask big2">${n}，哪一個<b class="hl">順序</b>是對的？</div>`,why:`${n}：${st.map(lb).join(' → ')}`,whySay:[[st.map(lb).join('，然後')]],opts:all.map(x=>x.join()),ans:all.indexOf(st),labels:all.map(x=>`<span style="font-size:40px">${x.map(em).join('→')}</span>`),col:1}}}],
+ c11:[
+  {t:0,f(){const m=pick(MIX);const w=shuffle(MIX.filter(x=>x[4]!==m[4])).slice(0,2).map(x=>[x[0],x[1],x[2],x[3]]);const all=shuffle([[m[0],m[1],m[2],m[3]],...w]);
+   return{item:`反混色 ${m[4]}`,say:[[`哪兩個顏色混在一起，會變成${m[4]}色？`]],ok:[[`${m[0]}色加${m[2]}色`]],prompt:`<div class="mixq"><span class="hole hp">?</span><b>＝</b>${dot(m[5])}</div><div class="ask">哪兩個顏色混在一起會變成 <b>${m[4]}色</b>？</div>`,why:`${m[0]}色＋${m[2]}色＝<b>${m[4]}色</b>`,opts:all.map(x=>x[0]+x[2]),ans:all.findIndex(x=>x[0]===m[0]&&x[2]===m[2]),labels:all.map(x=>`${dot(x[1])}＋${dot(x[3])}`)}}},
+  {t:0,f(){const C=[...new Map(MIX.flatMap(x=>[[x[0],x[1]],[x[2],x[3]],[x[4],x[5]]])).entries()].filter(x=>x[0]!=='白');const c=pick(C);const w=shuffle(C.filter(x=>x[0]!==c[0])).slice(0,NW());const all=shuffle([c,...w]);
+   return{item:`認顏色 ${c[0]}`,say:[[`哪一個是${c[0]}色？`]],ok:[[`${c[0]}色`]],prompt:`<div class="ask big2">哪一個是 <b class="hl">${c[0]}色</b>？</div>`,why:`${dot(c[1])} 是<b>${c[0]}色</b>`,opts:all.map(x=>x[0]),ans:all.indexOf(c),labels:all.map(x=>dot(x[1]))}}}],
+ c12:[
+  {t:0,f(){const b=pick(BODY);const w=shuffle(BODY.filter(x=>x!==b)).slice(0,NW()).map(x=>x[2]);
+   return{item:`身體用途 ${b[1]}`,say:[[`${b[1]}是用來做什麼的？`]],ok:[[b[2]]],small:1,prompt:`<div class="pic">${b[0]}</div><div class="ask">${b[1]}是用來做什麼的？</div>`,why:`${b[1]}用來<b>${b[2]}</b>`,...opts(b[2],w)}}}],
+ c4:[
+  {t:1,f(){const mk=()=>{const cs=[...Array(1+rnd(3))].map(()=>pick([1,5,10])).sort((a,b)=>b-a);return[cs,cs.reduce((a,b)=>a+b,0)]};const A=mk();let B=mk();let g=0;while(B[1]===A[1]&&g++<20)B=mk();if(B[1]===A[1])NOPE();const k=A[1]>B[1]?0:1;
+   return{item:`哪邊錢多 ${A[1]}/${B[1]}`,say:[['哪一邊的錢比較多？']],ok:[[`${Math.max(A[1],B[1])}元比較多`]],prompt:`<div class="ask">哪一邊的<b class="hl">錢</b>比較多？</div><div class="hint">不是看硬幣有幾個，是看加起來幾元</div>`,why:`左邊 ${A[1]} 元，右邊 ${B[1]} 元，<b>${k?'右':'左'}邊</b>比較多`,opts:['左','右'],ans:k,labels:[A,B].map(x=>`<span class="coins sm">${x[0].map(coin).join('')}</span>`),col:0}}},
+  {t:2,f(){const p=pick([6,7,11,12,15,16,20,25,30]);const mk=()=>{const out=[];let r=p;for(const c of [10,5,1])while(r>=c&&Math.random()<.9){out.push(c);r-=c}while(r>0){out.push(1);r--}return out};const ok=mk();const bad=()=>{const x=mk();x[rnd(x.length)]=pick([1,5,10]);return x};const ws=[];let g=0;while(ws.length<2&&g++<30){const x=bad().sort((a,b)=>b-a);const s=x.reduce((a,b)=>a+b,0);if(s!==p&&!ws.some(y=>y.join()===x.join()))ws.push(x)}if(ws.length<2)NOPE();const all=shuffle([ok,...ws]);
+   return{item:`付 ${p} 元`,say:[[`要付${p}元，哪一個剛好？`]],ok:[[`剛好${p}元`]],prompt:`<div class="ask big2">要付 <b class="hl">${p} 元</b>，<br>哪一個剛好？</div>`,why:`${ok.join(' + ')} = <b>${p}</b> 元`,opts:all.map(x=>x.join()),ans:all.indexOf(ok),labels:all.map(x=>`<span class="coins sm">${x.map(coin).join('')}</span>`),col:1}}}],
+ /* 生字 */
+ h3:[
+  {t:0,f(){const c=pick(pool());if(!c[1])NOPE();const w=shuffle([...new Set(allChars().map(v=>v[1]).filter(z=>z&&z!==c[1]))]).slice(0,2);
+   return{item:c[0],ok:[[c[0]]],rep:[[c[0]]],say:[['這個字怎麼唸？']],prompt:`<div class="big" style="font-size:96px">${c[0]}</div><div class="ask">這個字的注音是哪一個？</div>`,why:`<b>${c[0]}</b> 唸 ${c[1]}`,small:1,...opts(c[1],w)}}},
+  {t:1,f(){const c=pick(pool()),yes=Math.random()<.5,s=yes?c:pick(allChars().filter(v=>v[0]!==c[0]&&v[1]!==c[1]));
+   return{item:c[0],rep:[[s[0]]],say:[['我唸'],[s[0]],['對不對？']],ok:[[yes?`對，是${c[0]}`:`不對，這是${c[0]}`]],prompt:`<div class="big" style="font-size:96px">${c[0]}</div><div class="ask">我唸的對不對？</div>`,why:yes?`對，<b>${c[0]}</b> 唸 ${c[1]}`:`剛剛唸的是「${s[0]}」，這個字是 <b>${c[0]}</b>，唸 ${c[1]}`,...OX(yes)}}}],
+ h2:[
+  {t:0,f(){if(!BOOK)NOPE();const q=bookQ();const words=[q.a,...q.d.slice(0,NW())].map(x=>q.s.replace('___',x));const r=words[0];
+   return{item:q.a,say:[['哪一個詞是對的？']],ansSay:[r],ok:[[r]],prompt:`<div class="ask big2">哪一個詞<b class="hl">寫對了</b>？</div>`,why:`是「<b>${r}</b>」`,...opts(r,words.slice(1))}}}]
+};
+/* 把變化題型接到遊戲上：原本的題型比重 1.5，其他各 1；大多不會連續兩題同一種，但也不是固定輪流 */
+for(const sj in GAMES)for(const g of GAMES[sj])if(g.gen&&VAR[g.id]){const base=g.gen;g.gen=function(){const all=[{f:base,w:1.5,k:-1},...VAR[g.id].map((x,k)=>({f:x.f,w:1,t:x.t,k}))].filter(x=>(x.t||0)<=T4());
+  let L=all.length>1&&Math.random()<.7?all.filter(x=>!(G&&G.vk===x.k)):all;if(!L.length)L=all;
+  for(let tries=0;tries<4;tries++){let r=Math.random()*L.reduce((a,b)=>a+b.w,0),c=L[L.length-1];for(const x of L){r-=x.w;if(r<=0){c=x;break}}try{const q=c.f.call(g);if(G)G.vk=c.k;return q}catch(e){}}if(G)G.vk=-1;return base.call(g)}}
 
 
 /* ====== 邏輯：規律、分類、序列、對應、空間（參考蒙特梭利：先具體再抽象，一次只換一個條件） ====== */
@@ -1409,7 +1558,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__var=()=>VAR;window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
