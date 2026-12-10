@@ -15,3 +15,11 @@ with sync_playwright() as p:
         pg.wait_for_timeout(2500)
         pg.locator('#tv canvas').screenshot(path=str(out / f'{id}.png'), omit_background=True)
     b.close()
+
+# 裁掉透明邊、置中放大成 256×256，商店格子裡看起來一樣大
+from PIL import Image
+for f in out.glob('*.png'):
+    im = Image.open(f).convert('RGBA'); a = im.split()[3].point(lambda v: 255 if v > 40 else 0); bb = a.getbbox()
+    if not bb: continue
+    im = im.crop(bb); s = max(im.size); c = Image.new('RGBA', (s, s), (0, 0, 0, 0)); c.paste(im, ((s - im.size[0]) // 2, (s - im.size[1]) // 2))
+    c = c.resize((220, 220), Image.LANCZOS); o = Image.new('RGBA', (256, 256), (0, 0, 0, 0)); o.paste(c, (18, 18)); o.save(f, optimize=True)
