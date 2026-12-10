@@ -146,9 +146,12 @@ window.PET3D = (function () {
   /* ---------- 家具與收納 ---------- */
   const WOOD = 0xd39a63, WOOD2 = 0xb07a48;
   // 家具擺放位置：[x, z, 轉向]
-  const SPOT = { sofa: [-0.9, -3.4, 0.1], tent: [3.1, -2.7, -0.6], aquarium: [-3.3, -2.0, 0.8], table: [3.3, -0.5, -1.2], slide: [-3.4, 0.7, 1.3], swing: [3.3, 1.1, -1.4], sandbox: [-2.3, 2.1, 0.5], xtree: [-0.3, -4.3, 0], home: [1.05, -2.75, -0.25], rug: [0, 0.15, 0], bed: [-1.95, 0.55, 0.5], shelf: [-1.8, -1.8, 0.35], box: [1.9, -1.55, -0.35], plant: [2.55, 0.2, -0.3], lamp: [-2.8, -0.6, 0.5] };
+  const SPOT = { sofa: [-1.4, -4.4, 0.1], tent: [4.0, -3.5, -0.6], aquarium: [4.3, -1.6, -1.1], table: [4.3, 0.6, -1.3], slide: [-4.4, 0.9, 1.3], swing: [-4.0, -3.9, 0.7], sandbox: [-3.0, 2.7, 0.5], xtree: [-0.1, -5.6, 0], home: [1.5, -3.6, -0.25], rug: [0, 0.15, 0], bed: [-2.5, 0.7, 0.5], shelf: [-2.6, -2.4, 0.35], box: [2.5, -1.9, -0.35], plant: [3.9, -5.0, -0.3], lamp: [-4.3, -1.3, 0.5] };
   // 家具相對寵物的大小（原本偏小）
-  const FSC = { sofa: 1.1, tent: 1.2, aquarium: 1.1, table: 1.1, slide: 1.2, swing: 1.2, sandbox: 1.1, xtree: 1.3, home: 1.45, rug: 1.1, bed: 1.3, shelf: 1.35, box: 1.4, plant: 1.55, lamp: 1.35 };
+  // 以寵物身高（約 3.4）為基準，照真實比例放大：狗屋、帳篷要比寵物大（進得去），沙發、床、鞦韆、溜滑梯是寵物尺寸，燈和聖誕樹比寵物高
+const FSC0 = { sofa: 1.1, tent: 1.2, aquarium: 1.1, table: 1.1, slide: 1.2, swing: 1.2, sandbox: 1.1, xtree: 1.3, home: 1.45, rug: 1.1, bed: 1.3, shelf: 1.35, box: 1.4, plant: 1.55, lamp: 1.35 };
+const FSC = { sofa: 1.7, tent: 1.9, aquarium: 1.7, table: 1.6, slide: 1.9, swing: 2.0, sandbox: 1.5, xtree: 1.8, home: 2.4, rug: 1.5, bed: 1.6, shelf: 1.75, box: 1.6, plant: 2.0, lamp: 1.9 };
+const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   function makeWearItem(emoji) {
     const holder = { wear: new T.Group() }; setWear(holder, emoji); const g = new T.Group(); const c = holder.wear.children[0]; if (!c) return g;
     c.position.set(0, emoji === '🕶️' ? 0.2 : emoji === '🎀' || emoji === 'bowtie' ? 0.18 : ['scarf', 'bell'].includes(emoji) ? 0.12 : emoji === 'cape' ? 1.2 : 0.1, 0); c.rotation.set(0, 0, 0); g.add(c); return g;
@@ -269,7 +272,7 @@ window.PET3D = (function () {
     S.setToy(S.o.toy); S.setRoom(S.o.home);
     S.rotY = -0.3; S.B = { name: 'idle', t: 0, dur: 1.5 }; S.blinkT = 2; S.act = null; S.actT = 0; S.radius = S.o.radius || 1.25;
     if (S.o.mood === 'sleep') S.go('sleep', 9999);
-    S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const d = Math.max(2.75 / th, 2.5 / (th * a)); cam.position.set(0, d * 0.4, d); cam.lookAt(0, 1.3, 0); cam.updateProjectionMatrix(); };
+    S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const fr = S.F && Object.keys(S.F).length ? 1.3 : 1; const d = Math.max(2.75 * fr / th, 2.5 * fr / (th * a)); cam.position.set(0, d * 0.4, d); cam.lookAt(0, 1.3, 0); cam.updateProjectionMatrix(); };
     S.ro = new ResizeObserver(S.resize); S.ro.observe(el); S.resize();
     let down = null, moved = 0;
     S.pd = e => { down = { x: e.clientX, r: S.rotY }; moved = 0; try { el.setPointerCapture(e.pointerId); } catch (_) {} };
@@ -298,13 +301,13 @@ window.PET3D = (function () {
     const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
     put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.5, 0.26);
     S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
-    S.block = ['shelf', 'box', 'plant', 'lamp', 'home', 'sofa', 'tent', 'aquarium', 'table', 'slide', 'swing', 'xtree'].filter(k => S.F[k]).map(k => [SPOT[k][0], SPOT[k][1]]);
+    if (S.resize) S.resize(); S.block = ['shelf', 'box', 'plant', 'lamp', 'home', 'sofa', 'tent', 'aquarium', 'table', 'slide', 'swing', 'xtree'].filter(k => S.F[k]).map(k => [SPOT[k][0], SPOT[k][1]]);
     if (S.B && S.B.name === 'sleep' && !S.F.bed) S.onBed = false;
   };
   Stage.prototype.hearts = function (n) {
     const S = this; if (reduce) return; if (!S.heartTex) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#ff5a7a'; x.font = '52px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('♥', 32, 36); S.heartTex = new T.CanvasTexture(c); }
     S.fx = S.fx || []; for (let i = 0; i < n; i++) { const m = new T.Sprite(new T.SpriteMaterial({ map: S.heartTex, transparent: true, depthWrite: false })); m.scale.setScalar(0.35 + Math.random() * 0.15); m.position.set(S.pet.x + (Math.random() - 0.5) * 0.8, 1.9 + Math.random() * 0.3, S.pet.z + 0.3); m.userData = { t: 0, d: 1.2 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.3, delay: i * 0.12 }; S.world.add(m); S.fx.push(m); } };
-  Stage.prototype.sleepSpot = function () { return this.F.home ? this.front('home', 0.75) : SPOT.bed; };
+  Stage.prototype.sleepSpot = function () { return this.F.home ? this.front('home', 0.75 * KR('home')) : SPOT.bed; };
   Stage.prototype.front = function (id, d) { const sp = SPOT[id]; return [sp[0] + Math.sin(sp[2]) * d, sp[1] + Math.cos(sp[2]) * d]; };
   Stage.prototype.status = function (name) { this.o.onStatus && this.o.onStatus(`${this.o.name || ''}${LABEL[name] || ''}`); };
   Stage.prototype.go = function (name, dur) {
@@ -356,13 +359,13 @@ window.PET3D = (function () {
       case 'look': p.hd += angTo(p.hd, faceCam) * 0.05; headYaw = Math.sin(B.t * 2.2) * 0.6; headX = -0.08; if (B.t > B.dur) S.next(); break;
       case 'walk': if (walkTo(B.tx, B.tz, 0.04, 0.9) < 0.05) S.go(Math.random() < 0.5 ? 'idle' : 'look', 2); break;
       case 'sit': p.hd += angTo(p.hd, faceCam) * 0.05; bodyY = -0.1; lean = -0.12; tailSpeed *= 1.6; headX = -0.06; if (B.t > B.dur) S.next(); break;
-      case 'box': { const f = S.front('box', 1.15); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.box; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = 0.35 + Math.max(0, Math.sin(B.t * 9)) * 0.25; headDY = -0.12; tailSpeed *= 2.2; hop = Math.abs(Math.sin(B.t * 4.5)) * 0.05; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('spin', 1.6); break; }
-      case 'shelf': { const f = S.front('shelf', 1.25); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.shelf; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = -0.32; headYaw = Math.sin(B.t * 1.4) * 0.35; tailSpeed *= 1.4; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
+      case 'box': { const f = S.front('box', 1.15 * KR('box')); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.box; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = 0.35 + Math.max(0, Math.sin(B.t * 9)) * 0.25; headDY = -0.12; tailSpeed *= 2.2; hop = Math.abs(Math.sin(B.t * 4.5)) * 0.05; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('spin', 1.6); break; }
+      case 'shelf': { const f = S.front('shelf', 1.25 * KR('shelf')); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.shelf; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = -0.32; headYaw = Math.sin(B.t * 1.4) * 0.35; tailSpeed *= 1.4; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
       case 'sleep': if (S.F && (S.F.home || S.F.bed) && S.o.mood !== 'sleep' && !S.onBed) { const sp = S.sleepSpot(); const d = walkTo(sp[0], sp[1], 0.03, 0.9); B.t = 0; if (d < 0.06) { S.onBed = true; S.status('sleep'); } else { if (B.lab !== 1) { B.lab = 1; S.status('bed'); } break; } }
         if (S.o.mood === 'sleep' && S.F && (S.F.home || S.F.bed) && !S.onBed) { const sp = S.sleepSpot(); p.x = sp[0]; p.z = sp[1]; S.onBed = true; }
         if (S.onBed && S.F.home && !S.F.bed) p.hd += angTo(p.hd, Math.PI) * 0.1;
         bodyY = -0.28; headDY = -0.35; headX = 0.32; eyesOpen = false; breath = 1.1; amp = 1.8; tailSpeed = 0; if (B.stir > 0) { B.stir -= dt; headYaw = Math.sin(B.stir * 18) * 0.12; } if (B.t > B.dur) { S.onBed = false; S.wokeAt = performance.now(); S.go('stretch', 2.4); } break;
-      case 'ride': { const sp = SPOT.swing; if (!S.ride) { const f = S.front('swing', 1.0); if (walkTo(f[0], f[1], 0.05, 1.1) < 0.08) { S.ride = true; p.x = sp[0]; p.z = sp[1]; } B.t = Math.min(B.t, 0.1); } else { p.hd = sp[2]; bodyY = -0.1; lean = -0.1; tailSpeed *= 2; eyesOpen = Math.sin(t * 1.6) > -0.6; } if (B.t > B.dur) { S.ride = false; const f = S.front('swing', 1.0); p.x = f[0]; p.z = f[1]; S.go('spin', 1.4); } break; }
+      case 'ride': { const sp = SPOT.swing; if (!S.ride) { const f = S.front('swing', 1.0 * KR('swing')); if (walkTo(f[0], f[1], 0.05, 1.1) < 0.08) { S.ride = true; p.x = sp[0]; p.z = sp[1]; } B.t = Math.min(B.t, 0.1); } else { p.hd = sp[2]; bodyY = -0.1; lean = -0.1; tailSpeed *= 2; eyesOpen = Math.sin(t * 1.6) > -0.6; } if (B.t > B.dur) { S.ride = false; const f = S.front('swing', 1.0 * KR('swing')); p.x = f[0]; p.z = f[1]; S.go('spin', 1.4); } break; }
       case 'sand': { const sp = SPOT.sandbox; const d = walkTo(sp[0], sp[1] - 0.1, 0.4, 1.0); if (d < 0.45) { headX = 0.35 + Math.max(0, Math.sin(B.t * 10)) * 0.25; headDY = -0.15; tailSpeed *= 2; if (p.legs[0]) p.legs[0].position.y = p.legs[0].userData.y + Math.abs(Math.sin(B.t * 12)) * 0.15; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
       case 'stretch': p.hd += angTo(p.hd, faceCam) * 0.05; { const k = Math.sin(Math.min(1, B.t / B.dur) * Math.PI); lean = 0.38 * k; bodyY = -0.06 * k; headX = -0.25 * k; eyesOpen = k < 0.6; tailSpeed *= 0.5; } if (B.t > B.dur) S.go('look', 2); break;
       case 'scratch': p.hd += angTo(p.hd, faceCam) * 0.05; bodyY = -0.1; lean = -0.12; headYaw = 0.35; headX = 0.1; if (p.legs[3]) { p.legs[3].position.y = p.legs[3].userData.y + 0.25 + Math.abs(Math.sin(B.t * 22)) * 0.12; } eyesOpen = Math.sin(B.t * 3) > -0.3; if (B.t > B.dur) S.go('idle', 1.2); break;
@@ -385,7 +388,7 @@ window.PET3D = (function () {
     if (S.F) for (const k in S.F) { const a = S.F[k].userData.anim; if (a) a(t); }
     if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
     // 套用姿勢
-    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; p.root.position.set(p.x + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4, S.ride ? 0.32 + (1 - Math.cos(sw)) * 1.2 : S.onBed ? 0.26 : 0, p.z + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4); } p.root.rotation.y = p.hd; p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
+    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; p.root.position.set(p.x + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed ? 0.26 * KR('bed') : 0, p.z + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.y = p.hd; p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
     const br = reduce ? 0 : Math.sin(t * breath);
     p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);
     p.body.position.y = bodyY + hop; p.body.rotation.x = lean + (B.name === 'sleep' ? 0.12 : 0);
