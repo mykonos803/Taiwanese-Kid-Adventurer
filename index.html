@@ -238,7 +238,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .seq.size{align-items:flex-end;gap:10px;min-height:120px}.seq.ord{font-size:58px;align-items:center}
 .ugs{font-size:34px;gap:10px!important;margin-top:8px}.ug{display:inline-flex;gap:2px;border:3px solid var(--star);border-radius:14px;padding:2px 6px;background:#fff;animation:popin .4s both}
 .ug:nth-child(2){animation-delay:.3s}.ug:nth-child(3){animation-delay:.6s}.ug:nth-child(4){animation-delay:.9s}.ug:nth-child(5){animation-delay:1.2s}
-.shadow{filter:brightness(0) opacity(.85)}.pic.sm{font-size:44px;display:flex;justify-content:center;gap:16px}
+.shadow{filter:brightness(0) opacity(.85)}.shadow.hard{filter:brightness(0) opacity(.55) blur(1.5px);transform:rotate(-8deg)}.ico{width:1.1em;height:1.3em;vertical-align:middle}.opt .ico,.seq .ico{width:1.5em;height:1.7em}.pic.sm{font-size:44px;display:flex;justify-content:center;gap:16px}
 .cubes{width:min(100%,420px);height:250px;margin:0 auto;border-radius:20px;background:linear-gradient(#eaf4ff,#fff);touch-action:none}
 [data-skin=space] .cubes{background:linear-gradient(#2a2558,#3a3470)}
 
@@ -748,20 +748,23 @@ function genOdd(){const pool=LV()>=1&&Math.random()<.4?ODD2:ODD;const ks=shuffle
  return{item:`找不同（${ks[0]}）`,say:[['哪一個跟別人不一樣？']],prompt:`<div class="ask" style="font-size:34px">哪一個不一樣？</div>`,why:`${same.join(' ')} 都是<b>${ks[0]}</b>，${odd} 不是`,whySay:[[`其他都是${ks[0]}`]],...opts(odd,same)}}
 // 影子配對：看黑影子找出是哪一個（視覺辨識）
 const SHAD=['🐘','🦒','🐢','🦀','🐌','🦕','🐇','🦋','🐓','🐟','✈️','🚲','🎸','☂️','🍐','🍄','🌵','⚓','🦈','🐿️'];
-function genShadow(){const r=pick(SHAD);const w=shuffle(SHAD.filter(x=>x!==r)).slice(0,LV()?3:2);
- return{item:`影子 ${r}`,say:[['這是誰的影子？']],prompt:`<div class="pic shadow">${r}</div><div class="ask">這是誰的影子？</div>`,why:`影子的形狀跟 ${r} 一模一樣<div class="pic sm">${r}<span class="shadow">${r}</span></div>`,...opts(r,w)}}
+const SHADF=[['🐘','🦒','🐇','🐿️','🦕','🐕','🐈','🐎','🐄','🐖','🦌','🐑'],['🐟','🦈','🐬','🐳','🐠','🐡'],['🦋','🐌','🦀','🐞','🐝','🐜','🕷️','🦂'],['🐓','🦆','🦅','🦉','🐧','🦜','🕊️'],['✈️','🚲','🚗','🚌','🚂','🛵','🚁','🚀'],['🍄','🌵','🌲','🌴','🌻','🍐','🍎','🍌'],['🎸','☂️','⚓','🔑','✂️','🎺','🔨','🪁']];
+/* 影子：幼幼班 3 選 1、隨便挑；大班 4 選 1；國小 4 選 1，而且其他選項都是同一類、外形相近（都是四隻腳的動物、都是交通工具…），要看細節才分得出來 */
+function genShadow(){const lv=LV();let r,w;if(lv>=2){const f=pick(SHADF);r=pick(f);w=shuffle(f.filter(x=>x!==r)).slice(0,3)}else{r=pick(SHAD);w=shuffle(SHAD.filter(x=>x!==r)).slice(0,lv?3:2)}
+ return{item:`影子 ${r}`,say:[['這是誰的影子？']],prompt:`<div class="pic shadow${lv>=2?' hard':''}">${r}</div><div class="ask">這是誰的影子？</div>`,why:`影子的形狀跟 ${r} 一模一樣<div class="pic sm">${r}<span class="shadow">${r}</span></div>`,...opts(r,w)}}
 // 大小排排站（粉紅塔）：從小排到大，空的是哪一個
 function genSize(){const lv=LV();const e=pick(['🐻','🍎','⭐','🌲','🏠','🐳','🎈']);const n=lv?5:4;const sz=[...Array(n)].map((_,k)=>28+k*(lv?16:20));
  const hole=lv?rnd(n):pick([n-1,0,1]);const big=Math.random()<.5;const order=big?sz.slice().reverse():sz;
  const cells=order.map((z,k)=>k===hole?`<span class="hole hp" style="width:${z+10}px;height:${z+10}px"></span>`:`<span class="si" style="font-size:${z}px;animation-delay:${k*.12}s">${e}</span>`).join('');
  const wrong=shuffle(sz.filter(z=>z!==order[hole])).slice(0,2);const all=shuffle([order[hole],...wrong]);
  return{item:`排大小 ${e}`,say:[[`從${big?'大':'小'}排到${big?'小':'大'}，空的是哪一個？`]],prompt:`<div class="ask">從${big?'大':'小'}排到${big?'小':'大'}</div><div class="seq size">${cells}</div>`,
-  opts:all,ans:all.indexOf(order[hole]),labels:all.map(z=>`<span style="font-size:${z}px;line-height:1">${e}</span>`),why:`一個比一個${big?'小':'大'}，空格要放剛好中間大小的`,whySay:[[`一個比一個${big?'小':'大'}`]]}}
+  opts:all,ans:all.indexOf(order[hole]),labels:all.map(z=>`<span style="font-size:${z}px;line-height:1">${e}</span>`),ok:[[`對，一個比一個${big?'小':'大'}`]],why:`一個比一個${big?'小':'大'}，空格要放剛好中間大小的`,whySay:[[`一個比一個${big?'小':'大'}`]]}}
 // 先後順序：生活與自然的順序
-const ORD=[['🥚','🐣','🐔','蛋→小雞→雞'],['🌱','🌿','🌳','種子發芽→長大→大樹'],['🌅','☀️','🌙','早上→中午→晚上'],['🐛','🛌','🦋','毛毛蟲→蛹→蝴蝶'],['🍞','🥪','😋','麵包→做三明治→吃掉'],['🛁','🧴','👕','洗澡→擦乳液→穿衣服'],['🥚','🍳','🍽️','蛋→煎蛋→吃'],['👶','🧒','🧑','寶寶→小孩→大人'],['☁️','🌧️','🌈','烏雲→下雨→彩虹'],['🍎','🔪','🥧','蘋果→切開→做派']];
+const ORD=[['🥚','🐣','🐔','蛋→小雞→雞'],['🌱','🌿','🌳','種子發芽→長大→大樹'],['🌅','☀️','🌙','早上→中午→晚上'],['🐛','蛹','🦋','毛毛蟲→蛹→蝴蝶'],['🍞','🥪','😋','麵包→做三明治→吃掉'],['🛁','🧴','👕','洗澡→擦乳液→穿衣服'],['🥚','🍳','🍽️','蛋→煎蛋→吃'],['👶','🧒','🧑','寶寶→小孩→大人'],['☁️','🌧️','🌈','烏雲→下雨→彩虹'],['🍎','🔪','🥧','蘋果→切開→做派']];
+const ICO={'蛹':'<svg class="ico" viewBox="0 0 40 48" aria-label="蛹"><path d="M6 4h28" stroke="#7a5233" stroke-width="3" stroke-linecap="round"/><path d="M20 5v5" stroke="#7a5233" stroke-width="2"/><path d="M20 10c8 3 11 12 9 21-2 8-6 13-9 14-3-1-7-6-9-14-2-9 1-18 9-21z" fill="#8fbf4a" stroke="#5f8a2c" stroke-width="2"/><path d="M14 22q6 3 12 0M13 29q7 3 14 0M15 36q5 2 10 0" stroke="#5f8a2c" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="23" cy="17" r="1.6" fill="#e8d35a"/></svg>'},icoH=x=>ICO[x]||x;
 function genOrder(){const o=pick(ORD);const hole=rnd(3);const r=o[hole];const wrong=shuffle(ORD.filter(x=>x!==o).map(x=>x[rnd(3)])).filter(x=>!o.includes(x)).slice(0,2);
- return{item:`順序 ${o[3]}`,say:[['空格裡是哪一個？']],prompt:`<div class="ask">先發生什麼？再來呢？</div><div class="seq ord">${o.slice(0,3).map((x,k)=>k===hole?'<span class="hole hp">?</span>':`<span class="si" style="animation-delay:${k*.15}s">${x}</span>`).join('<em>→</em>')}</div>`,
-  why:`順序是：<b>${o[3]}</b>`,whySay:[[o[3].replace(/→/g,'，然後')]],...opts(r,wrong)}}
+ return{item:`順序 ${o[3]}`,say:[['空格裡是哪一個？']],prompt:`<div class="ask">先發生什麼？再來呢？</div><div class="seq ord">${o.slice(0,3).map((x,k)=>k===hole?'<span class="hole hp">?</span>':`<span class="si" style="animation-delay:${k*.15}s">${icoH(x)}</span>`).join('<em>→</em>')}</div>`,
+  why:`順序是：<b>${o[3]}</b>`,whySay:[[o[3].replace(/→/g,'，然後')]],...(q=>({...q,labels:q.opts.map(icoH)}))(opts(r,wrong))}}
 // 誰配誰：生活中的對應關係
 const PAIR=[['🐝','🍯','蜜蜂做蜂蜜'],['🐰','🥕','兔子愛吃紅蘿蔔'],['🐒','🍌','猴子愛吃香蕉'],['🐱','🐟','貓咪愛吃魚'],['🐶','🦴','小狗愛啃骨頭'],['🐼','🎋','熊貓吃竹子'],['🐄','🥛','牛會產牛奶'],['🐔','🥚','雞會生蛋'],['🔑','🔒','鑰匙開鎖'],['🧦','🦶','襪子穿在腳上'],['🧤','✋','手套戴在手上'],['🪥','🦷','牙刷刷牙齒'],['☂️','🌧️','下雨要撐傘'],['🕶️','☀️','太陽大戴太陽眼鏡'],['✏️','📄','鉛筆寫在紙上']];
 function genPair(){const o=pick(PAIR);const w=shuffle(PAIR.filter(x=>x!==o).map(x=>x[1])).slice(0,LV()?3:2);
@@ -1074,6 +1077,8 @@ function revAdd(q){if(q.onShow||q.review)return;const p=P();p.rev=p.rev||{};cons
 function revDone(q){const p=P();if(!p.rev||!p.rev[G.g.id])return;p.rev[G.g.id]=p.rev[G.g.id].filter(x=>x.item!==q.item);save()}
 function revTake(){const p=P();const a=(p.rev||{})[G.g.id];G.revN=G.revN||0;if(!a||!a.length||G.revN>=2||G.seen.has('rv')||Math.random()>.35)return null;const old=a.filter(x=>Date.now()-x.t>20*3600e3);if(!old.length)return null;const r=pick(old);G.revN++;
  const o=r.opts.map((x,i)=>[x,i]),sh=shuffle(o);return Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),review:true})}
+/* 同一句說明（例如「這是誰的影子？」）每關只自動唸前 2 題，之後不再重複；喇叭按鈕隨時可以再聽。題目本身就是聲音的（聽音選圖等）每題內容不同，照常唸 */
+function autoSay(){const q=G.q;if(!q||!q.say)return;const k=JSON.stringify(q.say);G.sc=G.sc||{};G.sc[k]=(G.sc[k]||0)+1;if(S.set.rep==='all'||q.retry||G.sc[k]<=2)say(q.say)}
 function nextQ(){G.seen=G.seen||new Set();
  if(G.i>=G.total){const r=(G.retry||[]).shift();if(!r)return finish();const o=r.opts.map((x,i)=>[x,i]);const sh=shuffle(o);G.q=Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),tried:false,retry:true})}
  else{let q;const rv=revTake();if(rv){q=rv}else{for(let k=0;k<12;k++){q=G.g.gen();if(!G.seen.has(q.item))break}}G.seen.add(q.item);G.q=q;G.q.tried=false}
@@ -1379,6 +1384,7 @@ function pSet(){return `<div class="card">
  <span class="note">${S.set.petTime===false?'在寵物小屋裡（餵食、買東西、換裝）不會扣學習時間。':'在寵物小屋裡（餵食、買東西、換裝）也會扣學習時間。'}</span></div>
  <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
  <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「小藍的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
+ <div class="setrow"><b>題目說明的語音</b><div class="chips">${[['two','同樣的說明只唸前兩題'],['all','每一題都唸']].map(([k,n])=>`<button class="chip ${(S.set.rep||'two')===k?'on':''}" data-rep="${k}">${n}</button>`).join('')}</div><span class="note">選「只唸前兩題」時，之後的題目不會再重複同一句說明，小朋友可以按喇叭再聽。</span></div>
  <div class="setrow"><b>每 10 分鐘動一動</b><div class="chips">${[[true,'提醒'],[false,'不提醒']].map(([k,n])=>`<button class="chip ${(S.set.brk!==false)===k?'on':''}" data-brk="${k?1:0}">${n}</button>`).join('')}</div>
  <span class="note">連續使用 10 分鐘後，在換遊戲的空檔帶孩子站起來伸展 30 秒，對眼睛和身體都好。</span></div>
  <div class="setrow"><b>每一關的題數</b><div class="chips">${[[0,'自動'],[5,'5 題'],[8,'8 題'],[10,'10 題'],[15,'15 題']].map(([k,n])=>`<button class="chip ${(+S.set.round||0)===k?'on':''}" data-rnd="${k}">${n}</button>`).join('')}</div>
@@ -1400,7 +1406,7 @@ let cur='who';
 function mountMascot(root){const el=(root||document).querySelector('[data-mascot]:not(.on)');if(!el||!window.PET3D||!PET3D.mascot||!PET3D.ok)return;try{const m=PET3D.mascot(el,{onTap:()=>{say(['我是小藍，台灣藍鵲！'])}});if(m)el.classList.add('on')}catch(e){}}
 function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
  stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
- if(v==='play')say(G.q.say);
+ if(v==='play')autoSay();
  if(v==='intro')say(introSay());
  if(v==='who')setTimeout(greet,300);if(v==='who')mountMascot();
  if(v==='play'&&G&&G.q&&G.q.onShow)G.q.onShow();if(v!=='play'&&window.CUBE)CUBE.stop();
@@ -1487,6 +1493,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.wsay){act();return say([[d.wsay]])}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.pett!==undefined){S.set.petTime=d.pett==='1';save();return show('parent')}
+ if(d.rep){S.set.rep=d.rep;save();return show('parent')}
  if(d.brk!==undefined){S.set.brk=d.brk==='1';save();return show('parent')}
  if(d.rnd!==undefined){S.set.round=+d.rnd;save();return show('parent')}
  if(d.praise){S.set.praise=d.praise;save();return show('parent')}
