@@ -1541,7 +1541,7 @@ const COIN={1:['#c9894a',72],5:['#c4c8ce',79],10:['#c4c8ce',94],50:['#e3bb4c',10
 /* 擬真硬幣：照實際直徑比例（1元20mm、5元22mm、10元26mm、50元28mm），金屬漸層＋齒邊，不直接放鈔幣照片（央行圖樣有複製限制） */
 const CMET={1:['#f3c48a','#b87333','#7a4320'],5:['#f4f6f8','#b9bec5','#7d838b'],10:['#ffffff','#c7ccd3','#858b93'],50:['#fff0b3','#d9a93a','#8a6414']};
 /* 真的硬幣圖片（中央銀行網站，政府資料開放授權條款），大小照實際直徑比例 */
-const coin=v=>`<span class="coin" style="width:${COIN[v][1]}px;height:${COIN[v][1]}px"><img src="img/coins/${v}.webp?v=2" alt="${v}元" draggable="false"></span>`;
+const coin=v=>`<span class="coin" style="width:${COIN[v][1]}px;height:${COIN[v][1]}px"><img src="img/coins/${v}.webp?v=3" alt="${v}元" draggable="false"></span>`;
 function genCoin(){const lv=LV();
  if(lv===0||Math.random()<.25){const v=pick([1,5,10,50]);return{item:`${v} 元`,say:[['這是幾元？']],ok:[[`${v}元`]],prompt:`<div class="coins big">${coin(v)}</div><div class="ask">這是幾元？</div>`,why:`硬幣上寫著 <b>${v}</b>，就是 ${v} 元`,
   ...(()=>{const o=shuffle([v,...shuffle([1,5,10,50].filter(x=>x!==v)).slice(0,2)]);return{opts:o,ans:o.indexOf(v),labels:o.map(x=>`${x} 元`)}})()}}
