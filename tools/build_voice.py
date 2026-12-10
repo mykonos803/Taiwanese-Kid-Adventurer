@@ -74,8 +74,12 @@ SYM.update({c: c + 'ㄧ' for c in 'ㄐㄑㄒ'})
 SYM.update({c: c for c in 'ㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'})
 
 
+# 家長確認：舊的「科」（ㄎㄜ 一聲）是對的唸法，所以聲母都照這個方式（帶ㄜ、一聲）；ㄖ 要唸輕聲（5）
+TONE = {'ㄖ': 5}
+
+
 def mark(t):
-    return ''.join(f'他[:{SYM[ch]}1]' if ch in SYM else ch for ch in t)
+    return ''.join(f'他[:{SYM[ch]}{TONE.get(ch, 1)}]' if ch in SYM else ch for ch in t)
 
 
 t0 = time.time()
