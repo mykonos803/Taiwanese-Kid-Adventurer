@@ -538,7 +538,7 @@ const pad=n=>String(n).padStart(2,'0');
 const dkey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 function day(pid=S.cur,k=dkey()){S.days[pid]=S.days[pid]||{};return S.days[pid][k]=S.days[pid][k]||{app:0,study:0,bonus:0,subj:{},items:{},wrongs:{},right:0,total:0}}
 const skin=()=>document.documentElement.dataset.skin;
-function applySkin(){let k=S.skin;if(k!=='forest'&&k!=='space'){k='forest';try{if(matchMedia('(prefers-color-scheme: dark)').matches)k='space'}catch(e){}}document.documentElement.dataset.skin=k}
+function applySkin(){let k=S.skin;if(k!=='forest'&&k!=='space')k='forest';document.documentElement.dataset.skin=k}
 applySkin();
 
 /* ---- 聲音 ---- */
@@ -1390,14 +1390,14 @@ V.lock=()=>{const p=P(),d=day();xl([['今天的學習時間結束囉'],[p.petNam
  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" data-go="who">${ic("swap")}換人</button><button class="btn ghost" data-parent="unlock">${ic("parent")}家長解鎖</button></div></div></div>`};
 
 /* ---- 家長區 ---- */
-let ptab='today',ppid=null;
+let ptab='set',ppid=null;
 const SUBN=Object.fromEntries(SUBJ.map(s=>[s.id,s.n]));
 const mm=s=>Math.round(s/60);
 V.parent=()=>{ppid=ppid&&S.players.some(p=>p.id===ppid)?ppid:(S.cur||S.players[0]?.id);
  const pl=S.players.find(p=>p.id===ppid);
  const head=`${top('家長區',P()?'home':'who')}
  ${S.players.length?`<div class="chips" style="margin-bottom:12px">${S.players.map(p=>`<button class="chip ${p.id===ppid?'on':''}" data-pp="${p.id}">${p.pet} ${esc(p.name)}</button>`).join('')}</div>`:''}
- <div class="tabs">${[['today','今天'],['review','回顧'],['set','設定']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>`;
+ <div class="tabs">${[['set','設定'],['today','今天'],['review','回顧']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>`;
  if(ptab==='set')return head+pSet();
  if(!pl)return head+`<div class="card">還沒有玩家。</div>`;
  return head+(ptab==='today'?pToday(pl):pReview(pl))};
@@ -1492,12 +1492,12 @@ let hungrySaid=null;
 
 let unlocked=false;document.addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AU.muted=true;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const pr=AU.play();if(pr&&pr.then)pr.then(()=>{AU.pause();AU.muted=false}).catch(()=>{AU.muted=false});else AU.muted=false}catch(e){AU.muted=false}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{capture:true});
 let lpT=null;
-app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress]');if(!t)return;t.classList.add('hold');lpT=setTimeout(()=>{t.classList.remove('hold');lpT='fired';gate(()=>{ptab='today';show('parent')})},1500)});
+app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress]');if(!t)return;t.classList.add('hold');lpT=setTimeout(()=>{t.classList.remove('hold');lpT='fired';gate(()=>{ptab='set';show('parent')})},1500)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(lpT&&lpT!=='fired')clearTimeout(lpT);app.querySelectorAll('.elock.hold').forEach(b=>b.classList.remove('hold'))}));
 app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockpress]')){lpT=null;return}const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
  if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G&&cur!=='intro')endRound();return show(d.go)}
  if(d.leave!==undefined){return dialog(`<div class="big"><div class="mascot3d sm" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),mountMascot(document.getElementById('ov')),xl([['要離開這一關嗎？']])}
- if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='today';show('parent')}})}
+ if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='set';show('parent')}})}
  if(d.pick){S.cur=d.pick;save();show('home');return welcome(P())}
  if(d.swap!==undefined){S.cur=null;save();return show('who')}
  if(d.lv){draft.level=+d.lv;draft.name=document.getElementById('nm').value;app.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b===t));return}
