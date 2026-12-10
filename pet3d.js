@@ -477,11 +477,11 @@ window.PET3D = (function () {
     const r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; el.appendChild(r.domElement);
     const scene = new T.Scene(); lights(scene); const gr = new T.Mesh(new T.CircleGeometry(2, 40), new T.ShadowMaterial({ opacity: 0.16 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; scene.add(gr);
     const m = buildMagpie(); m.g.rotation.y = 0.35; scene.add(m.g); const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
-    const size = () => { const w = el.clientWidth || 160, h = el.clientHeight || 160; r.setSize(w, h, false); cam.aspect = w / h; cam.position.set(0, 2.2, 6.4); cam.lookAt(0, 1.15, 0); cam.updateProjectionMatrix(); };
+    const size = () => { const w = el.clientWidth || 160, h = el.clientHeight || 160; r.setSize(w, h, false); cam.aspect = w / h; const f = o.frame || {}; cam.fov = f.fov || 30; cam.position.set(...(f.pos || [0, 2.2, 6.4])); cam.lookAt(...(f.look || [0, 1.15, 0])); cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(size); ro.observe(el); size();
     let excite = 0, blink = 2, alive = true, last = performance.now();
     const c = r.domElement; c.style.cursor = 'pointer'; c.addEventListener('click', () => { excite = 1.6; o.onTap && o.onTap(); });
-    const loop = now => { if (!alive) return; if (!document.body.contains(el)) { stop(); return; } const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const loop = now => { if (!alive) return; if (!document.body.contains(el)) { stop(); return; } if (o.still) now = o.still * 1000; const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
       const hopT = excite > 0 ? t * 7 : t * 3.2; const hp = reduce ? 0 : Math.max(0, Math.sin(hopT)) * (excite > 0 ? 0.55 : (Math.sin(t * 0.7) > 0.2 ? 0.22 : 0));
       m.body.position.y = hp; m.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * ((excite > 0 || hp > 0.15) && !reduce ? Math.sin(t * 22) * 0.55 + 0.45 : 0.08); });
       m.head.rotation.z = reduce ? 0 : (Math.sin(t * 0.8) > 0.55 ? 0.3 : 0); m.head.rotation.y = Math.sin(t * 0.5) * 0.25; m.tail.rotation.x = -0.35 + Math.sin(hopT) * 0.1; m.g.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.25;

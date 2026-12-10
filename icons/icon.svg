@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- 台灣小孩冒險家 App 圖示：台灣藍鵲「小藍」站在樹枝上，背景是天空、太陽和玉山 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fdcff"/>
+      <stop offset=".62" stop-color="#e3f6ff"/>
+      <stop offset="1" stop-color="#fff6dc"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset=".6" stop-color="#ffd760"/>
+      <stop offset="1" stop-color="#ffd760" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc46a"/>
+      <stop offset="1" stop-color="#4e9a4a"/>
+    </linearGradient>
+    <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8d98f"/>
+      <stop offset="1" stop-color="#78b86a"/>
+    </linearGradient>
+    <linearGradient id="body" x1=".2" y1=".1" x2=".8" y2="1">
+      <stop offset="0" stop-color="#4f9cf5"/>
+      <stop offset=".55" stop-color="#2d6fd8"/>
+      <stop offset="1" stop-color="#1c4aa8"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a82e6"/>
+      <stop offset="1" stop-color="#1d4ea8"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f74dc"/>
+      <stop offset="1" stop-color="#4a95f0"/>
+    </linearGradient>
+    <radialGradient id="head" cx=".38" cy=".32" r=".75">
+      <stop offset="0" stop-color="#4a4d5e"/>
+      <stop offset=".45" stop-color="#23252f"/>
+      <stop offset="1" stop-color="#121319"/>
+    </radialGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a45"/>
+      <stop offset="1" stop-color="#c8231b"/>
+    </linearGradient>
+    <linearGradient id="branch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a87249"/>
+      <stop offset="1" stop-color="#6e4428"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b2a5c" flood-opacity=".25"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="812" cy="226" r="190" fill="url(#sun)"/>
+  <circle cx="812" cy="226" r="92" fill="#ffdc5c"/>
+  <path d="M0 760 L190 600 L270 650 L420 500 L520 590 L600 540 L760 690 L1024 610 L1024 1024 L0 1024 Z" fill="url(#mtn2)"/>
+  <path d="M420 500 L455 535 L440 540 L470 560 L432 556 L400 520 Z" fill="#fff" opacity=".85"/>
+  <path d="M0 860 C200 780 380 820 560 800 C760 778 880 820 1024 790 L1024 1024 L0 1024 Z" fill="url(#mtn)"/>
+
+  <!-- 樹枝 -->
+  <g filter="url(#soft)">
+    <path d="M70 812 C260 770 520 776 760 742 C840 731 900 718 960 700" stroke="url(#branch)" stroke-width="44" stroke-linecap="round" fill="none"/>
+    <path d="M820 728 C850 690 880 668 922 660" stroke="#7d4d2d" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <path d="M922 660 c30 -40 78 -46 96 -40 c-6 36 -48 66 -96 40z" fill="#5fae4e"/>
+    <path d="M200 790 c-34 -44 -86 -54 -108 -46 c4 40 52 74 108 46z" fill="#6cbc58"/>
+    <path d="M150 796 c-10 -50 10 -96 30 -108 c22 32 18 84 -30 108z" fill="#4f9c43"/>
+  </g>
+
+  <g filter="url(#soft)">
+    <!-- 長尾巴：兩根長長的藍色尾羽，末端黑色帶加白色尖端 -->
+    <g fill="none" stroke-linecap="butt">
+      <path id="t1" d="M630 596 C760 600 870 626 985 668" stroke="#2c6fd6" stroke-width="50" pathLength="100"/>
+      <path d="M630 596 C760 600 870 626 985 668" stroke="#14161f" stroke-width="50" pathLength="100" stroke-dasharray="0 80 11 100"/>
+      <path d="M630 596 C760 600 870 626 985 668" stroke="#ffffff" stroke-width="50" pathLength="100" stroke-dasharray="0 91 9 100"/>
+      <path d="M622 626 C740 664 840 716 945 790" stroke="#4a95f0" stroke-width="44" pathLength="100"/>
+      <path d="M622 626 C740 664 840 716 945 790" stroke="#14161f" stroke-width="44" pathLength="100" stroke-dasharray="0 80 11 100"/>
+      <path d="M622 626 C740 664 840 716 945 790" stroke="#ffffff" stroke-width="44" pathLength="100" stroke-dasharray="0 91 9 100"/>
+      <path d="M640 590 C760 594 866 618 975 656" stroke="#ffffff" stroke-width="5" opacity=".25" pathLength="100" stroke-dasharray="0 6 70 100"/>
+    </g>
+
+    <!-- 腳 -->
+    <path d="M470 700 L458 778 M520 704 L522 782" stroke="#e8463a" stroke-width="20" stroke-linecap="round"/>
+    <path d="M428 784 q30 -14 56 0 M496 788 q30 -14 56 0" stroke="#e8463a" stroke-width="16" stroke-linecap="round" fill="none"/>
+
+    <!-- 身體 -->
+    <path d="M300 520 C300 400 420 360 520 380 C640 404 700 500 684 600 C668 690 580 728 480 722 C370 716 300 640 300 520 Z" fill="url(#body)"/>
+    <!-- 肚子 -->
+    <path d="M330 560 C340 650 420 704 500 706 C440 670 410 610 404 540 Z" fill="#a9cdf6" opacity=".9"/>
+    <!-- 翅膀 -->
+    <path d="M470 470 C560 440 660 470 690 560 C700 610 670 660 610 672 C560 640 500 560 470 470 Z" fill="url(#wing)"/>
+    <path d="M520 540 C570 560 620 600 650 640" stroke="#16409a" stroke-width="7" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M500 500 C560 510 620 540 670 590" stroke="#16409a" stroke-width="7" stroke-linecap="round" fill="none" opacity=".45"/>
+    <path d="M600 668 c20 4 40 -2 54 -16 c-4 18 -24 34 -50 32 z M640 650 c18 0 34 -10 44 -26 c0 22 -18 40 -40 42 z" fill="#ffffff"/>
+
+    <!-- 頭 -->
+    <circle cx="410" cy="388" r="150" fill="url(#head)"/>
+    <ellipse cx="360" cy="318" rx="58" ry="30" fill="#ffffff" opacity=".12" transform="rotate(-28 360 318)"/>
+    <!-- 頭頂小羽毛 -->
+    <path d="M430 242 C450 206 486 196 506 204 C490 214 476 232 468 254 Z" fill="#1b1c24"/>
+    <!-- 嘴：紅色 -->
+    <path d="M282 384 C226 396 176 418 150 446 C200 456 256 450 298 430 Z" fill="url(#beak)"/>
+    <path d="M176 440 C220 436 262 428 294 418" stroke="#9e1b14" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+    <!-- 眼睛：黃色虹膜 -->
+    <circle cx="372" cy="372" r="44" fill="#ffe066"/>
+    <circle cx="372" cy="372" r="44" fill="none" stroke="#e0b52a" stroke-width="5"/>
+    <circle cx="366" cy="374" r="25" fill="#121212"/>
+    <circle cx="356" cy="362" r="10" fill="#ffffff"/>
+    <circle cx="378" cy="386" r="5" fill="#ffffff" opacity=".8"/>
+    <!-- 臉頰 -->
+    
+
+    <!-- 黃色圍巾 -->
+    <path d="M318 500 C380 540 470 548 548 520 L556 552 C470 590 370 578 304 534 Z" fill="#ffc22e"/>
+    <path d="M318 500 C380 540 470 548 548 520" stroke="#e7a313" stroke-width="5" fill="none" opacity=".7"/>
+    <path d="M500 552 L540 640 L510 646 L482 562 Z" fill="#ffc22e"/>
+    <path d="M520 556 L578 620 L554 634 L504 566 Z" fill="#f2b11d"/>
+  </g>
+</svg>
