@@ -1,80 +1,65 @@
-語音辨識檢查：可疑 79 個（單字 312、句子 50）
-W-all	應該是：all	聽到：nile
+語音辨識檢查：可疑 64 個（單字 312、句子 50）
 W-am	應該是：am	聽到：m
-W-an	應該是：an	聽到：pan
-W-any	應該是：any	聽到：zanny
-W-are	應該是：are	聽到：r
-W-at	應該是：at	聽到：add
-W-away	應該是：away	聽到：the way
-W-been	應該是：been	聽到：a bin
-W-better	應該是：better	聽到：a batter
-W-came	應該是：came	聽到：cam
-W-cup	應該是：cup	聽到：and copy
-W-did	應該是：did	聽到：a dead
-W-ear	應該是：ear	聽到：dear
-W-eat	應該是：eat	聽到：elite
-W-egg	應該是：egg	聽到：zeg
-W-eye	應該是：eye	聽到：sigh
-W-fall	應該是：fall	聽到：if all
-W-fast	應該是：fast	聽到：a vast
-W-first	應該是：first	聽到：inversed
-W-fish	應該是：fish	聽到：a vesh
-W-foot	應該是：foot	聽到：input
-W-from	應該是：from	聽到：ifram
-W-full	應該是：full	聽到：if all
-W-give	應該是：give	聽到：a gif
-W-he	應該是：he	聽到：hey
+W-an	應該是：an	聽到：a single english word for children
+W-any	應該是：any	聽到：annie
+W-are	應該是：are	聽到：a single english word for child
+W-as	應該是：as	聽到：a single english word for children is
+W-at	應該是：at	聽到：a single english word for child is a single english word for child
+W-ate	應該是：ate	聽到：
+W-bed	應該是：bed	聽到：a single english word for children is a single english word for child
+W-been	應該是：been	聽到：ben
+W-bring	應該是：bring	聽到：spring
+W-but	應該是：but	聽到：butt
+W-cake	應該是：cake	聽到：take
+W-came	應該是：came	聽到：tam
+W-carry	應該是：carry	聽到：carrie
+W-cup	應該是：cup	聽到：copy
+W-ear	應該是：ear	聽到：here
+W-eat	應該是：eat	聽到：feet
+W-eight	應該是：eight	聽到：
+W-eye	應該是：eye	聽到：hi
+W-for	應該是：for	聽到：
+W-grow	應該是：grow	聽到：bro
+W-had	應該是：had	聽到：cad
+W-has	應該是：has	聽到：caz
+W-hat	應該是：hat	聽到：cat
+W-have	應該是：have	聽到：caves
+W-he	應該是：he	聽到：
 W-her	應該是：her	聽到：a word
-W-him	應該是：him	聽到：ahem
-W-hot	應該是：hot	聽到：a heart
-W-if	應該是：if	聽到：s
-W-its	應該是：its	聽到：ads
-W-juice	應該是：juice	聽到：jewish
-W-key	應該是：key	聽到：ka chi
-W-know	應該是：know	聽到：in n out
-W-let	應該是：let	聽到：alette
-W-live	應該是：live	聽到：alive
-W-made	應該是：made	聽到：a maid
-W-many	應該是：many	聽到：a mani
-W-may	應該是：may	聽到：a m a
-W-me	應該是：me	聽到：am
-W-no	應該是：no	聽到：in n out
-W-now	應該是：now	聽到：t t t t t t t t
-W-off	應該是：off	聽到：life
-W-on	應該是：on	聽到：gone
-W-or	應該是：or	聽到：war
-W-orange	應該是：orange	聽到：warrened
+W-hot	應該是：hot	聽到：heart
+W-if	應該是：if	聽到：yes
+W-keep	應該是：keep	聽到：cube
+W-key	應該是：key	聽到：see you
+W-know	應該是：know	聽到：in and out
+W-new	應該是：new	聽到：now
+W-no	應該是：no	聽到：in and out
+W-off	應該是：off	聽到：us
+W-or	應該是：or	聽到：a single english word for children
+W-orange	應該是：orange	聽到：foreign
 W-our	應該是：our	聽到：hour
-W-own	應該是：own	聽到：don't
-W-peach	應該是：peach	聽到：theat
-W-pick	應該是：pick	聽到：mac
-W-pig	應該是：pig	聽到：peg
-W-put	應該是：put	聽到：but
-W-round	應該是：round	聽到：around
-W-said	應該是：said	聽到：a sad
-W-saw	應該是：saw	聽到：esau
-W-shall	應該是：shall	聽到：a shell
-W-she	應該是：she	聽到：ashi
-W-sing	應該是：sing	聽到：a thing
-W-sit	應該是：sit	聽到：is it
-W-six	應該是：six	聽到：s x
-W-sleep	應該是：sleep	聽到：asleep
-W-snow	應該是：snow	聽到：is now
-W-some	應該是：some	聽到：a sum
-W-soon	應該是：soon	聽到：ehsun
-W-sun	應該是：sun	聽到：a son
+W-owl	應該是：owl	聽到：cowl
+W-peach	應該是：peach	聽到：heret
+W-pick	應該是：pick	聽到：heck
+W-plane	應該是：plane	聽到：plan
+W-red	應該是：red	聽到：bread
+W-saw	應該是：saw	聽到：it's all
+W-shall	應該是：shall	聽到：ciao
+W-she	應該是：she	聽到：see
+W-sheep	應該是：sheep	聽到：cheap
+W-shoe	應該是：shoe	聽到：two
+W-show	應該是：show	聽到：joe
+W-sit	應該是：sit	聽到：set
+W-snow	應該是：snow	聽到：it's now
+W-sun	應該是：sun	聽到：son
 W-ten	應該是：ten	聽到：
+W-the	應該是：the	聽到：that
 W-they	應該是：they	聽到：a single english word for children
-W-to	應該是：to	聽到：tuah
-W-too	應該是：too	聽到：achoo
-W-two	應該是：two	聽到：a single english word for children is a single english word for child
-W-under	應該是：under	聽到：thunder
-W-up	應該是：up	聽到：rp
+W-to	應該是：to	聽到：dua
+W-up	應該是：up	聽到：copy
 W-upon	應該是：upon	聽到：a pun
-W-which	應該是：which	聽到：witch
-W-will	應該是：will	聽到：well
+W-violin	應該是：violin	聽到：file in
 W-would	應該是：would	聽到：what
-W-you	應該是：you	聽到：ew
+W-yellow	應該是：yellow	聽到：yeah love though
 S-57e06870	應該是：Turn on the light.	聽到：it turned on the light	少了：turn
 S-6368a780	應該是：Come and play.	聽到：common play	少了：come and
 S-83701485	應該是：The leaf will fall.	聽到：a leaf will fall	少了：the
