@@ -9,7 +9,7 @@ on:
       kits:
         description: '要下載的模型包（kenney.nl/assets/ 後面的名字，逗號分隔；檔名不同時寫 名字:檔名.zip）'
         required: false
-        default: 'furniture-kit:kenney_furniturePack.zip'
+        default: 'food-kit,toy-car-kit,holiday-kit,furniture-kit:kenney_furniturePack.zip'
 
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
           npm i -g obj2gltf@3 >/dev/null 2>&1 || true
           mkdir -p models/kenney
           LOG=models/kenney/_fetch.log; : > $LOG
-          for item in $(echo "${KITS:-furniture-kit:kenney_furniturePack.zip}" | tr ',，' '  '); do
+          for item in $(echo "${KITS:-food-kit,toy-car-kit,holiday-kit,furniture-kit:kenney_furniturePack.zip}" | tr ',，' '  '); do
             kit=${item%%:*}; zipn=kenney_${kit}.zip; [ "$item" != "$kit" ] && zipn=${item#*:}
             echo "== $kit" | tee -a $LOG
             page=$(curl -sL --max-time 60 "https://kenney.nl/assets/$kit" || true)
@@ -46,6 +46,8 @@ jobs:
             n=$(find /tmp/k -iname '*.glb' | wc -l)
             if [ "$n" -gt 0 ]; then
               find /tmp/k -iname '*.glb' -exec cp {} "$out"/ \;
+              # GLB 的顏色在旁邊的 Textures/colormap.png，一起存
+              t=$(find /tmp/k -iname '*.glb' | head -1 | xargs dirname); [ -d "$t/Textures" ] && cp -r "$t/Textures" "$out"/ && echo "貼圖：$(ls "$t/Textures" | tr '\n' ' ')" | tee -a $LOG
             else
               # 舊的包只有 OBJ：轉成 GLB
               find /tmp/k -iname '*.obj' | while read f; do obj2gltf -i "$f" -o "$out/$(basename "${f%.*}").glb" --binary >/dev/null 2>&1 || true; done
