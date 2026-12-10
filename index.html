@@ -394,7 +394,7 @@ h3{margin:22px 0 10px;font-size:20px}
 [data-skin=space] .logo .c1{fill:#ff8fb0}[data-skin=space] .logo .c2{fill:#8cc2ff}[data-skin=space] .logo .c3{fill:#6fdcb0}[data-skin=space] .logo .t1{stroke:#2c2a6e}
 .mo{display:grid;justify-items:center;gap:10px}
 .mo svg{width:180px;height:165px}
-.mascot3d{width:190px;height:190px;display:grid;place-items:center}.mascot3d canvas{width:100%!important;height:100%!important;display:block}.mascot3d.on svg{display:none}.mascot3d.sm{width:130px;height:130px;margin:0 auto}
+.mascot3d{width:190px;height:190px;display:grid;place-items:center}.mascot3d canvas{width:100%!important;height:100%!important;display:block}.mascot3d.on svg{display:none}.mascot3d.sm{width:130px;height:130px;margin:0 auto}.mascot3d.xs{width:96px;height:96px;margin:-6px auto -4px}
 .bubble{position:relative;background:var(--card);border-radius:22px;padding:14px 16px;font-size:21px;line-height:1.35;box-shadow:var(--shadow);text-align:center;display:grid;justify-items:center;gap:8px}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-10px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg)}
 .spk2{width:52px;height:52px;border-radius:50%;background:var(--pri);color:var(--btn-ink);font-size:22px;box-shadow:var(--btnsh)}
@@ -547,6 +547,8 @@ const VQ={id:0,busy:false};
 function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
 /* 小藍（鳥）的聲音：同一段語音把音調拉高、稍微快一點，聽起來像小鳥在說話 */
 let BIRD=false;
+/* 小藍出場說的話（系統提示、離開確認、動一動、時間到）都用小藍的鳥聲；題目和答案維持正常語音，發音才清楚 */
+const xl=parts=>say(parts,true);
 function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=BIRD?1.02:.9;if(BIRD)u.pitch=1.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
 function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;try{AU.preservesPitch=AU.mozPreservesPitch=AU.webkitPreservesPitch=!BIRD}catch(e){}AU.playbackRate=BIRD?1.3:1;AU.defaultPlaybackRate=AU.playbackRate;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
 function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
@@ -615,8 +617,8 @@ setInterval(()=>{if(!P()||document.visibilityState!=='visible'||['who','new','pa
  S.brk=(S.brk||0)+1;if(S.set.brk!==false&&S.brk>=600&&['home','subj','result'].includes(cur)&&!document.getElementById('ov'))moveBreak()},1000);
 /* 每 10 分鐘的活動時間：站起來動一動（家長區可關） */
 const MOVES=[['🙆','雙手舉高高，伸個懶腰'],['🙋','左手舉起來，再換右手'],['🤸','原地跳三下'],['😉','眨眨眼睛，看看遠方']];
-function moveBreak(){S.brk=0;let k=0;dialog(`<h2>休息一下，動一動！</h2><div class="mv" id="mv"></div><div class="mvt" id="mvt"></div><div class="dlgb"><button class="btn ghost" data-dlg="x">先不要</button></div>`,{x:()=>closeDlg()});
- const step=()=>{const o=document.getElementById('mv');if(!o)return;if(k>=MOVES.length){closeDlg();toast('精神變好了！');say([['精神變好了，繼續加油！']]);return}const [e,t]=MOVES[k++];o.textContent=e;o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');document.getElementById('mvt').textContent=t;say([[t]]);setTimeout(step,6000)};step()}
+function moveBreak(){S.brk=0;let k=0;dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>休息一下，動一動！</h2><div class="mv" id="mv"></div><div class="mvt" id="mvt"></div><div class="dlgb"><button class="btn ghost" data-dlg="x">先不要</button></div>`,{x:()=>closeDlg()});mountMascot(document.getElementById('ov'));
+ const step=()=>{const o=document.getElementById('mv');if(!o)return;if(k>=MOVES.length){closeDlg();toast('精神變好了！');xl([['精神變好了，繼續加油！']]);return}const [e,t]=MOVES[k++];o.textContent=e;o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');document.getElementById('mvt').textContent=t;xl([[t]]);setTimeout(step,6000)};step()}
 function act(){if(!G)return;const n=Date.now();G.active+=Math.min(n-G.last,60000);G.last=n}
 function logItem(item,ok){const d=day();d.items[item]=(d.items[item]||0)+1;d.total++;if(ok)d.right++;else d.wrongs[item]=(d.wrongs[item]||0)+1}
 function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.round(G.active/1000),d=day();d.study+=sec;d.subj[G.subj]=(d.subj[G.subj]||0)+sec;
@@ -1362,7 +1364,7 @@ function shopAct(a){const p=P(),k=shop.tab,[e,n,pr]=itemOf(k,shop.sel)||[];if(!e
  if(a==='off'){p[k]=null;const w=autoPlace(p,e);save();previewReset();say([[w?`放進${placeName[w]}了`:k==='wear'?'脫下來了':'收起來了']]);if(w)toast(`放進${placeName[w]}了`);shopRefresh();return}
  if(a==='goal'){p.goal=e;save();toast('設成目標了！學習賺星星吧',2000);say([[`好！我們一起存星星買${n}`]]);shopRefresh();return}}
 /* ---- 時間到 ---- */
-V.lock=()=>{const p=P(),d=day();say([['今天的學習時間結束囉'],[p.petName],['陪你休息一下']]);
+V.lock=()=>{const p=P(),d=day();xl([['今天的學習時間結束囉'],[p.petName],['陪你休息一下']]);
  const items=Object.keys(d.items).slice(-8);
  return `<div class="top"><h1>休息時間</h1></div><div class="lock"><div>${petHTML(p)}<h2 style="margin:6px 0 0;font-size:28px">今天的學習時間結束囉！</h2>
  <p class="muted" style="font-size:18px">今天學了 ${Math.round(d.study/60)} 分鐘，拿到好多星星 ★</p>
@@ -1476,7 +1478,7 @@ app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(lpT&&lpT!=='fired')clearTimeout(lpT);app.querySelectorAll('.elock.hold').forEach(b=>b.classList.remove('hold'))}));
 app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockpress]')){lpT=null;return}const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
  if(d.go){if(d.go==='who'){S.cur=null;save()}if(d.go==='subj'&&G&&cur!=='intro')endRound();return show(d.go)}
- if(d.leave!==undefined){return dialog(`<div class="big"><div class="mascot3d sm" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),mountMascot(document.getElementById('ov')),say([['要離開這一關嗎？']])}
+ if(d.leave!==undefined){return dialog(`<div class="big"><div class="mascot3d sm" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div></div><h2>要離開這一關嗎？</h2><div class="row"><button class="btn" data-dlg="stay">繼續玩</button><button class="btn ghost" data-dlg="go">離開</button></div>`,{stay:closeDlg,go:()=>{endRound();show('subj')}}),mountMascot(document.getElementById('ov')),xl([['要離開這一關嗎？']])}
  if(d.parent){return gate(()=>{if(d.parent==='new'){draft={step:0,name:'',level:1,color:pick(COLORS)[0],pet:'🐶',petName:'麻糬'};show('new')}else if(d.parent==='unlock'){day().bonus+=10;save();toast('多 10 分鐘');show('home')}else{ptab='today';show('parent')}})}
  if(d.pick){S.cur=d.pick;save();show('home');return welcome(P())}
  if(d.swap!==undefined){S.cur=null;save();return show('who')}
