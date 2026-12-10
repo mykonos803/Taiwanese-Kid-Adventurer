@@ -235,7 +235,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .seq .si{display:inline-block;animation:popin .35s both}.seq em{font-style:normal;font-size:.6em;color:var(--soft);align-self:center}
 .hole.hp{animation:popin .35s both,holep 1.4s ease-in-out .6s infinite}@keyframes holep{50%{transform:scale(1.08);border-color:var(--star);background:#fff6d6}}
 .seq.pat{gap:6px}.seq.nums{font:700 40px "Fredoka",var(--font);align-items:center}.seq.nums .hole{font-size:30px}
-.seq.size{align-items:flex-end;gap:10px;min-height:120px}.seq.ord{font-size:58px;align-items:center}
+.seq.size{align-items:flex-end;gap:10px;min-height:120px}.seq.ord{font-size:58px;align-items:center}.seq.ord.n4{font-size:44px}
 .ugs{font-size:34px;gap:10px!important;margin-top:8px}.ug{display:inline-flex;gap:2px;border:3px solid var(--star);border-radius:14px;padding:2px 6px;background:#fff;animation:popin .4s both}
 .ug:nth-child(2){animation-delay:.3s}.ug:nth-child(3){animation-delay:.6s}.ug:nth-child(4){animation-delay:.9s}.ug:nth-child(5){animation-delay:1.2s}
 .shadow{filter:brightness(0) opacity(.85)}.shadow.hard{filter:brightness(0) opacity(.55) blur(1.5px);transform:rotate(-8deg)}.ico{width:1.1em;height:1.3em;vertical-align:middle}.opt .ico,.seq .ico{width:1.5em;height:1.7em}.pic.sm{font-size:44px;display:flex;justify-content:center;gap:16px}
@@ -466,7 +466,7 @@ const COLORS=[['#e8743b','橘色'],['#e0609a','粉紅色'],['#3d8fe0','藍色'],
 const PNAMES=['麻糬','布丁','球球','豆豆','棉花糖','小可愛'];
 const LEVELS=[{id:0,n:'幼幼班',d:'3–4 歲'},{id:1,n:'大班',d:'5–6 歲'},{id:2,n:'國小',d:'一年級以上'}];
 const SUBJ=[{id:'zy',n:'注音',sym:'ㄅㄆㄇ',c:'var(--zy)'},{id:'ma',n:'數學',sym:'1+2',c:'var(--ma)'},{id:'en',n:'英文',sym:'ABC',c:'var(--en)'},{id:'lo',n:'邏輯',sym:'◆●▲',c:'var(--lo)'},{id:'hz',n:'生字',sym:'大小',c:'var(--hz)'},{id:'li',n:'生活',sym:'3:00',c:'var(--li)'}];
-const ZW=[['🍎','蘋果','ㄆㄧㄥˊ ㄍㄨㄛˇ'],['🍌','香蕉','ㄒㄧㄤ ㄐㄧㄠ'],['🐱','貓咪','ㄇㄠ ㄇㄧ'],['🐶','小狗','ㄒㄧㄠˇ ㄍㄡˇ'],['🐟','魚','ㄩˊ'],['🌙','月亮','ㄩㄝˋ ㄌㄧㄤˋ'],['☀️','太陽','ㄊㄞˋ ㄧㄤˊ'],['🚗','汽車','ㄑㄧˋ ㄔㄜ'],['🐯','老虎','ㄌㄠˇ ㄏㄨˇ'],['🐘','大象','ㄉㄚˋ ㄒㄧㄤˋ'],['🍉','西瓜','ㄒㄧ ㄍㄨㄚ'],['✈️','飛機','ㄈㄟ ㄐㄧ'],['🐢','烏龜','ㄨ ㄍㄨㄟ'],['🐸','青蛙','ㄑㄧㄥ ㄨㄚ'],['🍰','蛋糕','ㄉㄢˋ ㄍㄠ'],['🥛','牛奶','ㄋㄧㄡˊ ㄋㄞˇ'],['🐝','蜜蜂','ㄇㄧˋ ㄈㄥ']];
+const ZW=[['🍎','蘋果','ㄆㄧㄥˊ ㄍㄨㄛˇ'],['🍌','香蕉','ㄒㄧㄤ ㄐㄧㄠ'],['🐱','貓咪','ㄇㄠ ㄇㄧ'],['🐶','小狗','ㄒㄧㄠˇ ㄍㄡˇ'],['🐟','魚','ㄩˊ'],['🌙','月亮','ㄩㄝˋ ㄌㄧㄤˋ'],['☀️','太陽','ㄊㄞˋ ㄧㄤˊ'],['🚗','汽車','ㄑㄧˋ ㄔㄜ'],['🐯','老虎','ㄌㄠˇ ㄏㄨˇ'],['🐘','大象','ㄉㄚˋ ㄒㄧㄤˋ'],['🍉','西瓜','ㄒㄧ ㄍㄨㄚ'],['✈️','飛機','ㄈㄟ ㄐㄧ'],['🐢','烏龜','ㄨ ㄍㄨㄟ'],['🐸','青蛙','ㄑㄧㄥ ㄨㄚ'],['🍰','蛋糕','ㄉㄢˋ ㄍㄠ'],['🥛','牛奶','ㄋㄧㄡˊ ㄋㄞˇ'],['🐝','蜜蜂','ㄇㄧˋ ㄈㄥ'],['🐰','兔子','ㄊㄨˋ ˙ㄗ'],['🐼','熊貓','ㄒㄩㄥˊ ㄇㄠ'],['🦁','獅子','ㄕ ˙ㄗ'],['🐵','猴子','ㄏㄡˊ ˙ㄗ'],['🐷','小豬','ㄒㄧㄠˇ ㄓㄨ'],['🐄','乳牛','ㄖㄨˇ ㄋㄧㄡˊ'],['🐑','綿羊','ㄇㄧㄢˊ ㄧㄤˊ'],['🐓','公雞','ㄍㄨㄥ ㄐㄧ'],['🦆','鴨子','ㄧㄚ ˙ㄗ'],['🐧','企鵝','ㄑㄧˋ ㄜˊ'],['🦒','長頸鹿','ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ'],['🦓','斑馬','ㄅㄢ ㄇㄚˇ'],['🐻','熊','ㄒㄩㄥˊ'],['🐭','老鼠','ㄌㄠˇ ㄕㄨˇ'],['🐍','蛇','ㄕㄜˊ'],['🦋','蝴蝶','ㄏㄨˊ ㄉㄧㄝˊ'],['🐞','瓢蟲','ㄆㄧㄠˊ ㄔㄨㄥˊ'],['🐌','蝸牛','ㄨㄛ ㄋㄧㄡˊ'],['🦀','螃蟹','ㄆㄤˊ ㄒㄧㄝˋ'],['🐙','章魚','ㄓㄤ ㄩˊ'],['🐬','海豚','ㄏㄞˇ ㄊㄨㄣˊ'],['🐳','鯨魚','ㄐㄧㄥ ㄩˊ'],['🦈','鯊魚','ㄕㄚ ㄩˊ'],['🐴','馬','ㄇㄚˇ'],['🐿️','松鼠','ㄙㄨㄥ ㄕㄨˇ'],['🦉','貓頭鷹','ㄇㄠ ㄊㄡˊ ㄧㄥ'],['🐊','鱷魚','ㄜˋ ㄩˊ'],['🦖','恐龍','ㄎㄨㄥˇ ㄌㄨㄥˊ'],['🍇','葡萄','ㄆㄨˊ ˙ㄊㄠ'],['🍓','草莓','ㄘㄠˇ ㄇㄟˊ'],['🍊','橘子','ㄐㄩˊ ˙ㄗ'],['🍍','鳳梨','ㄈㄥˋ ㄌㄧˊ'],['🍑','桃子','ㄊㄠˊ ˙ㄗ'],['🥕','紅蘿蔔','ㄏㄨㄥˊ ㄌㄨㄛˊ ˙ㄅㄛ'],['🌽','玉米','ㄩˋ ㄇㄧˇ'],['🍆','茄子','ㄑㄧㄝˊ ˙ㄗ'],['🥚','雞蛋','ㄐㄧ ㄉㄢˋ'],['🍞','麵包','ㄇㄧㄢˋ ㄅㄠ'],['🍚','米飯','ㄇㄧˇ ㄈㄢˋ'],['🍜','麵條','ㄇㄧㄢˋ ㄊㄧㄠˊ'],['🍦','冰淇淋','ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ'],['🍬','糖果','ㄊㄤˊ ㄍㄨㄛˇ'],['🍪','餅乾','ㄅㄧㄥˇ ㄍㄢ'],['🍕','披薩','ㄆㄧ ㄙㄚˋ'],['🍔','漢堡','ㄏㄢˋ ㄅㄠˇ'],['🥟','水餃','ㄕㄨㄟˇ ㄐㄧㄠˇ'],['🍙','飯糰','ㄈㄢˋ ㄊㄨㄢˊ'],['🚲','腳踏車','ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ'],['🚌','公車','ㄍㄨㄥ ㄔㄜ'],['🚂','火車','ㄏㄨㄛˇ ㄔㄜ'],['🚁','直升機','ㄓˊ ㄕㄥ ㄐㄧ'],['⛵','帆船','ㄈㄢ ㄔㄨㄢˊ'],['🚀','火箭','ㄏㄨㄛˇ ㄐㄧㄢˋ'],['🏠','房子','ㄈㄤˊ ˙ㄗ'],['🌳','大樹','ㄉㄚˋ ㄕㄨˋ'],['🌸','花朵','ㄏㄨㄚ ㄉㄨㄛˇ'],['⭐','星星','ㄒㄧㄥ ㄒㄧㄥ'],['☁️','白雲','ㄅㄞˊ ㄩㄣˊ'],['🌈','彩虹','ㄘㄞˇ ㄏㄨㄥˊ'],['☂️','雨傘','ㄩˇ ㄙㄢˇ'],['⚽','足球','ㄗㄨˊ ㄑㄧㄡˊ'],['🎈','氣球','ㄑㄧˋ ㄑㄧㄡˊ'],['📚','書本','ㄕㄨ ㄅㄣˇ'],['✏️','鉛筆','ㄑㄧㄢ ㄅㄧˇ'],['✂️','剪刀','ㄐㄧㄢˇ ㄉㄠ'],['👕','衣服','ㄧ ˙ㄈㄨ'],['👟','鞋子','ㄒㄧㄝˊ ˙ㄗ'],['🧦','襪子','ㄨㄚˋ ˙ㄗ'],['🎒','書包','ㄕㄨ ㄅㄠ'],['🔑','鑰匙','ㄧㄠˋ ˙ㄕ'],['🪑','椅子','ㄧˇ ˙ㄗ'],['🛏️','床','ㄔㄨㄤˊ'],['👓','眼鏡','ㄧㄢˇ ㄐㄧㄥˋ'],['🎁','禮物','ㄌㄧˇ ㄨˋ'],['🥁','鼓','ㄍㄨˇ'],['🎹','鋼琴','ㄍㄤ ㄑㄧㄣˊ'],['🧸','玩具熊','ㄨㄢˊ ㄐㄩˋ ㄒㄩㄥˊ']];
 const BPMF='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
 /* 描寫時的例詞：只放確定開頭音正確的 */
 /* 注音例詞：選「那個注音就是整個字的音」或開頭最清楚的詞，避免太短聽不清楚 */
@@ -497,7 +497,7 @@ function zyIn(root){if(!root||!zyOn())return;const skipQ=['zy','hz'].includes(G&
 new MutationObserver(ms=>{if(!zyOn())return;ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1&&!x.classList.contains('zyw'))zyIn(x);else if(x.nodeType===3)zyIn(x)}))}).observe(document.getElementById('app'),{childList:true,subtree:true});
 /* 給語音引擎的文字：注音換成代唸字；單獨一個破音字換成同音字（乾→肝）；「乾」一律唸ㄍㄢ */
 const speakText=t=>{if(t.length===1&&HOMO[t])return HOMO[t];return t.replace(/[\u3105-\u3129]/g,m=>ZYC[m]||m).replace(/[ˊˇˋ˙]/g,'').replace(/乾(?![坤隆])/g,'甘')};
-const EW=[['🍎','apple'],['🍌','banana'],['🐱','cat'],['🐶','dog'],['🐟','fish'],['☀️','sun'],['🌙','moon'],['🚗','car'],['🥚','egg'],['🐝','bee'],['🐸','frog'],['🍰','cake'],['🥛','milk'],['⭐','star'],['🌳','tree'],['⚽','ball'],['🐷','pig'],['🦆','duck']];
+const EW=[['🍎','apple'],['🍌','banana'],['🐱','cat'],['🐶','dog'],['🐟','fish'],['☀️','sun'],['🌙','moon'],['🚗','car'],['🥚','egg'],['🐝','bee'],['🐸','frog'],['🍰','cake'],['🥛','milk'],['⭐','star'],['🌳','tree'],['⚽','ball'],['🐷','pig'],['🦆','duck'],['🐰','rabbit'],['🐼','panda'],['🦁','lion'],['🐵','monkey'],['🐄','cow'],['🐑','sheep'],['🐴','horse'],['🐦','bird'],['🐻','bear'],['🐭','mouse'],['🐍','snake'],['🐯','tiger'],['🐘','elephant'],['🦒','giraffe'],['🦓','zebra'],['🐧','penguin'],['🐳','whale'],['🐬','dolphin'],['🐔','chicken'],['🦉','owl'],['🐢','turtle'],['🦋','butterfly'],['🍇','grape'],['🍊','orange'],['🍑','peach'],['🍋','lemon'],['🥕','carrot'],['🌽','corn'],['🍞','bread'],['🍚','rice'],['🍕','pizza'],['🍪','cookie'],['🍬','candy'],['🧃','juice'],['💧','water'],['📖','book'],['🖊️','pen'],['🎒','bag'],['🎩','hat'],['👟','shoe'],['🧦','sock'],['🛏️','bed'],['🪑','chair'],['🚪','door'],['🔑','key'],['🚌','bus'],['🚲','bike'],['🚂','train'],['⛵','boat'],['✈️','plane'],['🚀','rocket'],['🏠','house'],['🌸','flower'],['🌧️','rain'],['☁️','cloud'],['🌈','rainbow'],['❄️','snow'],['🪁','kite'],['🥁','drum'],['🎹','piano'],['🎁','gift'],['⏰','clock'],['☕','cup'],['🔔','bell'],['👑','crown'],['✋','hand'],['🦶','foot'],['👁️','eye'],['👃','nose'],['👂','ear']];
 const CAT={動物:['🐶','🐱','🐰','🐼','🦁','🐸','🐷','🐵'],水果:['🍎','🍌','🍇','🍉','🍓','🍊','🍑','🍍'],交通:['🚗','🚌','🚲','✈️','🚀','🚂','🚁','⛵']};
 const SHAPES=['🔴','🔵','🟡','🟢','🟣','⭐','❤️','🔺'];
 const LESSONS=[
@@ -669,6 +669,11 @@ V.home=()=>{const p=P();return `${top(`<span class="me" style="--hc:${p.color||C
 /* ---- 遊戲定義：每題都有 say（自動唸）與 item（記錄用） ---- */
 const lvMax=()=>[5,10,20][P().level];
 const opts=(right,wrong)=>{const o=shuffle([right,...wrong]);return{opts:o,ans:o.indexOf(right)}};
+/* 難度：選項數（幼幼班 3、大班 3、國小 4）；詞庫依年級（幼幼班只出兩個字以內的常見詞） */
+const NW=()=>[2,2,3][LV()],zwPool=()=>{const lv=LV();return lv?ZW:ZW.filter(w=>w[1].length<=2)},ewPool=()=>{const lv=LV();return EW.filter(w=>w[1].length<=[4,6,99][lv])};
+/* 國小的注音干擾選項：跟答案很像（只差聲調，或ㄓ/ㄗ、ㄣ/ㄥ、ㄅ/ㄆ 這種容易混的），要看仔細 */
+const ZMIX=[['ㄓ','ㄗ'],['ㄔ','ㄘ'],['ㄕ','ㄙ'],['ㄣ','ㄥ'],['ㄅ','ㄆ'],['ㄉ','ㄊ'],['ㄍ','ㄎ'],['ㄢ','ㄤ'],['ㄈ','ㄏ'],['ㄋ','ㄌ']];
+function zyNear(z){const out=new Set();const sy=z.split(' ');for(let t=0;t<40&&out.size<3;t++){const a=sy.slice();const k=rnd(a.length);if(Math.random()<.5){const tn=['','ˊ','ˇ','ˋ'];const base=a[k].replace(/[ˊˇˋ]/g,'').replace(/^˙/,'');a[k]=base+pick(tn)}else{const pr=ZMIX.find(([x,y])=>a[k].includes(x)||a[k].includes(y));if(!pr)continue;a[k]=a[k].includes(pr[0])?a[k].replace(pr[0],pr[1]):a[k].replace(pr[1],pr[0])}const r=a.join(' ');if(r!==z)out.add(r)}return [...out]}
 const zyOf=w=>w[2].replace(/\s/g,'').replace(/[ˊˇˋ˙]/g,'');
 /* ---- 生字題庫：data/<版本>-<年級><a上/b下>.json；沒有檔案時用示範 12 字 ---- */
 const PRESS=[['kang','康軒'],['nani','南一'],['han','翰林']];
@@ -695,10 +700,10 @@ const GAMES={
   {id:'z4',n:'聽音選注音',ic:'@ear',gen:genZyListen},
   {id:'z5',n:'拼拼看',ic:'ㄇ+ㄚ',gen:genPin},
   {id:'z6',n:'四聲寶寶',ic:'ˉˊˇˋ',gen:genTone},
-  {id:'z3',n:'聽聽看',ic:'@spk',gen(){const w=pick(ZW);return{item:w[1],ansSay:[w[1]],rep:[[w[1]]],why:`${w[0]} 是「<b>${w[1]}</b>」`,say:[['聽聽看'],[w[1]],['在哪裡？']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(ZW,w,2,v=>v[0]).map(v=>v[0]))}}},
+  {id:'z3',n:'聽聽看',ic:'@spk',gen(){const w=pick(zwPool());return{item:w[1],ansSay:[w[1]],rep:[[w[1]]],why:`${w[0]} 是「<b>${w[1]}</b>」`,say:[['聽聽看'],[w[1]],['在哪裡？']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(zwPool(),w,NW(),v=>v[0]).map(v=>v[0]))}}},
   {id:'tr',n:'注音照筆順寫',ic:'@pen',custom:'trace'},
-  {id:'z1',n:'看圖選注音',ic:'ㄅㄆ',min:1,gen(){const w=pick(ZW);return{item:w[1],ok:[[w[1]]],small:1,why:`${w[0]} <b>${w[1]}</b> 的注音是 <b>${w[2]}</b>`,say:[[w[1]],['哪一個注音是對的？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(w[2],others(ZW,w,2,v=>v[2]).map(v=>v[2]))}}},
-  {id:'z2',n:'第一個注音',ic:'ㄅ＿',min:1,gen(){const w=pick(ZW);const f=zyOf(w)[0];return{item:w[1],ok:[[`${f}，${w[1]}的${f}`]],why:`<b>${w[1]}</b>（${w[2]}）最前面是 <b>${f}</b>`,say:[[w[1]],['第一個注音是哪一個？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(f,others(BPMF,f,3))}}},
+  {id:'z1',n:'看圖選注音',ic:'ㄅㄆ',min:1,gen(){const w=pick(zwPool());const near=LV()>=2?zyNear(w[2]):[];return{item:w[1],ok:[[w[1]]],small:1,why:`${w[0]} <b>${w[1]}</b> 的注音是 <b>${w[2]}</b>`,say:[[w[1]],['哪一個注音是對的？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(w[2],near.length>=2?near.slice(0,NW()).concat(others(ZW,w,NW(),v=>v[2]).map(v=>v[2])).slice(0,NW()):others(ZW,w,NW(),v=>v[2]).map(v=>v[2]))}}},
+  {id:'z2',n:'第一個注音',ic:'ㄅ＿',min:1,gen(){const w=pick(zwPool());const f=zyOf(w)[0];return{item:w[1],ok:[[`${f}，${w[1]}的${f}`]],why:`<b>${w[1]}</b>（${w[2]}）最前面是 <b>${f}</b>`,say:[[w[1]],['第一個注音是哪一個？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(f,others(BPMF,f,3))}}},
   {id:'mole',n:'注音打地鼠',ic:'@mallet',min:1,custom:'mole'}],
  ma:[
   {id:'ml',n:'認識數字',ic:'@book',custom:'learn'},
@@ -711,9 +716,9 @@ const GAMES={
  en:[
   {id:'el',n:'ABC 字母',ic:'@book',custom:'learn'},
   {id:'e4',n:'大小寫配對',ic:'Aa',gen:genCase},
-  {id:'e2',n:'聽音選圖',ic:'@spk',gen(){const w=pick(EW);return{item:w[1],ansSay:[w[1],'en-US'],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 是 ${w[0]}`,say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...opts(w[0],others(EW,w,2,v=>v[0]).map(v=>v[0]))}}},
-  {id:'e1',n:'看圖選字',ic:'Aa',min:1,gen(){const w=pick(EW);return{item:w[1],small:1,why:`${w[0]} 的英文是 <b>${w[1]}</b>`,rep:[[w[1],'en-US']],say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],others(EW,w,2,v=>v[1]).map(v=>v[1]))}}},
-  {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=pick(EW);const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}}],
+  {id:'e2',n:'聽音選圖',ic:'@spk',gen(){const w=pick(ewPool());return{item:w[1],ansSay:[w[1],'en-US'],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 是 ${w[0]}`,say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...opts(w[0],others(ewPool(),w,NW(),v=>v[0]).map(v=>v[0]))}}},
+  {id:'e1',n:'看圖選字',ic:'Aa',min:1,gen(){const P2=ewPool(),w=pick(P2);const sim=LV()>=2?shuffle(P2.filter(v=>v!==w&&(v[1][0]===w[1][0]||v[1].length===w[1].length))).slice(0,NW()):[];return{item:w[1],small:1,why:`${w[0]} 的英文是 <b>${w[1]}</b>`,rep:[[w[1],'en-US']],say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],(sim.length>=NW()?sim:others(P2,w,NW())).map(v=>v[1]))}}},
+  {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=pick(ewPool());const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}}],
  lo:[
   {id:'l1',n:'找規律',ic:'@shapes',gen:genPattern},
   {id:'l6',n:'影子配對',ic:'◐',gen:genShadow},
@@ -785,13 +790,15 @@ function genSize(){const lv=LV();const e=pick(['🐻','🍎','⭐','🌲','🏠'
  return{item:`排大小 ${e}`,say:[[`從${big?'大':'小'}排到${big?'小':'大'}，空的是哪一個？`]],prompt:`<div class="ask">從${big?'大':'小'}排到${big?'小':'大'}</div><div class="seq size">${cells}</div>`,
   opts:all,ans:all.indexOf(order[hole]),labels:all.map(z=>`<span style="font-size:${z}px;line-height:1">${e}</span>`),ok:[[`對，一個比一個${big?'小':'大'}`]],why:`一個比一個${big?'小':'大'}，空格要放剛好中間大小的`,whySay:[[`一個比一個${big?'小':'大'}`]]}}
 // 先後順序：生活與自然的順序
-const ORD=[['🥚','🐣','🐔','蛋→小雞→雞'],['🌱','🌿','🌳','種子發芽→長大→大樹'],['🌅','☀️','🌙','早上→中午→晚上'],['🐛','蛹','🦋','毛毛蟲→蛹→蝴蝶'],['🍞','🥪','😋','麵包→做三明治→吃掉'],['🛁','🧴','👕','洗澡→擦乳液→穿衣服'],['🥚','🍳','🍽️','蛋→煎蛋→吃'],['👶','🧒','🧑','寶寶→小孩→大人'],['☁️','🌧️','🌈','烏雲→下雨→彩虹'],['🍎','🔪','🥧','蘋果→切開→做派']];
+const ORD=[['🥚','🐣','🐔','蛋→小雞→雞'],['🌱','🌿','🌳','種子發芽→長大→大樹'],['🌅','☀️','🌙','早上→中午→晚上'],['🐛','蛹','🦋','毛毛蟲→蛹→蝴蝶'],['🍞','🥪','😋','麵包→做三明治→吃掉'],['🛁','🧴','👕','洗澡→擦乳液→穿衣服'],['🥚','🍳','🍽️','蛋→煎蛋→吃'],['👶','🧒','🧑','寶寶→小孩→大人'],['☁️','🌧️','🌈','烏雲→下雨→彩虹'],['🍎','🔪','🥧','蘋果→切開→做派'],['🌰','🌱','🌻','種子→發芽→開花'],['🧊','💧','☁️','冰塊→融化成水→變成水蒸氣'],['🛏️','🪥','🎒','起床→刷牙→背書包上學'],['🎁','🤲','😀','包禮物→送禮物→好開心'],['🍳','🍽️','🧽','煮飯→吃飯→洗碗'],['🧱','🏗️','🏠','準備磚頭→蓋房子→房子蓋好了'],['🎂','🕯️','🎉','準備蛋糕→點蠟燭→唱生日快樂歌'],['🌧️','💧','🌱','下雨→土地喝飽水→小草長大'],['🖍️','🖼️','🧺','拿蠟筆→畫一張畫→把蠟筆收好'],['🛒','💰','🛍️','挑東西→付錢→帶回家']];
 const ICO={'蛹':'<svg class="ico" viewBox="0 0 40 48" aria-label="蛹"><path d="M6 4h28" stroke="#7a5233" stroke-width="3" stroke-linecap="round"/><path d="M20 5v5" stroke="#7a5233" stroke-width="2"/><path d="M20 10c8 3 11 12 9 21-2 8-6 13-9 14-3-1-7-6-9-14-2-9 1-18 9-21z" fill="#8fbf4a" stroke="#5f8a2c" stroke-width="2"/><path d="M14 22q6 3 12 0M13 29q7 3 14 0M15 36q5 2 10 0" stroke="#5f8a2c" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="23" cy="17" r="1.6" fill="#e8d35a"/></svg>'},icoH=x=>ICO[x]||x;
-function genOrder(){const o=pick(ORD);const hole=rnd(3);const r=o[hole];const wrong=shuffle(ORD.filter(x=>x!==o).map(x=>x[rnd(3)])).filter(x=>!o.includes(x)).slice(0,2);
- return{item:`順序 ${o[3]}`,say:[['空格裡是哪一個？']],prompt:`<div class="ask">先發生什麼？再來呢？</div><div class="seq ord">${o.slice(0,3).map((x,k)=>k===hole?'<span class="hole hp">?</span>':`<span class="si" style="animation-delay:${k*.15}s">${icoH(x)}</span>`).join('<em>→</em>')}</div>`,
-  why:`順序是：<b>${o[3]}</b>`,whySay:[[o[3].replace(/→/g,'，然後')]],...(q=>({...q,labels:q.opts.map(icoH)}))(opts(r,wrong))}}
+/* 國小：四個步驟的長順序，空格也可能在中間兩格 */
+const ORD4=[['🥚','🐛','蛹','🦋','蛋→毛毛蟲→蛹→蝴蝶'],['🌰','🌱','🌿','🌻','種子→發芽→長葉子→開花'],['🌅','☀️','🌇','🌙','早上→中午→傍晚→晚上'],['👶','🧒','🧑','👴','寶寶→小孩→大人→老人'],['🌸','☀️','🍂','⛄','春天→夏天→秋天→冬天'],['🌑','🌓','🌕','🌗','新月→上弦月→滿月→下弦月'],['🧼','🙌','💧','🧻','抹肥皂→搓一搓→沖乾淨→擦乾'],['🌾','🥣','🍞','😋','麥子→磨成麵粉→烤成麵包→吃掉'],['🐄','🥛','🧀','🍕','乳牛→擠牛奶→做成起司→做披薩'],['🥚','🐣','🐥','🐔','蛋→小雞破殼→小雞長大→變成雞']];
+function genOrder(){const L4=LV()>=2&&Math.random()<.6,A=L4?ORD4:ORD,o=pick(A),N=o.length-1;const hole=rnd(N);const r=o[hole];const wrong=shuffle([...ORD,...ORD4].filter(x=>x!==o).map(x=>x[rnd(x.length-1)])).filter((x,i,a)=>!o.includes(x)&&a.indexOf(x)===i).slice(0,NW());
+ return{item:`順序 ${o[N]}`,say:[['空格裡是哪一個？']],prompt:`<div class="ask">先發生什麼？再來呢？</div><div class="seq ord${N>3?' n4':''}">${o.slice(0,N).map((x,k)=>k===hole?'<span class="hole hp">?</span>':`<span class="si" style="animation-delay:${k*.15}s">${icoH(x)}</span>`).join('<em>→</em>')}</div>`,
+  why:`順序是：<b>${o[N]}</b>`,whySay:[[o[N].replace(/→/g,'，然後')]],...(q=>({...q,labels:q.opts.map(icoH)}))(opts(r,wrong))}}
 // 誰配誰：生活中的對應關係
-const PAIR=[['🐝','🍯','蜜蜂做蜂蜜'],['🐰','🥕','兔子愛吃紅蘿蔔'],['🐒','🍌','猴子愛吃香蕉'],['🐱','🐟','貓咪愛吃魚'],['🐶','🦴','小狗愛啃骨頭'],['🐼','🎋','熊貓吃竹子'],['🐄','🥛','牛會產牛奶'],['🐔','🥚','雞會生蛋'],['🔑','🔒','鑰匙開鎖'],['🧦','🦶','襪子穿在腳上'],['🧤','✋','手套戴在手上'],['🪥','🦷','牙刷刷牙齒'],['☂️','🌧️','下雨要撐傘'],['🕶️','☀️','太陽大戴太陽眼鏡'],['✏️','📄','鉛筆寫在紙上']];
+const PAIR=[['🐝','🍯','蜜蜂做蜂蜜'],['🐰','🥕','兔子愛吃紅蘿蔔'],['🐒','🍌','猴子愛吃香蕉'],['🐱','🐟','貓咪愛吃魚'],['🐶','🦴','小狗愛啃骨頭'],['🐼','🎋','熊貓吃竹子'],['🐄','🥛','牛會產牛奶'],['🐔','🥚','雞會生蛋'],['🔑','🔒','鑰匙開鎖'],['🧦','🦶','襪子穿在腳上'],['🧤','✋','手套戴在手上'],['🪥','🦷','牙刷刷牙齒'],['☂️','🌧️','下雨要撐傘'],['🕶️','☀️','太陽大戴太陽眼鏡'],['✏️','📄','鉛筆寫在紙上'],['🐿️','🌰','松鼠愛吃堅果'],['🐑','🧶','羊毛可以做毛線'],['🐦','🪺','小鳥住在鳥巢'],['⚽','🥅','足球要踢進球門'],['🧯','🔥','滅火器可以滅火'],['✉️','📮','信要放進郵筒'],['🚗','⛽','汽車要加油'],['🌱','💧','植物要喝水'],['🎂','🕯️','生日蛋糕插蠟燭'],['🐄','🌾','牛吃草'],['🖌️','🎨','畫筆沾顏料'],['🧵','🪡','線穿過針'],['🚀','🌕','火箭飛上月亮'],['👓','👀','眼鏡戴在眼睛上']];
 function genPair(){const o=pick(PAIR);const w=shuffle(PAIR.filter(x=>x!==o).map(x=>x[1])).slice(0,LV()?3:2);
  return{item:`配對 ${o[2]}`,say:[['它跟哪一個是一對？']],prompt:`<div class="pic">${o[0]}</div><div class="ask">跟哪一個是一對？</div>`,why:`${o[0]} ${o[1]}：${o[2]}`,whySay:[[o[2]]],...opts(o[1],w)}}
 // 數積木（3D）：會自己慢慢轉，可以用手指轉；答錯時一個一個亮起來數給你看
@@ -966,17 +973,17 @@ function genPos(){const lv=LV();const ps=lv?POS:POS.slice(0,5);const [n,c]=pick(
  return{item:`方位 ${n}`,say:[[`${who==='⚽'?'球':'小動物'}在${thing[1]}的哪裡？`]],ok:[[`在${thing[1]}的${n}`]],prompt:`<div class="posbox"><span class="thing">${thing[0]}</span><span class="who ${c}">${who}</span></div><div class="ask">${who} 在${thing[1]}的哪裡？</div>`,
   why:`${who} 在${thing[1]}的<b>${n}</b>${'左邊右邊'.includes(n)?'（從你看過去的方向）':''}`,opts:o,ans:o.indexOf(n)}}
 // 情緒：看臉猜心情、遇到事情會有什麼感覺
-const EMO=[['😀','開心'],['😢','難過'],['😠','生氣'],['😨','害怕'],['😮','驚訝'],['😴','想睡覺']];
-const EMOS=[['冰淇淋掉在地上','難過','可以跟大人說：我好難過'],['收到生日禮物','開心',''],['積木被弟弟推倒','生氣','生氣時先深呼吸，再說出來'],['打雷好大聲','害怕','害怕時可以抱抱爸爸媽媽'],['看到彩虹突然出現','驚訝',''],['玩了一整天好累','想睡覺','']];
+const EMO=[['😀','開心'],['😢','難過'],['😠','生氣'],['😨','害怕'],['😮','驚訝'],['😴','想睡覺'],['😳','害羞'],['🤒','不舒服']];
+const EMOS=[['冰淇淋掉在地上','難過','可以跟大人說：我好難過'],['收到生日禮物','開心',''],['積木被弟弟推倒','生氣','生氣時先深呼吸，再說出來'],['打雷好大聲','害怕','害怕時可以抱抱爸爸媽媽'],['看到彩虹突然出現','驚訝',''],['玩了一整天好累','想睡覺',''],['第一次上台表演，臉紅紅的','害羞','害羞沒關係，慢慢來'],['發燒頭好燙','不舒服','要跟大人說，好好休息'],['好朋友搬家了','難過','可以畫一張畫送給他'],['玩了一整天好累','想睡覺',''],['看到好大的彩虹','驚訝','']];
 function genEmo(){const lv=LV();if(lv&&Math.random()<.6){const [sit,f,tip]=pick(EMOS);const ans=EMO.find(x=>x[1]===f);const o=shuffle([ans,...shuffle(EMO.filter(x=>x!==ans)).slice(0,2)]);
   return{item:`情緒 ${sit}`,say:[[`${sit}，會有什麼感覺？`]],ok:[[f]],prompt:`<div class="ask big2">${sit}，<br>會有什麼感覺？</div>`,why:`${sit}，很多人會覺得<b>${f}</b>${tip?`。${tip}`:''}`,whySay:tip?[[tip]]:null,opts:o.map(x=>x[1]),ans:o.indexOf(ans),labels:o.map(x=>`${x[0]} ${x[1]}`)}}
  const [e,f]=pick(EMO);const o=shuffle([f,...shuffle(EMO.map(x=>x[1]).filter(x=>x!==f)).slice(0,2)]);
  return{item:`表情 ${f}`,say:[['這是什麼心情？']],ok:[[f]],prompt:`<div class="pic">${e}</div><div class="ask">這是什麼心情？</div>`,why:`看看眼睛和嘴巴：這是<b>${f}</b>`,opts:o,ans:o.indexOf(f)}}
 // 交通安全
-const TRF=[['🔴','紅燈的時候要？','停下來等',['趕快跑過去','慢慢走過去']],['🟢','綠燈亮了，過馬路前還要？','左右看看有沒有車',['直接衝過去','閉上眼睛走']],['🦓','過馬路要走哪裡？','斑馬線',['車子中間','停車場']],['🚗','坐車的時候要？','繫好安全帶',['站在椅子上','把頭伸出窗外']],['⚽','球滾到馬路上，要怎麼辦？','請大人幫忙撿',['自己衝去撿','跟著球跑']],['🛴','騎滑板車要戴？','安全帽',['帽子','耳機']],['🚌','下公車以後要？','等車子開走再過馬路',['從車子前面跑過去','從車子後面衝出去']]];
-function genTraffic(){const [e,q,a,w]=pick(TRF);const o=shuffle([a,...w]);return{item:`交通 ${q}`,say:[[q]],ok:[[a]],prompt:`<div class="pic">${e}</div><div class="ask big2">${q}</div>`,why:`<b>${a}</b>，這樣才安全`,whySay:[[`${a}，這樣才安全`]],opts:o,ans:o.indexOf(a)}}
+const TRF=[['🔴','紅燈的時候要？','停下來等',['趕快跑過去','慢慢走過去']],['🟢','綠燈亮了，過馬路前還要？','左右看看有沒有車',['直接衝過去','閉上眼睛走']],['🦓','過馬路要走哪裡？','斑馬線',['車子中間','停車場']],['🚗','坐車的時候要？','繫好安全帶',['站在椅子上','把頭伸出窗外']],['⚽','球滾到馬路上，要怎麼辦？','請大人幫忙撿',['自己衝去撿','跟著球跑']],['🛴','騎滑板車要戴？','安全帽',['帽子','耳機']],['🚌','下公車以後要？','等車子開走再過馬路',['從車子前面跑過去','從車子後面衝出去']],['🟡','黃燈亮了要？','準備停下來',['加速衝過去','在路中間玩']],['🛑','看到紅色停車牌子要？','停下來看清楚',['繼續跑','閉上眼睛']],['🚲','騎腳踏車要？','戴安全帽',['放開雙手','載三個人']],['🅿️','走在停車場要？','牽著大人的手',['自己亂跑','躲在車子後面']],['🚇','等捷運的時候要？','站在黃線後面',['靠在月台邊','在月台跑來跑去']],['🌃','晚上走在路上要？','穿亮色衣服跟著大人',['穿黑衣服自己走','在馬路中間走']]];
+function genTraffic(){const [e,q,a,w0]=pick(TRF);const w=LV()>=2?[...w0,pick(TRF.flatMap(x=>x[3]).filter(x=>!w0.includes(x)&&x!==a))]:w0;const o=shuffle([a,...w]);return{item:`交通 ${q}`,say:[[q]],ok:[[a]],prompt:`<div class="pic">${e}</div><div class="ask big2">${q}</div>`,why:`<b>${a}</b>，這樣才安全`,whySay:[[`${a}，這樣才安全`]],opts:o,ans:o.indexOf(a)}}
 // 生活常規順序
-const ROUT=[['刷牙',['🪥|擠牙膏','😁|刷牙齒','🥤|漱漱口']],['洗手',['💧|把手弄濕','🧼|抹肥皂搓一搓','🧻|沖乾淨擦乾']],['起床',['⏰|起床','👕|換衣服','🥣|吃早餐']],['睡覺前',['🛁|洗澡','🪥|刷牙','📖|聽故事睡覺']],['吃飯',['🙌|洗手','🍚|吃飯','🍽️|收碗盤']],['出門',['👟|穿鞋子','🎒|背書包','👋|說再見']]];
+const ROUT=[['刷牙',['🪥|擠牙膏','😁|刷牙齒','🥤|漱漱口']],['洗手',['💧|把手弄濕','🧼|抹肥皂搓一搓','🧻|沖乾淨擦乾']],['起床',['⏰|起床','👕|換衣服','🥣|吃早餐']],['睡覺前',['🛁|洗澡','🪥|刷牙','📖|聽故事睡覺']],['吃飯',['🙌|洗手','🍚|吃飯','🍽️|收碗盤']],['出門',['👟|穿鞋子','🎒|背書包','👋|說再見']],['上廁所',['🚽|上廁所','🌊|按下沖水','🧼|洗手']],['過馬路',['🛑|停在路邊','👀|左看右看','🚶|走斑馬線']],['下雨出門',['🌧️|看到下雨','☂️|拿雨傘','👢|穿雨鞋']],['玩完玩具',['🧸|玩玩具','🧺|放回箱子','✨|房間乾乾淨淨']]];
 function genRoutine(){const [n,st]=pick(ROUT);const hole=rnd(3);const r=st[hole];const wrong=shuffle(ROUT.filter(x=>x[0]!==n).flatMap(x=>x[1])).filter(x=>!st.includes(x)).slice(0,2);const all=shuffle([r,...wrong]);const em=x=>x.split('|')[0],lb=x=>x.split('|')[1];
  return{item:`順序 ${n}`,say:[[`${n}的時候，空格是哪一步？`]],ok:[[lb(r)]],prompt:`<div class="ask">${n}的順序</div><div class="seq ord rt">${st.map((x,k)=>k===hole?'<span class="hole hp">?</span>':`<span class="si" style="animation-delay:${k*.15}s">${em(x)}<small>${lb(x)}</small></span>`).join('<em>→</em>')}</div>`,
   why:`${n}：${st.map(lb).join(' → ')}`,whySay:[[st.map(lb).join('，然後')]],opts:all,ans:all.indexOf(r),labels:all.map(x=>`${em(x)} ${lb(x)}`)}}
@@ -1014,8 +1021,8 @@ function genMix(){const m=pick(MIX);const w=shuffle(MIX.filter(x=>x!==m).map(x=>
  return{item:`混色 ${m[4]}`,say:[[`${m[0]}色加${m[2]}色，會變成什麼顏色？`]],ok:[[`${m[4]}色`]],prompt:`<div class="mixq">${dot(m[1])}<b>＋</b>${dot(m[3])}<b>＝</b><span class="hole hp">?</span></div><div class="ask">${m[0]}色＋${m[2]}色＝？</div>`,
   why:`<div class="mixq">${dot(m[1])}<b>＋</b>${dot(m[3])}<b>＝</b>${dot(m[5])}</div>${m[0]}色和${m[2]}色混在一起，變成<b>${m[4]}色</b>`,opts:all.map(x=>x[0]),ans:all.findIndex(x=>x[0]===m[4]),labels:all.map(x=>`${dot(x[1])} ${x[0]}色`)}}
 // 身體部位與功能
-const BODY=[['👀','眼睛','看東西'],['👂','耳朵','聽聲音'],['👃','鼻子','聞味道'],['👄','嘴巴','吃東西、說話'],['✋','手','拿東西'],['🦶','腳','走路'],['🦷','牙齒','咬食物']];
-function genBody(){const lv=LV();const b=pick(BODY);const w=shuffle(BODY.filter(x=>x!==b)).slice(0,2);const all=shuffle([b,...w]);
+const BODY=[['👀','眼睛','看東西'],['👂','耳朵','聽聲音'],['👃','鼻子','聞味道'],['👄','嘴巴','吃東西、說話'],['✋','手','拿東西'],['🦶','腳','走路'],['🦷','牙齒','咬食物'],['👅','舌頭','嚐味道'],['💪','手臂','舉東西'],['🧠','大腦','想事情'],['❤️','心臟','咚咚跳，把血送到全身'],['🫁','肺','呼吸空氣']];
+function genBody(){const lv=LV();const b=pick(BODY);const w=shuffle(BODY.filter(x=>x!==b)).slice(0,NW());const all=shuffle([b,...w]);
  if(lv&&Math.random()<.5)return{item:`身體 ${b[1]}`,say:[[`我們用什麼${b[2]}？`]],ok:[[`用${b[1]}${b[2]}`]],prompt:`<div class="ask big2">我們用什麼<b>${b[2]}</b>？</div>`,why:`用<b>${b[1]}</b>${b[2]}`,opts:all.map(x=>x[1]),ans:all.indexOf(b),labels:all.map(x=>`${x[0]} ${x[1]}`)};
  return{item:`身體 ${b[1]}`,say:[[`哪一個是${b[1]}？`]],ok:[[b[1]]],prompt:`<div class="ask big2">哪一個是<b>${b[1]}</b>？</div>`,why:`${b[0]} 是${b[1]}，用來${b[2]}`,opts:all.map(x=>x[0]),ans:all.indexOf(b)}}
 
@@ -1122,7 +1129,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__games=()=>GAMES;window.__lv=l=>{P().level=l};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}

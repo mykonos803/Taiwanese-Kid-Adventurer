@@ -5,7 +5,7 @@ import re, json, sys, pathlib
 from collections import Counter, defaultdict
 from pypinyin import pinyin, Style, load_phrases_dict
 root = pathlib.Path(__file__).resolve().parent.parent
-OVR = {'垃圾': ['ㄌㄜˋ', 'ㄙㄜˋ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '星期': ['ㄒㄧㄥ', 'ㄑㄧˊ'], '期': None}
+OVR = {'垃圾': ['ㄌㄜˋ', 'ㄙㄜˋ'], '長頸鹿': ['ㄔㄤˊ', 'ㄐㄧㄥˇ', 'ㄌㄨˋ'], '餅乾': ['ㄅㄧㄥˇ', 'ㄍㄢ'], '蘿蔔': ['ㄌㄨㄛˊ', '˙ㄅㄛ'], '葡萄': ['ㄆㄨˊ', '˙ㄊㄠ'], '衣服': ['ㄧ', '˙ㄈㄨ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '星期': ['ㄒㄧㄥ', 'ㄑㄧˊ'], '期': None}
 def fix(z):  # 台灣寫法：輕聲符號放前面
     return '˙' + z[:-1] if z.endswith('˙') else z
 src = (root / 'index.html').read_text()
