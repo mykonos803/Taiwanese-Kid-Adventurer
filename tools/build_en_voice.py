@@ -22,7 +22,7 @@ LNAME = dict(A='ay', B='bee', C='see', D='dee', E='ee', F='eff', G='gee', H='ait
 # 這幾個字母單獨合成會唸錯、聲音也短（家長回報 A、H、I、O 怪，拼法和音標都試過）：
 # 改成從真正的單字裡切出那個音，再拉長一點：A ← eight、I ← ice、O ← oak、H ← Rachel 的「eɪtʃ」
 # 單字唸錯時，直接指定音標（misaki 美式音標；A=eɪ I=aɪ O=oʊ W=aʊ Y=ɔɪ）；家長回報或語音辨識檢查出來的加在這裡
-WPS = dict(peach='pˈiʧ')
+WPS = {}  # 單字音標覆寫（目前不用；peach 用覆寫反而被聽成 theat）
 LCUT = dict(A=('eight', 0, 1), I=('ice', 0, 1), O=('oak', 0, 1), H=('Rachel', 1, 2))
 LPS = dict(A='ˈA', H='ˈAʧ', I='ˈI', O='ˈO')  # 切音失敗時的退路
 # 自然發音：短母音＋子音本音（塞音後面帶很輕的 ə，持續音拉長一點）
@@ -64,16 +64,24 @@ def wav_ps(ps, speed=0.8):
     return np.concatenate([np.asarray(r.audio) for r in pipe.generate_from_tokens(ps, voice=VOICE, speed=speed)])
 
 
+PRE = 'ðə wˈɜɹd ɪz, '  # 「the word is,」：前面先說一小段再停頓，單字本身的開頭就不會被模型加料或被切掉
+
+
 def wav_word(val, kind, speed=0.8):
-    """單字：只留下音標真正的那一段。Kokoro 唸單一個字時，開頭常多出一個「a」的音（家長聽到 a bread、a sheep），
-    用模型自己的每個音長度（pred_dur）把開頭那段切掉。"""
-    rs = list(pipe.generate_from_tokens(val, voice=VOICE, speed=speed) if kind == 'ps' else pipe(val, voice=VOICE, speed=speed))
-    if len(rs) != 1 or rs[0].pred_dur is None: return np.concatenate([np.asarray(r.audio) for r in rs])
-    r = rs[0]; audio = np.asarray(r.audio).astype(np.float32); dur = [int(x) for x in r.pred_dur]
-    spf = len(audio) / sum(dur); a0 = max(0, int(dur[0] * spf) - 1440);  # 往前多留 60ms：切太緊會把 h、sh 這類輕的開頭音切掉（hat 變 cat）
-    a1 = min(len(audio), int((sum(dur) - dur[-1]) * spf) + 1200)
-    seg = audio[a0:a1].copy(); f = min(720, len(seg) // 8); seg[:f] *= np.linspace(0, 1, f)
-    return seg
+    """單字：Kokoro 單獨唸一個字時開頭常多一個「a」的音（家長聽到 a bread、a sheep）；直接切開頭又會切掉 h、sh、f 這類輕的子音。
+    改成唸「the word is, 單字」，再用模型自己的每個音長度（pred_dur）從逗號後面切出單字，逗號的停頓讓單字開頭是乾淨的。"""
+    try:
+        wps = val if kind == 'ps' else pipe.g2p(val)[0]
+        rs = list(pipe.generate_from_tokens(PRE + wps, voice=VOICE, speed=speed))
+        r = rs[0]; audio = np.asarray(r.audio).astype(np.float32); dur = [int(x) for x in r.pred_dur]
+        toks = list(r.phonemes); assert len(rs) == 1 and len(dur) == len(toks) + 2, (len(dur), len(toks))
+        k = toks.index(','); spf = len(audio) / sum(dur); bound = np.cumsum([0] + dur)
+        a0 = int(bound[k + 2] * spf); a1 = min(len(audio), int(bound[-2] * spf) + 1200)
+        seg = audio[a0:a1].copy(); f = min(96, len(seg) // 8); seg[:f] *= np.linspace(0, 1, f)
+        return seg
+    except Exception as e:
+        print('前導句切字失敗，改直接唸', val, e)
+        return wav_text(val, speed) if kind != 'ps' else wav_ps(val, speed)
 
 
 def cut_from_word(word, start, n):
@@ -102,7 +110,7 @@ def stretch(audio, target):
 def save(key, audio):
     tmp = f'/tmp/{key}.wav'; sf.write(tmp, audio, 24000)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-af',
-                    'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.2,areverse,apad=pad_dur=0.1,acompressor=threshold=-24dB:ratio=3:attack=3:release=60:makeup=3',
+                    'silenceremove=start_periods=1:start_threshold=-62dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.2,areverse,apad=pad_dur=0.1,acompressor=threshold=-24dB:ratio=3:attack=3:release=60:makeup=3',
                     '-ac', '1', '-ar', '24000', '/tmp/_n.wav'], check=True)
     # 短音用「峰值」補到一樣大聲（loudnorm 對很短的聲音不準，L、P、S、Z 才會偏小）
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/_n.wav', '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True)
