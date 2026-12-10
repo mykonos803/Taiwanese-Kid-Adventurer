@@ -11,12 +11,17 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'
 out = os.path.join(R, 'voice', 'en'); os.makedirs(out, exist_ok=True)
 VOICE = os.environ.get('EN_VOICE', 'af_heart')
 REDO = os.environ.get('REDO') == 'yes'
+ONLY = os.environ.get('ONLY', '').strip()  # 例如 P- 只重做字母聲音
 html = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
 
 # 字母名稱：用一般英文拼法，語音會唸成字母本身（不會唸成 Capital A）
 LNAME = dict(A='ay', B='bee', C='see', D='dee', E='ee', F='eff', G='gee', H='aitch', I='eye', J='jay', K='kay', L='ell', M='em', N='en', O='oh', P='pee', Q='cue', R='are', S='ess', T='tee', U='you', V='vee', W='double you', X='ex', Y='why', Z='zee')
 # 自然發音：短母音＋子音本音（塞音後面帶很輕的 ə，持續音拉長一點）
 PHON = dict(a='ˈæ', b='bə', c='kə', d='də', e='ˈɛ', f='fff', g='ɡə', h='hə', i='ˈɪ', j='ʤə', k='kə', l='lll', m='mmm', n='nnn', o='ˈɑ', p='pə', q='kwə', r='ɹɹɹ', s='sss', t='tə', u='ˈʌ', v='vvv', w='wə', x='ks', y='jə', z='zzz')
+# 母音和可以拉長的子音：從真正的單字裡把第一個（或指定的）音切出來，聲音比單獨合成自然（避免前面多出「阿～」）
+CUT = dict(a=('apple', 0, 1), e=('egg', 0, 1), i=('it', 0, 1), o=('octopus', 0, 1), u=('up', 0, 1), f=('fish', 0, 1), l=('lion', 0, 1), m=('moon', 0, 1),
+           n=('nose', 0, 1), r=('red', 0, 1), s=('sun', 0, 1), v=('van', 0, 1), z=('zoo', 0, 1), q=('queen', 0, 2), x=('fox', -2, 2))
+STRETCH = dict(a=0.42, e=0.42, i=0.4, o=0.45, u=0.4, f=0.5, l=0.45, m=0.5, n=0.5, r=0.45, s=0.55, v=0.5, z=0.55)
 # 合成失敗時的退路：用接近的拼法
 PHON_TXT = dict(a='a', b='buh', c='kuh', d='duh', e='eh', f='fff', g='guh', h='huh', i='ih', j='juh', k='kuh', l='lll', m='mmm', n='nnn', o='aw', p='puh', q='kwuh', r='rrr', s='sss', t='tuh', u='uh', v='vvv', w='wuh', x='ks', y='yuh', z='zzz')
 
@@ -36,19 +41,54 @@ def wav_ps(ps, speed=0.8):
     return np.concatenate([np.asarray(r.audio) for r in pipe.generate_from_tokens(ps, voice=VOICE, speed=speed)])
 
 
+def cut_from_word(word, start, n):
+    rs = list(pipe(word, voice=VOICE, speed=0.8)); r = rs[0]
+    audio = np.asarray(r.audio); ps = r.phonemes; dur = [int(x) for x in r.pred_dur]
+    toks = list(ps); assert len(dur) == len(toks) + 2, (len(dur), len(toks))
+    spf = len(audio) / sum(dur); bound = np.cumsum([0] + dur)  # bound[k] = 第 k 個 token 的開頭（含開頭的 BOS）
+    idx = [k for k, c in enumerate(toks) if c not in 'ˈˌː ']
+    pick = idx[start:start + n] if start >= 0 else idx[start:][:n]
+    a0, a1 = int(bound[pick[0] + 1] * spf), int(bound[pick[-1] + 2] * spf)
+    seg = audio[max(0, a0 - 240):min(len(audio), a1 + 240)].astype(np.float32)
+    f = min(360, len(seg) // 4); ramp = np.linspace(0, 1, f); seg[:f] *= ramp; seg[-f:] *= ramp[::-1]
+    return seg
+
+
+def stretch(audio, target):
+    cur = len(audio) / 24000
+    if cur >= target: return audio
+    tmp, out2 = '/tmp/_s.wav', '/tmp/_s2.wav'; sf.write(tmp, audio, 24000); r = cur / target; f = []
+    while r < 0.5: f.append('atempo=0.5'); r /= 0.5
+    f.append(f'atempo={r:.3f}')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-af', ','.join(f), out2], check=True)
+    return sf.read(out2)[0]
+
+
 def save(key, audio):
     tmp = f'/tmp/{key}.wav'; sf.write(tmp, audio, 24000)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-af',
-                    'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.2,areverse,apad=pad_dur=0.1,loudnorm=I=-15:TP=-1.2:LRA=7',
-                    '-ac', '1', '-ar', '24000', '-b:a', '48k', os.path.join(out, key + '.mp3')], check=True)
+                    'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.2,areverse,apad=pad_dur=0.1,acompressor=threshold=-24dB:ratio=3:attack=3:release=60:makeup=3',
+                    '-ac', '1', '-ar', '24000', '/tmp/_n.wav'], check=True)
+    # 短音用「峰值」補到一樣大聲（loudnorm 對很短的聲音不準，L、P、S、Z 才會偏小）
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/_n.wav', '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True)
+    mx = next((float(l.split('max_volume:')[1].split()[0]) for l in r.stderr.splitlines() if 'max_volume' in l), -1.0)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_n.wav', '-af', f'volume={-1.5 - mx:.1f}dB', '-b:a', '48k', os.path.join(out, key + '.mp3')], check=True)
 
 
 jobs = [(f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'text', w) for w in sorted(words)]
 for key, kind, val in jobs:
-    if not REDO and os.path.exists(os.path.join(out, key + '.mp3')):
+    redo = REDO or (ONLY and key.startswith(ONLY))
+    if not redo and os.path.exists(os.path.join(out, key + '.mp3')):
         continue
     try:
-        a = wav_ps(val) if kind == 'ps' else wav_text(val)
+        if kind == 'ps' and key[2:] in CUT:
+            try:
+                w, st, n = CUT[key[2:]]; a = cut_from_word(w, st, n)
+                if key[2:] in STRETCH: a = stretch(a, STRETCH[key[2:]])
+            except Exception as e:
+                print('切音失敗，改用音標', key, e); a = wav_ps(val)
+        else:
+            a = wav_ps(val) if kind == 'ps' else wav_text(val)
     except Exception as e:
         print('音標合成失敗，改用拼法', key, e)
         a = wav_text(PHON_TXT[key[2:]]) if kind == 'ps' else None

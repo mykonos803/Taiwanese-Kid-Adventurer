@@ -445,6 +445,15 @@ h3{margin:22px 0 10px;font-size:20px}
 .reveal .kc{width:240px;animation:rv .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes rv{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
 .conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:25;animation:fall 2.2s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .me{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--hc);font-size:26px;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 3px var(--card)}
+
+/* 小朋友的手指比較粗：所有可以點的東西至少 60px */
+.back{width:60px!important;height:60px!important;border-radius:18px}
+.ztable{gap:10px;max-width:720px}.ztable button{width:60px;height:60px;border-radius:16px;font-size:26px}
+.spk2{width:60px!important;height:60px!important;font-size:24px!important}
+.wword{min-height:60px;padding:6px 14px 8px}
+.ctl .btn{min-height:64px;font-size:22px;padding:0 28px}
+.lbig .lpw{font:inherit;color:inherit;padding:6px 18px;border-radius:24px}.lbig .lpw:active{background:color-mix(in srgb,var(--en) 12%,transparent)}
+.lpic .lpw{padding:8px;border-radius:20px}.lpic .lpw:active{transform:scale(.94)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mochi" viewBox="0 0 120 110">
@@ -556,7 +565,7 @@ function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
 let BIRD=false;
 /* 小藍出場說的話（系統提示、離開確認、動一動、時間到）都用小藍的鳥聲；題目和答案維持正常語音，發音才清楚 */
 const xl=parts=>say(parts,true);
-function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=BIRD?.98:/^en/.test(lang)?.75:.9;if(BIRD)u.pitch=1.45;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
+function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=/^en/.test(lang)?.75:.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
 function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;try{AU.preservesPitch=AU.mozPreservesPitch=AU.webkitPreservesPitch=!BIRD}catch(e){}AU.playbackRate=BIRD?1.3:1;AU.defaultPlaybackRate=AU.playbackRate;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
 function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
  const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?'L-'+t0.toLowerCase():'W-'+t0.toLowerCase();
@@ -938,7 +947,7 @@ const LEARN={
    say:[[String(n)],...(n?[[ [...Array(n)].map((_,k)=>CN(k+1)).join('、')],[`一共${CN(n)}個`]]:[['零，一個都沒有']])]}},
   chip:n=>n},
  el:{t:'ABC 字母',all:()=>ABC,key:'el',
-  card:a=>({big:`<button class="lpw" data-phon="${a[0]}" aria-label="${a[0]} 的發音">${a[0]}<small>${a[0].toLowerCase()}</small></button>`,cls:'abc',tag:'',pic:`<button class="lpw" data-wsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字・點大字母聽字母的聲音</small>`,say:[[a[0],'en-US']]}),
+  card:a=>({big:`<button class="lpw" data-phon="${a[0]}" aria-label="${a[0]} 的發音">${a[0]}<small>${a[0].toLowerCase()}</small></button>`,cls:'abc',tag:'',pic:`<button class="lpw" data-ewsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字・點大字母聽字母的聲音</small>`,say:[[a[0],'en-US']]}),
   chip:a=>a[0]}};
 V.learn=()=>{const L=LEARN[G.g.id],all=L.all(),p=P();p.lp=p.lp||{};const at=p.lp[L.key]||0;
  if(!G.list){const n=Math.min(all.length,WN()+2);G.list=[...Array(n)].map((_,k)=>all[(at+k)%all.length]);G.total=n}
@@ -1539,7 +1548,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.view!==undefined)return openViewer();
  if(d.lnext!==undefined){act();return learnNext()}
  if(d.lprev!==undefined){act();if(G.jump!==undefined)G.jump=undefined;else if(G.i>0)G.i--;return show('learn')}
- if(d.wsay){act();return say([[d.wsay,'en-US']])}
+ if(d.ewsay){act();return say([[d.ewsay,'en-US']])}
  if(d.phon){act();const l=d.phon.toLowerCase();return say([[d.phon,'en-US'],[`/${l}/`,'en-US'],[`/${l}/`,'en-US']])}
  if(d.lsay!==undefined){act();return say(G.card.say)}
  if(d.ljump!==undefined){act();G.jump=+d.ljump;return show('learn')}
