@@ -458,8 +458,41 @@ window.PET3D = (function () {
     const loop = now => { if (!alive) return; const t = now / 1000; if (!drag && now - idle > 2000) rot += 0.008; holder.rotation.y = rot; anim && anim(t); r.render(scene, cam); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
     return { destroy() { alive = false; ro.disconnect(); r.dispose(); c.remove(); } };
   }
+
+  /* ---------- 代表角色：台灣藍鵲「小藍」 ---------- */
+  function buildMagpie() {
+    const g = new T.Group(), BL = 0x2f6fd0, BK = 0x1d1d24, RD = 0xe23b2f; const body = new T.Group(); g.add(body);
+    body.add(sph(0.72, BL, [0.95, 0.9, 1.15], [0, 1.0, 0], 34)); body.add(sph(0.5, 0xdfe8f7, [0.9, 0.8, 0.7], [0, 0.88, 0.45], 24));
+    const head = new T.Group(); head.position.set(0, 1.72, 0.35); body.add(head); head.add(sph(0.48, BK, null, [0, 0, 0], 30)); head.add(sph(0.18, 0x2a2a33, [0.8, 0.8, 0.8], [0, 0.36, -0.15], 14));
+    const beak = new T.Mesh(new T.ConeGeometry(0.12, 0.42, 16), M(RD)); beak.rotation.x = Math.PI / 2; beak.position.set(0, -0.05, 0.55); beak.castShadow = true; head.add(beak);
+    const eyes = [-1, 1].map(sd => { const e = new T.Group(); e.add(sph(0.11, 0xfff6a8, [1, 1, 0.5], [0, 0, 0], 14)); e.add(sph(0.055, 0x1a1412, null, [0, 0, 0.06], 10)); e.position.set(sd * 0.22, 0.1, 0.38); head.add(e); return e; });
+    const scarf = new T.Mesh(new T.TorusGeometry(0.4, 0.09, 10, 24), M(0xffbf1f)); scarf.rotation.x = Math.PI / 2; scarf.position.set(0, 1.4, 0.2); body.add(scarf); body.add(box(0.16, 0.36, 0.08, 0xffbf1f, [0.22, 1.22, 0.58]));
+    const wings = [-1, 1].map(sd => { const w = new T.Group(); w.add(sph(0.45, BL, [0.25, 0.75, 1.1], [sd * 0.08, -0.1, -0.1], 20)); w.add(sph(0.2, 0xffffff, [0.2, 0.5, 0.6], [sd * 0.12, -0.35, -0.45], 12)); w.position.set(sd * 0.66, 1.15, 0); body.add(w); return w; });
+    const tail = new T.Group(); tail.position.set(0, 0.85, -0.7); body.add(tail); for (let i = 0; i < 3; i++) { const f = box(0.2, 0.06, 1.6, BL, [(i - 1) * 0.16, 0, -0.8]); f.rotation.y = (i - 1) * 0.12; tail.add(f); tail.add(box(0.21, 0.07, 0.3, 0xffffff, [(i - 1) * 0.35, 0, -1.6])); } tail.rotation.x = -0.35;
+    [-1, 1].forEach(sd => { body.add(cyl(0.04, 0.04, 0.45, RD, [sd * 0.2, 0.32, 0.1], 8)); body.add(box(0.22, 0.05, 0.26, RD, [sd * 0.2, 0.1, 0.18])); });
+    return { g, body, head, wings, tail, eyes };
+  }
+  function mascot(el, o) {
+    o = o || {}; if (!el) return null;
+    const r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; el.appendChild(r.domElement);
+    const scene = new T.Scene(); lights(scene); const gr = new T.Mesh(new T.CircleGeometry(2, 40), new T.ShadowMaterial({ opacity: 0.16 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; scene.add(gr);
+    const m = buildMagpie(); m.g.rotation.y = 0.35; scene.add(m.g); const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
+    const size = () => { const w = el.clientWidth || 160, h = el.clientHeight || 160; r.setSize(w, h, false); cam.aspect = w / h; cam.position.set(0, 2.2, 6.4); cam.lookAt(0, 1.15, 0); cam.updateProjectionMatrix(); };
+    const ro = new ResizeObserver(size); ro.observe(el); size();
+    let excite = 0, blink = 2, alive = true, last = performance.now();
+    const c = r.domElement; c.style.cursor = 'pointer'; c.addEventListener('click', () => { excite = 1.6; o.onTap && o.onTap(); });
+    const loop = now => { if (!alive) return; if (!document.body.contains(el)) { stop(); return; } const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const hopT = excite > 0 ? t * 7 : t * 3.2; const hp = reduce ? 0 : Math.max(0, Math.sin(hopT)) * (excite > 0 ? 0.55 : (Math.sin(t * 0.7) > 0.2 ? 0.22 : 0));
+      m.body.position.y = hp; m.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * ((excite > 0 || hp > 0.15) && !reduce ? Math.sin(t * 22) * 0.55 + 0.45 : 0.08); });
+      m.head.rotation.z = reduce ? 0 : (Math.sin(t * 0.8) > 0.55 ? 0.3 : 0); m.head.rotation.y = Math.sin(t * 0.5) * 0.25; m.tail.rotation.x = -0.35 + Math.sin(hopT) * 0.1; m.g.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.25;
+      blink -= dt; const bl = blink < 0 && blink > -0.14 ? 0.15 : 1; if (blink < -0.14) blink = 2 + Math.random() * 3; m.eyes.forEach(e => e.scale.y = bl);
+      if (excite > 0) excite -= dt; r.render(scene, cam); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    function stop() { alive = false; ro.disconnect(); r.dispose(); c.remove(); }
+    return { stop, hop() { excite = 1.6; } };
+  }
   function previewWear(e) { if (active) setWear(active.pet, e); }
   function previewToy(e) { if (active) active.setToy(e); }
   function setRoom(h) { if (active) active.setRoom(h); }
-  return { _a: () => active, viewer, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, setRoom, KIND, HOME_NAME, ok: true };
+  return { _a: () => active, viewer, mascot, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, setRoom, KIND, HOME_NAME, ok: true };
 })();

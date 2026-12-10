@@ -393,6 +393,7 @@ h3{margin:22px 0 10px;font-size:20px}
 [data-skin=space] .logo .c1{fill:#ff8fb0}[data-skin=space] .logo .c2{fill:#8cc2ff}[data-skin=space] .logo .c3{fill:#6fdcb0}[data-skin=space] .logo .t1{stroke:#2c2a6e}
 .mo{display:grid;justify-items:center;gap:10px}
 .mo svg{width:180px;height:165px}
+.mascot3d{width:190px;height:190px;display:grid;place-items:center}.mascot3d canvas{width:100%!important;height:100%!important;display:block}.mascot3d.on svg{display:none}
 .bubble{position:relative;background:var(--card);border-radius:22px;padding:14px 16px;font-size:21px;line-height:1.35;box-shadow:var(--shadow);text-align:center;display:grid;justify-items:center;gap:8px}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-10px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg)}
 .spk2{width:52px;height:52px;border-radius:50%;background:var(--pri);color:var(--btn-ink);font-size:22px;box-shadow:var(--btnsh)}
@@ -413,7 +414,7 @@ h3{margin:22px 0 10px;font-size:20px}
 .elock{position:absolute;right:0;top:0;width:46px;height:46px;border-radius:14px;background:var(--card);opacity:.6;overflow:hidden;font-size:18px;touch-action:none}
 .elock .i{width:20px;height:20px;vertical-align:middle}.elock i{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--pri)}
 .elock.hold{opacity:1}.elock.hold i{width:100%;transition:width 1.5s linear}
-@media(max-width:640px){.entry{grid-template-columns:1fr;padding-top:4px}.brand{padding:0 46px 0 0}.mo{grid-template-columns:120px 1fr;align-items:center}.mo svg{width:120px;height:110px;order:-1}.bubble::after{left:-6px;top:50%;bottom:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.entry{grid-template-columns:1fr;padding-top:4px}.brand{padding:0 46px 0 0}.mo{grid-template-columns:120px 1fr;align-items:center}.mo svg{width:120px;height:110px;order:-1}.mo .mascot3d{width:130px;height:130px;order:-1}.bubble::after{left:-6px;top:50%;bottom:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <style>
@@ -453,7 +454,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
-<script src="pet3d.js?v=31"></script>
+<script src="pet3d.js?v=32"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -609,7 +610,7 @@ V.who=()=>`<div class="entry"><button class="elock" data-lockpress aria-label="�
  <text class="t1" x="131" y="67"><tspan class="c1">台灣</tspan><tspan class="c2">小孩</tspan><tspan class="c3">冒險家</tspan></text>
  <text class="t2" x="134" y="104">Taiwanese Kid Adventurer</text>
 </svg></div>
- <div class="mo"><div class="bubble">${hiWord()}！<br>今天誰要跟我玩呀？<button class="spk2" data-hisay aria-label="再聽一次">${ic("spk")}</button></div><svg viewBox="0 0 120 110"><use href="#mochi"/></svg></div>
+ <div class="mo"><div class="bubble">${hiWord()}！<br>今天誰要跟我玩呀？<button class="spk2" data-hisay aria-label="再聽一次">${ic("spk")}</button></div><div class="mascot3d" data-mascot title="小藍"><svg viewBox="0 0 120 110"><use href="#mochi"/></svg></div></div>
  <div class="cards">${S.players.map(p=>cardHTML(p)).join('')}<button class="kc add" data-parent="new"><span>＋</span><b>新增小朋友</b><small>家長操作</small></button></div></div>`;
 
 let draft={};
@@ -1001,7 +1002,7 @@ V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
 const ROUNDS=[6,8,10];const RN=()=>+S.set.round||ROUNDS[(P()||{}).level??1]||8;const WN=()=>Math.max(3,Math.round(RN()*.6));let G=null;
 /* ---- 每個遊戲的玩法說明：前 3 次先看說明（可跳過）；打地鼠每次都先介紹要打的符號 ---- */
 const RULES={
- z3:['仔細聽團團說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
+ z3:['仔細聽小藍說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
  tr:['先看一次怎麼寫，再照順序一筆一筆寫。寫錯會出現黃色提示。','一筆一筆照順序'],
  z5:['聽一個音，選出它的注音怎麼拼。','ㄇ ＋ ㄚ → ㄇㄚ（媽）'],
  z6:['聽一個字，說說它是第幾聲。','媽、麻、馬、罵'],
@@ -1046,7 +1047,7 @@ const RULES={
  l9:['一次翻兩張卡片，記住每張的位置，找出一樣的兩張！','一共兩盤，翻越少次越厲害'],
  l10:['看看這是什麼，放進對的籃子裡！','🐶 → 動物籃'],
  l11:['用手指沿著路滑，或按方向鍵，幫寵物走到終點！','碰到牆壁走不過去喔'],
- ha:['看團團寫字，一筆一筆跟著看，看完按「下一個字」。',''],
+ ha:['看小藍寫字，一筆一筆跟著看，看完按「下一個字」。',''],
  h1:['照著灰色的字一筆一筆寫，寫錯兩次會出現提示。',''],
  h3:['聽聲音、看注音，選出正確的字。','ㄕㄢ → 山'],
  h2:['讀讀句子，空格裡要填哪一個字？','我去爬＿ → 山']};
@@ -1374,13 +1375,13 @@ function pSet(){return `<div class="card">
  <div class="setrow"><b>照顧寵物（餵食、買東西）</b><div class="chips">${[[true,'算時間'],[false,'不算時間']].map(([k,n])=>`<button class="chip ${(S.set.petTime!==false)===k?'on':''}" data-pett="${k?1:0}">${n}</button>`).join('')}</div>
  <span class="note">${S.set.petTime===false?'在寵物小屋裡（餵食、買東西、換裝）不會扣學習時間。':'在寵物小屋裡（餵食、買東西、換裝）也會扣學習時間。'}</span></div>
  <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
- <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「團團的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
+ <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「小藍的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
  <div class="setrow"><b>每 10 分鐘動一動</b><div class="chips">${[[true,'提醒'],[false,'不提醒']].map(([k,n])=>`<button class="chip ${(S.set.brk!==false)===k?'on':''}" data-brk="${k?1:0}">${n}</button>`).join('')}</div>
  <span class="note">連續使用 10 分鐘後，在換遊戲的空檔帶孩子站起來伸展 30 秒，對眼睛和身體都好。</span></div>
  <div class="setrow"><b>每一關的題數</b><div class="chips">${[[0,'自動'],[5,'5 題'],[8,'8 題'],[10,'10 題'],[15,'15 題']].map(([k,n])=>`<button class="chip ${(+S.set.round||0)===k?'on':''}" data-rnd="${k}">${n}</button>`).join('')}</div>
  <span class="note">${+S.set.round?`每關 ${S.set.round} 題；寫字、描注音、看動畫是 ${Math.max(3,Math.round(S.set.round*.6))} 個字。`:'依年級：幼幼班 6 題、大班 8 題、國小 10 題；寫字類用六成（每個字比較花時間）。'}</span></div>
  <div class="setrow"><b>平板時間換算</b><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
- <div class="setrow"><b>團團的聲音（家長錄音）</b><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
+ <div class="setrow"><b>小藍的聲音（家長錄音）</b><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
  ${recRows().map(([k,lab,txt])=>`<div class="prow"><b style="min-width:84px">${lab}</b><span style="flex:1;min-width:160px">「${esc(txt)}」</span><button class="chip ${REC&&REC.key===k?'on':''}" data-rec="${k}">${REC&&REC.key===k?'■ 停止':'● 錄音'}</button>${HAS.has(k)?`<button class="chip" data-play="${k}">▶ 聽</button><button class="chip" data-rdel="${k}">刪除</button>`:''}</div>`).join('')}
  <span class="note">想讓沒錄音的部分也更好聽：iPad「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣）」下載「美佳（增強版）」。</span></div>
  <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">${ic("sun")}白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">${ic("moon")}夜晚・星空</button></div></div>
@@ -1393,11 +1394,12 @@ function pSet(){return `<div class="card">
 
 /* ========== 路由與事件 ========== */
 let cur='who';
+function mountMascot(){const el=document.querySelector('[data-mascot]');if(!el||!window.PET3D||!PET3D.mascot||!PET3D.ok)return;try{const m=PET3D.mascot(el,{onTap:()=>{say(['我是小藍，台灣藍鵲！'])}});if(m)el.classList.add('on')}catch(e){}}
 function show(v){if(timeUp()&&!['who','new','parent','lock','result'].includes(v))v='lock';
  stopAll();closeDlg();cur=v;app.innerHTML=V[v]();window.scrollTo(0,0);
  if(v==='play')say(G.q.say);
  if(v==='intro')say(introSay());
- if(v==='who')setTimeout(greet,300);
+ if(v==='who')setTimeout(greet,300);if(v==='who')mountMascot();
  if(v==='play'&&G&&G.q&&G.q.onShow)G.q.onShow();if(v!=='play'&&window.CUBE)CUBE.stop();
  if(v==='maze'){const m=document.getElementById('maze');if(m){m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);m._d=1};m.onpointermove=e=>{if(m._d)mazeDrag(e)};m.onpointerup=()=>{m._d=0}}}
  if(v==='learn')learnRun();if(v==='cset')csetRun();
