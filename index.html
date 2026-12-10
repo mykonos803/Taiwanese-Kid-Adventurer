@@ -457,6 +457,23 @@ h3{margin:22px 0 10px;font-size:20px}
 .lbig .lpw{font:inherit;color:inherit;padding:6px 18px;border-radius:24px}.lbig .lpw:active{background:color-mix(in srgb,var(--en) 12%,transparent)}
 .lpic .lpw{padding:8px;border-radius:20px}.lpic .lpw:active{transform:scale(.94)}
 .back{display:grid;place-items:center}.back .tri{width:36px;height:36px;display:block;color:var(--ink);transform:translateX(-2px)}
+
+/* 房間背景：精緻插畫（rooms/*.svg，tools/build_rooms.py 產生），地平線對齊 58% */
+.bg-grass,.sw.bg-grass{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/grass.svg) center 58%/cover no-repeat!important}
+.bg-wood,.sw.bg-wood{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/wood.svg) center 58%/cover no-repeat!important}
+.bg-beach,.sw.bg-beach{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/beach.svg) center 58%/cover no-repeat!important}
+.bg-snow,.sw.bg-snow{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/snow.svg) center 58%/cover no-repeat!important}
+.bg-forest,.sw.bg-forest{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/forest.svg) center 58%/cover no-repeat!important}
+.bg-autumn,.sw.bg-autumn{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/autumn.svg) center 58%/cover no-repeat!important}
+.bg-garden,.sw.bg-garden{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/garden.svg) center 58%/cover no-repeat!important}
+.bg-candy,.sw.bg-candy{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/candy.svg) center 58%/cover no-repeat!important}
+.bg-ocean,.sw.bg-ocean{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/ocean.svg) center 58%/cover no-repeat!important}
+.bg-sunmoon,.sw.bg-sunmoon{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/sunmoon.svg) center 58%/cover no-repeat!important}
+.bg-alishan,.sw.bg-alishan{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/alishan.svg) center 58%/cover no-repeat!important}
+.bg-nightmarket,.sw.bg-nightmarket{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/nightmarket.svg) center 58%/cover no-repeat!important}
+.bg-taipei101,.sw.bg-taipei101{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/taipei101.svg) center 58%/cover no-repeat!important}
+.bg-castle,.sw.bg-castle{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/castle.svg) center 58%/cover no-repeat!important}
+.bg-space,.sw.bg-space{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/space.svg) center 58%/cover no-repeat!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mochi" viewBox="0 0 120 110">
@@ -1404,7 +1421,7 @@ const homeName=p=>(window.PET3D&&PET3D.HOME_NAME&&PET3D.HOME_NAME[PET3D.KIND[p.p
 const shopList=(k,p)=>SHOP[k].map(x=>k==='furn'&&x[0]==='home'?['home',homeName(p),x[2]]:x);
 const itemOf=(k,e)=>shopList(k,P()).find(x=>x[0]===e);
 const owned=(p,k,e)=>k==='food'?(p.inv.food[e]||0):k==='room'&&e==='grass'?true:!!p.inv[k][e];
-const roomCls=(p,r)=>{r=r||p.room;return r&&r!=='grass'?'bg-'+r:''};
+const roomCls=(p,r)=>{r=r||p.room||'grass';return 'bg-'+r};
 const inPlace=(p,w)=>Object.keys(p.place).filter(e=>p.place[e]===w&&e!==p.wear&&e!==p.toy);
 const homeOf=(p,extra)=>({furn:[...new Set([...Object.keys(p.inv.furn),...(extra?[extra]:[])])],shelf:inPlace(p,'shelf'),box:inPlace(p,'box')});
 const placeName={shelf:'展示櫃',box:'玩具箱'};
