@@ -1,0 +1,14 @@
+「讀故事」的故事書來自 Pratham Books 的 StoryWeaver（https://storyweaver.org.in），
+原文與插圖依 Creative Commons 姓名標示 4.0（CC BY 4.0）授權：https://creativecommons.org/licenses/by/4.0/
+文字取自 https://github.com/global-asp/pb-source，插圖取自 https://github.com/global-asp/pb-imagebank。
+繁體中文為「台灣小孩冒險家」依原文改寫（為了台灣小朋友調整了少數名稱與用語，例如人名、點心、廟會、榕樹），並把圖片縮小。
+
+0002 Fat King Thin Dog（胖國王和瘦狗狗）— Text & Illustration: Parismita
+0001 Smile Please!（笑一個！）— Text: Sanjiv Jaiswal 'Sanjay'；Illustration: Ajit Narayan；Translation: Manisha Chaudhry
+0262 Many Bananas（好多香蕉）— Text: Smruthi K；Illustration: Angie & Upesh
+0114 I Am Not Afraid!（我不怕！）— Text: Mini Shrinivasan；Illustration: Rayika Sen
+0087 Rain, Rain（下雨吧，下雨吧）— Text: Sanjiv Jaiswal 'Sanjay'；Illustration: Ajit Narayan；Translation: Manisha Chaudhry
+0053 The Moon and The Cap（月亮和帽子）— Text: Rohini Nilekani；Illustration: Angie & Upesh
+0005 Not Now, Not Now!（等一下，等一下！）— Text: Rohini Nilekani；Illustration: Ruchi Shah
+0008 "My fish!" "No, my fish!"（「我的魚！」「是我的魚！」）— Text: Suraj J Menon；Illustration: Soumya Menon
+0115 I Can Help!（我會幫忙！）— Text: Mini Shrinivasan；Illustration: Aman Randhawa

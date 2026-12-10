@@ -5,21 +5,27 @@ import re, json, sys, pathlib
 from collections import Counter, defaultdict
 from pypinyin import pinyin, Style, load_phrases_dict
 root = pathlib.Path(__file__).resolve().parent.parent
-OVR = {'垃圾': ['ㄌㄜˋ', 'ㄙㄜˋ'], '長頸鹿': ['ㄔㄤˊ', 'ㄐㄧㄥˇ', 'ㄌㄨˋ'], '餅乾': ['ㄅㄧㄥˇ', 'ㄍㄢ'], '蘿蔔': ['ㄌㄨㄛˊ', '˙ㄅㄛ'], '葡萄': ['ㄆㄨˊ', '˙ㄊㄠ'], '衣服': ['ㄧ', '˙ㄈㄨ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '星期': ['ㄒㄧㄥ', 'ㄑㄧˊ'], '期': None}
+OVR = {'垃圾': ['ㄌㄜˋ', 'ㄙㄜˋ'], '長頸鹿': ['ㄔㄤˊ', 'ㄐㄧㄥˇ', 'ㄌㄨˋ'], '餅乾': ['ㄅㄧㄥˇ', 'ㄍㄢ'], '蘿蔔': ['ㄌㄨㄛˊ', '˙ㄅㄛ'], '葡萄': ['ㄆㄨˊ', '˙ㄊㄠ'], '衣服': ['ㄧ', '˙ㄈㄨ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '企鵝': ['ㄑㄧˋ', 'ㄜˊ'], '星期': ['ㄒㄧㄥ', 'ㄑㄧˊ'], '期': None,
+       # 故事書：助詞「地」、倒、落、覺、種、傍、狀聲詞
+       '快地': ['ㄎㄨㄞˋ', '˙ㄉㄜ'], '心心地': ['ㄒㄧㄣ', 'ㄒㄧㄣ', '˙ㄉㄜ'], '呼呼地': ['ㄏㄨ', 'ㄏㄨ', '˙ㄉㄜ'], '絆倒': ['ㄅㄢˋ', 'ㄉㄠˇ'], '推倒': ['ㄊㄨㄟ', 'ㄉㄠˇ'],
+       '落了': ['ㄌㄨㄛˋ', '˙ㄌㄜ'], '睡覺': ['ㄕㄨㄟˋ', 'ㄐㄧㄠˋ'], '午覺': ['ㄨˇ', 'ㄐㄧㄠˋ'], '種種子': ['ㄓㄨㄥˋ', 'ㄓㄨㄥˇ', '˙ㄗ'], '種子': ['ㄓㄨㄥˇ', '˙ㄗ'], '種下': ['ㄓㄨㄥˋ', 'ㄒㄧㄚˋ'],
+       '傍晚': ['ㄅㄤ', 'ㄨㄢˇ'], '嘩啦': ['ㄏㄨㄚ', 'ㄌㄚ'], '啪啦': ['ㄆㄚ', 'ㄌㄚ']}
 def fix(z):  # 台灣寫法：輕聲符號放前面
     return '˙' + z[:-1] if z.endswith('˙') else z
-src = (root / 'index.html').read_text()
+src = (root / 'index.html').read_text() + (root / 'stories' / 'stories.json').read_text()  # 故事書的文字也要有注音
 runs = set(re.findall(r'[一-鿿]{1,}', src))
 char = defaultdict(Counter); rmap = {}
 for r in runs:
     zs = [fix(x[0]) for x in pinyin(r, style=Style.BOPOMOFO, heteronym=False)]
     for k, v in OVR.items():
         if v and k in r:
-            i = r.index(k); zs[i:i + len(k)] = v
+            i = r.find(k)
+            while i >= 0: zs[i:i + len(k)] = v; i = r.find(k, i + 1)
     for i, ch in enumerate(r):  # 課本標本調：一、不 標原本的聲調；的、得 當助詞讀輕聲
         if ch == '一': zs[i] = 'ㄧ'
         elif ch == '不': zs[i] = 'ㄅㄨˋ'
         elif ch == '的' and not r[max(0, i - 1):i + 1] == '目的': zs[i] = '˙ㄉㄜ'
+        elif ch == '著' and r[i:i + 2] not in ('著名', '著作') and r[max(0, i - 1):i + 1] != '顯著': zs[i] = '˙ㄓㄜ'
         elif ch == '得' and r[i:i + 2] not in ('得到', '得獎', '得分'): zs[i] = '˙ㄉㄜ'
     for ch, z in zip(r, zs): char[ch][z] += 1
     rmap[r] = zs
