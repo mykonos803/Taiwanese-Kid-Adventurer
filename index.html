@@ -305,7 +305,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 
 /* 生活 */
 .coins{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}.coins.big .coin{transform:scale(1.8);margin:30px}
-.coin{display:inline-block;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.22),0 6px 10px rgba(0,0,0,.15);animation:popin .35s both}.coin svg{display:block}
+.coin{display:inline-block;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.22),0 6px 10px rgba(0,0,0,.15);animation:popin .35s both}.coin img{display:block;width:100%;height:100%;pointer-events:none}.icred{font-size:13px;color:var(--soft);margin-top:10px}
 .ask.big2{font-size:28px;line-height:1.4}
 .wkstrip{display:flex;gap:6px;justify-content:center;margin:8px 0}.wkstrip span{width:44px;height:52px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;font-weight:800}
 .wkstrip span.today{background:var(--li);color:#fff}.wkstrip span.tgt{outline:4px solid var(--star)}
@@ -1537,10 +1537,11 @@ function csetCheck(){const t=G.tg,c=G.cur;const ok=t.h===c.h&&t.m===c.m;act();
 
 /* ====== 生活：錢幣、星期月份、方位、情緒、交通安全、垃圾分類、生活順序 ====== */
 // 錢幣（新臺幣硬幣：1 元銅色、5／10 元銀色、50 元金色）
-const COIN={1:['#c9894a',58],5:['#c4c8ce',64],10:['#c4c8ce',76],50:['#e3bb4c',82]};
+const COIN={1:['#c9894a',72],5:['#c4c8ce',79],10:['#c4c8ce',94],50:['#e3bb4c',101]};
 /* 擬真硬幣：照實際直徑比例（1元20mm、5元22mm、10元26mm、50元28mm），金屬漸層＋齒邊，不直接放鈔幣照片（央行圖樣有複製限制） */
 const CMET={1:['#f3c48a','#b87333','#7a4320'],5:['#f4f6f8','#b9bec5','#7d838b'],10:['#ffffff','#c7ccd3','#858b93'],50:['#fff0b3','#d9a93a','#8a6414']};
-const coin=v=>{const [hi,mid,lo]=CMET[v],w=COIN[v][1],id='cg'+v,big=v>=10;return `<span class="coin" style="width:${w}px;height:${w}px" aria-label="${v}元"><svg viewBox="0 0 100 100" width="100%" height="100%"><defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient><linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs><circle cx="50" cy="50" r="49" fill="${lo}"/><circle cx="50" cy="50" r="47" fill="none" stroke="url(#${id}r)" stroke-width="4" stroke-dasharray="1.6 1.4"/><circle cx="50" cy="50" r="44" fill="url(#${id})"/><circle cx="50" cy="50" r="37" fill="none" stroke="${lo}" stroke-opacity=".45" stroke-width="1.5"/><path d="M50 10a40 40 0 0 1 0 80" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><text x="50" y="${v>9?55:57}" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="800" font-size="${v>9?38:44}" fill="${lo}" stroke="${hi}" stroke-width=".8" paint-order="stroke">${v}</text><text x="50" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="${lo}" opacity=".85">元</text>${big?`<text x="50" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="${lo}" opacity=".7" letter-spacing="1">中華民國</text>`:''}</svg></span>`};
+/* 真的硬幣圖片（中央銀行網站，政府資料開放授權條款），大小照實際直徑比例 */
+const coin=v=>`<span class="coin" style="width:${COIN[v][1]}px;height:${COIN[v][1]}px"><img src="img/coins/${v}.webp" alt="${v}元" draggable="false"></span>`;
 function genCoin(){const lv=LV();
  if(lv===0||Math.random()<.25){const v=pick([1,5,10,50]);return{item:`${v} 元`,say:[['這是幾元？']],ok:[[`${v}元`]],prompt:`<div class="coins big">${coin(v)}</div><div class="ask">這是幾元？</div>`,why:`硬幣上寫著 <b>${v}</b>，就是 ${v} 元`,
   ...(()=>{const o=shuffle([v,...shuffle([1,5,10,50].filter(x=>x!==v)).slice(0,2)]);return{opts:o,ans:o.indexOf(v),labels:o.map(x=>`${x} 元`)}})()}}
@@ -1711,7 +1712,7 @@ V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole
  return `${top(g.n,'subj',0)}
  <div class="card intro" style="--hc:${s.c}">
   ${mole?`<div class="itarget"><div class="ihole"><span>${G.target}</span></div><div><small>這次的目標</small><b>${G.target}</b>${ZYEX[G.target]?`<em>${ZYEX[G.target]}的 ${G.target}</em>`:''}</div></div>`:`<div class="iic">${gic(g)}</div>`}
-  <p class="irule">${esc(r[0])}</p>${r[1]?`<div class="iex"><small>例如</small>${esc(r[1])}</div>`:''}
+  <p class="irule">${esc(r[0])}</p>${r[1]?`<div class="iex"><small>例如</small>${esc(r[1])}</div>`:''}${G.g.id==='c4'?'<p class="icred" data-nozy>硬幣圖片：中央銀行（政府資料開放授權條款－第1版）</p>':''}
   <button class="spk2" data-isay aria-label="再聽一次">${ic("spk")}</button>
  </div>
  <div class="row" style="margin-top:16px"><button class="btn" data-begin style="flex:2;min-height:68px;font-size:24px">▶ 開始玩</button><button class="btn ghost" data-begin style="flex:1">跳過說明</button></div>`};
