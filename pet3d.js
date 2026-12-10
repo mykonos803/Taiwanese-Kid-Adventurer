@@ -477,7 +477,7 @@ window.PET3D = (function () {
     [[0.02, 0.6, -0.12, 0.13], [0.14, 0.56, -0.24, 0.1]].forEach(([x, y, z, r]) => { const t = S(r, mBK, [0.7, 1.2, 1.4], [x, y, z], 14); t.rotation.x = -0.6; head.add(t); }); // 小冠羽
     const beak = new T.Group(); beak.position.set(0, -0.1, 0.7); head.add(beak);
     const bu = new T.Mesh(new T.ConeGeometry(0.16, 0.44, 20), mRD); bu.rotation.x = Math.PI / 2; bu.scale.set(1.25, 1, 0.75); bu.castShadow = true; beak.add(bu); beak.rotation.x = 0.15;
-    const eyes = [-1, 1].map(sd => { const e = new T.Group(); e.add(S(0.16, Mx(0xfff2c8, 0.45), [1, 1.06, 0.45], [0, 0, 0], 20)); e.add(S(0.1, Mx(0x3a2418, 0.35), [1, 1.06, 0.5], [0, -0.01, 0.05], 16)); e.add(S(0.03, Mx(0xffffff, 0.2), null, [-0.035, 0.04, 0.1], 8)); e.position.set(sd * 0.27, 0.08, 0.52); e.rotation.y = sd * 0.3; head.add(e); return e; });
+    const eyes = [-1, 1].map(sd => { const e = new T.Group(); e.add(S(0.14, Mx(0xffe27a, 0.5), [1, 1, 0.5], [0, 0, 0], 20)); e.add(S(0.07, Mx(0x1a1412, 0.4), null, [0, 0, 0.07], 14)); e.position.set(sd * 0.27, 0.08, 0.52); e.rotation.y = sd * 0.3; head.add(e); return e; });
     // 黃圍巾＋小結
     const scarf = new T.Mesh(new T.TorusGeometry(0.52, 0.1, 14, 36), mYL); scarf.rotation.x = Math.PI / 2 - 0.12; scarf.position.set(0, 1.42, 0.08); scarf.scale.set(1, 1, 0.8); body.add(scarf);
     const knot = S(0.1, mYL, [1.2, 1, 0.8], [0.22, 1.36, 0.56], 14); body.add(knot); const tie = S(0.09, mYL, [0.7, 1.6, 0.5], [0.3, 1.2, 0.58], 12); tie.rotation.z = 0.4; body.add(tie);
