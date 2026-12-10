@@ -1,0 +1,163 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 48.7 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+單字 94
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+ok L-a 0.88s
+ok L-b 1.50s
+ok L-c 1.50s
+ok L-d 1.45s
+ok L-e 1.48s
+ok L-f 1.38s
+ok L-g 1.48s
+ok L-h 1.43s
+ok L-i 0.88s
+ok L-j 1.48s
+ok L-k 1.32s
+ok L-l 1.50s
+ok L-m 1.52s
+ok L-n 1.52s
+ok L-o 0.90s
+ok L-p 1.60s
+ok L-q 1.62s
+ok L-r 1.32s
+ok L-s 1.48s
+ok L-t 1.55s
+ok L-u 1.48s
+ok L-v 1.52s
+ok L-w 1.80s
+ok L-x 1.35s
+ok L-y 1.52s
+ok L-z 1.52s
+ok P-a 1.35s
+ok P-b 1.30s
+ok P-c 1.55s
+ok P-d 1.50s
+ok P-e 1.45s
+ok P-f 0.82s
+ok P-g 1.52s
+ok P-h 1.18s
+ok P-i 1.45s
+ok P-j 1.23s
+ok P-k 1.55s
+ok P-l 1.55s
+ok P-m 1.45s
+ok P-n 1.75s
+ok P-o 1.43s
+ok P-p 1.60s
+ok P-q 1.50s
+ok P-r 1.23s
+ok P-s 1.00s
+ok P-t 1.57s
+ok P-u 1.35s
+ok P-v 1.55s
+ok P-w 1.48s
+ok P-x 0.90s
+ok P-y 1.55s
+ok P-z 1.62s
+ok W-apple 1.60s
+ok W-bag 1.57s
+ok W-ball 1.50s
+ok W-banana 1.70s
+ok W-bear 1.52s
+ok W-bed 0.95s
+ok W-bee 1.50s
+ok W-bell 1.50s
+ok W-bike 1.45s
+ok W-bird 1.52s
+ok W-boat 1.43s
+ok W-book 1.38s
+ok W-box 1.52s
+ok W-bread 1.23s
+ok W-bus 1.48s
+ok W-butterfly 1.80s
+ok W-cake 1.45s
+ok W-candy 1.68s
+ok W-car 1.48s
+ok W-carrot 1.55s
+ok W-cat 1.40s
+ok W-chair 1.43s
+ok W-chicken 1.68s
+ok W-clock 1.52s
+ok W-cloud 1.55s
+ok W-cookie 1.68s
+ok W-corn 1.68s
+ok W-cow 1.32s
+ok W-crown 1.65s
+ok W-cup 1.40s
+ok W-dog 1.50s
+ok W-dolphin 1.73s
+ok W-door 1.48s
+ok W-drum 1.60s
+ok W-duck 1.45s
+ok W-ear 1.50s
+ok W-egg 1.43s
+ok W-elephant 1.70s
+ok W-eye 0.88s
+ok W-fish 1.57s
+ok W-flower 1.62s
+ok W-foot 1.43s
+ok W-frog 1.23s
+ok W-gift 1.52s
+ok W-giraffe 1.52s
+ok W-grape 1.52s
+ok W-grapes 1.57s
+ok W-hand 1.57s
+ok W-hat 1.35s
+ok W-horse 1.57s
+ok W-house 1.57s
+ok W-ice cream 1.85s
+ok W-juice 1.57s
+ok W-key 1.48s
+ok W-kite 1.43s
+ok W-lemon 1.65s
+ok W-lion 1.65s
+ok W-milk 1.55s
+ok W-monkey 1.80s
+ok W-moon 1.57s
+ok W-mouse 1.60s
+ok W-nose 1.65s
+ok W-orange 1.65s
+ok W-owl 1.55s
+ok W-panda 1.73s
+ok W-peach 1.55s
+ok W-pen 1.60s
+ok W-penguin 1.60s
+ok W-piano 1.70s
+ok W-pig 1.55s
+ok W-pizza 1.80s
+ok W-plane 1.62s
+ok W-queen 1.65s
+ok W-rabbit 1.55s
+ok W-rain 1.62s
+ok W-rainbow 1.73s
+ok W-rice 1.55s
+ok W-rocket 1.70s
+ok W-sheep 1.50s
+ok W-shoe 1.50s
+ok W-snake 1.62s
+ok W-snow 1.70s
+ok W-sock 1.55s
+ok W-star 1.57s
+ok W-sun 1.60s
+ok W-tiger 1.65s
+ok W-train 1.70s
+ok W-tree 1.62s
+ok W-turtle 1.55s
+ok W-umbrella 1.73s
+ok W-violin 1.73s
+ok W-water 1.60s
+ok W-whale 1.57s
+ok W-zebra 1.70s
+英文音檔 146
