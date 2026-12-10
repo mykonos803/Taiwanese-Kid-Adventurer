@@ -310,6 +310,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .room.bg-taipei101,.sw.bg-taipei101{background:var(--dim),linear-gradient(#5b6aa8,#5b6aa8) 52% 58%/14px 62% no-repeat,linear-gradient(#4a5890,#4a5890) 20% 58%/34px 26% no-repeat,linear-gradient(#4a5890,#4a5890) 78% 58%/40px 20% no-repeat,radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/40px 34px,linear-gradient(#1c1f4a 0 58%,#2f3a2a 58%);--room-ink:#fff8ec}
 .room.bg-castle,.sw.bg-castle{background:var(--dim),linear-gradient(#f7c6e0,#f7c6e0) 50% 58%/120px 30% no-repeat,linear-gradient(#e8a8d0,#e8a8d0) 30% 58%/34px 44% no-repeat,linear-gradient(#e8a8d0,#e8a8d0) 70% 58%/34px 44% no-repeat,linear-gradient(90deg,#ff9a9a,#ffd36b,#9ae6a0,#8fc8ff,#c9a2ff) 0 20%/100% 10px no-repeat,linear-gradient(#e9f3ff 0 58%,#9ed08a 58%)}
 .room.bg-space,.sw.bg-space{background:var(--dim),radial-gradient(circle at 78% 26%,#f2a65a 0 22px,transparent 23px),radial-gradient(circle,#fff 0 1px,transparent 1.5px) 0 0/28px 26px,radial-gradient(circle,#fff9 0 1px,transparent 1.5px) 13px 11px/36px 30px,linear-gradient(#12103a 0 58%,#8a8aa0 58%);--room-ink:#fff8ec}
+
+/* 啟蒙補強 */
+.tonehint{display:flex;gap:10px;justify-content:center;font:800 26px var(--font);color:var(--soft)}
+.split{display:grid;justify-items:center;gap:6px;margin:4px 0}.split .sn{font:800 50px "Fredoka";color:var(--ma);border:4px solid var(--ma);border-radius:50%;width:84px;height:84px;display:grid;place-items:center}
+.split .sb{display:flex;gap:40px;font:800 40px "Fredoka"}.split .sb span{width:68px;height:68px;border:3px solid var(--line);border-radius:16px;display:grid;place-items:center;background:var(--card)}
+.cnt .gone2{opacity:.35}
+.dice{width:150px;height:150px;margin:8px auto;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 4px #3a2c1c;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:16px;gap:6px}
+.dice i{background:#3a2c1c;border-radius:50%;width:30px;height:30px;place-self:center}
+.dice.d1 i{grid-area:2/2}.dice.d2 i:nth-child(1){grid-area:1/1}.dice.d2 i:nth-child(2){grid-area:3/3}.dice.d3 i:nth-child(1){grid-area:1/1}.dice.d3 i:nth-child(2){grid-area:2/2}.dice.d3 i:nth-child(3){grid-area:3/3}
+.dice.d4 i:nth-child(1){grid-area:1/1}.dice.d4 i:nth-child(2){grid-area:1/3}.dice.d4 i:nth-child(3){grid-area:3/1}.dice.d4 i:nth-child(4){grid-area:3/3}
+.dice.d5 i:nth-child(1){grid-area:1/1}.dice.d5 i:nth-child(2){grid-area:1/3}.dice.d5 i:nth-child(3){grid-area:2/2}.dice.d5 i:nth-child(4){grid-area:3/1}.dice.d5 i:nth-child(5){grid-area:3/3}
+.flash{transition:opacity .3s}.flash.hide{opacity:0}.tenf.flash b{color:#e0504a;font-size:26px}
+.mixq{display:flex;align-items:center;justify-content:center;gap:12px;font:800 34px "Fredoka";margin:8px 0}.cdot{display:inline-block;width:56px;height:56px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.15);vertical-align:middle}
+.opt .cdot{width:30px;height:30px}
+
+.again.rv{background:#e8f0ff;color:#2d5fb5}[data-skin=space] .again.rv{background:#2f3a70;color:#cfe0ff}
+.mv{font-size:110px;line-height:1.1;margin:8px 0}.mvt{font-size:24px;font-weight:800;min-height:36px}
 </style>
 
 <style>
@@ -552,7 +569,12 @@ setInterval(()=>{if(!P()||document.visibilityState!=='visible'||['who','new','pa
  const d=day();d.app++;if(d.app%10===0)save();
  const tm=document.getElementById('tm');if(tm&&S.set.limit){const left=Math.max(0,limitSec()-d.app);tm.querySelector('b').style.transform=`scaleX(${left/limitSec()})`;tm.querySelector('span').textContent=mmss(left);tm.classList.toggle('low',left<=120)}
  if(S.set.limit&&limitSec()-d.app===120)toast('再 2 分鐘就要休息囉',2200);
- if(timeUp()&&!PLAYV.includes(cur))show('lock')},1000);
+ if(timeUp()&&!PLAYV.includes(cur))show('lock');
+ S.brk=(S.brk||0)+1;if(S.set.brk!==false&&S.brk>=600&&['home','subj','result'].includes(cur)&&!document.getElementById('ov'))moveBreak()},1000);
+/* 每 10 分鐘的活動時間：站起來動一動（家長區可關） */
+const MOVES=[['🙆','雙手舉高高，伸個懶腰'],['🙋','左手舉起來，再換右手'],['🤸','原地跳三下'],['😉','眨眨眼睛，看看遠方']];
+function moveBreak(){S.brk=0;let k=0;dialog(`<h2>休息一下，動一動！</h2><div class="mv" id="mv"></div><div class="mvt" id="mvt"></div><div class="dlgb"><button class="btn ghost" data-dlg="x">先不要</button></div>`,{x:()=>closeDlg()});
+ const step=()=>{const o=document.getElementById('mv');if(!o)return;if(k>=MOVES.length){closeDlg();toast('精神變好了！');say([['精神變好了，繼續加油！']]);return}const [e,t]=MOVES[k++];o.textContent=e;o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');document.getElementById('mvt').textContent=t;say([[t]]);setTimeout(step,6000)};step()}
 function act(){if(!G)return;const n=Date.now();G.active+=Math.min(n-G.last,60000);G.last=n}
 function logItem(item,ok){const d=day();d.items[item]=(d.items[item]||0)+1;d.total++;if(ok)d.right++;else d.wrongs[item]=(d.wrongs[item]||0)+1}
 function endRound(){if(!G||G.ended)return;G.ended=true;act();const sec=Math.round(G.active/1000),d=day();d.study+=sec;d.subj[G.subj]=(d.subj[G.subj]||0)+sec;
@@ -637,7 +659,7 @@ function pool(){if(!BOOK)return LESSONS.filter((_,i)=>S.set.lessons.includes(i))
 const strokePool=()=>{const p=pool().filter(c=>!c[4]);return p.length?p:LESSONS.flatMap(l=>l.c)};
 const allChars=()=>BOOK?BOOK.lessons.flatMap(l=>l.chars.map(c=>[c,BOOK.zy[c]||''])):LESSONS.flatMap(l=>l.c);
 function bookQ(){const ids=blIds();const qs=BOOK.questions.filter(q=>ids.includes(q.l));return pick(qs.length?qs:BOOK.questions)}
-const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>", "cards": "<rect x=\"3\" y=\"5\" width=\"9\" height=\"13\" rx=\"2\"/><rect x=\"12\" y=\"6\" width=\"9\" height=\"13\" rx=\"2\" transform=\"rotate(8 16.5 12.5)\"/>", "basket": "<path d=\"M4 10h16l-2 9H6z\"/><path d=\"M8 10l4-6 4 6\"/>", "maze": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\"/><path d=\"M3.5 9h9M11.5 15h9M8 9v6M16 3.5V9\"/>", "book": "<path d=\"M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 2z\"/><path d=\"M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 2z\"/>", "ear": "<path d=\"M8 9a5 5 0 0 1 10 0c0 3-3 4-3.5 6.5S12 20 10 20\"/><path d=\"M11 9.5a2 2 0 0 1 4 0\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.5 2\"/>", "hand": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 12V6M12 12l4 2\"/><path d=\"M17 4l2-1M19 7l2-1\" />", "face": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2\"/><circle cx=\"9\" cy=\"10\" r=\".8\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"10\" r=\".8\" fill=\"currentColor\"/>", "light": "<rect x=\"8\" y=\"2.5\" width=\"8\" height=\"19\" rx=\"3\"/><circle cx=\"12\" cy=\"7\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"17\" r=\"1.6\"/>", "recycle": "<path d=\"M7 19h10M8 19l-2-11h12l-2 11M5 8h14M10 8V5h4v3\"/>"};
+const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>", "cards": "<rect x=\"3\" y=\"5\" width=\"9\" height=\"13\" rx=\"2\"/><rect x=\"12\" y=\"6\" width=\"9\" height=\"13\" rx=\"2\" transform=\"rotate(8 16.5 12.5)\"/>", "basket": "<path d=\"M4 10h16l-2 9H6z\"/><path d=\"M8 10l4-6 4 6\"/>", "maze": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\"/><path d=\"M3.5 9h9M11.5 15h9M8 9v6M16 3.5V9\"/>", "book": "<path d=\"M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 2z\"/><path d=\"M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 2z\"/>", "ear": "<path d=\"M8 9a5 5 0 0 1 10 0c0 3-3 4-3.5 6.5S12 20 10 20\"/><path d=\"M11 9.5a2 2 0 0 1 4 0\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.5 2\"/>", "hand": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 12V6M12 12l4 2\"/><path d=\"M17 4l2-1M19 7l2-1\" />", "face": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2\"/><circle cx=\"9\" cy=\"10\" r=\".8\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"10\" r=\".8\" fill=\"currentColor\"/>", "light": "<rect x=\"8\" y=\"2.5\" width=\"8\" height=\"19\" rx=\"3\"/><circle cx=\"12\" cy=\"7\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"17\" r=\"1.6\"/>", "recycle": "<path d=\"M7 19h10M8 19l-2-11h12l-2 11M5 8h14M10 8V5h4v3\"/>", "drop": "<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>", "body": "<circle cx=\"12\" cy=\"5\" r=\"2.5\"/><path d=\"M12 8v7M7 10.5l5-1.5 5 1.5M9.5 21l2.5-6 2.5 6\"/>"};
 function ic(n){return `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`}
 function subjOf(g){return Object.keys(GAMES).find(k=>GAMES[k].includes(g))}
 function gic(g){const c=(SUBJ.find(x=>x.id===subjOf(g))||{}).c||"var(--pri)";return `<span style="color:${c};display:contents">${g.ic[0]==="@"?ic(g.ic.slice(1)):`<span class="gly">${g.ic}</span>`}</span>`}
@@ -646,6 +668,8 @@ const GAMES={
   {id:'zl',n:'認識注音',ic:'@book',custom:'learn'},
   {id:'zs',n:'學筆順',ic:'@play',custom:'zlearn'},
   {id:'z4',n:'聽音選注音',ic:'@ear',gen:genZyListen},
+  {id:'z5',n:'拼拼看',ic:'ㄇ+ㄚ',gen:genPin},
+  {id:'z6',n:'四聲寶寶',ic:'ˉˊˇˋ',gen:genTone},
   {id:'z3',n:'聽聽看',ic:'@spk',gen(){const w=pick(ZW);return{item:w[1],ansSay:[w[1]],rep:[[w[1]]],why:`${w[0]} 是「<b>${w[1]}</b>」`,say:[['聽聽看'],[w[1]],['在哪裡？']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">聽聽看，是哪一個？</div>`,...opts(w[0],others(ZW,w,2,v=>v[0]).map(v=>v[0]))}}},
   {id:'tr',n:'注音照筆順寫',ic:'@pen',custom:'trace'},
   {id:'z1',n:'看圖選注音',ic:'ㄅㄆ',min:1,gen(){const w=pick(ZW);return{item:w[1],ok:[[w[1]]],small:1,why:`${w[0]} <b>${w[1]}</b> 的注音是 <b>${w[2]}</b>`,say:[[w[1]],['哪一個注音是對的？']],prompt:`<div class="pic">${w[0]}</div><div class="word">${w[1]}</div>`,...opts(w[2],others(ZW,w,2,v=>v[2]).map(v=>v[2]))}}},
@@ -653,12 +677,15 @@ const GAMES={
   {id:'mole',n:'注音打地鼠',ic:'@mallet',min:1,custom:'mole'}],
  ma:[
   {id:'ml',n:'認識數字',ic:'@book',custom:'learn'},
+  {id:'m5',n:'點點快閃',ic:'⚃',gen:genFlash},
+  {id:'m4',n:'數的分與合',ic:'5=2+3',gen:genSplit},
   {id:'m0',n:'數數看',ic:'123',gen(){const n=1+rnd(Math.min(lvMax(),10));const e=pick(CAT.水果);return{ok:[[`一共有${n}個`]],item:`數 ${n} 個`,why:`一個一個數：<div class="cnt">${[...Array(n)].map((_,k)=>`<span style="animation-delay:${k*.35}s">${e}<i>${k+1}</i></span>`).join('')}</div>`,say:[['一共有幾個？']],prompt:`<div class="seq">${e.repeat(n)}</div>`,...opts(n,others([...Array(10)].map((_,i)=>i+1),n,2))}}},
   {id:'m3',n:'比大小',ic:'&gt;&lt;',gen(){const m=lvMax();let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5;return{ok:[[`${big?Math.max(a,b):Math.min(a,b)}比較${big?'大':'小'}`]],why:`<div class="cmp"><span>${a}<small>${'●'.repeat(Math.min(a,20))}</small></span><span>${b}<small>${'●'.repeat(Math.min(b,20))}</small></span></div>點點比較多的比較大`,item:`${a} 和 ${b} 比${big?'大':'小'}`,say:[[`哪個比較${big?'大':'小'}？`]],prompt:`<div class="pic">${big?'🐘':'🐭'}</div><div class="ask" style="font-size:34px">哪個比較${big?'大':'小'}？</div>`,opts:[a,b],labels:P().level===0?[a,b].map(n=>'●'.repeat(n)||'0'):(m<=10?[a,b].map(n=>`${n}<small style="display:block;font-size:16px;letter-spacing:2px">${'●'.repeat(n)}</small>`):null),ans:(big?a>b:a<b)?0:1}}},
   {id:'m1',n:'加法',ic:'＋',min:1,gen(){const m=lvMax();const a=1+rnd(m-1),b=1+rnd(Math.max(1,m-a)),r=a+b;return{ok:[[`${a}加${b}等於${r}`]],item:`${a}+${b}`,why:`${a} 個再加 ${b} 個，一起數是 <b>${r}</b> 個${r<=20?`<div class="cnt">${[...Array(r)].map((_,k)=>`<span style="animation-delay:${k*.25}s">${k<a?'🍓':'🍊'}<i>${k+1}</i></span>`).join('')}</div>`:''}`,say:[[`${a}加${b}，等於多少？`]],prompt:`<div class="big">${a} + ${b} = ?</div>${m<=10?`<div class="seq" style="font-size:30px">${'🍓'.repeat(a)} ${'🍊'.repeat(b)}</div>`:''}`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}},
   {id:'m2',n:'減法',ic:'－',min:1,gen(){const m=lvMax();const a=2+rnd(m-1),b=1+rnd(a-1),r=a-b;return{ok:[[`${a}減${b}等於${r}`]],item:`${a}−${b}`,why:`${a} 個拿走 ${b} 個，剩下 <b>${r}</b> 個${a<=20?`<div class="cnt">${[...Array(a)].map((_,k)=>`<span class="${k>=r?'gone':''}" style="animation-delay:${k*.2}s">🍎${k<r?`<i>${k+1}</i>`:''}</span>`).join('')}</div>`:''}`,say:[[`${a}減${b}，等於多少？`]],prompt:`<div class="big">${a} − ${b} = ?</div>`,...opts(r,others([...Array(m+1)].map((_,i)=>i),r,2))}}}],
  en:[
   {id:'el',n:'ABC 字母',ic:'@book',custom:'learn'},
+  {id:'e4',n:'大小寫配對',ic:'Aa',gen:genCase},
   {id:'e2',n:'聽音選圖',ic:'@spk',gen(){const w=pick(EW);return{item:w[1],ansSay:[w[1],'en-US'],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 是 ${w[0]}`,say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...opts(w[0],others(EW,w,2,v=>v[0]).map(v=>v[0]))}}},
   {id:'e1',n:'看圖選字',ic:'Aa',min:1,gen(){const w=pick(EW);return{item:w[1],small:1,why:`${w[0]} 的英文是 <b>${w[1]}</b>`,rep:[[w[1],'en-US']],say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],others(EW,w,2,v=>v[1]).map(v=>v[1]))}}},
   {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=pick(EW);const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}}],
@@ -684,7 +711,9 @@ const GAMES={
   {id:'c7',n:'心情小偵探',ic:'@face',gen:genEmo},
   {id:'c8',n:'交通安全',ic:'@light',gen:genTraffic},
   {id:'c9',n:'生活好習慣',ic:'1→2→3',gen:genRoutine},
-  {id:'c10',n:'垃圾分類',ic:'@recycle',custom:'sort',bins:()=>TRASH}],
+  {id:'c10',n:'垃圾分類',ic:'@recycle',custom:'sort',bins:()=>TRASH},
+  {id:'c11',n:'顏色混混看',ic:'@drop',gen:genMix},
+  {id:'c12',n:'我的身體',ic:'@body',gen:genBody}],
  hz:[
   {id:'ha',n:'看動畫學寫字',ic:'@play',custom:'anim'},
   {id:'h1',n:'寫字練筆順',ic:'@pen',min:1,custom:'write'},
@@ -925,6 +954,42 @@ function genRoutine(){const [n,st]=pick(ROUT);const hole=rnd(3);const r=st[hole]
 // 垃圾分類（臺灣：一般垃圾／資源回收／廚餘）
 const TRASH=[['一般垃圾',['🧻|用過的衛生紙','😷|口罩','👶|尿布','🩹|用過的OK繃']],['資源回收',['🍶|玻璃瓶','🥫|鐵罐','📦|紙箱','📰|報紙','🥤|寶特瓶']],['廚餘',['🍌|香蕉皮','🍚|吃剩的飯','🍎|果核','🥬|菜葉']]];
 
+/* ====== 啟蒙補強：注音拼音與聲調、數的分與合、點點快閃、大小寫、顏色、身體 ====== */
+// 拼拼看：一聲的兩拼、三拼音節（代表字只用來給語音唸，不顯示）
+const PIN=[['ㄅㄚ','八'],['ㄇㄚ','媽'],['ㄉㄚ','搭'],['ㄊㄚ','他'],['ㄌㄚ','拉'],['ㄈㄚ','發'],['ㄍㄜ','哥'],['ㄎㄜ','科'],['ㄏㄜ','喝'],['ㄆㄛ','坡'],['ㄇㄛ','摸'],['ㄍㄨ','姑'],['ㄏㄨ','呼'],['ㄇㄠ','貓'],['ㄉㄠ','刀'],['ㄍㄠ','高'],['ㄆㄞ','拍'],['ㄒㄧ','西'],['ㄐㄧ','雞'],['ㄑㄧ','七'],['ㄇㄧ','咪'],['ㄉㄧ','低'],['ㄊㄧ','踢'],['ㄅㄧ','逼'],['ㄓㄨ','豬'],['ㄔㄨ','出'],['ㄕㄨ','書'],['ㄙㄢ','三'],['ㄕㄢ','山'],['ㄅㄢ','班'],['ㄉㄨㄛ','多'],['ㄏㄨㄚ','花'],['ㄍㄨㄚ','瓜'],['ㄒㄧㄚ','蝦'],['ㄐㄧㄚ','家'],['ㄊㄨㄛ','拖']];
+function genPin(){const lv=LV();const pool=lv?PIN:PIN.filter(x=>x[0].length===2);const [z,c]=pick(pool);const [a]=[...z];
+ const sim=pool.filter(x=>x[0]!==z&&(x[0][0]===z[0]||x[0].slice(1)===z.slice(1)));const w=shuffle(sim.length>=2?sim:pool.filter(x=>x[0]!==z)).slice(0,lv>=2?3:2).map(x=>x[0]);const o=shuffle([z,...w]);
+ return{item:`拼 ${z}`,rep:[[c]],say:[['聽聽看，怎麼拼？'],[c]],ok:[[`${[...z].join('，')}，${c}`]],prompt:`<div class="pic">${ic('spk')}</div><div class="ask">聽聽看，怎麼拼？</div>`,
+  why:`${[...z].map(x=>`<b>${x}</b>`).join(' ＋ ')} → <b>${z}</b>（${[...z].join('、')} 很快地連起來唸）`,whySay:[[`${[...z].join('，')}，${c}`]],opts:o,ans:o.indexOf(z)}}
+// 四聲寶寶：一二三四聲
+const TONES=[['媽','麻','馬','罵'],['湯','糖','躺','燙'],['衣','姨','椅','意'],['屋','無','五','物'],['八','拔','把','爸'],['踢','提','體','替'],['西','習','洗','細'],['雞','急','幾','記'],['夫','福','斧','父'],['詩','十','使','是']];
+const TONEL=['一聲 ˉ','二聲 ˊ','三聲 ˇ','四聲 ˋ'];
+function genTone(){const set=pick(TONES),t=rnd(4),c=set[t];const o=LV()?[0,1,2,3]:shuffle([t,...shuffle([0,1,2,3].filter(x=>x!==t)).slice(0,2)]).sort();
+ return{item:`聲調 ${c}`,rep:[[c]],say:[['聽聽看，是第幾聲？'],[c]],ok:[[`${c}，${['一','二','三','四'][t]}聲`]],prompt:`<div class="pic">${ic('spk')}</div><div class="ask">聽聽看，是第幾聲？</div><div class="tonehint">${set.map((x,k)=>`<span>${['ˉ','ˊ','ˇ','ˋ'][k]}</span>`).join('')}</div>`,
+  why:`四個聲音：${set.map((x,k)=>`${x}（${['一','二','三','四'][k]}聲）`).join('、')}<br>剛剛是 <b>${c}</b>，${TONEL[t]}`,whySay:[[set.join('，')]],opts:o,ans:o.indexOf(t),labels:o.map(k=>TONEL[k])}}
+// 數的分與合
+function genSplit(){const lv=LV();const n=lv>=2?6+rnd(5):lv?4+rnd(4):3+rnd(3);const a=1+rnd(n-1),b=n-a;const e=pick(['🍎','⭐','🐟','🍓']);
+ return{item:`${n} 分成 ${a} 和 ${b}`,ok:[[`${n}可以分成${a}和${b}`]],say:[[`${n}可以分成${a}和幾？`]],prompt:`<div class="split"><div class="sn">${n}</div><div class="sb"><span>${a}</span><span class="hole hp">?</span></div></div><div class="cnt">${[...Array(n)].map((_,k)=>`<span class="${k<a?'':'gone2'}">${e}</span>`).join('')}</div><div class="ask">${n} 可以分成 ${a} 和幾？</div>`,
+  why:`${n} 個拿出 ${a} 個，剩下 <b>${b}</b> 個：${a} 和 ${b} 合起來是 ${n}`,...opts(b,[...new Set([b+1,b-1,b+2])].filter(x=>x>=0&&x!==b).slice(0,2))}}
+// 點點快閃（一眼看出有幾個，不用一個一個數）
+function genFlash(){const lv=LV();const n=1+rnd(lv?9:5);const dots=lv?`<div class="tenf flash">${[...Array(10)].map((_,k)=>`<span>${k<n?'<b>●</b>':''}</span>`).join('')}</div>`:`<div class="dice flash d${n}">${[...Array(n)].map(()=>'<i></i>').join('')}</div>`;
+ return{item:`快閃 ${n}`,ok:[[`${n}個`]],say:[['看清楚，有幾個點？']],prompt:`${dots}<div class="ask">看清楚，有幾個點？</div>`,why:`${lv?'十格裡有':'骰子上有'} <b>${n}</b> 個點${lv&&n>5?`：一排 5 個，再多 ${n-5} 個`:''}`,
+  onShow:()=>setTimeout(()=>{const f=app.querySelector('.flash');if(f)f.classList.add('hide')},lv?1600:1300),onWhy:()=>{const f=app.querySelector('.flash');if(f)f.classList.remove('hide')},...opts(n,[...new Set([n+1,n-1,n+2])].filter(x=>x>0&&x!==n&&x<=10).slice(0,2))}}
+// 大小寫配對
+function genCase(){const L=String.fromCharCode(65+rnd(26));const w=shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(x=>x!==L.toLowerCase())).slice(0,LV()?3:2);
+ return{item:`大小寫 ${L}`,rep:[[L,'en-US']],say:[['大寫'],[L,'en-US'],['的小寫是哪一個？']],ok:[[L,'en-US']],prompt:`<div class="lbig abc">${L}</div><div class="ask">小寫是哪一個？</div>`,why:`大寫 <b>${L}</b>，小寫是 <b>${L.toLowerCase()}</b>`,...opts(L.toLowerCase(),w)}}
+// 顏色混混看（美感）
+const MIX=[['紅','#e53935','黃','#fdd835','橘','#fb8c00'],['紅','#e53935','藍','#1e88e5','紫','#8e24aa'],['黃','#fdd835','藍','#1e88e5','綠','#43a047'],['紅','#e53935','白','#ffffff','粉紅','#f48fb1'],['黑','#212121','白','#ffffff','灰','#9e9e9e'],['藍','#1e88e5','白','#ffffff','淺藍','#90caf9']];
+const dot=c=>`<i class="cdot" style="background:${c}"></i>`;
+function genMix(){const m=pick(MIX);const w=shuffle(MIX.filter(x=>x!==m).map(x=>[x[4],x[5]])).filter((x,i,a)=>x[0]!==m[4]&&a.findIndex(y=>y[0]===x[0])===i).slice(0,2);const all=shuffle([[m[4],m[5]],...w]);
+ return{item:`混色 ${m[4]}`,say:[[`${m[0]}色加${m[2]}色，會變成什麼顏色？`]],ok:[[`${m[4]}色`]],prompt:`<div class="mixq">${dot(m[1])}<b>＋</b>${dot(m[3])}<b>＝</b><span class="hole hp">?</span></div><div class="ask">${m[0]}色＋${m[2]}色＝？</div>`,
+  why:`<div class="mixq">${dot(m[1])}<b>＋</b>${dot(m[3])}<b>＝</b>${dot(m[5])}</div>${m[0]}色和${m[2]}色混在一起，變成<b>${m[4]}色</b>`,opts:all.map(x=>x[0]),ans:all.findIndex(x=>x[0]===m[4]),labels:all.map(x=>`${dot(x[1])} ${x[0]}色`)}}
+// 身體部位與功能
+const BODY=[['👀','眼睛','看東西'],['👂','耳朵','聽聲音'],['👃','鼻子','聞味道'],['👄','嘴巴','吃東西、說話'],['✋','手','拿東西'],['🦶','腳','走路'],['🦷','牙齒','咬食物']];
+function genBody(){const lv=LV();const b=pick(BODY);const w=shuffle(BODY.filter(x=>x!==b)).slice(0,2);const all=shuffle([b,...w]);
+ if(lv&&Math.random()<.5)return{item:`身體 ${b[1]}`,say:[[`我們用什麼${b[2]}？`]],ok:[[`用${b[1]}${b[2]}`]],prompt:`<div class="ask big2">我們用什麼<b>${b[2]}</b>？</div>`,why:`用<b>${b[1]}</b>${b[2]}`,opts:all.map(x=>x[1]),ans:all.indexOf(b),labels:all.map(x=>`${x[0]} ${x[1]}`)};
+ return{item:`身體 ${b[1]}`,say:[[`哪一個是${b[1]}？`]],ok:[[b[1]]],prompt:`<div class="ask big2">哪一個是<b>${b[1]}</b>？</div>`,why:`${b[0]} 是${b[1]}，用來${b[2]}`,opts:all.map(x=>x[0]),ans:all.indexOf(b)}}
+
 let subj=null,selGame=null;
 V.subj=()=>{const s=SUBJ.find(x=>x.id===subj),lv=P().level;selGame=null;
  return `${top(s.n,'home')}
@@ -938,6 +1003,13 @@ const ROUNDS=[6,8,10];const RN=()=>+S.set.round||ROUNDS[(P()||{}).level??1]||8;c
 const RULES={
  z3:['仔細聽團團說的東西，點出對的圖片。','聽到「蘋果」就點 🍎'],
  tr:['先看一次怎麼寫，再照順序一筆一筆寫。寫錯會出現黃色提示。','一筆一筆照順序'],
+ z5:['聽一個音，選出它的注音怎麼拼。','ㄇ ＋ ㄚ → ㄇㄚ（媽）'],
+ z6:['聽一個字，說說它是第幾聲。','媽、麻、馬、罵'],
+ m5:['點點只出現一下下，一眼看出有幾個！','不用一個一個數'],
+ m4:['一個數可以分成兩個數：5 可以分成 2 和 3。','合起來還是一樣多'],
+ e4:['看大寫字母，找出它的小寫。','A → a'],
+ c11:['兩種顏色混在一起，會變成什麼顏色？','紅＋黃＝橘'],
+ c12:['認識身體的部位，和它們的用處。','眼睛看、耳朵聽'],
  c4:['認識新臺幣硬幣：1 元、5 元、10 元、50 元，數數看一共多少錢。','從大的開始加比較快'],
  c5:['今天星期幾？明天、昨天是星期幾？','星期一、二、三…到星期日'],
  c6:['看看小動物在東西的上面、下面、左邊、右邊還是裡面。','左右是從你看過去的方向'],
@@ -996,13 +1068,18 @@ V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole
  </div>
  <div class="row" style="margin-top:16px"><button class="btn" data-begin style="flex:2;min-height:68px;font-size:24px">▶ 開始玩</button><button class="btn ghost" data-begin style="flex:1">跳過說明</button></div>`};
 
+/* 錯題複習（間隔重複）：答錯的題目存起來，之後幾天的同一個遊戲裡會再出現；第一次就答對才移除 */
+function revAdd(q){if(q.onShow||q.review)return;const p=P();p.rev=p.rev||{};const a=p.rev[G.g.id]=(p.rev[G.g.id]||[]).filter(x=>x.item!==q.item);const c=JSON.parse(JSON.stringify(Object.assign({},q,{tried:false,retry:false,review:false})));c.t=Date.now();a.push(c);if(a.length>8)a.shift();save()}
+function revDone(q){const p=P();if(!p.rev||!p.rev[G.g.id])return;p.rev[G.g.id]=p.rev[G.g.id].filter(x=>x.item!==q.item);save()}
+function revTake(){const p=P();const a=(p.rev||{})[G.g.id];G.revN=G.revN||0;if(!a||!a.length||G.revN>=2||G.seen.has('rv')||Math.random()>.35)return null;const old=a.filter(x=>Date.now()-x.t>20*3600e3);if(!old.length)return null;const r=pick(old);G.revN++;
+ const o=r.opts.map((x,i)=>[x,i]),sh=shuffle(o);return Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),review:true})}
 function nextQ(){G.seen=G.seen||new Set();
  if(G.i>=G.total){const r=(G.retry||[]).shift();if(!r)return finish();const o=r.opts.map((x,i)=>[x,i]);const sh=shuffle(o);G.q=Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),tried:false,retry:true})}
- else{let q;for(let k=0;k<12;k++){q=G.g.gen();if(!G.seen.has(q.item))break}G.seen.add(q.item);G.q=q;G.q.tried=false}
+ else{let q;const rv=revTake();if(rv){q=rv}else{for(let k=0;k<12;k++){q=G.g.gen();if(!G.seen.has(q.item))break}}G.seen.add(q.item);G.q=q;G.q.tried=false}
  G.lock=false;G.shown=Date.now();show('play')}
 V.play=()=>{const q=G.q;const n=q.opts.length;return `${top(G.g.n,'subj',1)}
  <div class="prog"><div style="width:${Math.min(1,G.i/G.total)*100}%"></div></div>
- <div class="card q">${q.retry?'<div class="again">剛剛錯的，再試一次</div>':''}${q.prompt}<button class="spk" data-say aria-label="再聽一次">${ic("spk")}</button></div>
+ <div class="card q">${q.review?'<div class="again rv">複習：之前錯過的題目</div>':''}${q.retry?'<div class="again">剛剛錯的，再試一次</div>':''}${q.prompt}<button class="spk" data-say aria-label="再聽一次">${ic("spk")}</button></div>
  <div class="opts" style="grid-template-columns:repeat(${n===4?2:n},minmax(0,1fr))">${q.opts.map((o,i)=>`<button class="opt ${q.small?'sm':''}" data-opt="${i}" aria-label="${esc(o)}">${q.labels?q.labels[i]:q.lab?esc(q.lab(o)):esc(o)}</button>`).join('')}</div>`};
 /* 答案要唸的內容：ok（多段）> ansSay（一段）> 選項本身是數字、中文字或英文時直接唸；注音和圖片不硬唸 */
 function ansParts(q){if(q.ok)return q.ok;if(q.ansSay)return[q.ansSay];const ao=String(q.opts[q.ans]);
@@ -1019,14 +1096,14 @@ function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.an
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
 function answer(i,el){if(G.lock||el.disabled||el.classList.contains('wait'))return;act();const q=G.q;
- if(i===q.ans){G.lock=true;mark(el,true);const fresh=!q.tried&&!q.retry;chime(fresh);if(!q.retry)G.res.push({it:q.item,ok:fresh});if(fresh){G.right++;G.earned++;toast(pick(['答對了！','好棒！','太厲害了！']))}else toast('答對了！');logItem(q.item,!q.tried);save();
+ if(i===q.ans){G.lock=true;mark(el,true);const fresh=!q.tried&&!q.retry;if(q.review&&!q.tried)revDone(q);if(q.retry)G.fixed=(G.fixed||0)+1;chime(fresh);if(!q.retry)G.res.push({it:q.item,ok:fresh});if(fresh){G.right++;G.earned++;toast(pick(['答對了！','好棒！','太厲害了！']))}else toast('答對了！');logItem(q.item,!q.tried);save();
   const g0=G,t0=Date.now(),ap=praiseParts(q),late=q.tried&&!q.retry;
   if(late){app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));q.onWhy&&q.onWhy();setTimeout(()=>{if(G===g0&&cur==='play')say(q.whySay?[...ap,...q.whySay]:ap)},650)}
   else if(ap.length)setTimeout(()=>{if(G===g0&&cur==='play')say(ap)},650);
   const nx=()=>{if(G!==g0||cur!=='play')return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if(sp&&Date.now()-t0<7000)return setTimeout(nx,250);G.i++;nextQ()};setTimeout(nx,late?DWELL:1400);return}
  mark(el,false);el.disabled=true;sfx(false);
  if(!q.tried&&q.opts.length>2){q.tried=true;say(q.hintSay||[['再想想看，慢慢選']]);toast(q.hint||'再想想看',2200);lockOpts(LOCK1);return}
- G.lock=true;q.tried=true;logItem(q.item,false);if(!q.retry)G.res.push({it:q.item,ok:false});const ok=app.querySelectorAll('.opt')[q.ans];mark(ok,true);
+ G.lock=true;q.tried=true;logItem(q.item,false);if(!q.retry)G.res.push({it:q.item,ok:false});revAdd(q);const ok=app.querySelectorAll('.opt')[q.ans];mark(ok,true);
  const ap=ansParts(q);say([...(ap.length?[['答案是'],...ap]:[['答案是這一個，記住它喔']]),...(q.whySay||[])]);
  G.retry=G.retry||[];if(!q.retry&&G.retry.length<3)G.retry.push(q);
  app.querySelector('.card.q').insertAdjacentHTML('afterend',whyHTML(q));q.onWhy&&q.onWhy();
@@ -1036,7 +1113,7 @@ function finish(){const tot=G.total||RN();if(!G.g.custom){if(G.right===tot)G.ear
 V.result=()=>{const p=P(),tot=G.total||RN(),cu=G.g.custom,all=G.right===tot&&!cu,res=G.res||[],miss=[...new Set(res.filter(r=>!r.ok).map(r=>r.it))];
  const sec=Math.max(1,Math.round(G.active/1000)),tm=sec<60?`${sec} 秒`:`${Math.floor(sec/60)} 分 ${String(sec%60).padStart(2,'0')} 秒`;
  const title=all?'全部答對！':cu==='learn'||cu==='zlearn'?'學完了，好棒！':cu==='memo'||cu==='maze'?'完成了，好棒！':cu==='mole'?(G.right?'打得好！':'再來一次！'):cu==='anim'?'看完了！':G.right>=Math.ceil(tot*.6)?'完成了，好棒！':'完成了！';
- const sub=all?`${esc(p.petName)}開心得轉圈圈`:cu==='memo'?`一共翻了 ${G.moves} 次`:cu==='maze'?`${esc(p.petName)}吃得好開心`:cu==='mole'?`20 秒內打中 ${G.right} 個`:cu==='anim'?`今天看了 ${tot} 個字`:G.lost!==undefined?'慢慢看清楚再選，下次一定拿得到星星':miss.length?'錯的地方再練一下就會了':'每一題都有作答喔';
+ const sub=all?`${esc(p.petName)}開心得轉圈圈`:cu==='memo'?`一共翻了 ${G.moves} 次`:cu==='maze'?`${esc(p.petName)}吃得好開心`:cu==='mole'?`20 秒內打中 ${G.right} 個`:cu==='anim'?`今天看了 ${tot} 個字`:G.lost!==undefined?'慢慢看清楚再選，下次一定拿得到星星':G.fixed?`錯的 ${G.fixed} 題，你後來都學會了！`:miss.length?'錯的地方再練一下就會了':'每一題都有作答喔';
  const main=cu==='mole'?{k:'打中',v:`${G.right}`,u:'個'}:cu==='anim'?{k:'看了',v:`${tot}`,u:'個字'}:cu==='cset'?{k:'答對',v:`${G.right}`,u:`/ ${tot}`}:cu==='learn'||cu==='zlearn'?{k:'學了',v:`${tot}`,u:'個'}:cu==='memo'?{k:'配對',v:`${G.right}`,u:'對'}:cu==='maze'?{k:'走完',v:`${G.right}`,u:'個迷宮'}:cu==='sort'?{k:'第一次就放對',v:`${G.right}`,u:`/ ${tot}`}:{k:'答對',v:`${G.right}`,u:`/ ${tot}`};
  const dots=(!cu||cu==='sort'||cu==='cset')&&res.length?`<div class="rdots">${res.map(r=>`<i class="${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</i>`).join('')}</div>`:'';
  const gi=p.goal&&SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);
@@ -1298,6 +1375,8 @@ function pSet(){return `<div class="card">
  <span class="note">${S.set.petTime===false?'在寵物小屋裡（餵食、買東西、換裝）不會扣學習時間。':'在寵物小屋裡（餵食、買東西、換裝）也會扣學習時間。'}</span></div>
  <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
  <span class="note">${({sfx:'只播放答對音效，再唸一次答案。',voice:'答對音效之後，會說「答對了」「好棒」等鼓勵的話。',rec:'答對音效之後，播放你錄的鼓勵（在下面「團團的聲音」錄「答對時」）。沒錄就只有音效。'})[S.set.praise||'sfx']}</span></div>
+ <div class="setrow"><b>每 10 分鐘動一動</b><div class="chips">${[[true,'提醒'],[false,'不提醒']].map(([k,n])=>`<button class="chip ${(S.set.brk!==false)===k?'on':''}" data-brk="${k?1:0}">${n}</button>`).join('')}</div>
+ <span class="note">連續使用 10 分鐘後，在換遊戲的空檔帶孩子站起來伸展 30 秒，對眼睛和身體都好。</span></div>
  <div class="setrow"><b>每一關的題數</b><div class="chips">${[[0,'自動'],[5,'5 題'],[8,'8 題'],[10,'10 題'],[15,'15 題']].map(([k,n])=>`<button class="chip ${(+S.set.round||0)===k?'on':''}" data-rnd="${k}">${n}</button>`).join('')}</div>
  <span class="note">${+S.set.round?`每關 ${S.set.round} 題；寫字、描注音、看動畫是 ${Math.max(3,Math.round(S.set.round*.6))} 個字。`:'依年級：幼幼班 6 題、大班 8 題、國小 10 題；寫字類用六成（每個字比較花時間）。'}</span></div>
  <div class="setrow"><b>平板時間換算</b><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
@@ -1403,6 +1482,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.wsay){act();return say([[d.wsay]])}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.pett!==undefined){S.set.petTime=d.pett==='1';save();return show('parent')}
+ if(d.brk!==undefined){S.set.brk=d.brk==='1';save();return show('parent')}
  if(d.rnd!==undefined){S.set.round=+d.rnd;save();return show('parent')}
  if(d.praise){S.set.praise=d.praise;save();return show('parent')}
  if(d.rec){return recToggle(d.rec)}
