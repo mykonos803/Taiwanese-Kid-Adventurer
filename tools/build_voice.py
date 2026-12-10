@@ -3,7 +3,7 @@
     python build_voice.py <repo 路徑>
 已經做過的句子會跳過；每做完幾句就更新 voice/manifest.json（句子 → 音檔路徑）。
 """
-import json
+import re, json
 import os
 import subprocess
 import sys
@@ -85,7 +85,14 @@ def shu_verb(t, k):
     return not ((k + 1 < len(t) and t[k + 1] in SHU_N_AFTER) or (k > 0 and t[k - 1] in SHU_N_BEFORE and not (k + 1 < len(t) and t[k + 1] in '一數看')))
 
 
+def clean(t):
+    # 引號、冒號、刪節號容易讓模型亂唸（語音辨識檢查找出來的），合成前換成一般停頓；連續的標點只留一個
+    t = re.sub(r'[「」『』“”"]', '', t).replace('：', '，').replace('……', '，').replace('…', '，')
+    return re.sub(r'([，。！？])[，。！？]+', r'\1', t).strip('，')
+
+
 def mark(t):
+    t = clean(t)
     return ''.join(f'他[:{SYM[ch]}{TONE.get(ch, 1)}]' if ch in SYM else '數[:ㄕㄨ3]' if ch == '數' and shu_verb(t, k) else ch for k, ch in enumerate(t))
 
 
