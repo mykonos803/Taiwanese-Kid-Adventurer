@@ -5,6 +5,8 @@
 """
 import hashlib, json, os, re, subprocess, time, urllib.error, urllib.parse, urllib.request
 import numpy as np
+import sys; sys.path.insert(0, 'tools')
+from level_en import level  # 音量和其他英文聲音一樣
 
 OUT = 'voice/en'
 UA = {'User-Agent': 'TaiwaneseKidAdventurer/1.0 (https://github.com/mykonos803/Taiwanese-Kid-Adventurer; educational app)'}
@@ -95,6 +97,7 @@ for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
             print('找不到錄音', c); continue
         _, f, meta, src, hz = best
         to_mp3(src, os.path.join(OUT, f'L4-{c.lower()}.mp3'))
+        level(os.path.join(OUT, f'L4-{c.lower()}.mp3'))
         credits.append(f'{c}：{f}｜{meta["license"]}｜{meta["artist"]}｜{meta["page"]}｜{hz:.0f}Hz')
         got.append(c); print('ok', c, f, meta['license'], f'{hz:.0f}Hz', flush=True)
     except Exception as e:

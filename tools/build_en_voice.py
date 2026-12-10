@@ -10,6 +10,8 @@ from kokoro import KPipeline
 
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 out = os.path.join(R, 'voice', 'en'); os.makedirs(out, exist_ok=True)
+sys.path.insert(0, os.path.join(R, 'tools'))
+from level_en import level  # 音量統一到 -13 LUFS（和中文一樣清楚）
 VOICE = os.environ.get('EN_VOICE', 'af_heart')
 REDO = os.environ.get('REDO') == 'yes'
 ONLY = tuple(x.strip() for x in os.environ.get('ONLY', '').replace('，', ',').split(',') if x.strip())  # 例如 P- 只重做字母聲音；可以逗號分隔多個：W-,S-
@@ -92,6 +94,7 @@ def save(key, audio):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/_n.wav', '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True)
     mx = next((float(l.split('max_volume:')[1].split()[0]) for l in r.stderr.splitlines() if 'max_volume' in l), -1.0)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_n.wav', '-af', f'volume={-1.5 - mx:.1f}dB', '-b:a', '48k', os.path.join(out, key + '.mp3')], check=True)
+    level(os.path.join(out, key + '.mp3'))
 
 
 jobs = [(f'L-{k.lower()}', 'ps', LPS[k]) if k in LPS else (f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()]
