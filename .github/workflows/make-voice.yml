@@ -115,7 +115,8 @@ jobs:
           python3 - <<'PY'
           import json, os
           lines = [l.rstrip('\n').split('\t', 1) for l in open('voice/lines.tsv', encoding='utf-8') if '\t' in l]
-          keep = {t: f'voice/{i}.mp3' for i, t in lines if os.path.exists(f'voice/{i}.mp3')}
+          import hashlib
+          keep = {t: f'voice/{i}.mp3?h=' + hashlib.md5(open(f'voice/{i}.mp3', 'rb').read()).hexdigest()[:8] for i, t in lines if os.path.exists(f'voice/{i}.mp3')}
           old = json.load(open('voice/manifest.json', encoding='utf-8')) if os.path.exists('voice/manifest.json') else {}
           if old.get('_tail') or os.environ.get('REDO') == 'yes': keep['_tail'] = 1  # 句尾已用新方式保留
           json.dump(keep, open('voice/manifest.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)

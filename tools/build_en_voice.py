@@ -113,6 +113,7 @@ for key, kind, val in jobs:
         print('沒有聲音', key); continue
     save(key, a); print('ok', key, f'{len(a) / 24000:.2f}s', flush=True)
 
-man = {f[:-4]: f'voice/en/{f}' for f in sorted(os.listdir(out)) if f.endswith('.mp3')}
+import hashlib  # 網址加上內容雜湊：重做的音檔網址會變，iPad 不會一直播舊的快取
+man = {f[:-4]: f'voice/en/{f}?h=' + hashlib.md5(open(os.path.join(out, f), 'rb').read()).hexdigest()[:8] for f in sorted(os.listdir(out)) if f.endswith('.mp3')}
 json.dump(man, open(os.path.join(out, 'manifest.json'), 'w'), indent=0, sort_keys=True)
 print('英文音檔', len(man))

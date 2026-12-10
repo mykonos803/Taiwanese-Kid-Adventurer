@@ -62,7 +62,8 @@ def level(src, dst, target=-15.0):
 
 
 def save():
-    keep = {t: f'voice/{i}.mp3' for i, t in lines if os.path.exists(os.path.join(vdir, i + '.mp3'))}
+    import hashlib  # 網址加上內容雜湊：重做的音檔網址會變，iPad 不會一直播舊的快取
+    keep = {t: f'voice/{i}.mp3?h=' + hashlib.md5(open(os.path.join(vdir, i + '.mp3'), 'rb').read()).hexdigest()[:8] for i, t in lines if os.path.exists(os.path.join(vdir, i + '.mp3'))}
     if man.get('_tail') or os.environ.get('REDO') == 'yes': keep['_tail'] = 1
     json.dump(keep, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 
