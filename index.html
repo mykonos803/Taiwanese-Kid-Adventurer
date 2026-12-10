@@ -568,7 +568,7 @@ function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
 let BIRD=false;
 /* 小藍出場說的話（系統提示、離開確認、動一動、時間到）都用小藍的鳥聲；題目和答案維持正常語音，發音才清楚 */
 const xl=parts=>say(parts,true);
-function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=/^en/.test(lang)?.75:.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
+function tts(t,lang,done){t=t.replace(/長(?=[針短方度條頸髮大])/g,'常').replace(/「|」/g,'');try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=/^en/.test(lang)?.75:.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
 function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;try{AU.preservesPitch=AU.mozPreservesPitch=AU.webkitPreservesPitch=!BIRD}catch(e){}AU.playbackRate=BIRD?1.3:1;AU.defaultPlaybackRate=AU.playbackRate;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
 function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
  const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?'L-'+t0.toLowerCase():'W-'+t0.toLowerCase();
@@ -1138,7 +1138,7 @@ const RULES={
  c10:['把東西放進對的桶子：一般垃圾、資源回收、廚餘。','吃剩的食物是廚餘'],
  cl:['看看時鐘：紅色短針是幾點，藍色長針是幾分。','長針指 12 就是整點'],
  c2:['看時鐘，選出現在是幾點。','短針看「點」，長針看「分」'],
- c3:['拖動時鐘的指針，撥到題目說的時間，再按「撥好了」。','長針選分鐘，短針選幾點'],
+ c3:['用手指拖拉時鐘上的兩根指針，轉到題目說的時間，再按撥好了。','短短的針指幾點，長長的針指幾分'],
  zl:['照注音表的順序，一個一個認識注音，點喇叭可以再聽一次。','下面的注音表也可以直接點'],
  z4:['聽聲音，選出是哪一個注音。','聽到「玻」→ ㄅ'],
  ml:['一個一個數，認識每個數字有多少。','3 → 🍎🍎🍎'],
