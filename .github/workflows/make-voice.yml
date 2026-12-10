@@ -19,6 +19,10 @@ on:
         description: '另外要做的句子或名字，用逗號分開（例：小丸子,芝麻）。會存進公開 repo，孩子真名建議用家長錄音'
         default: ''
 
+concurrency:
+  group: make-voice
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

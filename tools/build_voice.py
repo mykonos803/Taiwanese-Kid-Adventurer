@@ -79,15 +79,21 @@ SYM.update({c: c for c in 'ㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠ�
 TONE = {'ㄖ': 5}
 
 
+# 「數」當動詞（數一數、數數看、只數魚）唸三聲 ㄕㄨˇ；後面接字學量…或前面是位單雙次分總…才是名詞四聲（家長回報）
+SHU_N_AFTER, SHU_N_BEFORE = set('字學量目據值線'), set('位單雙次分總個倍多少人歲算函係指整奇偶')
+def shu_verb(t, k):
+    return not ((k + 1 < len(t) and t[k + 1] in SHU_N_AFTER) or (k > 0 and t[k - 1] in SHU_N_BEFORE and not (k + 1 < len(t) and t[k + 1] in '一數看')))
+
+
 def mark(t):
-    return ''.join(f'他[:{SYM[ch]}{TONE.get(ch, 1)}]' if ch in SYM else ch for ch in t)
+    return ''.join(f'他[:{SYM[ch]}{TONE.get(ch, 1)}]' if ch in SYM else '數[:ㄕㄨ3]' if ch == '數' and shu_verb(t, k) else ch for k, ch in enumerate(t))
 
 
 t0 = time.time()
 for n, (i, t) in enumerate(todo, 1):
     wav = f'/tmp/{i}.wav'
     try:
-        single_inference(PROMPT_WAV, mark(t) + ('。' if t[-1:] in '？?！!' else ''), wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，語氣詞才不會被吞掉
+        single_inference(PROMPT_WAV, mark(t) + '。', wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，最後幾個字才不會被吞掉（家長回報語音不完整）
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7',
                         '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
         level(f'/tmp/_a.wav', os.path.join(vdir, i + '.mp3'))

@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 </style>
 
 <style>
-.gts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:460px){.gts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.gts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .gt{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 10px 14px;display:grid;justify-items:center;gap:6px;border:4px solid transparent}
 .gt .ic{font:800 44px/1.25 "Fredoka",var(--font);color:var(--sc,var(--pri));height:64px;display:grid;place-items:center;letter-spacing:.02em}.gt .ic .i{width:54px;height:54px}
 .i{width:1.1em;height:1.1em;vertical-align:-.2em;flex:none}.btn .i,.chip .i,.pstat .i{margin-right:6px}
@@ -315,7 +315,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .posbox .thing{z-index:1}.who.bhd{z-index:0}
 .seq.rt .si{display:grid;justify-items:center;font-size:52px}.seq.rt small{font-size:15px;font-weight:800;color:var(--soft)}
 .slab{font-size:30px;font-weight:800;margin-top:-6px}
-.em{height:1.15em;width:1.15em;vertical-align:-.2em;object-fit:contain;display:inline-block}.opt .em{height:1.7em;width:1.7em}.em3.st{width:78px;height:78px;margin:-6px 0 -4px}.em3{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}z-h{display:inline}z-w{display:inline;font:inherit;line-height:1.9}z-c{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .02em}z-b{display:inline-grid;grid-template-columns:auto .95em;grid-auto-flow:column;align-items:center;justify-items:center;font-size:max(.4em,13px);line-height:.98;font-weight:700;margin-left:.1em;margin-right:.2em;opacity:1;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}z-b z-i{display:block;font-style:normal;grid-column:1}z-b z-t{display:block;grid-column:2;align-self:center;line-height:0}z-b z-t svg{width:.9em;height:.9em;display:block;overflow:visible}z-b z-n{display:block;grid-column:1;line-height:.7}
+.em{height:1.15em;width:1.15em;vertical-align:-.2em;object-fit:contain;display:inline-block}.opt .em{height:1.7em;width:1.7em}.em3.st{width:78px;height:78px;margin:-6px 0 -4px}.em3{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}z-h{display:inline}z-w{display:inline;font:inherit;line-height:1.9}z-c{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .02em}z-b{display:inline-grid;grid-template-columns:auto .72em;grid-auto-flow:column;align-items:center;justify-items:center;font-size:max(.36em,9px);line-height:.96;font-weight:700;margin-left:.1em;margin-right:.2em;opacity:1;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}z-b z-i{display:block;font-style:normal;grid-column:1}z-b z-t{display:block;grid-column:2;align-self:center;line-height:0}z-b z-t svg{width:.78em!important;height:.78em!important;display:block!important;overflow:visible;margin:0!important;position:static!important}z-b z-n{display:block;grid-column:1;line-height:.7}
 
 .v3d{width:100%;box-sizing:border-box;height:min(60vh,380px);margin:8px auto;overflow:hidden;border-radius:22px;background:linear-gradient(#e6f4fb,#fffaf0);touch-action:none}
 [data-skin=space] .v3d{background:linear-gradient(#2a2558,#3a3470)}
@@ -572,10 +572,13 @@ function zyBopo(z){const nt=z[0]==='˙',tm=/[ˊˇˋ]$/.test(z)?z.slice(-1):'',co
   const cs=[...core],rows=cs.length+(nt?1:0);
   return `<z-b aria-hidden="true">${nt?'<z-n style="grid-row:1">˙</z-n>':''}${cs.map((x,k)=>`<z-i style="grid-row:${k+1+(nt?1:0)}">${x}</z-i>`).join('')}<z-t style="grid-row:${tm?Math.max(1,rows-1):1}/span ${tm&&rows>1?2:1}">${tm?TONESVG[tm]:''}</z-t></z-b>`}
 function blankZy(z){z=(z||'').replace(/\s/g,'');return `<span class="blank"><span class="bx"></span>${z?zyBopo(z):''}</span>`}
-function zyHTML(t){const R=ZYD.r,C=ZYD.c;let o='',i=0;const ru=(ch,z)=>{if(!z)return ch;
+/* 「數」當動詞（數一數、數數看、只數魚）是三聲 ㄕㄨˇ；後面接字、學、量…或前面是位、單、雙、次、分…才是名詞四聲 */
+const SHUA='字學量目據值線',SHUB='位單雙次分總個倍多少人歲算函係指整奇偶';
+const shuV=(t,k)=>!((SHUA.includes(t[k+1]||'_'))||(k>0&&SHUB.includes(t[k-1])&&!'一數看'.includes(t[k+1]||'_')));
+function zyHTML(t){const R=ZYD.r,C=ZYD.c;let o='',i=0;const ru=(ch,z,at)=>{if(ch==='數'&&z&&/^ㄕㄨ[ˇˋ]$/.test(z))z=shuV(t,at)?'ㄕㄨˇ':'ㄕㄨˋ';if(!z)return ch;
   return `<z-c><z-h>${ch}</z-h>${zyBopo(z)}</z-c>`};
  while(i<t.length){const ch=t[i];if(!/[\u4e00-\u9fff]/.test(ch)){o+=esc(ch);i++;continue}let j=i;while(j<t.length&&/[\u4e00-\u9fff]/.test(t[j]))j++;const run=t.slice(i,j);
-  let k=0;while(k<run.length){let hit=0;for(let L=Math.min(40,run.length-k);L>1;L--){const z=R[run.substr(k,L)];if(z){for(let m=0;m<L;m++)o+=ru(run[k+m],z[m]);k+=L;hit=1;break}}if(!hit){o+=ru(run[k],C[run[k]]);k++}}i=j}return o}
+  let k=0;while(k<run.length){let hit=0;for(let L=Math.min(40,run.length-k);L>1;L--){const z=R[run.substr(k,L)];if(z){for(let m=0;m<L;m++)o+=ru(run[k+m],z[m],i+k+m);k+=L;hit=1;break}}if(!hit){o+=ru(run[k],C[run[k]],i+k);k++}}i=j}return o}
 function zyIn(root){if(!root||!zyOn())return;if(cur==='who'&&root.nodeType===1&&!root.closest('.bubble')){root.querySelectorAll('.bubble').forEach(zyIn);return}const skipQ=['zy','hz'].includes(G&&G.subj)&&cur!=='result'&&!(G&&G.g&&G.g.story);const sk=ZYSKIP+(skipQ?',.card.q,.opt,.word,.pic':'');
  const re=root.nodeType===3?root.parentNode:root;if(!re||!re.isConnected)return;const w=document.createTreeWalker(re,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode()){if(/[\u4e00-\u9fff]/.test(n.nodeValue)&&n.parentElement&&!n.parentElement.closest(sk))ns.push(n)}
  ns.forEach(n=>{const sp=document.createElement('z-w');sp.innerHTML=zyHTML(n.nodeValue);n.replaceWith(sp)})}
