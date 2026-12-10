@@ -1,0 +1,39 @@
+name: 檢查中文發音（語音辨識）
+
+# 用 Whisper 語音辨識把每個故事中文句子「聽」一遍，找出可能唸錯的，結果存到 voice/_check_zh.txt。
+# 手動執行：Actions → 檢查中文發音 → Run workflow（大約 5～10 分鐘）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "檢查全部中文音檔（yes／no）"
+        default: "no"
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 安裝
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper pypinyin
+      - name: 檢查
+        env:
+          ALL: ${{ inputs.all }}
+        run: python tools/check_zh.py 2>&1 | tee voice/_check_zh.log
+      - name: 存回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice/_check_zh.txt voice/_check_zh.log
+          git diff --cached --quiet && exit 0
+          git commit -m "檢查中文發音"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
