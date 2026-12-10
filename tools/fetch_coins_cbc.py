@@ -31,3 +31,29 @@ for lang, idx in [('en', '/en/np-775-2.html'), ('tw', '/tw/np-775-1.html')]:
             except Exception as e: print('img fail', su, e)
 open(os.path.join(OUT, 'list.txt'), 'w', encoding='utf-8').write('出處：中央銀行（政府資料開放授權條款－第1版）\n' + '\n'.join(rows) + '\n')
 print('\n'.join(rows))
+
+# 第二個來源：中央銀行「流通硬幣」舊版網頁（圖片比較大），連同點圖片後的說明頁裡的圖都抓下來
+import urllib.parse
+seen = set()
+def crawl(u, depth):
+    if u in seen or depth > 1: return
+    seen.add(u)
+    try: h = get(u).decode('big5', 'ignore') if u.lower().endswith('.htm') else get(u).decode('utf-8', 'ignore')
+    except Exception as e: print('crawl fail', u, e); return
+    for s in re.findall(r'(?:src|href)\s*=\s*"?([^"\s>]+\.(?:jpe?g|gif|png))', h, re.I):
+        su = urllib.parse.urljoin(u, s)
+        if su in seen or 'Styles' in su: continue
+        seen.add(su)
+        fn = 'x-' + re.sub(r'[^0-9A-Za-z.]+', '_', su.split('/issue/')[-1].split('/Public/')[-1])[-60:]
+        try:
+            b = get(su)
+            if len(b) > 3000: open(os.path.join(OUT, fn), 'wb').write(b); rows.append(f'{fn}\t\t{u}\t{su}')
+        except Exception as e: print('img fail', su, e)
+    if depth == 0:
+        for s in set(re.findall(r'href\s*=\s*"?([^"\s>]+\.html?)', h, re.I)):
+            su = urllib.parse.urljoin(u, s)
+            if '/issue/' in su.lower(): crawl(su, depth + 1)
+for u in ['https://www.cbc.gov.tw/public/data/issue/money/a1/T04.htm', 'https://www.cbc.gov.tw/tw/cp-302-37604-855C1-1.html']:
+    crawl(u, 0)
+open(os.path.join(OUT, 'list.txt'), 'w', encoding='utf-8').write('出處：中央銀行（政府資料開放授權條款－第1版）\n' + '\n'.join(rows) + '\n')
+print('\n'.join(rows))
