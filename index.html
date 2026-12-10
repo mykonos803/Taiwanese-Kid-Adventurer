@@ -559,7 +559,8 @@ const xl=parts=>say(parts,true);
 function tts(t,lang,done){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=BIRD?.98:/^en/.test(lang)?.75:.9;if(BIRD)u.pitch=1.45;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
 function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;try{AU.preservesPitch=AU.mozPreservesPitch=AU.webkitPreservesPitch=!BIRD}catch(e){}AU.playbackRate=BIRD?1.3:1;AU.defaultPlaybackRate=AU.playbackRate;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
 function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
- const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const t=zh?speakText(t0):/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const file=zh&&(CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:VOICE[t]));
+ const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?'L-'+t0.toLowerCase():'W-'+t0.toLowerCase();
+  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const file=zh?(CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:VOICE[t])):ENV[ek];
   if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else tts(t,lang,next)};
  next()}
 const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tka-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -912,6 +913,9 @@ const ZYGRP=s=>BPMF.indexOf(s)<21?'聲母':'ㄧㄨㄩ'.includes(s)?'介音':'ㄚ
 const ABC=[['A','apple','🍎'],['B','ball','⚽'],['C','cat','🐱'],['D','dog','🐶'],['E','egg','🥚'],['F','fish','🐟'],['G','grapes','🍇'],['H','hat','🎩'],['I','ice cream','🍦'],['J','juice','🧃'],['K','kite','🪁'],['L','lion','🦁'],['M','moon','🌙'],['N','nose','👃'],['O','orange','🍊'],['P','pig','🐷'],['Q','queen','👸'],['R','rabbit','🐰'],['S','sun','☀️'],['T','tree','🌳'],['U','umbrella','☂️'],['V','violin','🎻'],['W','whale','🐳'],['X','box','📦'],['Y','yo-yo','🪀'],['Z','zebra','🦓']];
 const CN=n=>{const d='零一二三四五六七八九';if(n<=10)return n===10?'十':d[n];if(n<20)return '十'+d[n%10];return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')};
 /* 字母只唸名字（用拼音寫法，iPad 才不會唸成「Capital A」）；單字另外點圖片才唸，一次只聽一個 */
+/* 英文語音：voice/en/（Kokoro 產生）。L-字母名稱、P-自然發音、W-單字；沒有音檔時用裝置語音和近似拼法 */
+let ENV={};fetch('voice/en/manifest.json').then(r=>r.ok?r.json():{}).then(d=>ENV=d||{}).catch(()=>{});
+const PHT={a:'a',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fff',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',o:'aw',p:'puh',q:'kwuh',r:'rrr',s:'sss',t:'tuh',u:'uh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
 const LNAME={A:'ay',B:'bee',C:'see',D:'dee',E:'ee',F:'eff',G:'gee',H:'aitch',I:'eye',J:'jay',K:'kay',L:'ell',M:'em',N:'en',O:'oh',P:'pee',Q:'cue',R:'are',S:'ess',T:'tee',U:'you',V:'vee',W:'double you',X:'ex',Y:'why',Z:'zee'};
 const LEARN={
  zl:{t:'認識注音',all:()=>BPMF,key:'zl',
@@ -922,7 +926,7 @@ const LEARN={
    say:[[String(n)],...(n?[[ [...Array(n)].map((_,k)=>CN(k+1)).join('、')],[`一共${CN(n)}個`]]:[['零，一個都沒有']])]}},
   chip:n=>n},
  el:{t:'ABC 字母',all:()=>ABC,key:'el',
-  card:a=>({big:`${a[0]}<small>${a[0].toLowerCase()}</small>`,cls:'abc',tag:'',pic:`<button class="lpw" data-wsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字</small>`,say:[[LNAME[a[0]],'en-US']]}),
+  card:a=>({big:`${a[0]}<small>${a[0].toLowerCase()}</small>`,cls:'abc',tag:'',pic:`<button class="lpw" data-wsay="${a[1]}" aria-label="${a[1]}">${a[2]}</button>`,sub:`${a[0]} is for <b>${a[1]}</b><small class="lhint">點圖片聽單字</small>`,say:[[a[0],'en-US'],[a[0],'en-US'],[`/${a[0].toLowerCase()}/`,'en-US'],[`/${a[0].toLowerCase()}/`,'en-US'],[a[1],'en-US']]}),
   chip:a=>a[0]}};
 V.learn=()=>{const L=LEARN[G.g.id],all=L.all(),p=P();p.lp=p.lp||{};const at=p.lp[L.key]||0;
  if(!G.list){const n=Math.min(all.length,WN()+2);G.list=[...Array(n)].map((_,k)=>all[(at+k)%all.length]);G.total=n}

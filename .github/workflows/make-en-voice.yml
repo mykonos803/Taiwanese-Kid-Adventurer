@@ -1,0 +1,45 @@
+name: 產生英文語音（Kokoro）
+
+# 在 Actions 分頁手動按「Run workflow」。
+# 用 Kokoro-82M（Apache 2.0，美式英文）產生字母名稱、自然發音（A、A、/æ/ /æ/、apple）和所有英文單字的音檔，
+# 存進 voice/en/。只做還沒有的檔案；要全部重做就把 redo 填 yes。
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: '全部重做（yes / no）'
+        default: 'no'
+      voice:
+        description: '聲音（af_heart 溫柔女聲；af_bella、am_michael 等也可以）'
+        default: 'af_heart'
+
+permissions:
+  contents: write
+
+jobs:
+  en:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 安裝
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile numpy
+      - name: 產生英文語音
+        env:
+          REDO: ${{ github.event.inputs.redo }}
+          EN_VOICE: ${{ github.event.inputs.voice }}
+        run: python tools/build_en_voice.py . 2>&1 | tee voice/en_build.log
+      - name: 存回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice/en voice/en_build.log
+          if git diff --cached --quiet; then echo "沒有新音檔"; exit 0; fi
+          git commit -m "產生英文語音（Kokoro）"
+          git pull --rebase origin main || true
+          git push
