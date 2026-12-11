@@ -296,7 +296,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .clock .tk line{stroke:#3a2c1c}.clock .nm text{font:700 19px "Fredoka",sans-serif;fill:#3a2c1c}
 .clock .hh,.clock .mh{transform-origin:100px 100px;transition:transform .25s}.clock .hh line{stroke:#d64534;stroke-width:9;stroke-linecap:round}.clock .mh line{stroke:#2d6fb5;stroke-width:6;stroke-linecap:round}.clock .ctr{fill:#3a2c1c}
 .clock.show .hh,.clock.show .mh{transition:transform 1.2s ease-in-out}
-.hhc{color:#d64534;font-weight:800}.mhc{color:#2d6fb5;font-weight:800}
+.hhc{color:#d64534;font-weight:800}#csv{touch-action:none;user-select:none;-webkit-user-select:none}#csv .hh,#csv .mh{transition:transform .08s linear}#csv.selm .hh,#csv.selh .mh{opacity:.35}#csv.selm .mh line,#csv.selh .hh line{filter:drop-shadow(0 0 4px rgba(0,0,0,.35))}.chand{display:flex;gap:12px;justify-content:center;margin-top:12px}.chb{min-width:140px;min-height:64px;border-radius:18px;font-size:22px;font-weight:800;background:var(--card);box-shadow:var(--shadow);border:3px solid transparent;display:grid;line-height:1.1}.chb small{font-size:14px;font-weight:700;opacity:.8}.chb.cm{color:#2d6fb5}.chb.ch{color:#d64534}.chb.cm.on{border-color:#2d6fb5;background:#e8f1fb}.chb.ch.on{border-color:#d64534;background:#fdecea}.cstep{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}.cstep .btn{min-height:56px;min-width:110px}.cnow{text-align:center;font-size:17px;color:var(--soft);margin:12px 0 0}.card.cset{position:relative}.mhc{color:#2d6fb5;font-weight:800}
 .lbig.clk{font-size:56px;color:var(--li)}.cset .tgt{color:var(--li);font-size:1.2em}
 
 .ibar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
@@ -1546,19 +1546,33 @@ function genClock(){const ms=clkLv();const h=1+rnd(12),m=pick(ms);const key=`${h
 LEARN.cl={t:'認識時鐘',key:'cl',all:()=>{const ms=clkLv();const out=[];for(let h=1;h<=12;h++)for(const m of (ms.length>2?[0,30]:ms))out.push([h,m]);return out},
  card:([h,m])=>({big:tTxt(h,m),cls:'clk',extra:clockSVG(h,m),sub:'',tag:'',say:[[tSay(h,m)],[`短針指著${m===30?`${HN(h)}和${HN(h%12+1)}中間`:HN(h)}，長針指著${m?'六':'十二'}`]]}),chip:([h,m])=>`${h}${m?'½':''}`};
 // 撥時鐘：拖長針和短針，撥到題目的時間
-V.cset=()=>{G.total=G.total||RN();if(!G.tg||G.tg.k!==G.i){const ms=clkLv();G.tg={k:G.i,h:1+rnd(12),m:pick(ms)};G.cur={h:12,m:0}}const t=G.tg;
+V.cset=()=>{G.total=G.total||RN();if(!G.tg||G.tg.k!==G.i){const ms=clkLv();G.tg={k:G.i,h:1+rnd(12),m:pick(ms)};G.cur={h:12,m:0};G.hand=G.hand||(ms.length>1?'m':'h')}const t=G.tg;
  return `${top('撥時鐘','subj',1)}
  <div class="prog"><div style="width:${G.i/G.total*100}%"></div></div>
  <div class="card cset"><div class="ask">把時鐘撥到 <b class="tgt">${tTxt(t.h,t.m)}</b></div>${clockSVG(G.cur.h,G.cur.m,{id:'csv',cls:'big'})}
- <p class="hint">拖<span class="mhc">藍色長針</span>選分鐘，拖<span class="hhc">紅色短針</span>選幾點</p><button class="spk" data-csay aria-label="再聽一次">${ic('spk')}</button></div>
+ <button class="spk" data-csay aria-label="再聽一次">${ic('spk')}</button>
+ <div class="chand">${clkLv().length>1?`<button class="chb cm ${G.hand==='m'?'on':''}" data-chand="m">分鐘<small>藍色長針</small></button>`:''}<button class="chb ch ${G.hand==='h'?'on':''}" data-chand="h">幾點<small>紅色短針</small></button></div>
+ <p class="cnow">${G.hand==='m'?'正在撥<b class="mhc">長針</b>':'正在撥<b class="hhc">短針</b>'}：手指在時鐘上轉一轉，或按下面一格一格撥</p><div class="cstep"><button class="btn ghost" data-cstep="-1" aria-label="往回撥">↺ 往回</button><button class="btn ghost" data-cstep="1" aria-label="往前撥">往前 ↻</button></div></div>
  <div class="ctl"><button class="btn" data-cok>撥好了 ✓</button></div>`};
-function csetRun(){say([[`把時鐘撥到${tSay(G.tg.h,G.tg.m)}`]]);const sv=document.getElementById('csv');if(!sv)return;let which=null;
- const ang=e=>{const r=sv.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return (Math.atan2(x,-y)*180/Math.PI+360)%360};
- const upd=()=>{const hh=sv.querySelector('.hh'),mh=sv.querySelector('.mh');hh.style.transform=`rotate(${((G.cur.h%12)+G.cur.m/60)*30}deg)`;mh.style.transform=`rotate(${G.cur.m*6}deg)`};
- sv.onpointerdown=e=>{const a=ang(e),r=sv.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/(r.width/2);
-  const ha=((G.cur.h%12)+G.cur.m/60)*30,ma=G.cur.m*6,diff=(x,y)=>Math.min(Math.abs(x-y),360-Math.abs(x-y));which=d>0.62||diff(a,ma)<diff(a,ha)?'m':'h';if(d<0.62&&diff(a,ha)<35)which='h';sv.setPointerCapture(e.pointerId);sv.onpointermove(e)};
- sv.onpointermove=e=>{if(!which)return;const a=ang(e);if(which==='m'){const step=clkLv().length>2?5:clkLv().length>1?30:60;let m=Math.round(a/6/step)*step%60;if(step===60)m=0;if(m!==G.cur.m){G.cur.m=m;ding(1)}}else{let h=Math.round((a-G.cur.m/2)/30);h=((h%12)+12)%12||12;if(h!==G.cur.h){G.cur.h=h;ding(2)}}upd();act()};
- sv.onpointerup=()=>{which=null}}
+/* 撥時鐘：先選要撥哪一根針（下面兩顆按鈕），手指在時鐘上滑動只會動那一根，不會另一根亂跑；
+   用手指的「轉動量」來撥（不是一按就跳到手指的位置），還有「往回／往前」一格一格調 */
+const cstepM=()=>{const n=clkLv().length;return n>2?5:n>1?30:60};
+function csetSet(which,v){if(which==='m'){const st=cstepM();G.cur.m=((Math.round(v/st)*st)%60+60)%60;if(st===60)G.cur.m=0}else{G.cur.h=((Math.round(v)-1)%12+12)%12+1}}
+function csetUpd(){const sv=document.getElementById('csv');if(!sv)return;sv.querySelector('.hh').style.transform=`rotate(${((G.cur.h%12)+G.cur.m/60)*30}deg)`;sv.querySelector('.mh').style.transform=`rotate(${G.cur.m*6}deg)`;
+ sv.classList.toggle('selm',G.hand==='m');sv.classList.toggle('selh',G.hand==='h')}
+function csetRun(){say([[`把時鐘撥到${tSay(G.tg.h,G.tg.m)}`]]);const sv=document.getElementById('csv');if(!sv)return;csetUpd();let drag=null;
+ const ang=e=>{const r=sv.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return {a:(Math.atan2(x,-y)*180/Math.PI+360)%360,d:Math.hypot(x,y)/(r.width/2)}};
+ sv.onpointerdown=e=>{e.preventDefault();const p=ang(e);if(p.d<.18)return;/* 太靠中心角度不準，不理它 */
+  /* 直接按在某一根針的尖端附近，就換成撥那一根 */
+  const ha=((G.cur.h%12)+G.cur.m/60)*30,ma=G.cur.m*6,df=(x,y)=>Math.min(Math.abs(x-y),360-Math.abs(x-y));
+  if(clkLv().length>1&&p.d>.62&&df(p.a,ma)<14&&G.hand!=='m'){G.hand='m';show('cset');return}
+  if(p.d>.3&&p.d<.6&&df(p.a,ha)<16&&G.hand!=='h'){G.hand='h';show('cset');return}
+  try{sv.setPointerCapture(e.pointerId)}catch(_){}
+  drag={a:p.a,v:G.hand==='m'?G.cur.m:G.cur.h}};
+ sv.onpointermove=e=>{if(!drag)return;e.preventDefault();const p=ang(e);let da=p.a-drag.a;if(da>180)da-=360;if(da<-180)da+=360;drag.a=p.a;
+  drag.v+=G.hand==='m'?da/6:da/30;const b={...G.cur};csetSet(G.hand,drag.v);if(G.cur.m!==b.m||G.cur.h!==b.h)ding(G.hand==='m'?1:2);csetUpd();act()};
+ sv.onpointerup=sv.onpointercancel=()=>{drag=null}}
+function csetStep(n){if(G.hand==='m'){const st=cstepM();if(st===60)return;csetSet('m',G.cur.m+n*st)}else csetSet('h',G.cur.h+n);ding(G.hand==='m'?1:2);csetUpd();act()}
 function csetCheck(){const t=G.tg,c=G.cur;const ok=t.h===c.h&&t.m===c.m;act();
  if(ok){chime(!G.tg.miss);if(!G.tg.miss){G.right++;G.earned++}G.res.push({it:tTxt(t.h,t.m),ok:!G.tg.miss});logItem(`撥 ${tTxt(t.h,t.m)}`,!G.tg.miss);say([[tSay(t.h,t.m)]]);const g0=G;setTimeout(()=>{if(G!==g0||cur!=='cset')return;G.i++;if(G.i>=G.total){if(G.right<Math.ceil(G.total*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned;endRound();show('result')}else show('cset')},1500)}
  else{G.tg.miss=true;sfx(false);const card=app.querySelector('.cset');card.insertAdjacentHTML('afterend',`<div class="why pop"><small>為什麼？</small><div class="wy">${clkWhy(t.h,t.m)}</div></div>`);
@@ -2249,6 +2263,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.game)return startGame(d.game);
  if(d.opt)return answer(+d.opt,t);
  if(d.mc!==undefined)return memoTap(+d.mc);
+ if(d.chand){G.hand=d.chand;return show('cset')}
+ if(d.cstep){return csetStep(+d.cstep)}
  if(d.cok!==undefined)return csetCheck();
  if(d.cnext!==undefined){act();G.i++;if(G.i>=G.total){if(G.right<Math.ceil(G.total*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned;endRound();return show('result')}return show('cset')}
  if(d.csay!==undefined){act();return say([[`把時鐘撥到${tSay(G.tg.h,G.tg.m)}`]])}
