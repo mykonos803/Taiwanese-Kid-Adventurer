@@ -308,7 +308,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .coin{display:inline-block;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.22),0 6px 10px rgba(0,0,0,.15);animation:popin .35s both}.coin img{display:block;width:100%;height:100%;pointer-events:none}.icred{font-size:13px;color:var(--soft);margin-top:10px}
 .ask.big2{font-size:28px;line-height:1.4}
 .wkstrip{display:flex;gap:6px;justify-content:center;margin:8px 0}.wkstrip span{width:44px;height:52px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;font-weight:800}
-.wkstrip span.today{background:var(--li);color:#fff}.wkstrip span.tgt{outline:4px solid var(--star)}
+.wkstrip span.today{background:var(--li);color:#fff}.wkstrip span.tgt{outline:4px solid var(--star)}.wkstrip span{position:relative}.wkstrip span.off{background:#fde9e4;color:#c0392b}.wkstrip span.today{background:var(--li);color:#fff}.wkstrip small{position:absolute;bottom:-18px;font-size:12px;color:var(--li);white-space:nowrap}.mostrip{display:flex;gap:10px;align-items:center;justify-content:center;font-size:26px;font-weight:800;margin:6px 0}.mostrip span{padding:10px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow)}.mostrip span.cur{background:var(--li);color:#fff}.mostrip em{font-style:normal;color:var(--soft)}.mcal{display:inline-block;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px;margin:4px auto}.mcal>b{display:block;text-align:center;font-size:20px;margin-bottom:4px}.mcg span.off{color:#c0392b}.mcg{display:grid;grid-template-columns:repeat(7,46px);gap:4px;font-size:19px;font-weight:700}.mcg i{font-style:normal;text-align:center;color:var(--soft)}.mcg i.off{color:#c0392b}.mcg span{height:38px;display:grid;place-items:center;border-radius:8px}.mcg span.tgt{background:var(--star);color:#3a2c1c}
 .posbox{position:relative;width:240px;height:200px;margin:0 auto}.posbox .thing{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:96px;line-height:1}
 .posbox .who{position:absolute;font-size:48px;line-height:1;left:50%;top:50%;transform:translate(-50%,-50%);animation:popin .4s .3s both}
 .who.top{top:6%}.who.bot{top:94%}.who.lft{left:6%}.who.rgt{left:94%}.who.in{font-size:34px;top:58%}.who.frt{font-size:60px;top:68%;left:58%;z-index:2}.who.bhd{font-size:36px;top:30%;left:40%;z-index:-1;filter:brightness(.85)}
@@ -1495,9 +1495,11 @@ const TEACH={
  c6:{t:'上下左右',all:()=>POS,chip:x=>x[0],
   card:x=>{const at={top:1,bot:7,lft:3,rgt:5}[x[1]];const g=[...Array(9)].map((_,k)=>k===4?(x[1]==='in'?'<b>📦<em class="tin">🐱</em></b>':x[1]==='frt'?'<b>📦<em class="tfr">🐱</em></b>':x[1]==='bhd'?'<b><em class="tbh">🐱</em>📦</b>':'<b>📦</b>'):k===at?'🐱':'').map(c=>`<span>${c}</span>`).join('');
    return{big:`<span class="tpos">${g}</span>`,cls:'tbig',sub:`小貓在箱子的<b class="tans">${x[0]}</b>`,say:[[`小貓在箱子的${x[0]}`]]}}},
- c5:{t:'星期月份',all:()=>[...[1,2,3,4,5,6,0].map(d=>['wk',d]),...CN12.map((m,k)=>['mo',k])],chip:x=>x[0]==='wk'?WK[x[1]]:`${x[1]+1}月`,
-  card:x=>x[0]==='wk'?{big:`<span class="tday">星期${WK[x[1]]}</span>`,cls:'tbig',sub:x[1]===0?'星期日過完，又是新的星期一':`星期${WK[x[1]]}的明天是<b class="tans">星期${WK[(x[1]+1)%7]}</b>`,say:[[`星期${WK[x[1]]}`],...(x[1]?[[`明天是星期${WK[(x[1]+1)%7]}`]]:[])]}
-   :{big:`<span class="tday">${CN12[x[1]]}月</span>`,cls:'tbig',sub:`一年有十二個月，這是第 ${x[1]+1} 個月`,say:[[`${CN12[x[1]]}月`]]}}};
+ c5:{t:'星期月份',all:()=>[['td'],...[1,2,3,4,5,6,0].map(d=>['wk',d]),...MOS.map((m,k)=>['mo',k])],chip:x=>x[0]==='td'?'今天':x[0]==='wk'?WK[x[1]]:`${x[1]+1}月`,
+  card:x=>{if(x[0]==='td'){const n=new Date(),d=n.getDay();return{big:`<span class="tday">今天</span>`,cls:'tbig',sub:`今天是 <b class="tans">${MOS[n.getMonth()]}月${n.getDate()}號，星期${WK[d]}</b>${wkStrip(d)}`,say:[[`今天是${MOS[n.getMonth()]}月${n.getDate()}號，星期${WK[d]}`],[d===0||d===6?'今天放假':'今天要上學']]}}
+   if(x[0]==='wk'){const d=x[1],off=d===0||d===6;return{big:`<span class="tday">星期${WK[d]}</span>`,cls:'tbig',tag:off?'🏖️ 放假':'🎒 上學',
+    sub:`${d===0?'星期日也叫<b>星期天</b>，過完又是新的星期一':`下一天是<b class="tans">星期${WK[(d+1)%7]}</b>`}${wkStrip(-1,d)}`,say:[[`星期${WK[d]}`],[d===0?'星期日也叫星期天，要放假':off?'星期六，要放假':`要上學，下一天是星期${WK[(d+1)%7]}`]]}}
+   const h=HOLI.filter(z=>z[2]===x[1]+1);return{big:`<span class="tday">${MOS[x[1]]}月</span>`,cls:'tbig',sub:`一年有十二個月，這是第 ${x[1]+1} 個月${h.length?`<b class="tans">${h.map(z=>z[0]+' '+z[1]).join('、')}</b>`:''}`,say:[[`${MOS[x[1]]}月`],...h.map(z=>[`${MOS[x[1]]}月有${z[1].replace(/（.*）/,'')}`])]}}}};
 for(const id in TEACH)LEARN['T'+id]=Object.assign({key:'T'+id},TEACH[id]);
 function teachStart(id){const g=GAMES[subj].find(x=>x.id===id);startGame(id);const p=P();p.taught=p.taught||{};p.taught[id]=1;save();G.g={id:'T'+id,n:'學一學：'+g.n,custom:'learn',back:id};G.total=0;show('learn')}
 function teachDone(){const id=G.g.back;endRound();startGame(id);const p=P();p.seen=p.seen||{};p.seen[id]=Math.max(p.seen[id]||0,1);begin()}
@@ -1596,13 +1598,37 @@ function genCoin(){const lv=LV();
   ...(()=>{const w=[...new Set([sum+1,sum-1,sum+5,sum-5,sum+10])].filter(x=>x>0&&x!==sum);const o=shuffle([sum,...shuffle(w).slice(0,2)]);return{opts:o,ans:o.indexOf(sum),labels:o.map(x=>`${x} 元`)}})()}}
 // 星期與月份
 const WK=['日','一','二','三','四','五','六'];
-function genWeek(){const lv=LV();const t=rnd(7);const kind=pick(lv?['明天','昨天','後天','前天']:['明天','昨天']);const d={明天:1,昨天:-1,後天:2,前天:-2}[kind];const a=(t+d+7)%7;
- if(lv>=1&&Math.random()<.25){const q=pick([['一個星期有幾天？',7,'星期一到星期日，一共 7 天'],['一年有幾個月？',12,'一月到十二月，一共 12 個月']]);const o=shuffle([q[1],...shuffle([5,6,8,10,30].filter(x=>x!==q[1])).slice(0,2)]);
-  return{item:q[0],say:[[q[0]]],ok:[[`${q[1]}`]],prompt:`<div class="ask big2">${q[0]}</div>`,why:q[2],opts:o,ans:o.indexOf(q[1])}}
- const strip=WK.map((w,i)=>`<span class="${i===t?'today':''} ${i===a?'tgt':''}">${w}</span>`).join('');
- const o=shuffle([a,...shuffle([0,1,2,3,4,5,6].filter(x=>x!==a)).slice(0,2)]);
- return{item:`星期${WK[t]}的${kind}`,say:[[`今天星期${WK[t]}，${kind}是星期幾？`]],ok:[[`星期${WK[a]}`]],prompt:`<div class="wkstrip">${WK.map((w,i)=>`<span class="${i===t?'today':''}">${w}</span>`).join('')}</div><div class="ask">今天<b>星期${WK[t]}</b>，${kind}是星期幾？</div>`,
-  why:`${kind}要往${d>0?'後':'前'}數 ${Math.abs(d)} 天<div class="wkstrip">${strip}</div>`,opts:o,ans:o.indexOf(a),labels:o.map(x=>`星期${WK[x]}`)}}
+/* 星期月份（改版）：
+   - 星期條從「一」排到「日」，跟「星期一到星期日」的說法一致；六、日是放假日，顏色不同
+   - 有時候用「真正的今天」出題，孩子可以跟生活連起來
+   - 題型依程度加：下一天是星期幾、明天昨天（後天前天）、要不要上學、星期日也叫星期天、月份順序、節日在幾月、看月曆 */
+const WKO=[1,2,3,4,5,6,0];
+const wkStrip=(t,tgt)=>`<div class="wkstrip">${WKO.map(i=>`<span class="${i===t?'today':''} ${i===tgt?'tgt':''} ${i===0||i===6?'off':''}">${WK[i]}${i===t?'<small>今天</small>':''}</span>`).join('')}</div>`;
+const wkL=x=>`星期${WK[x]}`;
+const MOS=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+const HOLI=[['🧧','元旦（新年第一天）',1],['🧒','兒童節',4],['💐','母親節',5],['👨','父親節（八八節）',8],['🍎','教師節',9],['🎄','聖誕節',12]];
+function wkQ(item,ask,ans,pool,lab,why,prompt){const o=shuffle([ans,...shuffle(pool.filter(x=>x!==ans)).slice(0,LV()>=2?3:2)]);
+ return{item,say:[[ask]],ok:[[lab(ans)]],prompt:prompt||`<div class="ask big2">${ask}</div>`,why,opts:o,ans:o.indexOf(ans),labels:o.map(lab)}}
+function genWeek(){const lv=LV(),real=Math.random()<.3,t=real?new Date().getDay():rnd(7);
+ const kinds=[['next',3],['rel',4],['school',lv<2?2:1],...(lv>=1?[['tian',1],['count',1],['mnext',2]]:[]),...(lv>=2?[['holi',2],['cal',2]]:[])];
+ let k=kinds.flatMap(([x,w])=>Array(w).fill(x));k=pick(k);
+ const today=`今天${real?'真的是':'是'}<b>${wkL(t)}</b>`;
+ if(k==='next'){const a=(t+1)%7;return wkQ(`星期${WK[t]}的下一天`,`${wkL(t)}過完，下一天是星期幾？`,a,[0,1,2,3,4,5,6],wkL,`${wkL(t)}的下一天是 <b>${wkL(a)}</b>${wkStrip(t,a)}`,`${wkStrip(t)}<div class="ask big2">${wkL(t)}過完，下一天是星期幾？</div>`)}
+ if(k==='rel'){const kind=pick(lv?['明天','昨天','後天','前天']:['明天','昨天']);const d={明天:1,昨天:-1,後天:2,前天:-2}[kind];const a=(t+d+7)%7;
+  const q=wkQ(`星期${WK[t]}的${kind}`,`${real?'今天真的是':'今天是'}${wkL(t)}，${kind}是星期幾？`,a,[0,1,2,3,4,5,6],wkL,`${kind}要往${d>0?'後':'前'}數 ${Math.abs(d)} 天，是 <b>${wkL(a)}</b>${wkStrip(t,a)}`,`${wkStrip(t)}<div class="ask">${today}，</div><div class="ask big2">${kind}是星期幾？</div>`);return q}
+ if(k==='school'){const x=rnd(7),off=x===0||x===6;const ask=`${wkL(x)}要上學嗎？`;const o=['要上學','放假'];
+  return{item:`${wkL(x)}上學`,say:[[ask]],ok:[[off?'放假':'要上學']],prompt:`${wkStrip(-1,x)}<div class="ask big2">${ask}</div>`,why:`星期一到星期五要上學，<b>星期六、星期日</b>放假${wkStrip(-1,x)}`,opts:o,ans:off?1:0,labels:['🎒 要上學','🏖️ 放假']}}
+ if(k==='tian')return wkQ('星期天','「星期日」還有另一個叫法，是什麼？','星期天',['星期天','星期八','星期十','星期零'],x=>x,'<b>星期日</b>也可以說<b>星期天</b>，是同一天');
+ if(k==='count'){const q=pick([['一個星期有幾天？',7,'星期一到星期日，一共 <b>7</b> 天'],['一年有幾個月？',12,'一月到十二月，一共 <b>12</b> 個月'],['一個星期要上學幾天？',5,'星期一到星期五，一共 <b>5</b> 天']]);
+  return wkQ(q[0],q[0],q[1],[2,5,6,7,8,10,12,30],x=>`${x}`,q[2])}
+ if(k==='mnext'){const m=rnd(12),a=(m+1)%12;const lab=x=>`${MOS[x]}月`;
+  return wkQ(`${MOS[m]}月的下一個月`,`${MOS[m]}月過完，是幾月？`,a,[...Array(12).keys()],lab,`${MOS[m]}月的下一個月是 <b>${MOS[a]}月</b>${m===11?'，過完十二月就是新的一年':''}`,`<div class="mostrip">${[-1,0,1].map(d=>`<span class="${d?'':'cur'}">${d===1?'？':MOS[(m+d+12)%12]+'月'}</span>`).join('<em>→</em>')}</div><div class="ask big2">${MOS[m]}月過完，是幾月？</div>`)}
+ if(k==='holi'){const [e,n,m]=pick(HOLI);const lab=x=>`${MOS[x-1]}月`;return wkQ(`${n}在幾月`,`${n}在幾月？`,m,[1,2,3,4,5,6,7,8,9,10,11,12],lab,`${n}在 <b>${MOS[m-1]}月</b>`,`<div class="pic">${e}</div><div class="ask big2">${n}在幾月？</div>`)}
+ /* 看月曆：這個月的某一天是星期幾 */
+ const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate(),dd=1+rnd(days),a=new Date(y,mo,dd).getDay();
+ const pad=(first+6)%7;const cells=[...Array(pad).fill(''),...[...Array(days)].map((_,i)=>i+1)];
+ const cal=`<div class="mcal"><b>${MOS[mo]}月</b><div class="mcg">${WKO.map(i=>`<i class="${i===0||i===6?'off':''}">${WK[i]}</i>`).join('')}${cells.map((c,i)=>`<span class="${c===dd?'tgt':''} ${i%7>4&&c?'off':''}">${c}</span>`).join('')}</div></div>`;
+ return wkQ(`月曆 ${dd}號`,`${MOS[mo]}月${dd}號是星期幾？`,a,[0,1,2,3,4,5,6],wkL,`往上看最上面那一排，${dd} 號是 <b>${wkL(a)}</b>`,`${cal}<div class="ask big2">${MOS[mo]}月${dd}號是星期幾？</div>`)}
 // 方位：上下左右裡外前後（左右以小朋友看到的為準）
 const POS=[['上面','top'],['下面','bot'],['左邊','lft'],['右邊','rgt'],['裡面','in'],['前面','frt'],['後面','bhd']];
 function genPos(){const lv=LV();const ps=lv?POS:POS.slice(0,5);const [n,c]=pick(ps);const who=pick(['🐱','🐶','🐰','🐻','⚽']),thing=pick([['📦','箱子'],['🪑','椅子'],['🛏️','床'],['🌳','樹']]);
@@ -1713,7 +1739,7 @@ const RULES={
  c11:['兩種顏色混在一起，會變成什麼顏色？','紅＋黃＝橘'],
  c12:['認識身體的部位，和它們的用處。','眼睛看、耳朵聽'],
  c4:['認識新臺幣硬幣：1 元、5 元、10 元、50 元，數數看一共多少錢。','從大的開始加比較快'],
- c5:['今天星期幾？明天、昨天是星期幾？','星期一、二、三…到星期日'],
+ c5:['星期一到星期日、一月到十二月：下一天、明天昨天、要不要上學，大一點還會看月曆和節日。','星期六、星期日放假'],
  c6:['看看小動物在東西的上面、下面、左邊、右邊還是裡面。','左右是從你看過去的方向'],
  c7:['看看表情、想想事情，猜猜是什麼心情。','每種心情都是可以的'],
  c8:['過馬路、坐車要注意什麼？選出安全的做法。','紅燈停、綠燈也要左右看'],
@@ -1721,7 +1747,7 @@ const RULES={
  c10:['把東西放進對的桶子：一般垃圾、資源回收、廚餘。','吃剩的食物是廚餘'],
  cl:['看看時鐘：紅色短針是幾點，藍色長針是幾分。','長針指 12 就是整點'],
  c2:['看時鐘，選出現在是幾點。','短針看「點」，長針看「分」'],
- c3:['用手指拖拉時鐘上的兩根指針，轉到題目說的時間，再按撥好了。','短短的針指幾點，長長的針指幾分'],
+ c3:['先選要撥「分鐘」（藍色長針）還是「幾點」（紅色短針），再用手指在時鐘上轉一轉，撥好了按「撥好了」。','短短的針指幾點，長長的針指幾分'],
  zl:['照注音表的順序，一個一個認識注音，點喇叭可以再聽一次。','下面的注音表也可以直接點'],
  z4:['聽聲音，選出是哪一個注音。','聽到「玻」→ ㄅ'],
  ml:['一個一個數，認識每個數字有多少。','3 → 🍎🍎🍎'],
