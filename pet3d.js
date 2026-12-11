@@ -59,7 +59,7 @@ window.PET3D = (function () {
     if (kind === 'panda') [-1, 1].forEach(s => { const p = sph(0.24, C.dark, [0.9, 1.25, 0.5], [s * 0.33, 0.06, 0.7], 20); p.rotation.z = s * -0.5; head.add(p); });
     const eyes = [eye(-0.32, 0.08, 0.8), eye(0.32, 0.08, 0.8)];
     eyes.forEach(e => head.add(e));
-    [-1, 1].forEach(s => head.add(sph(0.15, CHEEK, [1.2, 0.7, 0.4], [s * 0.55, -0.22, 0.68], 14)));
+    const cheeks = [-1, 1].map(s => { const c = new T.Mesh(new T.SphereGeometry(0.15, 14, 10), new T.MeshStandardMaterial({ color: CHEEK, roughness: 0.85, transparent: true, opacity: 0.85 })); c.scale.set(1.2, 0.7, 0.4); c.position.set(s * 0.55, -0.22, 0.68); head.add(c); return c; });
     if (!peng && kind !== 'koala') head.add(tube([[-0.1, -0.42, 0.82], [0, -0.48, 0.85], [0.1, -0.42, 0.82]], 0.022, C.dark));
     // 耳朵
     const ears = [];
@@ -81,7 +81,7 @@ window.PET3D = (function () {
     if (peng) tail = sph(0.2, C.main, [1, 0.5, 1], [0, 0.35, -0.95], 14);
     if (tail) body.add(tail);
     const wear = new T.Group(); head.add(wear);
-    return { root, body, head, eyes, ears, tail, legs, flaps, wear, kind };
+    return { root, body, head, eyes, ears, tail, legs, flaps, wear, kind, cheeks };
   }
 
   /* ---------- 衣服配件（戴在頭上） ---------- */
@@ -151,6 +151,7 @@ window.PET3D = (function () {
   // 以寵物身高（約 3.4）為基準，照真實比例放大：狗屋、帳篷要比寵物大（進得去），沙發、床、鞦韆、溜滑梯是寵物尺寸，燈和聖誕樹比寵物高
 const FSC0 = { sofa: 1.1, tent: 1.2, aquarium: 1.1, table: 1.1, slide: 1.2, swing: 1.2, sandbox: 1.1, xtree: 1.3, home: 1.45, rug: 1.1, bed: 1.3, shelf: 1.35, box: 1.4, plant: 1.55, lamp: 1.35 };
 const FSC = { sofa: 1.7, tent: 1.9, aquarium: 1.7, table: 1.6, slide: 1.9, swing: 2.0, sandbox: 1.5, xtree: 1.8, home: 2.4, rug: 1.5, bed: 1.6, shelf: 1.75, box: 1.6, plant: 2.0, lamp: 1.9 };
+const SPOT0 = JSON.parse(JSON.stringify(SPOT));
 const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   function makeWearItem(emoji) {
     const holder = { wear: new T.Group() }; setWear(holder, emoji); const g = new T.Group(); const c = holder.wear.children[0]; if (!c) return g;
@@ -242,11 +243,12 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
 
   /* ---------- 共用場景設定 ---------- */
   function lights(scene) {
-    scene.add(new T.HemisphereLight(0xfff6e0, 0xd9cdb2, 0.8));
+    const hemi = new T.HemisphereLight(0xfff6e0, 0xd9cdb2, 0.8); scene.add(hemi);
     const sun = new T.DirectionalLight(0xffffff, 0.85); sun.position.set(3, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6;
     Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); scene.add(sun);
     const rim = new T.DirectionalLight(0xbfe6ff, 0.35); rim.position.set(-4, 3, -4); scene.add(rim);
-    const ground = new T.Mesh(new T.CircleGeometry(6, 40), new T.ShadowMaterial({ opacity: 0.2 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+    const ground = new T.Mesh(new T.CircleGeometry(6, 40), new T.ShadowMaterial({ opacity: 0.2 })); ground.rotation.x = -Math.PI / 2; ground.position.y = 0.004; ground.receiveShadow = true; scene.add(ground);
+    return { hemi, sun, rim };
   }
   let R = null;
   function renderer() {
@@ -258,29 +260,53 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
 
   /* ---------- 會動的舞台 ---------- */
-  const LABEL = { ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
+  const LABEL = { wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const angTo = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
   function Stage(el, o) {
     const S = this; S.el = el; S.o = o || {}; S.alive = true;
     const r = renderer(); el.appendChild(r.domElement);
-    const scene = S.scene = new T.Scene(); lights(scene);
+    const scene = S.scene = new T.Scene(); S.L = lights(scene);
     const cam = S.cam = new T.PerspectiveCamera(36, 1, 0.1, 100);
     const world = S.world = new T.Group(); scene.add(world);
     S.pet = build(KIND[S.o.pet] || 'dog'); S.pet.x = 0; S.pet.z = 0; S.pet.hd = 0; world.add(S.pet.root); setWear(S.pet, S.o.wear);
     S.bowl = new T.Group(); S.bowl.add(cyl(0.32, 0.24, 0.16, 0x3d9be0, [0, 0.08, 0]), sph(0.24, 0xe8955a, [1, 0.35, 1], [0, 0.17, 0], 16)); S.bowl.visible = false; world.add(S.bowl);
-    S.setToy(S.o.toy); S.setRoom(S.o.home);
+    S.setToy(S.o.toy); S.setRoom(S.o.home); S.setGround(S.o.room); S.setTime(); S.setLove(S.o.love || 0);
     S.rotY = -0.3; S.B = { name: 'idle', t: 0, dur: 1.5 }; S.blinkT = 2; S.act = null; S.actT = 0; S.radius = S.o.radius || 1.25;
     if (S.o.mood === 'sleep') S.go('sleep', 9999);
     S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const fr = S.F && Object.keys(S.F).length ? 1.3 : 1; const d = Math.max(2.75 * fr / th, 2.5 * fr / (th * a)); cam.position.set(0, d * 0.4, d); cam.lookAt(0, 1.3, 0); cam.updateProjectionMatrix(); };
     S.ro = new ResizeObserver(S.resize); S.ro.observe(el); S.resize();
-    let down = null, moved = 0;
-    S.pd = e => { down = { x: e.clientX, r: S.pet.hd }; moved = 0; try { el.setPointerCapture(e.pointerId); } catch (_) {} };
-    /* 手指左右滑：只轉寵物本身，房間和家具不動（背景是平面的圖，整個房間一起轉看起來很怪）；放開後寵物會維持那個方向一下子 */
-    S.pm = e => { if (!down) return; const dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx)); if (moved >= 6) { S.manHd = down.r + dx * 0.014; S.manT = performance.now() + 2500; } };
-    S.pu = e => { if (down && moved < 6) { if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); down = null; return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); down = null; return; } S.doAct('jump'); S.hearts(3); S.o.onTap && S.o.onTap(); } down = null; };
-    el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu);
-    S.last = performance.now(); S.loop = now => { if (!S.alive) return; S.tick(now); S.raf = requestAnimationFrame(S.loop); }; S.raf = requestAnimationFrame(S.loop);
+    /* ---- 手指直接互動 ----
+       按在寵物身上來回摸 → 舒服、冒愛心；在空地往上一揮 → 丟球；左右慢慢滑 → 轉寵物；
+       拿著食物拖到寵物嘴邊 → 吃；擺家具模式拖家具；打掃模式點髒東西 */
+    const rc = new T.Raycaster(), nv = new T.Vector2();
+    const hit = (e, objs) => { const b = el.getBoundingClientRect(); nv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); rc.setFromCamera(nv, cam); return rc.intersectObjects(objs.filter(Boolean), true)[0]; };
+    const onGround = e => { const b = el.getBoundingClientRect(); nv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); rc.setFromCamera(nv, cam); const r0 = rc.ray, t0 = -r0.origin.y / r0.direction.y; if (!(t0 > 0)) return null; const v = r0.origin.clone().add(r0.direction.clone().multiplyScalar(t0)); return S.world.worldToLocal(v); };
+    const atPet = e => { const b = el.getBoundingClientRect(); nv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); rc.setFromCamera(nv, cam); const n = cam.getWorldDirection(new T.Vector3()); const pl = new T.Plane().setFromNormalAndCoplanarPoint(n, S.pet.head.getWorldPosition(new T.Vector3())); const v = new T.Vector3(); return rc.ray.intersectPlane(pl, v) ? v : null; };
+    let down = null;
+    S.pd = e => { S.poke(); const t0 = performance.now(); down = { x: e.clientX, y: e.clientY, t: t0, r: S.pet.hd, mode: 'rot', moved: 0, path: 0, lx: e.clientX, ly: e.clientY };
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      if (S.food && hit(e, [S.food])) { down.mode = 'food'; return; }
+      if (S.cleaning && S.dirt && S.dirt.length) { const h = hit(e, S.dirt); if (h) { let o = h.object; while (o && !S.dirt.includes(o)) o = o.parent; if (o) S.sweep(o); down = null; return; } }
+      if (S.edit) { const h = hit(e, Object.values(S.F)); if (h) { let o = h.object; while (o && !Object.values(S.F).includes(o)) o = o.parent; const id = Object.keys(S.F).find(k => S.F[k] === o); if (id && id !== 'rug') { down.mode = 'furn'; down.id = id; o.position.y = 0.25; return; } } }
+      if (hit(e, [S.pet.root])) down.mode = 'pet'; };
+    S.pm = e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved = Math.max(down.moved, Math.hypot(dx, dy)); down.path += Math.hypot(e.clientX - down.lx, e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY;
+      if (down.mode === 'food') { if (!S.food) return; const v = atPet(e); if (v) { S.world.worldToLocal(v); S.food.position.set(v.x, Math.max(0.3, v.y), v.z); S.food.userData.held = true; const hp = S.world.worldToLocal(S.pet.head.getWorldPosition(new T.Vector3())); if (S.food.position.distanceTo(hp) < 0.95) S.eatFood(); } return; }
+      if (down.mode === 'furn') { const g = onGround(e); if (g) { const f = S.F[down.id]; f.position.x = Math.max(-5, Math.min(5, g.x)); f.position.z = Math.max(-6.2, Math.min(2.6, g.z)); } return; }
+      if (down.mode === 'pet') { if (down.path > 70) { down.path = 0; S.rub(); } return; }
+      if (down.moved >= 6 && Math.abs(dx) > Math.abs(dy)) { S.manHd = down.r + dx * 0.014; S.manT = performance.now() + 2500; } };
+    S.pu = e => { const d = down; down = null; if (!d) return;
+      if (d.mode === 'food') { if (S.food) S.food.userData.held = false; return; }
+      if (d.mode === 'furn') { const f = S.F[d.id]; f.position.y = 0; SPOT[d.id][0] = f.position.x; SPOT[d.id][1] = f.position.z; S.block = Object.keys(S.F).filter(k => k !== 'rug' && k !== 'bed').map(k => [SPOT[k][0], SPOT[k][1]]); S.o.onFurnMove && S.o.onFurnMove(d.id, +f.position.x.toFixed(2), +f.position.z.toFixed(2)); return; }
+      const dy = e.clientY - d.y, dx = e.clientX - d.x, dt = performance.now() - d.t;
+      if (d.mode !== 'pet' && dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 450 && !S.edit && !S.cleaning) { const r = S.doAct('fetch', null, [Math.max(-2.2, Math.min(2.2, dx / 80)), Math.max(-2.4, -0.6 + dy / 120)]); if (r !== 'sleeping') S.o.onFlick && S.o.onFlick(); return; }
+      if (d.moved < 6) { if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); return; }
+        if (d.mode === 'pet') { S.doAct('jump'); S.face('surprise', 0.8); S.hearts(3); S.o.onTap && S.o.onTap(); } } };
+    el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu); el.addEventListener('pointercancel', S.pu);
+    S.last = performance.now(); S.touch = S.last; S.fr = 0;
+    /* 省電：寵物在睡覺、發呆、坐著而且沒人碰的時候，少畫幾格（睡覺 1/3、安靜時 1/2）；切到背景時瀏覽器本來就會停 */
+    S.loop = now => { if (!S.alive) return; S.raf = requestAnimationFrame(S.loop); S.fr++; const idle = now - S.touch > 15000 && !S.act && !S.food && !S.edit && !S.cleaning;
+      const skip = !idle ? 1 : S.B.name === 'sleep' ? 3 : ['idle', 'sit', 'look'].includes(S.B.name) ? 2 : 1; if (S.fr % skip) return; S.tick(now); if (S.fr % 1800 === 0) S.setTime(); }; S.raf = requestAnimationFrame(S.loop);
   }
   Stage.prototype.setToy = function (emoji) {
     if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
@@ -297,7 +323,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const p = S.pet, [px, pz] = loc(-1.35, -0.1); p.x = px; p.z = pz; S.go('sit', 3600);
   };
   Stage.prototype.setRoom = function (h) {
-    const S = this; h = h || {}; if (S.home) S.world.remove(S.home); S.home = new T.Group(); S.F = {}; S.world.add(S.home);
+    const S = this; h = h || {}; if (S.home) S.world.remove(S.home); S.home = new T.Group(); S.F = {}; S.world.add(S.home); S.h = h;
+    for (const k in SPOT0) { SPOT[k] = SPOT0[k].slice(); const f = (h.fpos || {})[k]; if (f) { SPOT[k][0] = f[0]; SPOT[k][1] = f[1]; } } // 孩子自己擺過的家具位置
     (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id, S.pet.kind); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; f.scale.setScalar(FSC[id] || 1); S.home.add(f); S.F[id] = f; });
     const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
     put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.4, 0.26);
@@ -314,7 +341,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.go = function (name, dur) {
     const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2, lab: 0, rz: 0, stir: 0, ry: 0, rxo: 0 });
     const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while ((Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min || (S.block || []).some(b => Math.hypot(Math.cos(a) * r - b[0], Math.sin(a) * r - b[1]) < 1.2)) && n < 30); return [Math.cos(a) * r, Math.sin(a) * r]; };
-    if (name === 'walk') [B.tx, B.tz] = spot(0.6);
+    if (name === 'walk' || name === 'sniff') [B.tx, B.tz] = spot(0.6);
     if (name === 'ball' || name === 'toy') { B.kicks = 0; B.roll = 1; }
     if (name !== 'fetch' && S.fball) { S.world.remove(S.fball); S.fball = null; }
     S.ride = false;
@@ -326,15 +353,18 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.next = function () {
     const S = this; const toy = S.toy && S.toy.userData;
     const nap = S.o.mood !== 'sleep' && performance.now() - (S.wokeAt || -1e9) > 8 * 60e3;
-    const w = [['look', 2], ['walk', 3], ['sit', 1.5], ['spin', 0.4], ['stretch', 0.7], ['scratch', 0.6], ['chase', 0.5], ['roll', 0.4], ['zoom', 0.5]];
-    if (nap) w.push(['sleep', 0.3]);
+    const night = (S.hour || 12) >= 20 || (S.hour || 12) < 6;
+    const w = [['look', 2], ['walk', 3], ['sit', 1.5], ['spin', 0.4], ['stretch', 0.7], ['scratch', 0.6], ['chase', 0.5], ['roll', 0.4], ['zoom', 0.5], ['sniff', 0.8], ['yawn', night ? 1.5 : 0.25]];
+    if (S.dirt && S.dirt.length && !S.cleaning) w.push(['dirty', 0.5]);
+    if (nap || night) w.push(['sleep', night ? 1.2 : 0.3]);
     if (toy) w.push([toy.ball ? 'ball' : 'toy', 2.2]);
     if (S.F && S.F.swing) w.push(['ride', 0.6]); if (S.F && S.F.sandbox) w.push(['sand', 0.6]);
     if (S.boxFull) w.push(['box', 0.9]); if (S.shelfFull) w.push(['shelf', 0.7]); if (nap && S.F && (S.F.bed || S.F.home)) w.push(['sleep', 0.3]);
     let r = Math.random() * w.reduce((a, b) => a + b[1], 0);
-    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
+    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { sniff: 3, yawn: 2.2, dirty: 2.5, look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
   };
-  Stage.prototype.doAct = function (a, x) {
+  Stage.prototype.doAct = function (a, x, to) {
+    this.poke();
     if (a === 'feed') { this.feedId = x; return this.go('eat', 3.2); }
     if (a === 'beg') { this.go('sit', 4); return; }
     if (a === 'cheer') { this.go('spin', 1.8); this.act = 'jump'; this.actT = 0; return; }
@@ -344,7 +374,12 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (a === 'dance') { this.go('dance', 3.2); this.hearts(3); return; }
     if (a === 'roll') { this.go('roll', 3.2); this.hearts(2); return; }
     if (a === 'shake') { this.go('shake', 2.6); this.hearts(2); return; }
-    if (a === 'fetch') { const S = this; if (S.fball) S.world.remove(S.fball); const bl = sph(0.17, 0xff5a5f, null, [0, 0.2, 0], 16); S.world.add(bl); S.fball = bl; const sp = S.B.spot ? S.B.spot(1.4) : [1.2, -0.6]; S.go('fetch', 30); Object.assign(S.B, { ph: 0, k: 0, from: [0, 2.4], to: sp }); return; }
+    if (a === 'wave') { this.go('wave', 2.6); this.face('happy', 2.4); return; }
+    if (a === 'bow') { this.go('bow', 2.4); this.hearts(2); return; }
+    if (a === 'flip') { this.go('flip', 1.6); this.face('happy', 2); this.hearts(3); return; }
+    if (a === 'heart') { this.go('heart', 3); this.face('happy', 3); this.hearts(9); return; }
+    if (a === 'clean') { this.go('dance', 3.2); this.face('happy', 3); this.hearts(6); return; }
+    if (a === 'fetch') { const S = this; if (S.fball) S.world.remove(S.fball); const bl = sph(0.17, 0xff5a5f, null, [0, 0.2, 0], 16); S.world.add(bl); S.fball = bl; const sp = to || (S.B.spot ? S.B.spot(1.4) : [1.2, -0.6]); S.go('fetch', 30); Object.assign(S.B, { ph: 0, k: 0, from: [0, 2.4], to: sp }); return; }
     if (this.B.name === 'sleep' && this.o.mood !== 'sleep') this.go('idle', 1.2);
     this.act = a; this.actT = 0;
   };
@@ -384,6 +419,13 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       case 'fetch': { const bl = S.fball; if (!bl) { S.go('idle', 1); break; } if (B.ph === 0) { B.k = Math.min(1, B.k + dt * 1.1); const e = B.k; bl.position.set(B.from[0] + (B.to[0] - B.from[0]) * e, Math.sin(e * Math.PI) * 1.6 + 0.2, B.from[1] + (B.to[1] - B.from[1]) * e); if (e >= 1) B.ph = 1; } if (B.ph <= 1) { const d = walkTo(bl.position.x, bl.position.z, 0.55, 2.4); hop = Math.abs(Math.sin(t * 14)) * 0.12; tailSpeed *= 2.5; if (B.ph === 1 && d < 0.6) B.ph = 2; } if (B.ph === 2) { const d = walkTo(0, 1.2, 0.05, 1.6); bl.position.set(p.x + Math.sin(p.hd) * 0.75, 0.85, p.z + Math.cos(p.hd) * 0.75); if (d < 0.1) { B.ph = 3; B.t = 0; S.status('fetchok'); } } if (B.ph === 3) { p.hd += angTo(p.hd, faceCam) * 0.12; bl.position.set(p.x + Math.sin(p.hd) * 0.85, 0.15, p.z + Math.cos(p.hd) * 0.85); hop = Math.abs(Math.sin(t * 9)) * 0.1; tailSpeed *= 3; if (B.t > 2) { S.world.remove(bl); S.fball = null; S.go('sit', 2.5); } } break; }
       case 'dance': p.hd += angTo(p.hd, faceCam) * 0.1; hop = Math.abs(Math.sin(B.t * 7)) * 0.22; B.rz = Math.sin(B.t * 7) * 0.22; headYaw = Math.sin(B.t * 3.5) * 0.4; tailSpeed *= 3; if (B.t > B.dur) { B.rz = 0; S.go('idle', 1.5); } break;
       case 'shake': p.hd += angTo(p.hd, faceCam) * 0.12; bodyY = -0.1; lean = -0.15; headX = -0.08; tailSpeed *= 2.5; if (p.legs[0]) { const k = Math.min(1, B.t * 3) * (B.t < B.dur - 0.4 ? 1 : Math.max(0, (B.dur - B.t) / 0.4)); p.legs[0].position.y = p.legs[0].userData.y + 0.55 * k; p.legs[0].position.z = 0.42 + 0.22 * k + Math.sin(B.t * 10) * 0.04 * k; } if (B.t > B.dur) { if (p.legs[0]) p.legs[0].position.z = 0.42; S.go('sit', 2); } break;
+      case 'wave': p.hd += angTo(p.hd, faceCam) * 0.12; bodyY = -0.08; lean = -0.2; tailSpeed *= 2; if (p.legs[0]) { const k = Math.min(1, B.t * 3) * (B.t < B.dur - 0.4 ? 1 : Math.max(0, (B.dur - B.t) / 0.4)); p.legs[0].position.y = p.legs[0].userData.y + 0.9 * k; p.legs[0].position.x = -0.48 - 0.25 * k + Math.sin(B.t * 12) * 0.12 * k; } headYaw = Math.sin(B.t * 6) * 0.12; if (B.t > B.dur) { if (p.legs[0]) p.legs[0].position.x = -0.48; S.go('idle', 1.2); } break;
+      case 'bow': p.hd += angTo(p.hd, faceCam) * 0.12; { const k = Math.sin(Math.min(1, B.t / B.dur) * Math.PI); lean = 0.45 * k; headX = 0.35 * k; eyesOpen = k < 0.7; } if (B.t > B.dur) S.go('idle', 1.2); break;
+      case 'flip': p.hd += angTo(p.hd, faceCam) * 0.12; { const k = Math.min(1, B.t / B.dur), e2 = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; B.ry = Math.sin(k * Math.PI) * 1.4; B.flipX = -e2 * Math.PI * 2; } if (B.t > B.dur) { B.ry = 0; B.flipX = 0; S.go('sit', 2); } break;
+      case 'heart': p.hd += angTo(p.hd, faceCam) * 0.12; bodyY = -0.1; lean = -0.12; tailSpeed *= 2.5; [0, 1].forEach(i => { const l = p.legs[i]; if (l) l.position.y = l.userData.y + 0.6 * Math.min(1, B.t * 3); }); headYaw = Math.sin(B.t * 2) * 0.1; if (B.t > B.dur) S.go('idle', 1.2); break;
+      case 'sniff': { if (walkTo(B.tx, B.tz, 0.05, 0.7) < 0.08) { headX = 0.4; headDY = -0.15; headYaw = Math.sin(B.t * 5) * 0.25; tailSpeed *= 1.5; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
+      case 'yawn': p.hd += angTo(p.hd, faceCam) * 0.05; { const k = Math.sin(Math.min(1, B.t / B.dur) * Math.PI); headX = -0.4 * k; eyesOpen = k < 0.5; lean = -0.08 * k; } if (B.t > B.dur) S.go('sit', 3); break;
+      case 'dirty': { const dd = S.dirt && S.dirt[0]; if (!dd) { S.go('idle', 1); break; } const d = walkTo(dd.position.x, dd.position.z, 0.9, 0.8); if (d < 1) { headX = 0.35; headYaw = Math.sin(B.t * 3) * 0.3; S.face('sad', 0.3); } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
       case 'spin': p.hd += dt * 7.5; hop = Math.abs(Math.sin(B.t * 7.5)) * 0.18; tailSpeed *= 2; if (B.t > B.dur) S.go('idle', 1.5); break;
       case 'eat': { const d = walkTo(S.bowl.position.x, S.bowl.position.z, 0.75, 0.9); if (d <= 0.8) { headX = 0.3 + Math.max(0, Math.sin(B.t * 10)) * 0.2; headDY = -0.2; tailSpeed *= 1.5; } if (B.t > B.dur) { S.bowl.visible = false; S.go('sit', 2.5); } break; }
       case 'ball': case 'toy': {
@@ -398,7 +440,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
     // 套用姿勢
     if (S.manT && now < S.manT) p.hd = S.manHd;
-    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; const ro = B.rxo || 0; p.root.position.set(p.x + Math.cos(p.hd) * ro + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), (B.ry || 0) + (S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed ? 0.26 * KR('bed') : 0), p.z - Math.sin(p.hd) * ro + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.y = p.hd; p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
+    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; const ro = B.rxo || 0; p.root.position.set(p.x + Math.cos(p.hd) * ro + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), (B.ry || 0) + (S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed ? 0.26 * KR('bed') : 0), p.z - Math.sin(p.hd) * ro + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.order = 'YXZ'; p.root.rotation.y = p.hd; p.root.rotation.x = B.flipX || 0; if (B.flipX) { const th = B.flipX; p.root.position.x -= Math.sin(th) * Math.sin(p.hd); p.root.position.y += 1 - Math.cos(th); p.root.position.z -= Math.sin(th) * Math.cos(p.hd); } p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
     const br = reduce ? 0 : Math.sin(t * breath);
     p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);
     p.body.position.y = bodyY + hop; p.body.rotation.x = lean + (B.name === 'sleep' ? 0.12 : 0);
@@ -413,7 +455,92 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (S.act) { S.actT += dt;
       if (S.act === 'jump') { const d = 0.75, k = Math.min(1, S.actT / d), h = Math.sin(k * Math.PI); p.root.position.y = h * 1.1; p.body.scale.y *= 1 + h * 0.08; if (S.actT > d) S.act = null; }
       if (S.act === 'pet') { p.head.rotation.z = Math.sin(S.actT * 14) * 0.22 * (1 - S.actT / 1.2); p.eyes.forEach(e => e.scale.y = 0.25); if (S.actT > 1.2) S.act = null; } }
+    if (S.food && !S.food.userData.held) { S.food.position.y = 0.6 + Math.sin(t * 3) * 0.08; S.food.rotation.y += dt; } if (S.food && S.food.userData.ring) S.food.userData.ring.material.opacity = 0.5 + Math.sin(t * 5) * 0.35;
+    if (S.cleaning && S.dirt) S.dirt.forEach((d, i) => { d.scale.setScalar(1 + Math.sin(t * 6 + i) * 0.08); });
+    /* 表情：開心瞇眼＋臉紅、驚訝眼睛變大、有點難過眼睛半閉 */
+    { const ex = S.ex && S.ex.t > 0 ? S.ex.k : ''; if (S.ex) S.ex.t -= dt; const ck = ex === 'happy' || S.act === 'pet' ? 1.55 : 1;
+      p.cheeks.forEach(c => { const v = c.scale.x / 1.2; const nv = v + (ck - v) * 0.15; c.scale.set(1.2 * nv, 0.7 * nv, 0.4); c.material.opacity = 0.55 + 0.45 * Math.min(1, (nv - 1) * 2 + 0.6); });
+      if (ex === 'happy' && eyesOpen) p.eyes.forEach(e => { e.scale.y = Math.min(e.scale.y, 0.32); e.scale.x = 1.15; });
+      else if (ex === 'surprise') p.eyes.forEach(e => { e.scale.x = 1.3; e.scale.y = Math.max(e.scale.y, 1.3); });
+      else if (ex === 'sad') p.eyes.forEach(e => { e.scale.y = Math.min(e.scale.y, 0.6); e.scale.x = 1; });
+      else p.eyes.forEach(e => { e.scale.x += (1 - e.scale.x) * 0.3; }); }
     renderer().render(S.scene, S.cam);
+  };
+
+  /* ---------- 小屋：表情、手指互動、食物、家具擺設、地面、時間、成長、打掃、拍照 ---------- */
+  Stage.prototype.poke = function () { this.touch = performance.now(); };
+  Stage.prototype.face = function (k, d) { this.ex = { k, t: d || 1.5 }; };
+  Stage.prototype.rub = function () { const S = this; if (S.B.name === 'sleep' && S.o.mood !== 'sleep') return; S.act = 'pet'; S.actT = 0; S.face('happy', 1.6); S.hearts(2); if (S.B.name !== 'sit') S.go('sit', 3); S.o.onRub && S.o.onRub(); };
+  // 食物：先出現在寵物旁邊（會上下浮動），孩子用手指拖到嘴邊才會吃
+  Stage.prototype.offerFood = function (id, done) {
+    const S = this; S.poke(); if (S.food) S.world.remove(S.food); const g = new T.Group(); addGLB(g, id, 0.5);
+    const ring = new T.Mesh(new T.TorusGeometry(0.42, 0.04, 8, 32), new T.MeshBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0.85 })); ring.rotation.x = Math.PI / 2; ring.position.y = -0.05; g.add(ring); g.userData.ring = ring;
+    const hit = new T.Mesh(new T.SphereGeometry(0.55, 10, 8), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 0.2; g.add(hit);
+    const a = -S.world.rotation.y; g.position.set(S.pet.x + Math.cos(a) * 1.7, 0.6, S.pet.z - Math.sin(a) * 1.7 + 0.6); S.world.add(g); S.food = g; S.foodId = id; S.foodDone = done; S.go('sit', 30);
+  };
+  Stage.prototype.eatFood = function () { const S = this; if (!S.food) return; S.world.remove(S.food); S.food = null; S.feedId = S.foodId; S.go('eat', 3.2); S.face('happy', 3); S.hearts(4); const d = S.foodDone; S.foodDone = null; d && d(); };
+  Stage.prototype.setEdit = function (on) { this.edit = !!on; this.poke(); };
+  // 3D 地面：顏色跟背景圖的地面一樣，越遠越淡，接到背景的地平線；有草、沙、雪、木紋等紋路，寵物走遠會有透視感
+  const GROUND = { grass: ['#8ccf6a', '#6db552', 'grass'], alishan: ['#6a9a5a', '#4f7f42', 'grass'], autumn: ['#d9a45a', '#c48a42', 'leaf'], beach: ['#f5e0ae', '#ecca86', 'sand'], candy: ['#f8a9c8', '#f08ab5', 'dot'], castle: ['#a5e0a0', '#86c96a', 'grass'], forest: ['#6aa84f', '#4f8f3a', 'grass'], garden: ['#86c96a', '#68b052', 'grass'], nightmarket: ['#6b4a3a', '#4e342e', 'tile'], ocean: ['#e8d49a', '#d8bd7a', 'sand'], snow: ['#f4f8ff', '#dfe9f7', 'snow'], space: ['#cfd3dc', '#9aa1b0', 'crater'], sunmoon: ['#86c96a', '#6aa84f', 'grass'], taipei101: ['#3b4466', '#262c44', 'tile'], wood: ['#c98c52', '#b07440', 'plank'] };
+  function groundTex(c0, c1, kind) {
+    const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
+
+    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    x.globalAlpha = 0.32;
+    if (kind === 'grass') { for (let i = 0; i < 26; i++) { x.fillStyle = ['#ffd54f', '#ffffff', '#ff9dbf', '#b39ddb'][i % 4]; const a = rnd() * N, b = rnd() * N; for (let k = 0; k < 5; k++) { x.beginPath(); x.arc(a + Math.cos(k * 1.26) * 4, b + Math.sin(k * 1.26) * 4, 3.2, 0, 7); x.fill(); } } }
+    if (kind === 'grass') for (let i = 0; i < 260; i++) { const a = rnd() * N, b = rnd() * N; x.strokeStyle = rnd() < 0.5 ? '#4f9d4a' : '#a6dc84'; x.lineWidth = 2; x.beginPath(); x.moveTo(a, b); x.lineTo(a + (rnd() - 0.5) * 6, b - 7 - rnd() * 6); x.stroke(); }
+    if (kind === 'sand' || kind === 'snow' || kind === 'dot') for (let i = 0; i < 1400; i++) { x.fillStyle = kind === 'snow' ? '#ffffff' : kind === 'dot' ? '#ffffff' : '#c9a463'; x.beginPath(); x.arc(rnd() * N, rnd() * N, kind === 'dot' ? 3 + rnd() * 3 : 1 + rnd() * 1.6, 0, 7); x.fill(); }
+    if (kind === 'leaf') for (let i = 0; i < 220; i++) { x.fillStyle = ['#d9502f', '#ef7a46', '#f7c15c'][i % 3]; x.save(); x.translate(rnd() * N, rnd() * N); x.rotate(rnd() * 6); x.beginPath(); x.ellipse(0, 0, 7, 3.5, 0, 0, 7); x.fill(); x.restore(); }
+    if (kind === 'plank') { x.globalAlpha = 0.5; x.strokeStyle = '#8a5a30'; x.lineWidth = 3; for (let y = 0; y <= N; y += 64) { x.beginPath(); x.moveTo(0, y); x.lineTo(N, y); x.stroke(); for (let k = 0; k < 3; k++) { const a = ((y / 64) % 2 ? 90 : 0) + k * 180 + rnd() * 30; x.beginPath(); x.moveTo(a, y); x.lineTo(a, y + 64); x.stroke(); } } }
+    if (kind === 'tile') { x.globalAlpha = 0.35; x.strokeStyle = '#000'; x.lineWidth = 3; for (let y = 0; y <= N; y += 64) { x.beginPath(); x.moveTo(0, y); x.lineTo(N, y); x.stroke(); x.beginPath(); x.moveTo(y, 0); x.lineTo(y, N); x.stroke(); } }
+    if (kind === 'crater') for (let i = 0; i < 40; i++) { const a = rnd() * N, b = rnd() * N, r = 6 + rnd() * 18; x.strokeStyle = '#7d8494'; x.lineWidth = 3; x.beginPath(); x.ellipse(a, b, r, r * 0.6, 0, 0, 7); x.stroke(); }
+    /* 一整張大圖：紋路重複 6×6，再把「越遠越透明、左右兩邊也淡掉」直接做進透明度（不用 alphaMap，r128 的 alphaMap 會跟著紋路一起重複） */
+    const B = 1024, bc = document.createElement('canvas'); bc.width = bc.height = B; const y = bc.getContext('2d');
+    const gr = y.createLinearGradient(0, 0, 0, B); gr.addColorStop(0, c0); gr.addColorStop(1, c1); y.fillStyle = gr; y.fillRect(0, 0, B, B);
+    const pt = y.createPattern(cv, 'repeat'); y.save(); y.scale(B / 5 / N, B / 5 / N); y.fillStyle = pt; y.globalAlpha = 0.9; y.fillRect(0, 0, N * 5, N * 5); y.restore();
+    y.globalCompositeOperation = 'destination-in'; const v = y.createLinearGradient(0, 0, 0, B); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(0.42, 'rgba(0,0,0,0)'); v.addColorStop(0.5, 'rgba(0,0,0,1)'); v.addColorStop(0.6, 'rgba(0,0,0,1)'); v.addColorStop(0.7, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = v; y.fillRect(0, 0, B, B);
+    const h = y.createLinearGradient(0, 0, B, 0); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.1, 'rgba(0,0,0,1)'); h.addColorStop(0.9, 'rgba(0,0,0,1)'); h.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = h; y.fillRect(0, 0, B, B);
+    const t = new T.CanvasTexture(bc); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  let FADE = null;
+  function fadeTex() { if (FADE) return FADE; const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, '#000'); g.addColorStop(0.42, '#fff'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    const h = x.createLinearGradient(0, 0, N, 0); h.addColorStop(0, '#000'); h.addColorStop(0.12, 'rgba(0,0,0,0)'); h.addColorStop(0.88, 'rgba(0,0,0,0)'); h.addColorStop(1, '#000'); x.fillStyle = h; x.fillRect(0, 0, N, N); return (FADE = new T.CanvasTexture(cv)); }
+  Stage.prototype.setGround = function (room) {
+    const S = this, G = GROUND[room] || GROUND.grass; if (S.gnd) { S.scene.remove(S.gnd); S.gnd.material.map.dispose(); }
+    const m = new T.MeshStandardMaterial({ map: groundTex(G[0], G[1], G[2]), color: 0xd8d8d8, transparent: true, roughness: 1, depthWrite: false });
+    const g = new T.Mesh(new T.PlaneGeometry(26, 26), m); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.002, 0); g.receiveShadow = false; g.renderOrder = -1; S.scene.add(g); S.gnd = g; S.room = room;
+  };
+  // 跟著真實時間：白天亮、傍晚偏橘、晚上變暗（燈、魚缸會比較顯眼），晚上寵物比較常打哈欠、想睡覺
+  Stage.prototype.setTime = function (h) {
+    const S = this; if (h === undefined) { const d = new Date(); h = d.getHours() + d.getMinutes() / 60; } S.hour = h; const L = S.L; if (!L) return;
+    const P = h >= 6.5 && h < 16.5 ? [0xfff6e0, 0.8, 0xffffff, 0.85] : h >= 16.5 && h < 18.5 ? [0xffd9b0, 0.7, 0xffc58a, 0.75] : h >= 5.5 && h < 6.5 ? [0xffe2c4, 0.65, 0xffd0a0, 0.6] : [0x9fb3e6, 0.5, 0xbcd0ff, 0.35];
+    L.hemi.color.setHex(P[0]); L.hemi.intensity = P[1]; L.sun.color.setHex(P[2]); L.sun.intensity = P[3];
+    S.o.onTime && S.o.onTime(h);
+  };
+  // 成長：陪伴值越高，身體大一點點（最多大 15%）
+  Stage.prototype.setLove = function (love) { const lv = Math.min(5, Math.floor((love || 0) / 10)); this.pet.root.scale.setScalar(0.9 + lv * 0.05); this.lv = lv; };
+  // 打掃：髒髒的地方（落葉、泥巴、灰塵球）散在地上，打掃模式時點一下就掃乾淨
+  Stage.prototype.setDirt = function (n) {
+    const S = this; (S.dirt || []).forEach(d => S.world.remove(d)); S.dirt = []; let sd = 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < n; i++) { const g = new T.Group(), k = i % 3;
+      if (k === 0) { const m = new T.Mesh(new T.CircleGeometry(0.42, 18), new T.MeshStandardMaterial({ color: 0x7a5534, roughness: 1, transparent: true, opacity: 0.85 })); m.rotation.x = -Math.PI / 2; m.scale.set(1, 0.7, 1); m.position.y = 0.01; g.add(m, sph(0.09, 0x6b4a2c, [1, 0.5, 1], [0.2, 0.03, 0.1], 8)); }
+      if (k === 1) for (let j = 0; j < 5; j++) { const l = sph(0.11, [0xb5651d, 0xd9a14a, 0x8a6b2e][j % 3], [1.6, 0.25, 0.9], [(j - 2) * 0.13, 0.03, (j % 2) * 0.12], 8); l.rotation.y = j; g.add(l); }
+      if (k === 2) [[0, 0.12, 0, 0.16], [0.18, 0.09, 0.05, 0.11], [-0.15, 0.08, 0.08, 0.1]].forEach(([x, y, z, r]) => g.add(sph(r, 0xb9b3a8, null, [x, y, z], 10)));
+      let x0, z0, tries = 0; do { x0 = (rnd() - 0.5) * 6; z0 = -0.5 + (rnd() - 0.6) * 3.4; tries++; } while (tries < 20 && ((S.block || []).some(b => Math.hypot(b[0] - x0, b[1] - z0) < 1.3) || Math.hypot(x0, z0) < 0.9));
+      g.position.set(x0, 0, z0); const hit = new T.Mesh(new T.SphereGeometry(0.5, 8, 6), new T.MeshBasicMaterial({ visible: false })); g.add(hit); S.world.add(g); S.dirt.push(g); }
+  };
+  Stage.prototype.setCleaning = function (on, done) { this.cleaning = !!on; this.cleanDone = done; this.poke(); (this.dirt || []).forEach(d => { d.userData.glow = on; }); };
+  Stage.prototype.sweep = function (g) { const S = this; S.world.remove(g); S.dirt = S.dirt.filter(d => d !== g); S.sparkle(g.position); S.o.onSweep && S.o.onSweep(S.dirt.length); if (!S.dirt.length) { S.cleaning = false; S.doAct('clean'); const d = S.cleanDone; S.cleanDone = null; d && d(); } };
+  Stage.prototype.sparkle = function (pos) { const S = this; if (!S.starTex) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#ffd54f'; x.font = '52px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✦', 32, 36); S.starTex = new T.CanvasTexture(c); }
+    S.fx = S.fx || []; for (let i = 0; i < 7; i++) { const m = new T.Sprite(new T.SpriteMaterial({ map: S.starTex, transparent: true, depthWrite: false })); m.scale.setScalar(0.3 + Math.random() * 0.2); m.position.set(pos.x + (Math.random() - 0.5) * 0.7, 0.3 + Math.random() * 0.3, pos.z + (Math.random() - 0.5) * 0.5); m.userData = { t: 0, d: 0.9 + Math.random() * 0.4, vx: (Math.random() - 0.5) * 0.6, delay: i * 0.04 }; S.world.add(m); S.fx.push(m); } };
+  // 拍照：背景圖＋3D 畫面合成一張（含時間色調），回傳 jpeg dataURL
+  Stage.prototype.photo = function (bgUrl, tint) {
+    const S = this; S.tick(performance.now()); const src = renderer().domElement, W = src.width, H = src.height;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+    const draw = img => { if (img) { const s = Math.max(W / img.width, H / img.height), w = img.width * s, h = img.height * s; x.drawImage(img, (W - w) / 2, (H - h) * 0.58, w, h); } else { x.fillStyle = '#cfe8f0'; x.fillRect(0, 0, W, H); }
+      if (tint) { x.fillStyle = tint; x.fillRect(0, 0, W, H); } S.tick(performance.now()); x.drawImage(renderer().domElement, 0, 0); x.fillStyle = 'rgba(255,255,255,.85)'; x.font = `${Math.round(H * 0.045)}px sans-serif`; x.textAlign = 'right'; const d = new Date(); x.fillText(`${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`, W - H * 0.03, H - H * 0.03); return cv.toDataURL('image/jpeg', 0.82); };
+    return new Promise(res => { if (!bgUrl) return res(draw(null)); const im = new Image(); im.onload = () => res(draw(im)); im.onerror = () => res(draw(null)); im.src = bgUrl; });
   };
   Stage.prototype.destroy = function () {
     this.alive = false; cancelAnimationFrame(this.raf); this.ro.disconnect();
@@ -542,5 +669,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   function previewToy(e) { if (active) active.setToy(e); }
   function showcase(e) { if (active) active.showcase(e); }
   function setRoom(h) { if (active) active.setRoom(h); }
-  return { _a: () => active, viewer, mascot, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, showcase, setRoom, KIND, HOME_NAME, ok: true };
+  const call = (k, ...a) => active && active[k] ? active[k](...a) : null;
+  const offerFood = (id, done) => call('offerFood', id, done), setEdit = on => call('setEdit', on), setGround = r => call('setGround', r), setTime = h => call('setTime', h), setLove = n => call('setLove', n), setDirt = n => call('setDirt', n), setCleaning = (on, d) => call('setCleaning', on, d), photo = (u, t) => active ? active.photo(u, t) : Promise.resolve(null), hasFood = () => !!(active && active.food);
+  return { _a: () => active, viewer, mascot, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, showcase, setRoom, offerFood, setEdit, setGround, setTime, setLove, setDirt, setCleaning, photo, hasFood, KIND, HOME_NAME, ok: true };
 })();
