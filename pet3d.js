@@ -269,7 +269,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const scene = S.scene = new T.Scene(); S.L = lights(scene);
     const cam = S.cam = new T.PerspectiveCamera(36, 1, 0.1, 100);
     const world = S.world = new T.Group(); scene.add(world);
-    S.pet = build(KIND[S.o.pet] || 'dog'); S.pet.x = 0; S.pet.z = 0; S.pet.hd = 0; world.add(S.pet.root); setWear(S.pet, S.o.wear);
+    S.pet = build(KIND[S.o.pet] || 'dog'); S.pet.x = 0; S.pet.z = 0; S.pet.hd = 0; world.add(S.pet.root); { const hb = new T.Mesh(new T.SphereGeometry(1.5, 10, 8), new T.MeshBasicMaterial({ visible: false })); hb.position.y = 1.3; S.pet.root.add(hb); } // 小小隻的時候也好摸、好點 setWear(S.pet, S.o.wear);
     S.bowl = new T.Group(); S.bowl.add(cyl(0.32, 0.24, 0.16, 0x3d9be0, [0, 0.08, 0]), sph(0.24, 0xe8955a, [1, 0.35, 1], [0, 0.17, 0], 16)); S.bowl.visible = false; world.add(S.bowl);
     S.setToy(S.o.toy); S.setRoom(S.o.home); S.setGround(S.o.room); S.setTime(); S.setLove(S.o.love || 0);
     S.rotY = -0.3; S.B = { name: 'idle', t: 0, dur: 1.5 }; S.blinkT = 2; S.act = null; S.actT = 0; S.radius = S.o.radius || 1.25;
@@ -546,8 +546,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     S.o.onTime && S.o.onTime(h);
   };
   // 成長：陪伴值越高，身體大一點點（最多大 15%）
-  // 成長：剛養的時候小小隻（70%），陪伴值越高慢慢長大，陪伴 100 長到最大（115%）；變大時是慢慢長的，不是一下子跳
-  Stage.prototype.setLove = function (love) { const k = Math.min(1, (love || 0) / 100); this.tScale = 0.7 + 0.45 * k; if (!this.grown) { this.pet.root.scale.setScalar(this.tScale); this.grown = true; } this.lv = Math.floor((love || 0) / 10); };
+  // 成長：剛養的時候小小隻（50%），陪伴值越高慢慢長大，陪伴 100 長到最大（115%）；變大時是慢慢長的，不是一下子跳
+  Stage.prototype.setLove = function (love) { const k = Math.min(1, (love || 0) / 100); this.tScale = 0.5 + 0.65 * k; if (!this.grown) { this.pet.root.scale.setScalar(this.tScale); this.grown = true; } this.lv = Math.floor((love || 0) / 10); };
   // 打掃：髒髒的地方（落葉、泥巴、灰塵球）散在地上，打掃模式時點一下就掃乾淨
   Stage.prototype.setDirt = function (n) {
     const S = this; (S.dirt || []).forEach(d => S.world.remove(d)); S.dirt = []; let sd = 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
