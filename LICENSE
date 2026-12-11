@@ -13,7 +13,9 @@ Copyright (c) 2026 Darren Lee 與原作者（「學習樂園」「菲菲練生�
 - 國語小字典內容：中華民國教育部，CC BY-ND 3.0 台灣（不得修改）
 - 新臺幣硬幣圖片（img/coins/）：中央銀行、中央銀行券幣數位博物館，政府資料開放授權條款－第1版
 - 英文字母真人錄音（voice/en/L4-*）：維基共享資源各檔案標示的授權，見 voice/en/letters-credits.txt
-- 3D 模型（models/）與立體表情圖（emoji/）：各來源標示的授權，見 README.md
+- 3D 模型（models/kenney/）：Kenney（kenney.nl），CC0 公眾領域
+- 立體表情圖（emoji/）：Microsoft Fluent Emoji 3D，MIT License
+- 自然語音（voice/）：由 BreezyVoice、Kokoro 等開源語音模型產生，依各模型的授權使用
 
 詳細出處見 README.md 的「專案結構」與各資料夾內的說明檔。
 如需授權或合作，請透過 GitHub 聯絡著作權人。
