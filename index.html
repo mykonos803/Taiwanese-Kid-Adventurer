@@ -552,7 +552,7 @@ const BPMF='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧ�
 /* 注音例詞：選「那個注音就是整個字的音」或開頭最清楚的詞，避免太短聽不清楚 */
 const ZYEX={ㄅ:'爸爸',ㄆ:'婆婆',ㄇ:'媽媽',ㄈ:'飛機',ㄉ:'弟弟',ㄊ:'兔子',ㄋ:'牛奶',ㄌ:'老虎',ㄍ:'哥哥',ㄎ:'可樂',ㄏ:'喝水',ㄐ:'雞蛋',ㄑ:'汽車',ㄒ:'西瓜',ㄓ:'蜘蛛',ㄔ:'吃飯',ㄕ:'獅子',ㄖ:'日出',ㄗ:'字典',ㄘ:'刺蝟',ㄙ:'四個',ㄧ:'衣服',ㄨ:'烏龜',ㄩ:'雨傘',ㄚ:'阿姨',ㄛ:'喔喔叫',ㄜ:'肚子餓',ㄝ:'椰子',ㄞ:'愛心',ㄟ:'杯子',ㄠ:'貓咪',ㄡ:'海鷗',ㄢ:'安全',ㄣ:'大門',ㄤ:'糖果',ㄥ:'燈籠',ㄦ:'耳朵'};
 /* 唸注音符號本身：語音引擎看到「ㄅ」常唸不準，改用同音的字代唸（玻、坡、摸…） */
-const ZYC={ㄅ:'玻',ㄆ:'坡',ㄇ:'摸',ㄈ:'佛',ㄉ:'得',ㄊ:'特',ㄋ:'訥',ㄌ:'勒',ㄍ:'哥',ㄎ:'科',ㄏ:'喝',ㄐ:'基',ㄑ:'欺',ㄒ:'希',ㄓ:'知',ㄔ:'吃',ㄕ:'詩',ㄖ:'日',ㄗ:'資',ㄘ:'疵',ㄙ:'思',ㄧ:'衣',ㄨ:'烏',ㄩ:'迂',ㄚ:'啊',ㄛ:'喔',ㄜ:'鵝',ㄝ:'欸',ㄞ:'哀',ㄟ:'欸',ㄠ:'凹',ㄡ:'歐',ㄢ:'安',ㄣ:'恩',ㄤ:'骯',ㄥ:'嗡',ㄦ:'兒'};
+const ZYC={ㄅ:'玻',ㄆ:'坡',ㄇ:'摸',ㄈ:'佛',ㄉ:'得',ㄊ:'特',ㄋ:'訥',ㄌ:'勒',ㄍ:'哥',ㄎ:'科',ㄏ:'喝',ㄐ:'基',ㄑ:'欺',ㄒ:'希',ㄓ:'知',ㄔ:'吃',ㄕ:'詩',ㄖ:'日',ㄗ:'資',ㄘ:'疵',ㄙ:'思',ㄧ:'衣',ㄨ:'烏',ㄩ:'迂',ㄚ:'啊',ㄛ:'喔',ㄜ:'鵝',ㄝ:'欸',ㄞ:'哀',ㄟ:'欸',ㄠ:'凹',ㄡ:'歐',ㄢ:'安',ㄣ:'恩',ㄤ:'骯',ㄥ:'鞥',ㄦ:'兒'};
 let HOMO={};fetch('data/homo.json').then(r=>r.json()).then(d=>HOMO=d).catch(()=>{});
 /* 國字加注音：data/zy.json（tools/build_zy.py 產生，依詞判斷破音字）。題目、選項、解說、籃子名稱等國字上方標注音 */
 /* 表情符號一律換成 Fluent Emoji 3D 圖（MIT，emoji/ 資料夾，tools/build_emoji.py 產生），各裝置看起來一致、有立體感 */
@@ -641,7 +641,16 @@ function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
 let BIRD=false;
 /* 小藍出場說的話（系統提示、離開確認、動一動、時間到）都用小藍的鳥聲；題目和答案維持正常語音，發音才清楚 */
 const xl=parts=>say(parts,true);
-function tts(t,lang,done){t=t.replace(/長(?=[針短方度條頸髮大])/g,'常').replace(/「|」/g,'');try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=/^en/.test(lang)?.75:.9;let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
+/* 注音符號的備用唸法：裝置語音（Web Speech）唸單獨的符號常唸錯，改唸發音相同的字（ZYC），唸慢一點、音調高一點 */
+const ZYCV=new Set(Object.values(ZYC));
+/* 第一次碰螢幕時先「解鎖」聲音：iPad / 手機規定要有手指互動後才能播放，先播一段靜音、空白語音，之後自動唸題目才不會沒聲音 */
+let UNLOCKED=false;function unlockAudio(){if(UNLOCKED)return;UNLOCKED=true;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}
+ try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+ try{const a=new Audio('data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq');a.volume=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+addEventListener('pointerdown',unlockAudio,{once:true,capture:true});addEventListener('keydown',unlockAudio,{once:true,capture:true});
+/* 不支援語音的瀏覽器（少數 App 內建瀏覽器）：自然語音照常播，只有需要裝置語音時提醒一次 */
+let TTSWARN=false;function ttsMissing(){if(TTSWARN)return;TTSWARN=true;try{toast('這個瀏覽器不能唸字，請用 Safari 或 Chrome 打開',3500)}catch(e){}}
+function tts(t,lang,done){if(!('speechSynthesis' in window)){ttsMissing();return setTimeout(done,300)}t=t.replace(/長(?=[針短方度條頸髮大])/g,'常').replace(/「|」/g,'');try{const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=/^en/.test(lang)?VOICES.en:VOICES.zh;if(v)u.voice=v;u.rate=/^en/.test(lang)?.75:.9;if(t.length<=2&&ZYCV.has(t)){u.rate=.9;u.pitch=1.1}let fin=false;const d=()=>{if(!fin){fin=true;done()}};u.onend=d;u.onerror=d;speechSynthesis.speak(u);setTimeout(d,Math.max(1500,t.length*420))}catch(e){done()}}
 function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;CLIP=AU;try{AU.preservesPitch=AU.mozPreservesPitch=AU.webkitPreservesPitch=!BIRD}catch(e){}AU.playbackRate=BIRD?1.3:1;AU.defaultPlaybackRate=AU.playbackRate;const pr=AU.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){fail()}}
 /* 英文句子的音檔名稱：djb2 雜湊（和 tools/build_en_voice.py 一樣） */
 function djb(t){let h=5381;for(const c of t)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(16)}
