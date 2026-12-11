@@ -1273,7 +1273,7 @@ const VAR={
   {t:0,f(){const [e,f]=pick(EMO);const w=shuffle(EMO.filter(x=>x[1]!==f&&!(EMOX[f]||[]).includes(x[1]))).slice(0,2).map(x=>x[0]);
    return{item:`找表情 ${f}`,say:[[`哪一個是${f}的臉？`]],ok:[[f]],prompt:`<div class="ask big2">哪一個是 <b class="hl">${f}</b> 的臉？</div>`,why:`${e} 是${f}：看看眼睛和嘴巴`,...opts(e,w)}}}],
  c8:[
-  {t:0,f(){const [e,q,a,w0]=pick(TRF);const yes=Math.random()<.5,ans=yes?a:pick(w0);
+  {t:0,f(){const [e,q,a,w0]=pick(TRF.filter(x=>!x[4]));const yes=Math.random()<.5,ans=yes?a:pick(w0);
    return{item:`交通對不對 ${q}`,say:[[q],[ans],['這樣對不對？']],ok:[[yes?'對，這樣很安全':`不對，要${a}`]],prompt:`<div class="pic">${trfPic(e)}</div><div class="ask">${q}</div><div class="ask big2">「${ans}」</div><div class="ask">這樣對不對？</div>`,why:yes?`對，<b>${a}</b>才安全`:`不對！要<b>${a}</b>才安全`,whySay:[[`要${a}，這樣才安全`]],...OX(yes)}}}],
  c9:[
   {t:0,f(){const [n,st]=pick(ROUT);const em=x=>x.split('|')[0],lb=x=>x.split('|')[1];const first=Math.random()<.5,r=first?st[0]:st[st.length-1];const all=shuffle(st.slice());
@@ -1481,7 +1481,7 @@ const TEACH={
    sub:`${{1:'金黃色、最小的',5:'銀色的',10:'銀色、比 5 元大',50:'金色、最大的'}[v]} <b>${v} 元</b>硬幣${eq?`<span class="teq">${eq.length} 個 ${eq[0]} 元 = 1 個 ${v} 元</span><span class="coins sm">${eq.map(coin).join('')}</span>`:''}<small class="lhint">點硬幣再聽一次</small>`,
    say:[[`這是${CN(v)}元`],...(eq?[[`${CN(eq.length)}個${CN(eq[0])}元，就是${CN(v)}元`]]:[])]}}},
  c8:{t:'交通安全',all:()=>TRF,chip:x=>({'🔴':'行人紅燈','🟢':'行人綠燈','🟡':'黃燈','🦓':'斑馬線','🛑':'停'})[x[0]]||x[0],
-  card:x=>({big:`<button class="lpw" data-lsay>${trfPic(x[0])}</button>`,cls:'tbig',sub:`${esc(x[1])}<b class="tans">${esc(x[2])}</b><small class="lhint">不可以：${x[3].map(esc).join('、')}</small>`,say:[[x[1]],[x[2]]]})},
+  card:x=>({big:`<button class="lpw" data-lsay>${trfPic(x[0])}</button>`,cls:'tbig',sub:`${esc(x[1])}<b class="tans">${esc(x[2])}</b><small class="lhint">${x[4]?esc(x[4]):`不可以：${x[3].map(esc).join('、')}`}</small>`,say:[[x[1]],[x[2]],...(x[4]?[[x[4]]]:[])]})},
  c10:{t:'垃圾分類',all:()=>TRASH.flatMap(([b,it])=>it.map(i=>[...i.split('|'),b])),chip:x=>x[0],
   card:x=>({big:`<button class="lpw" data-lsay>${x[0]}</button>`,cls:'tbig',tag:x[2],sub:`${esc(x[1])}要丟到<b class="tans">${x[2]}</b>`,say:[[`${x[1]}，要丟到${x[2]}`]]})},
  c7:{t:'心情小偵探',all:()=>EMO,chip:x=>x[0],
@@ -1654,8 +1654,8 @@ const STOPSIGN=`<svg class="tsvg" viewBox="0 0 160 230"><rect x="72" y="140" wid
 const TRFPIC={'🔴':()=>PED(false),'🟢':()=>PED(true),'🟡':()=>TLAMP(1),'🦓':()=>ZEBRA,'🛑':()=>STOPSIGN};
 const trfPic=e=>TRFPIC[e]?TRFPIC[e]():e;
 // 交通安全
-const TRF=[['🔴','紅燈的時候要？','停下來等',['趕快跑過去','慢慢走過去']],['🟢','綠燈亮了，過馬路前還要？','左右看看有沒有車',['直接衝過去','閉上眼睛走']],['🦓','過馬路要走哪裡？','斑馬線',['車子中間','停車場']],['🚗','坐車的時候要？','繫好安全帶',['站在椅子上','把頭伸出窗外']],['⚽','球滾到馬路上，要怎麼辦？','請大人幫忙撿',['自己衝去撿','跟著球跑']],['🛴','騎滑板車要戴？','安全帽',['帽子','耳機']],['🚌','下公車以後要？','等車子開走再過馬路',['從車子前面跑過去','從車子後面衝出去']],['🟡','黃燈亮了要？','準備停下來',['加速衝過去','在路中間玩']],['🛑','看到紅色停車牌子要？','停下來看清楚',['繼續跑','閉上眼睛']],['🚲','騎腳踏車要？','戴安全帽',['放開雙手','載三個人']],['🅿️','走在停車場要？','牽著大人的手',['自己亂跑','躲在車子後面']],['🚇','等捷運的時候要？','站在黃線後面',['靠在月台邊','在月台跑來跑去']],['🌃','晚上走在路上要？','穿亮色衣服跟著大人',['穿黑衣服自己走','在馬路中間走']]];
-function genTraffic(){const [e,q,a,w0]=pick(TRF);const w=LV()>=2?[...w0,pick(TRF.flatMap(x=>x[3]).filter(x=>!w0.includes(x)&&x!==a))]:w0;const o=shuffle([a,...w]);return{item:`交通 ${q}`,say:[[q]],ok:[[a]],prompt:`<div class="pic">${trfPic(e)}</div><div class="ask big2">${q}</div>`,why:`<b>${a}</b>，這樣才安全`,whySay:[[`${a}，這樣才安全`]],opts:o,ans:o.indexOf(a)}}
+const TRF=[['🔴','紅燈的時候要？','停下來等',['趕快跑過去','慢慢走過去']],['🟢','綠燈亮了，過馬路前還要？','左右看看有沒有車',['直接衝過去','閉上眼睛走']],['🦓','過馬路要走哪裡？','斑馬線',['車子中間','停車場']],['🚗','坐車的時候要？','繫好安全帶',['站在椅子上','把頭伸出窗外']],['⚽','球滾到馬路上，要怎麼辦？','請大人幫忙撿',['自己衝去撿','跟著球跑']],['🛴','騎滑板車要戴？','安全帽',['帽子','耳機']],['🚌','下公車以後要？','等車子開走再過馬路',['從車子前面跑過去','從車子後面衝出去']],['🟡','黃燈亮了要？','準備停下來',['加速衝過去','在路中間玩']],['🛑','路口紅色的「停」牌子，是要誰停下來？','開車和騎車的人',['走路的小朋友','路邊的小狗'],'這是給車子看的。車子停下來以後，我們還是要看清楚、等司機看到我們，再過馬路'],['🚲','騎腳踏車要？','戴安全帽',['放開雙手','載三個人']],['🅿️','走在停車場要？','牽著大人的手',['自己亂跑','躲在車子後面']],['🚇','等捷運的時候要？','站在黃線後面',['靠在月台邊','在月台跑來跑去']],['🌃','晚上走在路上要？','穿亮色衣服跟著大人',['穿黑衣服自己走','在馬路中間走']]];
+function genTraffic(){const [e,q,a,w0,note]=pick(TRF);const w=LV()>=2&&!note?[...w0,pick(TRF.flatMap(x=>x[3]).filter(x=>!w0.includes(x)&&x!==a))]:w0;const o=shuffle([a,...w]);return{item:`交通 ${q}`,say:[[q]],ok:[[a]],prompt:`<div class="pic">${trfPic(e)}</div><div class="ask big2">${q}</div>`,why:note?`<b>${a}</b>。${note}`:`<b>${a}</b>，這樣才安全`,whySay:[[note?`${a}。${note}`:`${a}，這樣才安全`]],opts:o,ans:o.indexOf(a)}}
 // 生活常規順序
 const ROUT=[['刷牙',['🪥|擠牙膏','😁|刷牙齒','🥤|漱漱口']],['洗手',['💧|把手弄濕','🧼|抹肥皂搓一搓','🧻|沖乾淨擦乾']],['起床',['⏰|起床','👕|換衣服','🥣|吃早餐']],['睡覺前',['🛁|洗澡','🪥|刷牙','📖|聽故事睡覺']],['吃飯',['🙌|洗手','🍚|吃飯','🍽️|收碗盤']],['出門',['👟|穿鞋子','🎒|背書包','👋|說再見']],['上廁所',['🚽|上廁所','🌊|按下沖水','🧼|洗手']],['過馬路',['🛑|停在路邊','👀|左看右看','🚶|走斑馬線']],['下雨出門',['🌧️|看到下雨','☂️|拿雨傘','👢|穿雨鞋']],['玩完玩具',['🧸|玩玩具','🧺|放回箱子','✨|房間乾乾淨淨']]];
 function genRoutine(){const [n,st]=pick(ROUT);const hole=rnd(3);const r=st[hole];const wrong=shuffle(ROUT.filter(x=>x[0]!==n).flatMap(x=>x[1])).filter(x=>!st.includes(x)).slice(0,2);const all=shuffle([r,...wrong]);const em=x=>x.split('|')[0],lb=x=>x.split('|')[1];
