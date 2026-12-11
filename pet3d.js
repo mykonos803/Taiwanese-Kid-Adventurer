@@ -213,7 +213,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       g.add(box(1.03, 0.09, 0.69, c2, [0, 0.5, 0]).translateY(0), box(1.03, 0.09, 0.69, c2, [0, 0.12, 0]));
       g.children.slice(-2).forEach(m => { m.scale.set(1, 1, 1); });
       const lp = new T.Group(); lp.position.set(0, 0.57, -0.33); const lid = box(1.05, 0.07, 0.7, 0x3d8fe0, [0, 0, 0.35]); lp.add(lid); lp.rotation.x = -1.95; g.add(lp);
-      g.userData.slots = [[-0.22, 0.04], [0.2, -0.06], [0.02, 0.12]];
+      g.userData.slots = [[-0.28, -0.04], [0.28, -0.04], [0, 0.16]];
     }
     if (id === 'bed') {
       const rim = new T.Mesh(new T.TorusGeometry(0.66, 0.17, 14, 36), M(0x8b6cf0)); rim.rotation.x = Math.PI / 2; rim.position.y = 0.2; rim.castShadow = true;
@@ -275,15 +275,16 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const fr = S.F && Object.keys(S.F).length ? 1.3 : 1; const d = Math.max(2.75 * fr / th, 2.5 * fr / (th * a)); cam.position.set(0, d * 0.4, d); cam.lookAt(0, 1.3, 0); cam.updateProjectionMatrix(); };
     S.ro = new ResizeObserver(S.resize); S.ro.observe(el); S.resize();
     let down = null, moved = 0;
-    S.pd = e => { down = { x: e.clientX, r: S.rotY }; moved = 0; try { el.setPointerCapture(e.pointerId); } catch (_) {} };
-    S.pm = e => { if (!down) return; const dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx)); S.rotY = down.r + dx * 0.012; };
+    S.pd = e => { down = { x: e.clientX, r: S.pet.hd }; moved = 0; try { el.setPointerCapture(e.pointerId); } catch (_) {} };
+    /* 手指左右滑：只轉寵物本身，房間和家具不動（背景是平面的圖，整個房間一起轉看起來很怪）；放開後寵物會維持那個方向一下子 */
+    S.pm = e => { if (!down) return; const dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx)); if (moved >= 6) { S.manHd = down.r + dx * 0.014; S.manT = performance.now() + 2500; } };
     S.pu = e => { if (down && moved < 6) { if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); down = null; return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); down = null; return; } S.doAct('jump'); S.hearts(3); S.o.onTap && S.o.onTap(); } down = null; };
     el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu);
     S.last = performance.now(); S.loop = now => { if (!S.alive) return; S.tick(now); S.raf = requestAnimationFrame(S.loop); }; S.raf = requestAnimationFrame(S.loop);
   }
   Stage.prototype.setToy = function (emoji) {
     if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
-    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.3); this.toy.position.set(0.95, 0, 0.45); this.world.add(this.toy);
+    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.3); this.toy.position.set(1.35, 0, 0.55); this.world.add(this.toy);
   };
   // 商店裡選了還沒買的玩具：放在旁邊的小展示台上、放大、慢慢自轉；寵物先坐到另一邊，不會跟商品疊在一起
   Stage.prototype.showcase = function (e) {
@@ -299,7 +300,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const S = this; h = h || {}; if (S.home) S.world.remove(S.home); S.home = new T.Group(); S.F = {}; S.world.add(S.home);
     (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id, S.pet.kind); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; f.scale.setScalar(FSC[id] || 1); S.home.add(f); S.F[id] = f; });
     const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
-    put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.5, 0.26);
+    put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.4, 0.26);
     S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
     if (S.resize) S.resize(); S.block = ['shelf', 'box', 'plant', 'lamp', 'home', 'sofa', 'tent', 'aquarium', 'table', 'slide', 'swing', 'xtree'].filter(k => S.F[k]).map(k => [SPOT[k][0], SPOT[k][1]]);
     if (S.B && S.B.name === 'sleep' && !S.F.bed) S.onBed = false;
@@ -396,6 +397,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (S.F) for (const k in S.F) { const a = S.F[k].userData.anim; if (a) a(t); }
     if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
     // 套用姿勢
+    if (S.manT && now < S.manT) p.hd = S.manHd;
     { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; const ro = B.rxo || 0; p.root.position.set(p.x + Math.cos(p.hd) * ro + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), (B.ry || 0) + (S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed ? 0.26 * KR('bed') : 0), p.z - Math.sin(p.hd) * ro + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.y = p.hd; p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
     const br = reduce ? 0 : Math.sin(t * breath);
     p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);

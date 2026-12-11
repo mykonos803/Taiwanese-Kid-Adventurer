@@ -2049,11 +2049,11 @@ function shopAct(a){const p=P(),k=shop.tab,[e,n,pr]=itemOf(k,shop.sel)||[];if(!e
   if(k==='furn'){if(e==='shelf'||e==='box')[...Object.keys(p.inv.wear),...Object.keys(p.inv.toy)].filter(x=>x!==p.wear&&x!==p.toy&&!p.place[x]).forEach(x=>autoPlace(p,x));save();confetti();toast(`買到${n}了！`);refreshHome(p);if(window.PET3D)PET3D.act('jump');say([[`謝謝你！小屋變漂亮了`]]);shopRefresh();levelUp(p);return}
   if(k==='room'){p.room=e;save();confetti();toast(`買到${n}了！`);roomSet(p);if(window.PET3D)PET3D.act('jump');say([[`哇！我們搬到${n}了`]]);shopRefresh();levelUp(p);return}
   const old=p[k];p[k]=e;delete p.place[e];autoPlace(p,old);save();confetti();toast(`買到${n}了！`);refreshHome(p);
-  if(window.PET3D){k==='wear'?PET3D.previewWear(e):PET3D.previewToy(e);PET3D.act('jump')}say([[`謝謝你！我好喜歡${n}`]]);shopRefresh();levelUp(p);return}
+  if(window.PET3D){PET3D.showcase&&PET3D.showcase(null);k==='wear'?PET3D.previewWear(e):PET3D.previewToy(e);PET3D.act('jump')}say([[`謝謝你！我好喜歡${n}`]]);shopRefresh();levelUp(p);return}
  if(a==='eat'){p.inv.food[e]--;if(!p.inv.food[e])delete p.inv.food[e];feed(p,e);shopRefresh();return}
  if(a==='room'){p.room=e;save();roomSet(p);if(window.PET3D)PET3D.act('jump');say([[`換成${n}了`]]);shopRefresh();return}
  if(a.startsWith('put-')){const w=a.slice(4);p.place[e]=w;save();refreshHome(p);sfx(true);toast(`放進${placeName[w]}了`);say([[`把${n}放進${placeName[w]}`]]);shopRefresh();return}
- if(a==='on'){const old=p[k];p[k]=e;delete p.place[e];if(old!==e)autoPlace(p,old);save();refreshHome(p);if(window.PET3D){k==='wear'?PET3D.previewWear(e):PET3D.previewToy(e);PET3D.act('jump')}say([[k==='wear'?`穿上${n}`:`來玩${n}`]]);shopRefresh();return}
+ if(a==='on'){const old=p[k];p[k]=e;delete p.place[e];if(old!==e)autoPlace(p,old);save();refreshHome(p);if(window.PET3D){PET3D.showcase&&PET3D.showcase(null);k==='wear'?PET3D.previewWear(e):PET3D.previewToy(e);PET3D.act('jump')}say([[k==='wear'?`穿上${n}`:`來玩${n}`]]);shopRefresh();return}
  if(a==='off'){p[k]=null;const w=autoPlace(p,e);save();previewReset();say([[w?`放進${placeName[w]}了`:k==='wear'?'脫下來了':'收起來了']]);if(w)toast(`放進${placeName[w]}了`);shopRefresh();return}
  if(a==='goal'){p.goal=e;save();toast('設成目標了！學習賺星星吧',2000);say([[`好！我們一起存星星買${n}`]]);shopRefresh();return}}
 /* ---- 時間到 ---- */
