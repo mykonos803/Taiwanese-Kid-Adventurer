@@ -1780,7 +1780,14 @@ const RULES={
  st:['選一本故事書，一頁一頁讀（會唸給你聽），讀完回答問題。','看圖、聽故事、想一想'],
  h2:['讀讀看這個詞，空格裡要填哪一個字？看空格旁邊的注音找找看。','我去爬＿ → 山']};
 const zySay=t=>ZYEX[t]?`${t}，${ZYEX[t]}的${t}`:t;
-function startGame(id){const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0,res:[],total:RN()};
+/* 使用人數統計（GoatCounter，開源、不用 cookie、不記個人資料）：只送「打開 App」「開始玩哪個遊戲」「進小屋」這種匿名次數，
+   不送孩子名字、答題、學習紀錄。家長可以在設定關掉。GC_CODE 是 goatcounter.com 上的站名，空的就完全不送 */
+const GC_CODE='';
+function gcHit(path,ev){if(!GC_CODE||S.set.stats===false||/^(localhost|127\.)/.test(location.hostname))return;
+ try{const q=new URLSearchParams({p:path,t:ev?path:'台灣小孩冒險家',r:ev?'':document.referrer,s:`${screen.width},${screen.height},${devicePixelRatio||1}`,rnd:Math.random().toString(36).slice(2)});if(ev)q.set('e','true');const from=new URLSearchParams(location.search).get('from');if(from&&!ev)q.set('q',`from=${from}`);
+  new Image().src=`https://${GC_CODE}.goatcounter.com/count?${q}`}catch(e){}}
+setTimeout(()=>gcHit('/'),1500);
+function startGame(id){gcHit(`game/${subj}/${GAMES[subj].find(x=>x.id===id)?.n||id}`,1);const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0,res:[],total:RN()};
  if(id==='mole')G.target=pick(BPMF.slice(0,21));
  const p=P();p.seen=p.seen||{};
  if(id==='mole'||(p.seen[id]||0)<3||(TEACH[id]&&!(p.taught||{})[id]))return show('intro');
@@ -2232,6 +2239,8 @@ function pSetAll(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?
  <span class="note">${({all:'只要打開 App 就開始算，包含首頁和選遊戲的畫面。',nohome:'停在首頁或選遊戲的畫面不算，玩遊戲才算。',play:'只有在遊戲中才算，其他畫面都不算。'})[S.set.count||'all']}</span></div>
  <div class="setrow"><b>照顧寵物（餵食、買東西）</b><div class="chips">${[[true,'算時間'],[false,'不算時間']].map(([k,n])=>`<button class="chip ${(S.set.petTime!==false)===k?'on':''}" data-pett="${k?1:0}">${n}</button>`).join('')}</div>
  <span class="note">${S.set.petTime===false?'在寵物小屋裡（餵食、買東西、換裝）不會扣學習時間。':'在寵物小屋裡（餵食、買東西、換裝）也會扣學習時間。'}</span></div>
+ <div class="setrow"><b>匿名使用統計</b><div class="chips">${[[true,'開'],[false,'關']].map(([k,n])=>`<button class="chip ${(S.set.stats!==false)===k?'on':''}" data-stats="${k?1:0}">${n}</button>`).join('')}</div>
+ <span class="note">只送出「有一台裝置打開 App、玩了哪個遊戲」的匿名次數，讓製作者知道大概有多少人在用、哪些遊戲受歡迎。不會送孩子的名字、答題或學習紀錄，也不用 cookie。</span></div>
  <div class="setrow"><b>每 10 分鐘休息 1 分鐘</b><div class="chips">${[[true,'要休息'],[false,'不休息']].map(([k,n])=>`<button class="chip ${(S.set.brk!==false)===k?'on':''}" data-brk="${k?1:0}">${n}</button>`).join('')}</div>
  <span class="note">連續使用 10 分鐘後，在換遊戲的空檔會出現「暫時休息一下」，1 分鐘內不能操作，讓眼睛休息。<b>休息的時間不算在每天的使用時間裡</b>，所以設定 30 分鐘，實際會再多兩、三次各 1 分鐘的休息。</span></div>
  <div class="setrow"><b>平板時間換算</b><span class="note">累積學習時間換成自由玩平板的時間。</span><div class="chips">${[2,3,4].map(r=>`<button class="chip ${S.set.ratio===r?'on':''}" data-ratio="${r}">學 ${r} 分換 1 分</button>`).join('')}</div></div>
@@ -2285,7 +2294,7 @@ function show(v){setTimeout(()=>{try{maybeUpdate()}catch(e){}},400);if(timeUp()&
  if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();if(v==='zlearn')zlearnRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
   PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),room:p.room||'grass',love:p.love,onTime:h=>dayTint(h),onRub:()=>petLove(p,'rub'),onFlick:()=>{say([['去撿球！']]);petLove(p,'fetch')},onFurnMove:(id,x,z)=>{p.fpos=p.fpos||{};p.fpos[id]=[x,z];save()},onItemDrop:(e,w,x,z,byPet)=>itemDrop(p,e,w,x,z,byPet),onSweep:n=>{sfx(true);if(n)toast(`還有 ${n} 個地方`,1200)},name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onSleepTap:n=>{toast(`噓…${p.petName}睡得好熟（再點 ${4-n} 下會醒來）`,2000);if(n===1)say([['噓'],[p.petName],['在睡覺']])},onWake:()=>{say([[p.petName],['醒來了！']]);toast(`${p.petName}醒來了！`)},onTap:()=>{if(v==='home'&&hungry(p)&&!learned(p)){say([[p.petName],['想看你先學一關，學完再來吃點心']]);return}if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}stopClip();try{speechSynthesis.cancel()}catch(e){}petSound(p.pet);if(Math.random()<.4)toast(pick([`${p.petName}很開心`,`${p.petName}在跟你撒嬌`,`${p.petName}喜歡你摸摸牠`,`${p.petName}想跟你玩`]),1600)}});
-  if(v==='pet'){PET3D.setDirt(dirtN(p))}
+  if(v==='pet'){PET3D.setDirt(dirtN(p));gcHit('pet',1)}
   if(v==='home'&&hungry(p)&&learned(p)){setTimeout(()=>{if(cur==='home')PET3D.act('beg')},900);const k=dkey()+p.id;if(hungrySaid!==k){hungrySaid=k;setTimeout(()=>{if(cur==='home')say([[p.petName],['肚子餓了，點黃色的按鈕去餵牠吧']])},1600)}}}}
 let hungrySaid=null;
 
@@ -2395,6 +2404,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.wsay){act();return say([[d.wsay]])}
  if(d.cnt){S.set.count=d.cnt;save();return show('parent')}
  if(d.pett!==undefined){S.set.petTime=d.pett==='1';save();return show('parent')}
+ if(d.stats!==undefined){S.set.stats=d.stats==='1';save();return show('parent')}
  if(d.zyset){S.set.zy=d.zyset;save();return show('parent')}
  if(d.rep){S.set.rep=d.rep;save();return show('parent')}
  if(d.brk!==undefined){S.set.brk=d.brk==='1';save();return show('parent')}
