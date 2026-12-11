@@ -1,0 +1,19 @@
+台灣小孩冒險家 Taiwanese Kid Adventurer
+Copyright (c) 2026 Darren Lee 與原作者（「學習樂園」「菲菲練生字」）。保留所有權利。
+
+本專案的原始碼、介面設計、題目與文字內容，除下列「第三方素材」之外，均為著作權人所有。
+程式碼公開在 GitHub 只是為了架設網站與方便檢視，並不代表授權使用。
+未經著作權人書面同意，不得複製、修改、重新發佈、轉載到其他網站，或用於任何商業用途。
+個人在本網站上使用（給自己的孩子玩）不需要另外取得同意。
+
+第三方素材依各自的授權條款使用，不受上面「保留所有權利」的限制，也不因本專案而改變授權：
+- three.js（vendor/three.min.js、vendor/GLTFLoader.js）：MIT License
+- Hanzi Writer（vendor/hanzi-writer.min.js）：MIT License；筆順資料 hanzi-writer-data：Arphic Public License
+- 故事（stories/）：StoryWeaver（Pratham Books）各故事標示的授權，多為 CC BY 4.0
+- 國語小字典內容：中華民國教育部，CC BY-ND 3.0 台灣（不得修改）
+- 新臺幣硬幣圖片（img/coins/）：中央銀行、中央銀行券幣數位博物館，政府資料開放授權條款－第1版
+- 英文字母真人錄音（voice/en/L4-*）：維基共享資源各檔案標示的授權，見 voice/en/letters-credits.txt
+- 3D 模型（models/）與立體表情圖（emoji/）：各來源標示的授權，見 README.md
+
+詳細出處見 README.md 的「專案結構」與各資料夾內的說明檔。
+如需授權或合作，請透過 GitHub 聯絡著作權人。
