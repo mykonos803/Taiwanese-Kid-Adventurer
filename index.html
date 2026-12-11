@@ -1272,7 +1272,7 @@ const VAR={
    return{item:`找表情 ${f}`,say:[[`哪一個是${f}的臉？`]],ok:[[f]],prompt:`<div class="ask big2">哪一個是 <b class="hl">${f}</b> 的臉？</div>`,why:`${e} 是${f}：看看眼睛和嘴巴`,...opts(e,w)}}}],
  c8:[
   {t:0,f(){const [e,q,a,w0]=pick(TRF);const yes=Math.random()<.5,ans=yes?a:pick(w0);
-   return{item:`交通對不對 ${q}`,say:[[q],[ans],['這樣對不對？']],ok:[[yes?'對，這樣很安全':`不對，要${a}`]],prompt:`<div class="pic">${e}</div><div class="ask">${q}</div><div class="ask big2">「${ans}」</div><div class="ask">這樣對不對？</div>`,why:yes?`對，<b>${a}</b>才安全`:`不對！要<b>${a}</b>才安全`,whySay:[[`要${a}，這樣才安全`]],...OX(yes)}}}],
+   return{item:`交通對不對 ${q}`,say:[[q],[ans],['這樣對不對？']],ok:[[yes?'對，這樣很安全':`不對，要${a}`]],prompt:`<div class="pic">${trfPic(e)}</div><div class="ask">${q}</div><div class="ask big2">「${ans}」</div><div class="ask">這樣對不對？</div>`,why:yes?`對，<b>${a}</b>才安全`:`不對！要<b>${a}</b>才安全`,whySay:[[`要${a}，這樣才安全`]],...OX(yes)}}}],
  c9:[
   {t:0,f(){const [n,st]=pick(ROUT);const em=x=>x.split('|')[0],lb=x=>x.split('|')[1];const first=Math.random()<.5,r=first?st[0]:st[st.length-1];const all=shuffle(st.slice());
    return{item:`${first?'第一':'最後'}步 ${n}`,say:[[`${n}的時候，${first?'第一步':'最後一步'}是什麼？`]],ok:[[lb(r)]],prompt:`<div class="ask big2">${n}的時候，<b class="hl">${first?'第一步':'最後一步'}</b>是什麼？</div>`,why:`${n}：${st.map(lb).join(' → ')}`,whySay:[[st.map(lb).join('，然後')]],opts:all,ans:all.indexOf(r),labels:all.map(x=>`${em(x)} ${lb(x)}`),small:1}}},
@@ -1757,10 +1757,12 @@ V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole
  :`<div class="row" style="margin-top:16px"><button class="btn" data-begin style="flex:2;min-height:68px;font-size:24px">▶ 開始玩</button><button class="btn ghost" data-begin style="flex:1">跳過說明</button></div>`}`};
 
 /* 錯題複習（間隔重複）：答錯的題目存起來，之後幾天的同一個遊戲裡會再出現；第一次就答對才移除 */
+/* 交通安全的錯題是以前存的（裡面還是表情符號圖），拿出來時換成畫的號誌 */
+function trfFix(q){if(q&&q.prompt&&/^交通/.test(q.item||''))q.prompt=q.prompt.replace(/<div class="pic">(🔴|🟢|🟡|🦓|🛑)<\/div>/,(m,e)=>`<div class="pic">${trfPic(e)}</div>`);return q}
 function revAdd(q){if(q.onShow||q.review)return;const p=P();p.rev=p.rev||{};const a=p.rev[G.g.id]=(p.rev[G.g.id]||[]).filter(x=>x.item!==q.item);const c=JSON.parse(JSON.stringify(Object.assign({},q,{tried:false,retry:false,review:false})));c.t=Date.now();a.push(c);if(a.length>8)a.shift();save()}
 function revDone(q){const p=P();if(!p.rev||!p.rev[G.g.id])return;p.rev[G.g.id]=p.rev[G.g.id].filter(x=>x.item!==q.item);save()}
 function revTake(){const p=P();const a=(p.rev||{})[G.g.id];G.revN=G.revN||0;if(!a||!a.length||G.revN>=2||G.seen.has('rv')||Math.random()>.35)return null;const old=a.filter(x=>Date.now()-x.t>20*3600e3);if(!old.length)return null;const r=pick(old);G.revN++;
- const o=r.opts.map((x,i)=>[x,i]),sh=shuffle(o);return Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),review:true})}
+ const o=r.opts.map((x,i)=>[x,i]),sh=shuffle(o);return trfFix(Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),review:true}))}
 /* 同一句說明（例如「這是誰的影子？」）每關只自動唸前 2 題，之後不再重複；喇叭按鈕隨時可以再聽。題目本身就是聲音的（聽音選圖等）每題內容不同，照常唸 */
 function autoSay(){const q=G.q;if(!q||!q.say)return;const k=JSON.stringify(q.say);G.sc=G.sc||{};G.sc[k]=(G.sc[k]||0)+1;if(S.set.rep==='all'||q.retry||G.sc[k]<=2)say(q.say)}
 function nextQ(){G.seen=G.seen||new Set();
