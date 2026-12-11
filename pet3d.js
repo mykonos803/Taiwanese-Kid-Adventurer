@@ -471,6 +471,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (S.act) { S.actT += dt;
       if (S.act === 'jump') { const d = 0.75, k = Math.min(1, S.actT / d), h = Math.sin(k * Math.PI); p.root.position.y = h * 1.1; p.body.scale.y *= 1 + h * 0.08; if (S.actT > d) S.act = null; }
       if (S.act === 'pet') { p.head.rotation.z = Math.sin(S.actT * 14) * 0.22 * (1 - S.actT / 1.2); p.eyes.forEach(e => e.scale.y = 0.25); if (S.actT > 1.2) S.act = null; } }
+    if (S.tScale) { const sc = p.root.scale.x; if (Math.abs(sc - S.tScale) > 0.002) p.root.scale.setScalar(sc + (S.tScale - sc) * Math.min(1, dt * 1.5)); }
     if (S.food && !S.food.userData.held) { S.food.position.y = 0.6 + Math.sin(t * 3) * 0.08; S.food.rotation.y += dt; } if (S.food && S.food.userData.ring) S.food.userData.ring.material.opacity = 0.5 + Math.sin(t * 5) * 0.35;
     if (S.cleaning && S.dirt) S.dirt.forEach((d, i) => { d.scale.setScalar(1 + Math.sin(t * 6 + i) * 0.08); });
     /* 表情：開心瞇眼＋臉紅、驚訝眼睛變大、有點難過眼睛半閉 */
@@ -545,7 +546,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     S.o.onTime && S.o.onTime(h);
   };
   // 成長：陪伴值越高，身體大一點點（最多大 15%）
-  Stage.prototype.setLove = function (love) { const lv = Math.min(5, Math.floor((love || 0) / 10)); this.pet.root.scale.setScalar(0.9 + lv * 0.05); this.lv = lv; };
+  // 成長：剛養的時候小小隻（70%），陪伴值越高慢慢長大，陪伴 100 長到最大（115%）；變大時是慢慢長的，不是一下子跳
+  Stage.prototype.setLove = function (love) { const k = Math.min(1, (love || 0) / 100); this.tScale = 0.7 + 0.45 * k; if (!this.grown) { this.pet.root.scale.setScalar(this.tScale); this.grown = true; } this.lv = Math.floor((love || 0) / 10); };
   // 打掃：髒髒的地方（落葉、泥巴、灰塵球）散在地上，打掃模式時點一下就掃乾淨
   Stage.prototype.setDirt = function (n) {
     const S = this; (S.dirt || []).forEach(d => S.world.remove(d)); S.dirt = []; let sd = 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
