@@ -260,7 +260,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
 
   /* ---------- 會動的舞台 ---------- */
-  const LABEL = { wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
+  const LABEL = { carry: '叼著玩具到處走', wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const angTo = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
   function Stage(el, o) {
@@ -289,14 +289,17 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (S.food && hit(e, [S.food])) { down.mode = 'food'; return; }
       if (S.cleaning && S.dirt && S.dirt.length) { const h = hit(e, S.dirt); if (h) { let o = h.object; while (o && !S.dirt.includes(o)) o = o.parent; if (o) S.sweep(o); down = null; return; } }
       if (S.edit) { const h = hit(e, Object.values(S.F)); if (h) { let o = h.object; while (o && !Object.values(S.F).includes(o)) o = o.parent; const id = Object.keys(S.F).find(k => S.F[k] === o); if (id && id !== 'rug') { down.mode = 'furn'; down.id = id; o.position.y = 0.25; return; } } }
+      if (!S.edit && !S.cleaning) { const cand = [...(S.pick || []), S.toy].filter(o => o && o !== S.carry); const h = hit(e, cand); if (h) { let o = h.object; while (o && !cand.includes(o)) o = o.parent; if (o) { const wp = o.getWorldPosition(new T.Vector3()); if (o.parent !== S.world) { S.world.attach(o); } o.userData.held = true; down.mode = 'item'; down.it = o; down.y0 = wp.y; o.userData.sc0 = o.userData.sc0 || o.scale.x; if (o.userData.from !== 'main' && o.userData.from !== 'floor') o.scale.setScalar(Math.max(o.scale.x, 0.9)); S.face('surprise', 0.6); return; } } }
       if (hit(e, [S.pet.root])) down.mode = 'pet'; };
     S.pm = e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved = Math.max(down.moved, Math.hypot(dx, dy)); down.path += Math.hypot(e.clientX - down.lx, e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY;
       if (down.mode === 'food') { if (!S.food) return; const v = atPet(e); if (v) { S.world.worldToLocal(v); S.food.position.set(v.x, Math.max(0.3, v.y), v.z); S.food.userData.held = true; const hp = S.world.worldToLocal(S.pet.head.getWorldPosition(new T.Vector3())); if (S.food.position.distanceTo(hp) < 0.95) S.eatFood(); } return; }
+      if (down.mode === 'item') { const g = onGround(e); if (g) { const it = down.it; it.position.set(Math.max(-5, Math.min(5, g.x)), 0.55, Math.max(-6, Math.min(3, g.z))); } return; }
       if (down.mode === 'furn') { const g = onGround(e); if (g) { const f = S.F[down.id]; f.position.x = Math.max(-5, Math.min(5, g.x)); f.position.z = Math.max(-6.2, Math.min(2.6, g.z)); } return; }
       if (down.mode === 'pet') { if (down.path > 70) { down.path = 0; S.rub(); } return; }
       if (down.moved >= 6 && Math.abs(dx) > Math.abs(dy)) { S.manHd = down.r + dx * 0.014; S.manT = performance.now() + 2500; } };
     S.pu = e => { const d = down; down = null; if (!d) return;
       if (d.mode === 'food') { if (S.food) S.food.userData.held = false; return; }
+      if (d.mode === 'item') { S.dropItem(d.it); return; }
       if (d.mode === 'furn') { const f = S.F[d.id]; f.position.y = 0; SPOT[d.id][0] = f.position.x; SPOT[d.id][1] = f.position.z; S.block = Object.keys(S.F).filter(k => k !== 'rug' && k !== 'bed').map(k => [SPOT[k][0], SPOT[k][1]]); S.o.onFurnMove && S.o.onFurnMove(d.id, +f.position.x.toFixed(2), +f.position.z.toFixed(2)); return; }
       const dy = e.clientY - d.y, dx = e.clientX - d.x, dt = performance.now() - d.t;
       if (d.mode !== 'pet' && dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 450 && !S.edit && !S.cleaning) { const r = S.doAct('fetch', null, [Math.max(-2.2, Math.min(2.2, dx / 80)), Math.max(-2.4, -0.6 + dy / 120)]); if (r !== 'sleeping') S.o.onFlick && S.o.onFlick(); return; }
@@ -310,7 +313,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
   Stage.prototype.setToy = function (emoji) {
     if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
-    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.3); this.toy.position.set(1.35, 0, 0.55); this.world.add(this.toy);
+    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.3); this.toy.position.set(1.35, 0, 0.55); this.toy.userData.e = emoji; this.toy.userData.from = 'main'; this.world.add(this.toy);
   };
   // 商店裡選了還沒買的玩具：放在旁邊的小展示台上、放大、慢慢自轉；寵物先坐到另一邊，不會跟商品疊在一起
   Stage.prototype.showcase = function (e) {
@@ -323,11 +326,17 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const p = S.pet, [px, pz] = loc(-1.35, -0.1); p.x = px; p.z = pz; S.go('sit', 3600);
   };
   Stage.prototype.setRoom = function (h) {
-    const S = this; h = h || {}; if (S.home) S.world.remove(S.home); S.home = new T.Group(); S.F = {}; S.world.add(S.home); S.h = h;
+    const S = this; h = h || {}; if (S.home) S.world.remove(S.home); (S.items || []).forEach(it => { if (it.parent) it.parent.remove(it); }); if (S.carry && S.carry.userData.floor) S.carry = null; S.home = new T.Group(); S.F = {}; S.world.add(S.home); S.h = h; S.pick = []; S.items = [];
     for (const k in SPOT0) { SPOT[k] = SPOT0[k].slice(); const f = (h.fpos || {})[k]; if (f) { SPOT[k][0] = f[0]; SPOT[k][1] = f[1]; } } // 孩子自己擺過的家具位置
     (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id, S.pet.kind); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; f.scale.setScalar(FSC[id] || 1); S.home.add(f); S.F[id] = f; });
-    const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
+    S.block = Object.keys(S.F).filter(k => !['rug', 'bed'].includes(k)).map(k => [SPOT[k][0], SPOT[k][1]]);
+    const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); it.userData.e = e; it.userData.from = id; it.userData.wear = ['🎀', '👑', '🎩', '🕶️', '🎓'].includes(e) || !!WEAR_MAKERS[e]; S.pick.push(it); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
     put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.4, 0.26);
+    /* 地上的玩具：沒放進玩具箱、展示櫃的玩具都擺在地上，各有各的位置，不會疊在一起；位置可以被孩子或寵物移動 */
+    const TSP = [[-1.5, 0.8], [1.9, -0.7], [-2.1, -0.5], [0.7, 1.5], [-0.8, 1.6], [2.3, 0.9], [-2.6, 1.2], [1.4, 1.9]]; let ti = 0;
+    (h.floor || []).slice(0, 8).forEach(e => { const it = makeToy(e); it.scale.setScalar(1.1); it.userData.e = e; it.userData.from = 'floor'; it.userData.floor = true;
+      let q = (h.tpos || {})[e]; while (!q && ti < TSP.length) { const c = TSP[ti++]; if (!(S.block || []).some(b => Math.hypot(b[0] - c[0], b[1] - c[1]) < 1.3) && !S.items.some(o => Math.hypot(o.position.x - c[0], o.position.z - c[1]) < 0.8)) q = c; }
+      q = q || [(Math.random() - 0.5) * 4, 1]; it.position.set(q[0], 0, q[1]); it.rotation.y = (e.length * 1.7) % 6; S.world.add(it); S.items.push(it); S.pick.push(it); });
     S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
     if (S.resize) S.resize(); S.block = ['shelf', 'box', 'plant', 'lamp', 'home', 'sofa', 'tent', 'aquarium', 'table', 'slide', 'swing', 'xtree'].filter(k => S.F[k]).map(k => [SPOT[k][0], SPOT[k][1]]);
     if (S.B && S.B.name === 'sleep' && !S.F.bed) S.onBed = false;
@@ -339,9 +348,10 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.front = function (id, d) { const sp = SPOT[id]; return [sp[0] + Math.sin(sp[2]) * d, sp[1] + Math.cos(sp[2]) * d]; };
   Stage.prototype.status = function (name) { this.o.onStatus && this.o.onStatus(`${this.o.name || ''}${LABEL[name] || ''}`); };
   Stage.prototype.go = function (name, dur) {
-    const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2, lab: 0, rz: 0, stir: 0, ry: 0, rxo: 0 });
-    const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while ((Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min || (S.block || []).some(b => Math.hypot(Math.cos(a) * r - b[0], Math.sin(a) * r - b[1]) < 1.2)) && n < 30); return [Math.cos(a) * r, Math.sin(a) * r]; };
+    const S = this, B = S.B, p = S.pet; Object.assign(B, { name, t: 0, dur: dur || 2, lab: 0, rz: 0, stir: 0, ry: 0, rxo: 0, it: null });
+    const spot = (min) => { let a, r, n = 0; do { a = Math.random() * Math.PI * 2; r = 0.3 + Math.random() * S.radius; n++; } while ((Math.hypot(Math.cos(a) * r - p.x, Math.sin(a) * r - p.z) < min || (S.block || []).some(b => Math.hypot(Math.cos(a) * r - b[0], Math.sin(a) * r - b[1]) < 1.2) || (S.items || []).some(o => o.parent === S.world && Math.hypot(Math.cos(a) * r - o.position.x, Math.sin(a) * r - o.position.z) < 0.75)) && n < 30); return [Math.cos(a) * r, Math.sin(a) * r]; };
     if (name === 'walk' || name === 'sniff') [B.tx, B.tz] = spot(0.6);
+    if (name === 'carry' && !B.it) { const fl = (S.items || []).filter(o => o.parent === S.world); B.it = fl[Math.floor(Math.random() * fl.length)]; B.ph = 0; }
     if (name === 'ball' || name === 'toy') { B.kicks = 0; B.roll = 1; }
     if (name !== 'fetch' && S.fball) { S.world.remove(S.fball); S.fball = null; }
     S.ride = false;
@@ -356,12 +366,13 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const night = (S.hour || 12) >= 20 || (S.hour || 12) < 6;
     const w = [['look', 2], ['walk', 3], ['sit', 1.5], ['spin', 0.4], ['stretch', 0.7], ['scratch', 0.6], ['chase', 0.5], ['roll', 0.4], ['zoom', 0.5], ['sniff', 0.8], ['yawn', night ? 1.5 : 0.25]];
     if (S.dirt && S.dirt.length && !S.cleaning) w.push(['dirty', 0.5]);
+    const fl = (S.items || []).filter(o => o.parent === S.world); if (fl.length) w.push(['carry', 0.9]);
     if (nap || night) w.push(['sleep', night ? 1.2 : 0.3]);
     if (toy) w.push([toy.ball ? 'ball' : 'toy', 2.2]);
     if (S.F && S.F.swing) w.push(['ride', 0.6]); if (S.F && S.F.sandbox) w.push(['sand', 0.6]);
     if (S.boxFull) w.push(['box', 0.9]); if (S.shelfFull) w.push(['shelf', 0.7]); if (nap && S.F && (S.F.bed || S.F.home)) w.push(['sleep', 0.3]);
     let r = Math.random() * w.reduce((a, b) => a + b[1], 0);
-    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { sniff: 3, yawn: 2.2, dirty: 2.5, look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
+    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { carry: 9, sniff: 3, yawn: 2.2, dirty: 2.5, look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
   };
   Stage.prototype.doAct = function (a, x, to) {
     this.poke();
@@ -426,12 +437,17 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       case 'sniff': { if (walkTo(B.tx, B.tz, 0.05, 0.7) < 0.08) { headX = 0.4; headDY = -0.15; headYaw = Math.sin(B.t * 5) * 0.25; tailSpeed *= 1.5; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
       case 'yawn': p.hd += angTo(p.hd, faceCam) * 0.05; { const k = Math.sin(Math.min(1, B.t / B.dur) * Math.PI); headX = -0.4 * k; eyesOpen = k < 0.5; lean = -0.08 * k; } if (B.t > B.dur) S.go('sit', 3); break;
       case 'dirty': { const dd = S.dirt && S.dirt[0]; if (!dd) { S.go('idle', 1); break; } const d = walkTo(dd.position.x, dd.position.z, 0.9, 0.8); if (d < 1) { headX = 0.35; headYaw = Math.sin(B.t * 3) * 0.3; S.face('sad', 0.3); } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
+      case 'carry': { const it = B.it; if (!it || (!it.parent)) { S.go('idle', 1); break; }
+        if (B.ph === 0) { const d = walkTo(it.position.x, it.position.z, 0.75, 1.2); if (d < 0.8) { headX = 0.4; headDY = -0.2; if (B.t > 0.6) { B.ph = 1; B.sc = it.scale.x; it.userData.held = true; p.head.attach(it); it.position.set(0, -0.45, 0.95); it.rotation.set(0, 0, 0); it.scale.setScalar(Math.min(0.75, B.sc) / (p.root.scale.x || 1)); S.carry = it; [B.tx, B.tz] = B.spot(1.5); B.t = 0; S.face('happy', 2); S.status('carry'); } } else B.t = 0; }
+        else if (B.ph === 1) { tailSpeed *= 2.5; hop = Math.abs(Math.sin(t * 10)) * 0.08; if (walkTo(B.tx, B.tz, 0.05, 1.0) < 0.08 || B.t > 6) { B.ph = 2; B.t = 0; } }
+        else { headX = 0.35; if (B.t > 0.5) { S.world.attach(it); it.position.y = 0; it.rotation.x = it.rotation.z = 0; it.scale.setScalar(B.sc); it.userData.held = false; S.carry = null; const u = it.userData; if (u.from === 'main') { u.from = 'main'; } S.o.onItemDrop && S.o.onItemDrop(u.e, u.from === 'main' ? 'main' : 'floor', +it.position.x.toFixed(2), +it.position.z.toFixed(2), true); S.go('sit', 2.5); } }
+        break; }
       case 'spin': p.hd += dt * 7.5; hop = Math.abs(Math.sin(B.t * 7.5)) * 0.18; tailSpeed *= 2; if (B.t > B.dur) S.go('idle', 1.5); break;
       case 'eat': { const d = walkTo(S.bowl.position.x, S.bowl.position.z, 0.75, 0.9); if (d <= 0.8) { headX = 0.3 + Math.max(0, Math.sin(B.t * 10)) * 0.2; headDY = -0.2; tailSpeed *= 1.5; } if (B.t > B.dur) { S.bowl.visible = false; S.go('sit', 2.5); } break; }
       case 'ball': case 'toy': {
         const toy = S.toy; if (!toy) { S.go('idle', 1); break; }
         if (B.roll < 1) { B.roll = Math.min(1, B.roll + dt * 0.9); const k = 1 - (1 - B.roll) ** 3; toy.position.x = B.bx + (B.tx - B.bx) * k; toy.position.z = B.bz + (B.tz - B.bz) * k; if (B.name === 'ball') { if (toy.userData.car) toy.rotation.y = Math.atan2(B.tx - B.bx, B.tz - B.bz); else { toy.rotation.x += dt * 8 * (1 - k); toy.position.y = Math.abs(Math.sin(B.roll * Math.PI * 2)) * 0.25 * (1 - B.roll); } } }
-        const d = walkTo(toy.position.x, toy.position.z, 0.7, 1.6); if (d > 0.72) { hop = Math.abs(Math.sin(t * 13)) * 0.12; tailSpeed *= 2; }
+        const d = walkTo(toy.position.x, toy.position.z, 0.95, 1.6); if (d > 0.97) { hop = Math.abs(Math.sin(t * 13)) * 0.12; tailSpeed *= 2; }
         else if (B.roll >= 1) { if (B.name === 'toy') { hop = Math.abs(Math.sin(t * 9)) * 0.2; p.hd += angTo(p.hd, Math.atan2(toy.position.x - p.x, toy.position.z - p.z)) * 0.2; tailSpeed *= 2; if (B.t > B.dur) S.go('sit', 3); }
           else { B.kicks++; if (B.kicks >= 5) { toy.position.y = 0; S.go('sit', 3); } else { const sp = B.spot(0.9); B.bx = toy.position.x; B.bz = toy.position.z; B.tx = sp[0]; B.tz = sp[1]; B.roll = 0; } } }
         break; }
@@ -469,6 +485,16 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
 
   /* ---------- 小屋：表情、手指互動、食物、家具擺設、地面、時間、成長、打掃、拍照 ---------- */
   Stage.prototype.poke = function () { this.touch = performance.now(); };
+  /* 放下孩子拿起來的東西：放到寵物身上 → 衣服就穿上、玩具就叼起來；放到玩具箱、展示櫃旁邊 → 收進去；其他地方 → 擺在地上 */
+  Stage.prototype.dropItem = function (it) { const S = this, u = it.userData; u.held = false; it.position.y = 0; const x = it.position.x, z = it.position.z, e = u.e;
+    const near = id => S.F[id] && Math.hypot(SPOT[id][0] - x, SPOT[id][1] - z) < 1.3 * KR(id);
+    const onPet = Math.hypot(S.pet.x - x, S.pet.z - z) < 0.95;
+    let where = onPet ? 'pet' : near('box') ? 'box' : near('shelf') ? 'shelf' : 'floor';
+    if (where === 'pet' && u.from !== 'main' && !u.wear) { S.world.attach(it); it.position.set(x, 0, z); S.carryIt(it); }
+    if (u.from === 'main' && where === 'floor') { S.o.onItemDrop && S.o.onItemDrop(e, 'main', x, z); return; }
+    S.o.onItemDrop && S.o.onItemDrop(e, where, +x.toFixed(2), +z.toFixed(2)); };
+  // 寵物叼起東西：走過去、咬在嘴巴、到處走一走再放下
+  Stage.prototype.carryIt = function (it) { const S = this; if (!it || S.B.name === 'sleep') return; S.go('carry', 9); S.B.it = it; S.B.ph = 0; };
   Stage.prototype.face = function (k, d) { this.ex = { k, t: d || 1.5 }; };
   Stage.prototype.rub = function () { const S = this; if (S.B.name === 'sleep' && S.o.mood !== 'sleep') return; S.act = 'pet'; S.actT = 0; S.face('happy', 1.6); S.hearts(2); if (S.B.name !== 'sit') S.go('sit', 3); S.o.onRub && S.o.onRub(); };
   // 食物：先出現在寵物旁邊（會上下浮動），孩子用手指拖到嘴邊才會吃
