@@ -126,11 +126,16 @@ window.PET3D = (function () {
   function loadGLB(id) {
     if (!GLB[id]) return Promise.reject('no'); if (glbCache[id]) return glbCache[id];
     if (!glbLoader && T.GLTFLoader) glbLoader = new T.GLTFLoader(); if (!glbLoader) return Promise.reject('no loader');
-    return glbCache[id] = new Promise((ok, no) => glbLoader.load(glbBase + GLB[id] + '.glb', g => { const o = g.scene; o.traverse(m => { if (m.isMesh) { m.castShadow = true; if (m.material) { m.material.roughness = Math.max(0.75, m.material.roughness || 0); m.material.metalness = 0; } } });
-      const bb = new T.Box3().setFromObject(o), sz = bb.getSize(new T.Vector3()), c = bb.getCenter(new T.Vector3()); o.position.set(-c.x, -bb.min.y, -c.z); const w = new T.Group(); w.add(o); w.userData.size = Math.max(sz.x, sz.y, sz.z); ok(w); }, undefined, no));
+    return glbCache[id] = new Promise((ok, no) => { setTimeout(() => no('timeout'), 15000); glbLoader.load(glbBase + GLB[id] + '.glb', g => { const o = g.scene; o.traverse(m => { if (m.isMesh) { m.castShadow = true; if (m.material) { m.material.roughness = Math.max(0.75, m.material.roughness || 0); m.material.metalness = 0; } } });
+      const bb = new T.Box3().setFromObject(o), sz = bb.getSize(new T.Vector3()), c = bb.getCenter(new T.Vector3()); o.position.set(-c.x, -bb.min.y, -c.z); const w = new T.Group(); w.add(o); w.userData.size = Math.max(sz.x, sz.y, sz.z); ok(w); }, undefined, no); });
   }
   // 放一個 GLB 進 group：size 是最長邊要多長
-  function addGLB(g, id, size) { loadGLB(id).then(m => { const c = m.clone(true); c.scale.setScalar(size / (m.userData.size || 1)); g.add(c); g.userData.ready = true; }).catch(() => { g.add(sph(0.22, 0xdddddd, null, [0, 0.22, 0], 12)); }); return g; }
+  /* 模型還沒載好（或載入失敗、網路慢）的時候，先放一張商店縮圖做的立牌，不會只看到空的光圈或碗；模型好了就換掉 */
+  const thumbTex = {};
+  function thumbSprite(id, size) { const tx = thumbTex[id] || (thumbTex[id] = new T.TextureLoader().load('models/thumbs/' + id + '.png')); tx.encoding = T.sRGBEncoding; const sp = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: false })); sp.scale.setScalar(size * 1.25); sp.position.y = size * 0.6; return sp; }
+  function addGLB(g, id, size) { let ph = null; const tm = setTimeout(() => { if (!g.userData.ready) { ph = thumbSprite(id, size); g.add(ph); } }, 700);
+    loadGLB(id).then(m => { clearTimeout(tm); if (ph) { g.remove(ph); ph = null; } const c = m.clone(true); c.scale.setScalar(size / (m.userData.size || 1)); g.add(c); g.userData.ready = true; })
+      .catch(() => { clearTimeout(tm); delete glbCache[id]; if (!ph) { ph = thumbSprite(id, size); g.add(ph); } }); return g; }
   function makeToy(emoji) {
     const g = new T.Group(); g.userData.kind = emoji;
     if (GLB[emoji]) { addGLB(g, emoji, CARS.includes(emoji) ? 0.85 : ['snowman', 'reindeer', 'nutcracker', 'lantern', 'candycane'].includes(emoji) ? 0.8 : 0.6); if (CARS.includes(emoji)) { g.userData.ball = true; g.userData.car = true; } return g; }
