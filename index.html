@@ -518,7 +518,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
-<script src="pet3d.js?v=44"></script>
+<script src="pet3d.js?v=45"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -2052,7 +2052,7 @@ const PSAY={wave:'嗨！',bow:'謝謝你！',flip:'看我翻跟斗！',heart:'�
 function petAct(k){const p=P();act();if(!window.PET3D)return;const r=PET3D.act(k);if(r==='sleeping'){toast(`噓…${p.petName}在睡覺`,2000);return say([['噓'],[p.petName],['在睡覺，等牠睡醒再玩']])}
  say([[PSAY[k]]]);petLove(p,k)}
 function openViewer(){const p=P(),k=shop.tab,[e,n]=itemOf(k,shop.sel);act();
- dialog(`<h2>${esc(n)}</h2><div class="v3d" id="v3d"></div><p class="muted">用手指轉轉看</p><div class="dlgb"><button class="btn" data-dlg="x">關閉</button></div>`,{x:()=>closeDlg()});
+ dialog(`<h2>${esc(n)}</h2><div class="v3d" id="v3d"></div><p class="muted">手指左右拖轉一圈，上下拖從上面看</p><div class="dlgb"><button class="btn" data-dlg="x">關閉</button></div>`,{x:()=>closeDlg()});
  setTimeout(()=>{const el=document.getElementById('v3d');if(el&&window.PET3D&&PET3D.viewer)VW=PET3D.viewer(el,{k,id:e,pet:p.pet})},60);say([[n]])}
 let VW=null;
 V.pet=()=>{const p=P();return `${top(`${esc(p.petName)}的小屋`,'home')}

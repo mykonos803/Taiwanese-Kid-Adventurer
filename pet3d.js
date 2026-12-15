@@ -645,11 +645,13 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       else if (o.k === 'food') anim = t => { obj.position.y = 0.1 + Math.sin(t * 2) * 0.06; };
       else anim = t => { obj.position.y = Math.abs(Math.sin(t * 2.2)) * 0.12; }; }
     const cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
-    const size = () => { const w = el.clientWidth || 300, h = el.clientHeight || 300; r.setSize(w, h, false); cam.aspect = w / h; cam.position.set(0, look[1] + dist * 0.42, dist); cam.lookAt(...look); cam.updateProjectionMatrix(); };
+    let pitch = 0.4; // 鏡頭高度：0 = 平視，1.45 ≈ 正上方往下看（不鑽到地板下面）
+    const place = () => { cam.position.set(0, look[1] + Math.sin(pitch) * dist, Math.cos(pitch) * dist); cam.lookAt(...look); };
+    const size = () => { const w = el.clientWidth || 300, h = el.clientHeight || 300; r.setSize(w, h, false); cam.aspect = w / h; place(); cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(size); ro.observe(el); size();
     let rot = -0.5, drag = null, idle = 0, alive = true; const c = r.domElement; c.style.touchAction = 'none';
-    c.onpointerdown = e => { drag = { x: e.clientX, r: rot }; try { c.setPointerCapture(e.pointerId); } catch (_) {} };
-    c.onpointermove = e => { if (drag) { rot = drag.r + (e.clientX - drag.x) * 0.012; idle = performance.now(); } };
+    c.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, r: rot, p: pitch }; try { c.setPointerCapture(e.pointerId); } catch (_) {} };
+    c.onpointermove = e => { if (drag) { rot = drag.r + (e.clientX - drag.x) * 0.012; pitch = Math.max(0, Math.min(1.45, drag.p + (e.clientY - drag.y) * 0.01)); place(); idle = performance.now(); } };
     c.onpointerup = c.onpointercancel = () => { drag = null; };
     const loop = now => { if (!alive) return; const t = now / 1000; if (!drag && now - idle > 2000) rot += 0.008; holder.rotation.y = rot; anim && anim(t); r.render(scene, cam); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
     return { destroy() { alive = false; ro.disconnect(); c.remove(); r.renderLists.dispose(); if (active) active.hold = false; } };
