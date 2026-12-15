@@ -807,7 +807,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     // 紅腳＋三根腳趾
     [-1, 1].forEach(sd => { const lg = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.42, 10), mRD); lg.position.set(sd * 0.24, 0.3, 0.12); lg.castShadow = true; body.add(lg);
       [-0.35, 0, 0.35].forEach(a => { const t = new T.Mesh(new T.CylinderGeometry(0.04, 0.035, 0.2, 8), mRD); t.rotation.x = Math.PI / 2; t.rotation.y = a; t.position.set(sd * 0.24 + Math.sin(a) * 0.08, 0.07, 0.2 + Math.cos(a) * 0.06); t.castShadow = true; body.add(t); }); });
-    return { g, body, head, wings, tail, eyes };
+    return { g, body, head, wings, tail, eyes, beak };
   }
   function mascot(el, o) {
     o = o || {}; if (!el) return null;
@@ -816,17 +816,26 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const m = buildMagpie(); m.g.rotation.y = 0.35; scene.add(m.g); const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
     const size = () => { const w = el.clientWidth || 160, h = el.clientHeight || 160; r.setSize(w, h, false); cam.aspect = w / h; const f = o.frame || {}; cam.fov = f.fov || 30; cam.position.set(...(f.pos || [0, 2.2, 6.1])); cam.lookAt(...(f.look || [0, 1.3, 0])); cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(size); ro.observe(el); size();
-    let excite = 0, blink = 2, alive = true, last = performance.now();
-    const c = r.domElement; c.style.cursor = 'pointer'; c.addEventListener('click', () => { excite = 1.6; o.onTap && o.onTap(); });
+    let excite = 0, blink = 2, alive = true, last = performance.now(), mood = '', moodT = 0, talk = 0, spin = 0, fr = 0;
+    /* 心情：happy 開心跳＋轉圈、cheer 更大的歡呼、sad 低頭垂尾巴、think 歪頭想、sleepy 打瞌睡（等下一個動作才醒） */
+    const react = (k, dur) => { mood = k; moodT = dur || { happy: 1.6, cheer: 2.6, sad: 2.2, think: 2.4, sleepy: 9999 }[k] || 2; if (k === 'happy' || k === 'cheer') { excite = k === 'cheer' ? 2.6 : 1.4; spin = k === 'cheer' ? 2 : 1; } };
+    const c = r.domElement; c.style.cursor = 'pointer'; c.addEventListener('click', () => { excite = 1.6; if (mood === 'sleepy') mood = ''; o.onTap && o.onTap(); });
     const loop = now => { if (!alive) return; if (!document.body.contains(el)) { stop(); return; } if (o.still) now = o.still * 1000; const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
-      const hopT = excite > 0 ? t * 7 : t * 3.2; const hp = reduce ? 0 : Math.max(0, Math.sin(hopT)) * (excite > 0 ? 0.55 : (Math.sin(t * 0.7) > 0.2 ? 0.22 : 0));
-      m.body.position.y = hp; m.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * ((excite > 0 || hp > 0.15) && !reduce ? Math.sin(t * 22) * 0.55 + 0.45 : 0.08); });
-      m.head.rotation.z = reduce ? 0 : (Math.sin(t * 0.8) > 0.55 ? 0.3 : 0); m.head.rotation.y = Math.sin(t * 0.5) * 0.25; m.tail.rotation.x = 0.3 + Math.sin(hopT) * 0.08; m.g.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.25;
-      blink -= dt; const bl = blink < 0 && blink > -0.14 ? 0.15 : 1; if (blink < -0.14) blink = 2 + Math.random() * 3; m.eyes.forEach(e => e.scale.y = bl);
+      if (o.lowfps && (fr++ & 1) && excite <= 0 && !mood) { requestAnimationFrame(loop); return; } // 角落的小藍：平常隔一格畫一次，省電
+      if (moodT > 0) { moodT -= dt; if (moodT <= 0) mood = ''; }
+      const sad = mood === 'sad', think = mood === 'think', sleepy = mood === 'sleepy', calm = sad || think || sleepy;
+      const hopT = excite > 0 ? t * 7 : t * 3.2; const hp = reduce || calm ? 0 : Math.max(0, Math.sin(hopT)) * (excite > 0 ? (mood === 'cheer' ? 0.8 : 0.55) : (o.lowfps ? 0 : (Math.sin(t * 0.7) > 0.2 ? 0.22 : 0)));
+      m.body.position.y = hp - (sad ? 0.08 : 0); m.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * ((excite > 0 || hp > 0.15) && !reduce ? Math.sin(t * 22) * 0.55 + 0.45 : sad ? -0.05 : think ? (i ? 0.08 : 0.5 + Math.sin(t * 3) * 0.1) : 0.08); });
+      m.head.rotation.x = sad ? 0.42 : sleepy ? 0.3 + Math.max(0, Math.sin(t * 1.2)) * 0.25 : think ? -0.18 : 0;
+      m.head.rotation.z = reduce ? 0 : think ? 0.38 * Math.sign(Math.sin(t * 0.9)) : sad ? 0.1 : (Math.sin(t * 0.8) > 0.55 ? 0.3 : 0); m.head.rotation.y = calm ? Math.sin(t * 0.6) * 0.12 : Math.sin(t * 0.5) * 0.25;
+      m.tail.rotation.x = sad ? 0.75 : 0.3 + Math.sin(hopT) * 0.08;
+      if (spin > 0) { const sp = Math.min(spin, dt * 2.2); spin -= sp; } m.g.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.25 + (spin > 0 ? (1 - (spin % 1)) * Math.PI * 2 : 0);
+      if (talk > 0) { talk -= dt; m.beak.rotation.x = 0.15 + Math.max(0, Math.sin(t * 18)) * 0.25; m.head.rotation.x += Math.sin(t * 9) * 0.05; } else m.beak.rotation.x = 0.15;
+      blink -= dt; const bl = sleepy ? 0.12 : sad ? 0.55 : blink < 0 && blink > -0.14 ? 0.15 : 1; if (blink < -0.14) blink = 2 + Math.random() * 3; m.eyes.forEach(e => e.scale.y = bl);
       if (excite > 0) excite -= dt; r.render(scene, cam); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     function stop() { alive = false; ro.disconnect(); r.dispose(); try { r.forceContextLoss(); } catch (_) {} c.remove(); } // 真的釋放 3D 畫布（iPad 能同時開的數量很少）
-    return { stop, hop() { excite = 1.6; } };
+    return { stop, hop() { excite = 1.6; }, react, talk(sec) { talk = sec || 2; if (mood === 'sleepy') mood = ''; }, mood: () => mood };
   }
   function previewWear(e) { if (active) setWear(active.pet, e); }
   function previewToy(e) { if (active) active.setToy(e); }
