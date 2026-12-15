@@ -395,8 +395,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (d.mode === 'item') { S.dropItem(d.it); return; }
       if (d.mode === 'furn') { const f = S.F[d.id]; f.position.y = 0; SPOT[d.id][0] = f.position.x; SPOT[d.id][1] = f.position.z; S.block = Object.keys(S.F).filter(k => k !== 'rug' && k !== 'bed').map(k => [SPOT[k][0], SPOT[k][1]]); S.o.onFurnMove && S.o.onFurnMove(d.id, +f.position.x.toFixed(2), +f.position.z.toFixed(2)); return; }
       const dy = e.clientY - d.y, dx = e.clientX - d.x, dt = performance.now() - d.t;
-      /* 丟球要真的「往上用力一揮」：從空地開始、往上至少 90 點、0.08～0.5 秒內、放手前還在快速往上。只是點一下或慢慢滑，不會丟球 */
-      if (d.mode === 'rot' && dy < -90 && Math.abs(dy) > Math.abs(dx) * 1.5 && dt > 80 && dt < 500 && (d.vy || 0) < -0.45 && !S.edit && !S.cleaning) { const r = S.doAct('fetch', null, [Math.max(-2.2, Math.min(2.2, dx / 80)), Math.max(-2.4, -0.6 + dy / 120)]); if (r !== 'sleeping') S.o.onFlick && S.o.onFlick(); return; }
+      // 丟球改成下面的「丟球」按鈕，畫面上滑動不會丟球
       if (d.moved < 6) { if (d.mode === 'ftap' && d.id === 'lamp') { S.toggleLamp(); return; } if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); return; }
         if (d.mode === 'ftap') { if (S.food || S.cleaning) return; S.useF(d.id); S.o.onFurnTap && S.o.onFurnTap(d.id); return; }
         if (d.mode === 'pet') { S.doAct('jump'); S.face('surprise', 0.8); S.hearts(3); S.o.onTap && S.o.onTap(); } } };
@@ -447,7 +446,9 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.useF = function (id) { const S = this; if (!S.F || !S.F[id]) return;
     if (id === 'lamp') return S.toggleLamp(); if (id === 'bed') { S.forceBed = 'bed'; return S.go('sleep', 25 + Math.random() * 15); }
     if (id === 'swing') return S.go('ride', 8); if (id === 'sandbox') return S.go('sand', 5); if (id === 'box') return S.go('box', 3.5); if (id === 'shelf') return S.go('shelf', 3);
-    if (!USE.includes(id)) return; S.go('use', 60); Object.assign(S.B, { f: id, ph: 0, k: 0, a: null, n: 0, sn: 0 }); S.status('usego'); };
+    if (!USE.includes(id)) return;
+    if (id === 'xmusic') { const sec = (S.o.onMusic && S.o.onMusic()) || 12; S.musicEnd = performance.now() + sec * 1000; S.F.xmusic.userData.ex = sec; } // 音樂盒一點就先唱，寵物再跑過去跳舞
+    S.go('use', 60); Object.assign(S.B, { f: id, ph: 0, k: 0, a: null, n: 0, sn: 0 }); S.status('usego'); };
   const BEDS = ['bed', 'home', 'tent'];
   Stage.prototype.hasBed = function () { return !!(this.F && BEDS.some(k => this.F[k])); };
   // 這次去哪裡睡：有的地方隨機挑一個（小床、寵物的家、帳篷）
@@ -572,7 +573,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
             else { const a = B.t * 1.6, r = 1.15 * KR(f), cx = sp[0] * 0.85, cz = sp[1] * 0.85; p.x = Math.max(-5, Math.min(5, cx + Math.sin(a) * r)); p.z = cz + Math.cos(a) * r; p.hd = a + Math.PI / 2; legPhase = t * 12; hop = Math.abs(Math.sin(B.t * 8)) * 0.12; }
             if (B.t > dur) { if (p.legs[0]) { p.legs[0].position.y = p.legs[0].userData.y; p.legs[0].position.z = p.legs[0].userData.z; } done(f === 'xsanta' ? 'look' : 'spin'); } } }
         else if (f === 'xmusic') { const fr = P(0, 0, 1.1);
-          if (B.ph === 0) { if (go(fr, 1)) { S.status('xmusic'); const sec = (S.o.onMusic && S.o.onMusic()) || 12; F.userData.ex = sec; S.go('dance', sec); S.status('xmusic'); S.face('happy', sec); S.hearts(3); } } }
+          if (B.ph === 0) { if (go(fr, 1)) { const sec = Math.max(0, ((S.musicEnd || 0) - performance.now()) / 1000); if (sec < 1) { done(); } else { S.go('dance', sec); S.status('xmusic'); S.face('happy', sec); S.hearts(3); } } } }
         else if (f === 'rug') { const c = SPOT.rug; if (walkTo(c[0], c[1] + 0.2, 0.05, 1.1) < 0.1) { S.status('rug'); done('roll'); } else B.t = 0; }
         break; }
       case 'ride': { const sp = SPOT.swing; if (!S.ride) { const f = S.front('swing', 1.0 * KR('swing')); if (walkTo(f[0], f[1], 0.05, 1.1) < 0.08) { S.ride = true; p.x = sp[0]; p.z = sp[1]; } B.t = Math.min(B.t, 0.1); } else { p.hd = sp[2]; bodyY = -0.1; lean = -0.1; tailSpeed *= 2; eyesOpen = Math.sin(t * 1.6) > -0.6; } if (B.t > B.dur) { S.ride = false; const f = S.front('swing', 1.0 * KR('swing')); p.x = f[0]; p.z = f[1]; S.go('spin', 1.4); } break; }
@@ -903,5 +904,6 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   function setRoom(h) { if (active) active.setRoom(h); }
   const call = (k, ...a) => active && active[k] ? active[k](...a) : null;
   const offerFood = (id, done) => call('offerFood', id, done), setEdit = on => call('setEdit', on), setGround = r => call('setGround', r), setTime = h => call('setTime', h), setLove = n => call('setLove', n), setDirt = n => call('setDirt', n), setCleaning = (on, d) => call('setCleaning', on, d), photo = (u, t) => active ? active.photo(u, t) : Promise.resolve(null), hasFood = () => !!(active && active.food);
-  return { _a: () => active, viewer, mascot, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, showcase, setRoom, offerFood, setEdit, setGround, setTime, setLove, setDirt, setCleaning, photo, hasFood, KIND, HOME_NAME, ok: true };
+  const use = id => call('useF', id);
+  return { _a: () => active, use, viewer, mascot, GLB, mount, unmount, act, sleeping, snapshot, snapItem, previewWear, previewToy, showcase, setRoom, offerFood, setEdit, setGround, setTime, setLove, setDirt, setCleaning, photo, hasFood, KIND, HOME_NAME, ok: true };
 })();
