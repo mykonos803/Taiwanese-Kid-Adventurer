@@ -44,7 +44,7 @@ window.PET3D = (function () {
     body.add(sph(peng ? 0.82 : 0.62, C.light, peng ? [1, 1.12, 0.62] : [1, 1, 0.6], [0, peng ? 0.9 : 0.85, peng ? 0.58 : 0.55]));
     const legC = kind === 'panda' ? C.dark : peng ? C.beak : kind === 'fox' ? C.dark : C.main;
     const legPos = peng ? [[-0.38, 0.08, 0.45], [0.38, 0.08, 0.45]] : [[-0.48, 0.2, 0.42], [0.48, 0.2, 0.42], [-0.5, 0.22, -0.35], [0.5, 0.22, -0.35]];
-    const legs = legPos.map(p => { const l = sph(peng ? 0.22 : 0.27, legC, peng ? [1.3, 0.45, 1.5] : [1, 0.8, 1.1], p, 20); l.userData.y = p[1]; body.add(l); return l; });
+    const legs = legPos.map(p => { const l = sph(peng ? 0.22 : 0.27, legC, peng ? [1.3, 0.45, 1.5] : [1, 0.8, 1.1], p, 20); l.userData.y = p[1]; l.userData.z = p[2]; body.add(l); return l; });
     if (kind === 'panda') [-1, 1].forEach(s => { const a = sph(0.32, C.dark, [0.9, 1.5, 0.9], [s * 0.82, 1.15, 0.2], 20); a.rotation.z = s * 0.35; body.add(a); });
     const flaps = [];
     if (peng) [-1, 1].forEach(s => { const f = new T.Group(); f.position.set(s * 0.92, 1.25, 0); f.add(sph(0.22, C.main, [0.45, 1.5, 0.9], [0, -0.3, 0], 18)); f.rotation.z = s * 0.25; body.add(f); flaps.push(f); });
@@ -168,7 +168,7 @@ window.PET3D = (function () {
   /* ---------- 家具與收納 ---------- */
   const WOOD = 0xd39a63, WOOD2 = 0xb07a48;
   // 家具擺放位置：[x, z, 轉向]
-  const SPOT = { sofa: [-1.4, -4.4, 0.1], tent: [4.0, -3.5, -0.6], aquarium: [4.3, -1.6, -1.1], table: [4.3, 0.6, -1.3], slide: [-4.4, 0.9, 1.3], swing: [-4.0, -3.9, 0.7], sandbox: [-3.0, 2.7, 0.5], xtree: [-0.1, -5.6, 0], home: [1.5, -3.6, -0.25], rug: [0, 0.15, 0], bed: [-2.5, 0.7, 0.5], shelf: [-2.6, -2.4, 0.35], box: [2.5, -1.9, -0.35], plant: [3.9, -5.0, -0.3], lamp: [-4.3, -1.3, 0.5] };
+  const SPOT = { sofa: [-1.4, -4.4, 0.1], tent: [4.0, -3.5, -0.3], aquarium: [4.7, -0.6, -1.4], table: [3.9, 1.5, -1.0], slide: [-4.4, 0.9, 1.3], swing: [-4.0, -3.9, 0.7], sandbox: [-3.0, 2.7, 0.5], xtree: [-0.1, -5.6, 0], home: [1.5, -3.6, -0.25], rug: [0, 0.15, 0], bed: [-2.5, 0.7, 0.5], shelf: [-2.6, -2.4, 0.35], box: [2.5, -1.9, -0.35], plant: [-2.9, -5.8, 0.3], lamp: [-4.3, -1.3, 0.5] };
   // 家具相對寵物的大小（原本偏小）
   // 以寵物身高（約 3.4）為基準，照真實比例放大：狗屋、帳篷要比寵物大（進得去），沙發、床、鞦韆、溜滑梯是寵物尺寸，燈和聖誕樹比寵物高
 const FSC0 = { sofa: 1.1, tent: 1.2, aquarium: 1.1, table: 1.1, slide: 1.2, swing: 1.2, sandbox: 1.1, xtree: 1.3, home: 1.45, rug: 1.1, bed: 1.3, shelf: 1.35, box: 1.4, plant: 1.55, lamp: 1.35 };
@@ -193,7 +193,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       g.add(sph(0.28, 0xf2dc9b, [1, 0.5, 1], [0.25, 0.14, -0.2], 16), cyl(0.12, 0.09, 0.2, 0xe0504a, [-0.35, 0.24, 0.2], 14), cyl(0.13, 0.13, 0.02, 0xe0504a, [-0.35, 0.34, 0.2], 14)); const sh = box(0.08, 0.02, 0.4, 0x3d8fe0, [0.4, 0.17, 0.35]); sh.rotation.y = 0.6; g.add(sh); return g; },
     aquarium() { const g = new T.Group(); g.add(box(1.2, 0.5, 0.6, 0x6b4a2e, [0, 0.25, 0])); const glass = new T.Mesh(new T.BoxGeometry(1.15, 0.75, 0.55), new T.MeshStandardMaterial({ color: 0x9fdcf5, transparent: true, opacity: 0.45, roughness: 0.1 })); glass.position.y = 0.88; g.add(glass);
       g.add(box(1.1, 0.06, 0.5, 0xf2dc9b, [0, 0.53, 0])); [[-0.3, 0.2], [0.35, 0.25]].forEach(([x, h]) => g.add(cyl(0.03, 0.03, h, 0x3fa66b, [x, 0.56 + h / 2, -0.12], 6))); const fish = [0xff8a3d, 0xffd54f].map((c, i) => { const f = new T.Group(); f.add(sph(0.08, c, [1.5, 1, 0.6], [0, 0, 0], 10)); const tl = new T.Mesh(new T.ConeGeometry(0.06, 0.1, 8), M(c)); tl.rotation.z = Math.PI / 2; tl.position.x = -0.14; f.add(tl); f.position.y = 0.8 + i * 0.18; g.add(f); return f; });
-      g.userData.anim = t => fish.forEach((f, i) => { const a = t * (0.6 + i * 0.25) + i * 2; f.position.x = Math.sin(a) * 0.4; f.position.z = Math.cos(a * 1.3) * 0.12; f.rotation.y = Math.cos(a) > 0 ? 0 : Math.PI; }); return g; },
+      let ft = 0, lt = 0; g.userData.anim = t => { const dt = Math.min(0.1, t - (lt || t)); lt = t; ft += dt * (g.userData.ex > 0 ? 3 : 1); if (g.userData.ex > 0) g.userData.ex -= dt; fish.forEach((f, i) => { const a = ft * (0.6 + i * 0.25) + i * 2; f.position.x = Math.sin(a) * 0.4; f.position.z = Math.cos(a * 1.3) * 0.12; f.rotation.y = Math.cos(a) > 0 ? 0 : Math.PI; }); }; return g; },
     tent() { // 小木屋形狀的帳篷：前面門簾綁開，寵物可以走進去睡；裡面夠高，長大了也躺得下
       const g = new T.Group(), W = 1.1, H1 = 0.95, H2 = 1.75, D = 0.85, col = 0xf08a24, col2 = 0xffc078;
       const cloth = c => new T.MeshStandardMaterial({ color: c, roughness: 0.9, side: T.DoubleSide });
@@ -206,7 +206,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       const pil = sph(0.3, 0xffffff, [1.3, 0.45, 0.9], [0, 0.12, -0.45], 14); g.add(pil);
       g.add(cyl(0.02, 0.02, 0.45, 0x5b4a3a, [0, H2 + 0.2, D], 6), box(0.3, 0.18, 0.02, 0xffc21a, [0.16, H2 + 0.33, D], 6)); return g; },
     xtree() { const g = new T.Group(); g.add(cyl(0.14, 0.16, 0.4, 0x8a5a36, [0, 0.2, 0], 10)); [[0.9, 0.9, 0.7], [0.72, 0.8, 1.25], [0.52, 0.7, 1.75]].forEach(([r, h, y]) => { const c = new T.Mesh(new T.ConeGeometry(r, h, 20), M(0x3f8f4a)); c.position.y = y; c.castShadow = true; g.add(c); });
-      for (let i = 0; i < 12; i++) { const a = i * 2.4, y = 0.6 + (i % 4) * 0.35, r = 0.75 - (i % 4) * 0.15; g.add(sph(0.07, [0xe0393e, 0xffc21a, 0x4fc3f7][i % 3], null, [Math.sin(a) * r, y, Math.cos(a) * r], 8)); } const st = new T.Mesh(new T.OctahedronGeometry(0.16), new T.MeshStandardMaterial({ color: 0xffd54f, emissive: 0xffc21a, emissiveIntensity: 0.5 })); st.position.y = 2.2; g.add(st); return g; }
+      const orn = []; for (let i = 0; i < 12; i++) { const a = i * 2.4, y = 0.6 + (i % 4) * 0.35, r = 0.75 - (i % 4) * 0.15, c = [0xe0393e, 0xffc21a, 0x4fc3f7][i % 3]; const o = new T.Mesh(new T.SphereGeometry(0.08, 10, 8), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.1, roughness: 0.5 })); o.position.set(Math.sin(a) * r, y, Math.cos(a) * r); g.add(o); orn.push(o); } const st = new T.Mesh(new T.OctahedronGeometry(0.16), new T.MeshStandardMaterial({ color: 0xffd54f, emissive: 0xffc21a, emissiveIntensity: 0.5 })); st.position.y = 2.2; g.add(st); let lt = 0; g.userData.anim = t => { const dt = Math.min(0.1, t - (lt || t)); lt = t; const on = g.userData.ex > 0; if (on) g.userData.ex -= dt; orn.forEach((o, i) => { o.material.emissiveIntensity = on ? (Math.sin(t * 6 + i * 1.7) > 0 ? 1.6 : 0.2) : 0.1; }); st.material.emissiveIntensity = on ? 1.4 + Math.sin(t * 8) * 0.4 : 0.5; st.rotation.y = on ? t * 3 : 0; }; return g; }
   };
   // 每種寵物自己的家（面向 +z，門口在前面）
   const HOME = {
@@ -261,7 +261,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     }
     if (id === 'plant') {
       g.add(cyl(0.24, 0.18, 0.4, 0xd9774a, [0, 0.2, 0], 24), cyl(0.26, 0.26, 0.06, 0xc4673d, [0, 0.4, 0], 24));
-      [[0, 0.75, 0, 0.3], [-0.2, 0.62, 0.08, 0.22], [0.2, 0.64, -0.05, 0.22], [0.05, 0.98, 0.05, 0.2], [-0.1, 0.88, -0.12, 0.18]].forEach(l => g.add(sph(l[3], 0x4fae5b, [1, 1.1, 1], [l[0], l[1], l[2]], 18)));
+      const lv = new T.Group(); g.add(lv); [[0, 0.75, 0, 0.3], [-0.2, 0.62, 0.08, 0.22], [0.2, 0.64, -0.05, 0.22], [0.05, 0.98, 0.05, 0.2], [-0.1, 0.88, -0.12, 0.18]].forEach(l => lv.add(sph(l[3], 0x4fae5b, [1, 1.1, 1], [l[0], l[1], l[2]], 18)));
+      let lt = 0; g.userData.anim = t => { const dt = Math.min(0.1, t - (lt || t)); lt = t; if (g.userData.ex > 0) { g.userData.ex -= dt; lv.rotation.z = Math.sin(t * 25) * 0.08 * Math.min(1, g.userData.ex); } else lv.rotation.z = 0; };
     }
     if (id === 'lamp') {
       const bulb = new T.Mesh(new T.SphereGeometry(0.12, 16, 12), new T.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffd66b, emissiveIntensity: 0.9 })); bulb.position.y = 1.62;
@@ -300,7 +301,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
 
   /* ---------- 會動的舞台 ---------- */
-  const LABEL = { carry: '叼著玩具到處走', wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西' };
+  const LABEL = { carry: '叼著玩具到處走', wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西', sofa: '坐在沙發上，好舒服', slide: '在溜滑梯！', slidego: '咻——溜下來了！', aquarium: '在看魚游來游去', table: '坐在小椅子上等點心', xtree: '看聖誕樹亮晶晶', plant: '在聞盆栽…', sneeze: '哈啾！', tent: '躲在帳篷裡', homepeek: '在家門口探頭', rug: '在地毯上打滾', lamp: '在看檯燈', usego: '跑過去囉' };
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const angTo = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
   function Stage(el, o) {
@@ -314,7 +315,10 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     S.setToy(S.o.toy); S.setRoom(S.o.home); S.setGround(S.o.room); S.setTime(); S.setLove(S.o.love || 0);
     S.rotY = -0.3; S.B = { name: 'idle', t: 0, dur: 1.5 }; S.blinkT = 2; S.act = null; S.actT = 0; S.radius = S.o.radius || 1.25;
     if (S.o.mood === 'sleep') S.go('sleep', 9999);
-    S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const fr = S.F && Object.keys(S.F).length ? 1.3 : 1; const d = Math.max(2.75 * fr / th, 2.5 * fr / (th * a)); cam.position.set(0, d * 0.4, d); cam.lookAt(0, 1.3, 0); cam.updateProjectionMatrix(); };
+    S.resize = () => { const w = el.clientWidth || 300, h = el.clientHeight || 220; r.setSize(w, h, false); cam.aspect = w / h; const a = w / h; cam.fov = 34; const th = Math.tan(cam.fov * Math.PI / 360); const fr = S.F && Object.keys(S.F).length ? 1.3 : 1; const d = Math.max(2.75 * fr / th, 2.5 * fr / (th * a));
+      /* 有家具的時候鏡頭拉近一點、跟著寵物左右移（iPad mini 上寵物和玩具才夠大）；擺家具時看整個房間 */
+      S.camFull = d; S.camD = fr > 1 ? Math.min(d, Math.max(2.75, 4.5 / a) / th) : d; S.camL = fr > 1 ? Math.max(0, 6.3 - S.camD * th * a) : 0; S.camY = S.camY || 1.3; S.camX = S.camX || 0; S.camNow = S.camNow || S.camD; S.placeCam(); cam.updateProjectionMatrix(); };
+    S.placeCam = () => { const d = S.camNow, y = S.camY || 1.3; cam.position.set(S.camX, d * 0.4 + y - 1.3, d); cam.lookAt(S.camX, y, 0); };
     S.ro = new ResizeObserver(S.resize); S.ro.observe(el); S.resize();
     /* ---- 手指直接互動 ----
        按在寵物身上來回摸 → 舒服、冒愛心；在空地往上一揮 → 丟球；左右慢慢滑 → 轉寵物；
@@ -331,7 +335,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (S.edit) { const h = hit(e, Object.values(S.F)); if (h) { let o = h.object; while (o && !Object.values(S.F).includes(o)) o = o.parent; const id = Object.keys(S.F).find(k => S.F[k] === o); if (id && id !== 'rug') { down.mode = 'furn'; down.id = id; o.position.y = 0.25; return; } } }
       if (!S.edit && !S.cleaning) { const cand = [...(S.pick || []), S.toy].filter(o => o && o !== S.carry); const h = hit(e, cand); if (h) { let o = h.object; while (o && !cand.includes(o)) o = o.parent; if (o) { const wp = o.getWorldPosition(new T.Vector3()); if (o.parent !== S.world) { S.world.attach(o); } o.userData.held = true; down.mode = 'item'; down.it = o; down.y0 = wp.y; o.userData.sc0 = o.userData.sc0 || o.scale.x; if (o.userData.from !== 'main' && o.userData.from !== 'floor') o.scale.setScalar(Math.max(o.scale.x, 0.9)); S.face('surprise', 0.6); return; } } }
       if (hit(e, [S.pet.root])) { down.mode = 'pet'; return; }
-      if (!S.edit && !S.cleaning && S.F.lamp && hit(e, [S.F.lamp])) down.mode = 'lamp'; };
+      if (!S.edit && !S.cleaning) { const fs = Object.values(S.F || {}); const h = hit(e, fs); if (h) { let o = h.object; while (o && !fs.includes(o)) o = o.parent; const id = Object.keys(S.F).find(k => S.F[k] === o); if (id) { down.mode = 'ftap'; down.id = id; } } } };
     S.pm = e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved = Math.max(down.moved, Math.hypot(dx, dy)); down.path += Math.hypot(e.clientX - down.lx, e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY;
       if (down.mode === 'food') { if (!S.food) return; const v = atPet(e); if (v) { S.world.worldToLocal(v); S.food.position.set(v.x, Math.max(0.3, v.y), v.z); S.food.userData.held = true; const hp = S.world.worldToLocal(S.pet.head.getWorldPosition(new T.Vector3())); if (S.food.position.distanceTo(hp) < 0.95) S.eatFood(); } return; }
       if (down.mode === 'item') { const g = onGround(e); if (g) { const it = down.it; it.position.set(Math.max(-5, Math.min(5, g.x)), 0.55, Math.max(-6, Math.min(3, g.z))); } return; }
@@ -344,7 +348,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (d.mode === 'furn') { const f = S.F[d.id]; f.position.y = 0; SPOT[d.id][0] = f.position.x; SPOT[d.id][1] = f.position.z; S.block = Object.keys(S.F).filter(k => k !== 'rug' && k !== 'bed').map(k => [SPOT[k][0], SPOT[k][1]]); S.o.onFurnMove && S.o.onFurnMove(d.id, +f.position.x.toFixed(2), +f.position.z.toFixed(2)); return; }
       const dy = e.clientY - d.y, dx = e.clientX - d.x, dt = performance.now() - d.t;
       if (d.mode !== 'pet' && dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 450 && !S.edit && !S.cleaning) { const r = S.doAct('fetch', null, [Math.max(-2.2, Math.min(2.2, dx / 80)), Math.max(-2.4, -0.6 + dy / 120)]); if (r !== 'sleeping') S.o.onFlick && S.o.onFlick(); return; }
-      if (d.moved < 6) { if (d.mode === 'lamp') { S.toggleLamp(); return; } if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); return; }
+      if (d.moved < 6) { if (d.mode === 'ftap' && d.id === 'lamp') { S.toggleLamp(); return; } if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); return; }
+        if (d.mode === 'ftap') { if (S.food || S.cleaning) return; S.useF(d.id); S.o.onFurnTap && S.o.onFurnTap(d.id); return; }
         if (d.mode === 'pet') { S.doAct('jump'); S.face('surprise', 0.8); S.hearts(3); S.o.onTap && S.o.onTap(); } } };
     el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu); el.addEventListener('pointercancel', S.pu);
     S.last = performance.now(); S.touch = S.last; S.fr = 0;
@@ -354,7 +359,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
   Stage.prototype.setToy = function (emoji) {
     if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
-    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.3); this.toy.position.set(1.35, 0, 0.55); this.toy.userData.e = emoji; this.toy.userData.from = 'main'; this.world.add(this.toy);
+    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.5); this.toy.position.set(1.35, 0, 0.55); this.toy.userData.e = emoji; this.toy.userData.from = 'main'; this.world.add(this.toy);
   };
   // 商店裡選了還沒買的玩具：放在旁邊的小展示台上、放大、慢慢自轉；寵物先坐到另一邊，不會跟商品疊在一起
   Stage.prototype.showcase = function (e) {
@@ -369,13 +374,13 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.setRoom = function (h) {
     const S = this; h = h || {}; if (S.home) S.world.remove(S.home); (S.items || []).forEach(it => { if (it.parent) it.parent.remove(it); }); if (S.carry && S.carry.userData.floor) S.carry = null; S.home = new T.Group(); S.F = {}; S.world.add(S.home); S.h = h; S.pick = []; S.items = [];
     for (const k in SPOT0) { SPOT[k] = SPOT0[k].slice(); const f = (h.fpos || {})[k]; if (f) { SPOT[k][0] = f[0]; SPOT[k][1] = f[1]; } } // 孩子自己擺過的家具位置
-    (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id, S.pet.kind); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; f.scale.setScalar(FSC[id] || 1); S.home.add(f); S.F[id] = f; });
+    (h.furn || []).forEach(id => { if (!SPOT[id]) return; const f = makeFurn(id, S.pet.kind); const sp = SPOT[id]; f.position.set(sp[0], 0, sp[1]); f.rotation.y = sp[2]; f.scale.setScalar(FSC[id] || 1); S.home.add(f); S.F[id] = f; f.traverse(m => { if (m.isMesh && m.material && m.material.blending !== T.AdditiveBlending) { m.material = m.material.clone(); m.userData.op0 = m.material.opacity; m.userData.tr0 = m.material.transparent; } }); f.userData.fa = 1; });
     S.block = Object.keys(S.F).filter(k => !['rug', 'bed'].includes(k)).map(k => [SPOT[k][0], SPOT[k][1]]);
     const put = (id, list, sc, y) => { const f = S.F[id]; if (!f) return; (list || []).slice(0, f.userData.slots.length).forEach((e, i) => { const it = smallItem(e); it.userData.e = e; it.userData.from = id; it.userData.wear = ['🎀', '👑', '🎩', '🕶️', '🎓'].includes(e) || !!WEAR_MAKERS[e]; S.pick.push(it); const sl = f.userData.slots[i]; it.scale.setScalar(sc); if (id === 'shelf') it.position.set(sl[0], sl[1], 0.02); else { it.position.set(sl[0], y, sl[1]); it.rotation.set(0.25 * (i - 1), i * 1.3, 0.2 * (1 - i)); } it.rotation.y += id === 'shelf' ? 0 : 0; f.add(it); }); };
     put('shelf', h.shelf, 0.42, 0); put('box', h.box, 0.4, 0.26);
     /* 地上的玩具：沒放進玩具箱、展示櫃的玩具都擺在地上，各有各的位置，不會疊在一起；位置可以被孩子或寵物移動 */
     const TSP = [[-1.5, 0.8], [1.9, -0.7], [-2.1, -0.5], [0.7, 1.5], [-0.8, 1.6], [2.3, 0.9], [-2.6, 1.2], [1.4, 1.9]]; let ti = 0;
-    (h.floor || []).slice(0, 8).forEach(e => { const it = makeToy(e); it.scale.setScalar(1.1); it.userData.e = e; it.userData.from = 'floor'; it.userData.floor = true;
+    (h.floor || []).slice(0, 8).forEach(e => { const it = makeToy(e); it.scale.setScalar(1.35); it.userData.e = e; it.userData.from = 'floor'; it.userData.floor = true;
       let q = (h.tpos || {})[e]; while (!q && ti < TSP.length) { const c = TSP[ti++]; if (!(S.block || []).some(b => Math.hypot(b[0] - c[0], b[1] - c[1]) < 1.3) && !S.items.some(o => Math.hypot(o.position.x - c[0], o.position.z - c[1]) < 0.8)) q = c; }
       q = q || [(Math.random() - 0.5) * 4, 1]; it.position.set(q[0], 0, q[1]); it.rotation.y = (e.length * 1.7) % 6; S.world.add(it); S.items.push(it); S.pick.push(it); });
     S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
@@ -386,10 +391,18 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.hearts = function (n) {
     const S = this; if (reduce) return; if (!S.heartTex) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#ff5a7a'; x.font = '52px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('♥', 32, 36); S.heartTex = new T.CanvasTexture(c); }
     S.fx = S.fx || []; for (let i = 0; i < n; i++) { const m = new T.Sprite(new T.SpriteMaterial({ map: S.heartTex, transparent: true, depthWrite: false })); m.scale.setScalar(0.35 + Math.random() * 0.15); m.position.set(S.pet.x + (Math.random() - 0.5) * 0.8, 1.9 + Math.random() * 0.3, S.pet.z + 0.3); m.userData = { t: 0, d: 1.2 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.3, delay: i * 0.12 }; S.world.add(m); S.fx.push(m); } };
+  // 家具上的一點（家具自己的座標）→ 寵物用的座標
+  Stage.prototype.fpt = function (id, x, y, z) { const f = this.F[id]; f.updateMatrixWorld(true); const v = f.localToWorld(new T.Vector3(x, y, z)); this.world.updateMatrixWorld(true); return this.world.worldToLocal(v); };
+  /* 去用某一件家具：小朋友點家具、或寵物自己想玩的時候 */
+  const USE = ['sofa', 'slide', 'aquarium', 'table', 'xtree', 'plant', 'tent', 'home', 'rug'];
+  Stage.prototype.useF = function (id) { const S = this; if (!S.F || !S.F[id]) return;
+    if (id === 'lamp') return S.toggleLamp(); if (id === 'bed') { S.forceBed = 'bed'; return S.go('sleep', 25 + Math.random() * 15); }
+    if (id === 'swing') return S.go('ride', 8); if (id === 'sandbox') return S.go('sand', 5); if (id === 'box') return S.go('box', 3.5); if (id === 'shelf') return S.go('shelf', 3);
+    if (!USE.includes(id)) return; S.go('use', 60); Object.assign(S.B, { f: id, ph: 0, k: 0, a: null, n: 0, sn: 0 }); S.status('usego'); };
   const BEDS = ['bed', 'home', 'tent'];
   Stage.prototype.hasBed = function () { return !!(this.F && BEDS.some(k => this.F[k])); };
   // 這次去哪裡睡：有的地方隨機挑一個（小床、寵物的家、帳篷）
-  Stage.prototype.pickBed = function () { const own = BEDS.filter(k => this.F && this.F[k]); this.sleepAt = own.length ? own[Math.floor(Math.random() * own.length)] : null; };
+  Stage.prototype.pickBed = function () { if (this.forceBed && this.F[this.forceBed]) { this.sleepAt = this.forceBed; this.forceBed = null; return; } const own = BEDS.filter(k => this.F && this.F[k]); this.sleepAt = own.length ? own[Math.floor(Math.random() * own.length)] : null; };
   Stage.prototype.tentDoor = function () { return this.front('tent', 1.35 * KR('tent')); };
   Stage.prototype.sleepSpot = function () { if (!(this.sleepAt && this.F[this.sleepAt])) this.pickBed(); const k = this.sleepAt && this.F[this.sleepAt] ? this.sleepAt : BEDS.find(b => this.F[b]); if (k === 'tent') return this.front('tent', -0.15 * KR('tent')); if (k === 'home') return this.front('home', 0.75 * KR('home')); return SPOT.bed; };
   Stage.prototype.front = function (id, d) { const sp = SPOT[id]; return [sp[0] + Math.sin(sp[2]) * d, sp[1] + Math.cos(sp[2]) * d]; };
@@ -418,8 +431,9 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (toy) w.push([toy.ball ? 'ball' : 'toy', 2.2]);
     if (S.F && S.F.swing) w.push(['ride', 0.6]); if (S.F && S.F.sandbox) w.push(['sand', 0.6]);
     if (S.boxFull) w.push(['box', 0.9]); if (S.shelfFull) w.push(['shelf', 0.7]); if (nap && S.hasBed()) w.push(['sleep', 0.3]);
+    if (S.F) USE.forEach(k => { if (S.F[k] && (k !== 'tent' || !night)) w.push(['u:' + k, k === 'slide' ? 0.6 : 0.4]); });
     let r = Math.random() * w.reduce((a, b) => a + b[1], 0);
-    for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { carry: 9, sniff: 3, yawn: 2.2, dirty: 2.5, look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
+    for (const [n, x] of w) if ((r -= x) < 0) return n.startsWith('u:') ? S.useF(n.slice(2)) : S.go(n, { carry: 9, sniff: 3, yawn: 2.2, dirty: 2.5, look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
   };
   Stage.prototype.doAct = function (a, x, to) {
     this.poke();
@@ -448,7 +462,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     let bodyY = 0, lean = 0, headX = 0, headYaw = 0, eyesOpen = true, breath = 2.2, amp = 1, legPhase = null, tailSpeed = p.kind === 'dog' ? 9 : 2.5, hop = 0, headDY = 0;
     const faceCam = -world.rotation.y;
     const walkTo = (x, z, stop, speed) => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz), want = Math.atan2(dx, dz); p.hd += angTo(p.hd, want) * 0.13; if (d > stop && Math.abs(angTo(p.hd, want)) < 0.7) { const sp = Math.min(d - stop, speed * dt); p.x += dx / d * sp; p.z += dz / d * sp; legPhase = t * (speed > 1.2 ? 13 : 9); } return d; };
-    if (S.inTent && B.name !== 'sleep') { const dr = S.tentDoor(); if (walkTo(dr[0], dr[1], 0.05, 0.8) < 0.12) S.inTent = false; else B.t = Math.min(B.t, 0.05); } // 睡醒先從帳篷門口走出來
+    if (S.inTent && B.name !== 'sleep' && !(B.name === 'use' && B.f === 'tent')) { const dr = S.tentDoor(); if (walkTo(dr[0], dr[1], 0.05, 0.8) < 0.12) S.inTent = false; else B.t = Math.min(B.t, 0.05); } // 睡醒先從帳篷門口走出來
     else if (!reduce) switch (B.name) {
       case 'idle': p.hd += angTo(p.hd, faceCam) * 0.06; headYaw = Math.sin(t * 0.8) * 0.15; if (B.t > B.dur) S.next(); break;
       case 'look': p.hd += angTo(p.hd, faceCam) * 0.05; headYaw = Math.sin(B.t * 2.2) * 0.6; headX = -0.08; if (B.t > B.dur) S.next(); break;
@@ -463,6 +477,44 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         if (S.onBed && S.sleepAt === 'tent') p.hd += angTo(p.hd, SPOT.tent[2]) * 0.1; // 頭朝門口睡
         else if (S.onBed && S.sleepAt === 'home') p.hd += angTo(p.hd, Math.PI) * 0.1;
         bodyY = -0.28; headDY = -0.35; headX = 0.32; eyesOpen = false; breath = 1.1; amp = 1.8; tailSpeed = 0; if (B.stir > 0) { B.stir -= dt; headYaw = Math.sin(B.stir * 18) * 0.12; } if (B.t > B.dur) { S.onBed = false; S.wokeAt = performance.now(); S.go('stretch', 2.4); } break;
+      case 'use': { const f = B.f, F = S.F && S.F[f]; if (!F) { S.go('look', 2); break; }
+        const P = (x, y, z) => S.fpt(f, x, y, z), fd = SPOT[f][2], ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        const go = (a, ph) => { if (walkTo(a.x, a.z, 0.04, 1.15) < 0.08) { B.ph = ph; B.t = 0; return true; } B.t = 0; return false; };
+        const hopFT = (a, b, h, dur, ph) => { const k = Math.min(1, B.t / dur), e = ease(k); p.x = a.x + (b.x - a.x) * e; p.z = a.z + (b.z - a.z) * e; B.ry = a.y + (b.y - a.y) * e + Math.sin(Math.PI * k) * h; legPhase = t * 11; if (k >= 1) { B.ph = ph; B.t = 0; } };
+        const face = (x, z, k) => { p.hd += angTo(p.hd, Math.atan2(x - p.x, z - p.z)) * (k || 0.15); };
+        const done = n => { B.ry = 0; S.go(n || (Math.random() < 0.5 ? 'spin' : 'look'), n === 'roll' ? 3.2 : 1.8); };
+        if (f === 'sofa') { const fr = P(0, 0, 1.25), seat = P(0, 0.6, 0.08); seat.y = Math.max(0.3, seat.y);
+          if (B.ph === 0) go(fr, 1); else if (B.ph === 1) { B.a = B.a || new T.Vector3(p.x, 0, p.z); hopFT(B.a, seat, 0.5, 0.6, 2); p.hd += angTo(p.hd, fd) * 0.2; }
+          else if (B.ph === 2) { if (B.t < 0.1) { S.status('sofa'); S.face('happy', 6); S.hearts(2); } p.hd += angTo(p.hd, fd) * 0.15; B.ry = seat.y; bodyY = -0.12; lean = -0.15; tailSpeed *= 1.5; eyesOpen = B.t < 2.5 || B.t > 5; headYaw = Math.sin(B.t * 0.8) * 0.2; breath = 1.4; if (B.t > 7) { B.ph = 3; B.t = 0; B.a = null; } }
+          else { B.a = B.a || new T.Vector3(p.x, B.ry, p.z); hopFT(B.a, fr, 0.4, 0.5, 9); if (B.ph === 9) done(); } }
+        else if (f === 'slide') { const b1 = P(0.95, 0, -0.75), b2 = P(-0.95, 0, -0.75), bot = Math.hypot(b1.x, b1.z) < Math.hypot(b2.x, b2.z) ? b1 : b2, top = P(0, 1.3, -0.45), lip = P(0, 1.27, -0.1), end = P(0, 0.1, 1.3), out = P(0, 0, 1.9);
+          if (B.ph === 0) { if (go(bot, 1)) S.status('slide'); }
+          else if (B.ph === 1) { const k = Math.min(1, B.t / 1.6); p.x = bot.x + (top.x - bot.x) * k; p.z = bot.z + (top.z - bot.z) * k; B.ry = top.y * k; p.hd += angTo(p.hd, fd) * 0.2; legPhase = t * 14; lean = -0.25; if (k >= 1) { B.ph = 2; B.t = 0; } }
+          else if (B.ph === 2) { p.x = top.x; p.z = top.z; B.ry = top.y; p.hd += angTo(p.hd, fd) * 0.2; tailSpeed *= 2.5; headYaw = Math.sin(B.t * 6) * 0.3; if (B.t < 0.1) S.face('surprise', 0.8); if (B.t > 0.9) { B.ph = 3; B.t = 0; S.status('slidego'); S.face('happy', 3); } }
+          else if (B.ph === 3) { const k = Math.min(1, B.t / 0.95), e = k * k; const a = B.t < 0.15 ? top : lip; p.x = a.x + (end.x - a.x) * e; p.z = a.z + (end.z - a.z) * e; B.ry = a.y + (end.y - a.y) * e; lean = 0.35; p.hd = fd; tailSpeed = 0; eyesOpen = false; if (k >= 1) { B.ph = 4; B.t = 0; S.hearts(3); } }
+          else if (B.ph === 4) { B.ry = 0; const k = Math.min(1, B.t / 0.4); p.x += (out.x - p.x) * k * 0.3; p.z += (out.z - p.z) * k * 0.3; hop = Math.abs(Math.sin(B.t * 9)) * 0.25; if (B.t > 0.8) { B.n = (B.n || 0) + 1; if (B.n < 2 && Math.random() < 0.6) { B.ph = 0; B.t = 0; } else done('spin'); } } }
+        else if (f === 'aquarium') { const fr = P(0, 0, 1.05);
+          if (B.ph === 0) { if (go(fr, 1)) { S.status('aquarium'); F.userData.ex = 6; } }
+          else { const sp = SPOT.aquarium; face(sp[0], sp[1], 0.2); headYaw = Math.sin(t * 1.9) * 0.45; headX = -0.15; tailSpeed *= 2; if (Math.sin(B.t * 2.2) > 0.85 && p.legs[0]) { p.legs[0].position.y = p.legs[0].userData.y + 0.35; p.legs[0].position.z = p.legs[0].userData.z + 0.18; S.face('surprise', 0.4); } else if (p.legs[0]) p.legs[0].position.z = p.legs[0].userData.z; if (B.t > 6) { if (p.legs[0]) p.legs[0].position.z = p.legs[0].userData.z; S.hearts(2); done(); } } }
+        else if (f === 'table') { const sl = P(0.95, 0, 0.55), stool = P(0.95, 0.44, 0), mid = SPOT.table;
+          if (B.ph === 0) go(sl, 1); else if (B.ph === 1) { B.a = B.a || new T.Vector3(p.x, 0, p.z); hopFT(B.a, stool, 0.45, 0.55, 2); face(mid[0], mid[1], 0.2); }
+          else if (B.ph === 2) { if (B.t < 0.1) { S.status('table'); S.face('happy', 5); } face(mid[0], mid[1], 0.2); B.ry = stool.y; bodyY = -0.1; headX = Math.sin(B.t * 1.3) > 0.4 ? 0.3 : -0.1; tailSpeed *= 1.8; if (B.t > 5) { B.ph = 3; B.t = 0; B.a = null; } }
+          else { B.a = B.a || new T.Vector3(p.x, B.ry, p.z); hopFT(B.a, sl, 0.35, 0.45, 9); if (B.ph === 9) done(); } }
+        else if (f === 'xtree') { const fr = P(0, 0, 1.4);
+          if (B.ph === 0) { if (go(fr, 1)) { S.status('xtree'); F.userData.ex = 5; S.face('surprise', 1); } }
+          else { const sp = SPOT.xtree; face(sp[0], sp[1], 0.2); headX = -0.4; tailSpeed *= 2.5; hop = B.t > 1.2 ? Math.abs(Math.sin(B.t * 6)) * 0.2 : 0; if (B.t > 1.2 && B.t < 1.3) S.face('happy', 4); if (B.t > 4.5) { S.hearts(3); done('spin'); } } }
+        else if (f === 'plant') { const fr = P(0, 0, 0.95);
+          if (B.ph === 0) { if (go(fr, 1)) S.status('plant'); }
+          else { const sp = SPOT.plant; face(sp[0], sp[1], 0.2); if (B.t < 2.2) { headX = 0.15 + Math.max(0, Math.sin(B.t * 14)) * 0.08; eyesOpen = B.t < 1.4; } else if (B.t < 2.6) { if (!B.sn) { B.sn = 1; S.status('sneeze'); S.face('surprise', 1.2); F.userData.ex = 1.2; S.o.onSneeze && S.o.onSneeze(); } headX = -0.35; hop = 0.25; lean = -0.2; } else { headX = 0; S.face('happy', 1.5); if (B.t > 3.6) done(); } } }
+        else if (f === 'tent') { const dr = S.tentDoor(), ins = S.fpt('tent', 0, 0, -0.1);
+          if (B.ph === 0) { if (go(new T.Vector3(dr[0], 0, dr[1]), 1)) S.status('tent'); }
+          else if (B.ph === 1) { if (walkTo(ins.x, ins.z, 0.04, 0.7) < 0.08) { B.ph = 2; B.t = 0; S.inTent = true; } else B.t = 0; }
+          else { p.hd += angTo(p.hd, fd) * 0.12; bodyY = -0.15; headYaw = Math.sin(B.t * 1.5) * 0.5; headX = Math.sin(B.t * 3) > 0.7 ? -0.2 : 0; tailSpeed *= 2; if (B.t > 1 && B.t < 1.1) S.face('happy', 4); if (B.t > 6) done('look'); } }
+        else if (f === 'home') { const fr = S.front('home', 0.95 * KR('home'));
+          if (B.ph === 0) { if (go(new T.Vector3(fr[0], 0, fr[1]), 1)) S.status('homepeek'); }
+          else { if (B.t < 2.5) { p.hd += angTo(p.hd, fd + Math.PI) * 0.15; headX = 0.3; lean = 0.15; tailSpeed *= 2.5; } else { p.hd += angTo(p.hd, faceCam) * 0.12; if (B.t < 2.6) S.face('happy', 2); hop = Math.abs(Math.sin(B.t * 6)) * 0.12; } if (B.t > 4.2) done(); } }
+        else if (f === 'rug') { const c = SPOT.rug; if (walkTo(c[0], c[1] + 0.2, 0.05, 1.1) < 0.1) { S.status('rug'); done('roll'); } else B.t = 0; }
+        break; }
       case 'ride': { const sp = SPOT.swing; if (!S.ride) { const f = S.front('swing', 1.0 * KR('swing')); if (walkTo(f[0], f[1], 0.05, 1.1) < 0.08) { S.ride = true; p.x = sp[0]; p.z = sp[1]; } B.t = Math.min(B.t, 0.1); } else { p.hd = sp[2]; bodyY = -0.1; lean = -0.1; tailSpeed *= 2; eyesOpen = Math.sin(t * 1.6) > -0.6; } if (B.t > B.dur) { S.ride = false; const f = S.front('swing', 1.0 * KR('swing')); p.x = f[0]; p.z = f[1]; S.go('spin', 1.4); } break; }
       case 'sand': { const sp = SPOT.sandbox; const d = walkTo(sp[0], sp[1] - 0.1, 0.4, 1.0); if (d < 0.45) { headX = 0.35 + Math.max(0, Math.sin(B.t * 10)) * 0.25; headDY = -0.15; tailSpeed *= 2; if (p.legs[0]) p.legs[0].position.y = p.legs[0].userData.y + Math.abs(Math.sin(B.t * 12)) * 0.15; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
       case 'stretch': p.hd += angTo(p.hd, faceCam) * 0.05; { const k = Math.sin(Math.min(1, B.t / B.dur) * Math.PI); lean = 0.38 * k; bodyY = -0.06 * k; headX = -0.25 * k; eyesOpen = k < 0.6; tailSpeed *= 0.5; } if (B.t > B.dur) S.go('look', 2); break;
@@ -504,10 +556,18 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         break; }
     } else p.hd += angTo(p.hd, faceCam) * 0.1;
     if (S.F) for (const k in S.F) { const a = S.F[k].userData.anim; if (a) a(t); }
+    S.followCam(dt);
+    /* 家具擋到寵物的時候，那件家具變半透明，小朋友永遠看得到寵物 */
+    if (S.F && S.cam && (S.fr % 6 === 0)) { const fs = Object.values(S.F), hide = new Set(); const c = S.cam.position, sc = p.root.scale.x;
+      [1.0, 2.2].forEach(hy => { const tg = p.root.getWorldPosition(new T.Vector3()); tg.y += hy * sc; const dir = tg.clone().sub(c), dist = dir.length(); S.rcF = S.rcF || new T.Raycaster(); S.rcF.camera = S.cam; S.rcF.set(c, dir.normalize()); S.rcF.far = dist - 0.4 * sc;
+        S.rcF.intersectObjects(fs, true).forEach(h => { let o = h.object; while (o && !fs.includes(o)) o = o.parent; if (o && o !== S.F.rug) hide.add(o); }); });
+      fs.forEach(f => { f.userData.fw = hide.has(f) ? 0.28 : 1; }); }
+    if (S.F) for (const k in S.F) { const f = S.F[k], w = f.userData.fw === undefined ? 1 : f.userData.fw; if (Math.abs((f.userData.fa || 1) - w) > 0.01) { f.userData.fa = (f.userData.fa || 1) + (w - (f.userData.fa || 1)) * Math.min(1, dt * 6); const a = f.userData.fa;
+      f.traverse(m => { if (m.isMesh && m.userData.op0 !== undefined) { m.material.opacity = m.userData.op0 * a; m.material.transparent = m.userData.tr0 || a < 0.99; m.material.depthWrite = a > 0.99; } }); } }
     if (S.toy && S.toy.userData.kite) { const k = S.toy.userData.kite; k.position.y = 2.6 + Math.sin(t * 1.3) * 0.15; k.rotation.z = Math.sin(t * 1.7) * 0.2; }
     // 套用姿勢
     if (S.manT && now < S.manT) p.hd = S.manHd;
-    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; const ro = B.rxo || 0; p.root.position.set(p.x + Math.cos(p.hd) * ro + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), (B.ry || 0) + (S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed ? 0.26 * KR('bed') : 0), p.z - Math.sin(p.hd) * ro + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.order = 'YXZ'; p.root.rotation.y = p.hd; p.root.rotation.x = B.flipX || 0; if (B.flipX) { const th = B.flipX; p.root.position.x -= Math.sin(th) * Math.sin(p.hd); p.root.position.y += 1 - Math.cos(th); p.root.position.z -= Math.sin(th) * Math.cos(p.hd); } p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
+    { const sw = S.ride && S.F && S.F.swing ? Math.sin(t * 1.6) * 0.35 : 0; const ro = B.rxo || 0; p.root.position.set(p.x + Math.cos(p.hd) * ro + Math.sin(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing'), (B.ry || 0) + (S.ride ? (0.32 + (1 - Math.cos(sw)) * 1.2) * KR('swing') : S.onBed && S.sleepAt === 'bed' ? 0.26 * KR('bed') : 0), p.z - Math.sin(p.hd) * ro + Math.cos(SPOT.swing[2]) * Math.sin(sw) * 1.4 * KR('swing')); } p.root.rotation.order = 'YXZ'; p.root.rotation.y = p.hd; p.root.rotation.x = B.flipX || 0; if (B.flipX) { const th = B.flipX; p.root.position.x -= Math.sin(th) * Math.sin(p.hd); p.root.position.y += 1 - Math.cos(th); p.root.position.z -= Math.sin(th) * Math.cos(p.hd); } p.root.rotation.z = (B.rz || 0) + (p.kind === 'penguin' && legPhase !== null ? Math.sin(legPhase) * 0.08 : 0);
     const br = reduce ? 0 : Math.sin(t * breath);
     p.body.scale.set(1 + br * 0.012 * amp, (1 - br * 0.018 * amp) * (B.name === 'sleep' ? 0.86 : 1), 1 + br * 0.012 * amp);
     p.body.position.y = bodyY + hop; p.body.rotation.x = lean + (B.name === 'sleep' ? 0.12 : 0);
@@ -558,6 +618,10 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   };
   Stage.prototype.eatFood = function () { const S = this; if (!S.food) return; S.world.remove(S.food); S.food = null; S.feedId = S.foodId; S.go('eat', 3.2); S.face('happy', 3); S.hearts(4); const d = S.foodDone; S.foodDone = null; d && d(); };
   Stage.prototype.setEdit = function (on) { this.edit = !!on; this.poke(); };
+  Stage.prototype.followCam = function (dt) { const S = this; if (!S.placeCam || S.camD === undefined) return; const full = S.edit || S.cleaning; const td = full ? S.camFull : S.camD;
+    let tx = 0; if (!full && S.camL > 0) { const v = S.pet.root.getWorldPosition(new T.Vector3()); tx = Math.max(-S.camL, Math.min(S.camL, v.x * 0.95)); }
+    const ty = full ? 1.3 : 1.3 + Math.max(0, (S.B.ry || 0) - 0.3) * 0.75; S.camY += (ty - S.camY) * Math.min(1, dt * 2);
+    const k = Math.min(1, dt * 1.6); const nx = S.camX + (tx - S.camX) * k, nd = S.camNow + (td - S.camNow) * k; if (Math.abs(nx - S.camX) + Math.abs(nd - S.camNow) + Math.abs(ty - S.camY) > 0.0005) { S.camX = nx; S.camNow = nd; S.placeCam(); } };
   // 3D 地面：顏色跟背景圖的地面一樣，越遠越淡，接到背景的地平線；有草、沙、雪、木紋等紋路，寵物走遠會有透視感
   const GROUND = { grass: ['#8ccf6a', '#6db552', 'grass'], alishan: ['#6a9a5a', '#4f7f42', 'grass'], autumn: ['#d9a45a', '#c48a42', 'leaf'], beach: ['#f5e0ae', '#ecca86', 'sand'], candy: ['#f8a9c8', '#f08ab5', 'dot'], castle: ['#a5e0a0', '#86c96a', 'grass'], forest: ['#6aa84f', '#4f8f3a', 'grass'], garden: ['#86c96a', '#68b052', 'grass'], nightmarket: ['#6b4a3a', '#4e342e', 'tile'], ocean: ['#e8d49a', '#d8bd7a', 'sand'], snow: ['#f4f8ff', '#dfe9f7', 'snow'], space: ['#cfd3dc', '#9aa1b0', 'crater'], sunmoon: ['#86c96a', '#6aa84f', 'grass'], taipei101: ['#3b4466', '#262c44', 'tile'], wood: ['#c98c52', '#b07440', 'plank'] };
   function groundTex(c0, c1, kind) {
