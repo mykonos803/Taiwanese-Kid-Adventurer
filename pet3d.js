@@ -349,7 +349,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
 
   /* ---------- 會動的舞台 ---------- */
-  const LABEL = { carry: '叼著玩具到處走', wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西', sofa: '坐在沙發上，好舒服', slide: '在溜滑梯！', slidego: '咻——溜下來了！', aquarium: '在看魚游來游去', table: '坐在小椅子上等點心', xtree: '看聖誕樹亮晶晶', plant: '在聞盆栽…', sneeze: '哈啾！', tent: '躲在帳篷裡', homepeek: '在家門口探頭', rug: '在地毯上打滾', lamp: '在看檯燈', usego: '跑過去囉', xlights: '看燈串一閃一閃', xsnow: '在跟雪人玩', xsanta: '跟聖誕老公公打招呼', xgifts: '在拆禮物！', xdeer: '跟小麋鹿玩', xmusic: '聽音樂盒跳舞' };
+  const LABEL = { carry: '叼著玩具到處走', wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西', sofa: '坐在沙發上，好舒服', slide: '在溜滑梯！', slidego: '咻——溜下來了！', aquarium: '在看魚游來游去', table: '坐在小椅子上等點心', xtree: '看聖誕樹亮晶晶', plant: '在聞盆栽…', sneeze: '哈啾！', tent: '躲在帳篷裡', homepeek: '在家門口探頭', rug: '在地毯上打滾', lamp: '在看檯燈', usego: '跑過去囉', xlights: '看燈串一閃一閃', xsnow: '在跟雪人玩', xsanta: '跟聖誕老公公打招呼', xsnowhi: '雪人來找你玩了！', xsantahi: '聖誕老公公來打招呼', xdeerhi: '小麋鹿跑過來蹭蹭', xgifts: '在拆禮物！', xdeer: '跟小麋鹿玩', xmusic: '聽音樂盒跳舞' };
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const angTo = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
   function Stage(el, o) {
@@ -446,9 +446,39 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.useF = function (id) { const S = this; if (!S.F || !S.F[id]) return;
     if (id === 'lamp') return S.toggleLamp(); if (id === 'bed') { S.forceBed = 'bed'; return S.go('sleep', 25 + Math.random() * 15); }
     if (id === 'swing') return S.go('ride', 8); if (id === 'sandbox') return S.go('sand', 5); if (id === 'box') return S.go('box', 3.5); if (id === 'shelf') return S.go('shelf', 3);
-    if (!USE.includes(id)) return;
+    if (!USE.includes(id)) return; if (CRIT[id] && S.F[id]) S.F[id].userData.ex = 3;
     if (id === 'xmusic') { const sec = (S.o.onMusic && S.o.onMusic()) || 12; S.musicEnd = performance.now() + sec * 1000; S.F.xmusic.userData.ex = sec; } // 音樂盒一點就先唱，寵物再跑過去跳舞
-    S.go('use', 60); Object.assign(S.B, { f: id, ph: 0, k: 0, a: null, n: 0, sn: 0 }); S.status('usego'); };
+    S.go('use', 60); Object.assign(S.B, { f: id, ph: 0, k: 0, a: null, n: 0, sn: 0, cx: undefined, cz: undefined }); S.status('usego'); };
+
+  /* ===== 會走動的聖誕朋友：雪人、聖誕老公公、小麋鹿 =====
+     平常在自己的位置附近慢慢逛、停下來東張西望；偶爾跑去找寵物打招呼（雪人帽子跳、聖誕老公公揮手、小麋鹿蹭蹭），寵物也會開心回應。
+     擺家具或打掃時回到原位站好；寵物來找它玩的時候停下來看著寵物。 */
+  const CRIT = { xsnow: { sp: 0.6, r: 2.2, hop: 0.16 }, xsanta: { sp: 0.95, r: 2.6, hop: 0.05 }, xdeer: { sp: 1.3, r: 3.0, hop: 0.1 } };
+  Stage.prototype.critters = function (dt, t) { const S = this; if (!S.F) return;
+    for (const id in CRIT) { const f = S.F[id]; if (!f) continue; const c = CRIT[id], u = f.userData, sp = SPOT[id], k = KR(id);
+      if (!u.cr) u.cr = { m: 'rest', t: 1 + Math.random() * 3, tx: sp[0], tz: sp[1], ph: Math.random() * 6 };
+      const cr = u.cr, b = f.children; let moving = false;
+      if (S.edit || S.cleaning) { f.position.x += (sp[0] - f.position.x) * Math.min(1, dt * 6); f.position.z += (sp[1] - f.position.z) * Math.min(1, dt * 6); f.rotation.y = sp[2]; f.position.y = 0; cr.m = 'rest'; cr.t = 2; continue; }
+      const busy = S.B.name === 'use' && S.B.f === id;
+      if (busy) { const a = Math.atan2(S.pet.x - f.position.x, S.pet.z - f.position.z); f.rotation.y += angTo(f.rotation.y, a) * Math.min(1, dt * 5); f.position.y = 0; continue; }
+      cr.t -= dt;
+      if (cr.m === 'rest' && cr.t <= 0) { // 決定下一步：大多在附近逛逛，偶爾去找寵物
+        const free = !['sleep', 'use', 'ride', 'sand', 'carry', 'eat'].includes(S.B.name) && !S.food;
+        if (free && Math.random() < 0.3) { cr.m = 'visit'; cr.t = 20; }
+        else { const a = Math.random() * Math.PI * 2, r = Math.random() * c.r * k * 0.6; cr.tx = Math.max(-5, Math.min(5, sp[0] + Math.sin(a) * r)); cr.tz = Math.max(-6, Math.min(2.5, sp[1] + Math.cos(a) * r)); cr.m = 'walk'; cr.t = 10; } }
+      if (cr.m === 'visit') { const a = Math.atan2(f.position.x - S.pet.x, f.position.z - S.pet.z), rr = 1.5 * Math.max(1, k * 0.8); cr.tx = S.pet.x + Math.sin(a) * rr; cr.tz = S.pet.z + Math.cos(a) * rr; }
+      if (cr.m === 'walk' || cr.m === 'visit') { const dx = cr.tx - f.position.x, dz = cr.tz - f.position.z, d = Math.hypot(dx, dz);
+        if (d > 0.12 && cr.t > 0) { const st = Math.min(d, c.sp * dt); f.position.x += dx / d * st; f.position.z += dz / d * st; f.rotation.y += angTo(f.rotation.y, Math.atan2(dx, dz)) * Math.min(1, dt * 5); moving = true; }
+        else if (cr.m === 'visit' && cr.t > 0) { // 到了寵物旁邊：打招呼
+          const a = Math.atan2(S.pet.x - f.position.x, S.pet.z - f.position.z); f.rotation.y = a; u.ex = 3;
+          if (!['sleep', 'use'].includes(S.B.name)) { S.manHd = Math.atan2(f.position.x - S.pet.x, f.position.z - S.pet.z); S.manT = performance.now() + 2500; S.face('happy', 2.5); S.hearts(2); S.status(id + 'hi'); }
+          cr.m = 'rest'; cr.t = 5 + Math.random() * 5; }
+        else { cr.m = 'rest'; cr.t = 3 + Math.random() * 6; } }
+      // 走路的樣子：雪人一蹦一蹦、聖誕老公公左右搖、小麋鹿小跑步
+      cr.ph += dt * (moving ? 9 : 1.2);
+      f.position.y = moving ? Math.abs(Math.sin(cr.ph)) * c.hop * (FSC[id] || 1) : 0;
+      const rock = moving ? Math.sin(cr.ph) * (id === 'xsanta' ? 0.12 : 0.06) : Math.sin(cr.ph) * 0.02;
+      if (b[0]) f.rotation.z = rock; } };
   const BEDS = ['bed', 'home', 'tent'];
   Stage.prototype.hasBed = function () { return !!(this.F && BEDS.some(k => this.F[k])); };
   // 這次去哪裡睡：有的地方隨機挑一個（小床、寵物的家、帳篷）
@@ -563,14 +593,14 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         else if (f === 'home') { const fr = S.front('home', 0.95 * KR('home'));
           if (B.ph === 0) { if (go(new T.Vector3(fr[0], 0, fr[1]), 1)) S.status('homepeek'); }
           else { if (B.t < 2.5) { p.hd += angTo(p.hd, fd + Math.PI) * 0.15; headX = 0.3; lean = 0.15; tailSpeed *= 2.5; } else { p.hd += angTo(p.hd, faceCam) * 0.12; if (B.t < 2.6) S.face('happy', 2); hop = Math.abs(Math.sin(B.t * 6)) * 0.12; } if (B.t > 4.2) done(); } }
-        else if (['xlights', 'xsnow', 'xsanta', 'xgifts', 'xdeer'].includes(f)) { const fr = P(0, 0, f === 'xgifts' ? 1.0 : 1.2), sp = SPOT[f];
+        else if (['xlights', 'xsnow', 'xsanta', 'xgifts', 'xdeer'].includes(f)) { const fr = P(0, 0, f === 'xgifts' ? 1.0 : 1.2), sp = CRIT[f] ? [F.position.x, F.position.z] : SPOT[f];
           if (B.ph === 0) { if (go(fr, 1)) { S.status(f); F.userData.ex = 4.5; S.face(f === 'xgifts' || f === 'xsanta' ? 'surprise' : 'happy', 1); } }
           else { const dur = 4.5; face(sp[0], sp[1], 0.2);
             if (f === 'xlights') { headX = -0.35; headYaw = Math.sin(B.t * 2) * 0.35; tailSpeed *= 2.5; }
             else if (f === 'xsnow') { headX = B.t < 1.5 ? 0.1 + Math.max(0, Math.sin(B.t * 14)) * 0.06 : -0.15; hop = B.t > 1.6 ? Math.abs(Math.sin(B.t * 6)) * 0.2 : 0; if (B.t > 1.5 && B.t < 1.6) S.face('happy', 3); }
             else if (f === 'xsanta') { if (p.legs[0]) { p.legs[0].position.y = p.legs[0].userData.y + 0.4 + Math.sin(B.t * 10) * 0.08; p.legs[0].position.z = p.legs[0].userData.z + 0.15; } headX = -0.2; tailSpeed *= 3; if (B.t > 1 && B.t < 1.1) S.hearts(3); }
             else if (f === 'xgifts') { headX = 0.2; hop = Math.abs(Math.sin(B.t * 5)) * 0.15; tailSpeed *= 3; if (B.t > 1.2 && B.t < 1.3) { S.face('happy', 3); S.hearts(4); } }
-            else { const a = B.t * 1.6, r = 1.15 * KR(f), cx = sp[0] * 0.85, cz = sp[1] * 0.85; p.x = Math.max(-5, Math.min(5, cx + Math.sin(a) * r)); p.z = cz + Math.cos(a) * r; p.hd = a + Math.PI / 2; legPhase = t * 12; hop = Math.abs(Math.sin(B.t * 8)) * 0.12; }
+            else { const a = B.t * 1.6, r = 1.15 * KR(f), cx = B.cx !== undefined ? B.cx : (B.cx = sp[0] * 0.85), cz = B.cz !== undefined ? B.cz : (B.cz = sp[1] * 0.85); p.x = Math.max(-5, Math.min(5, cx + Math.sin(a) * r)); p.z = cz + Math.cos(a) * r; p.hd = a + Math.PI / 2; legPhase = t * 12; hop = Math.abs(Math.sin(B.t * 8)) * 0.12; }
             if (B.t > dur) { if (p.legs[0]) { p.legs[0].position.y = p.legs[0].userData.y; p.legs[0].position.z = p.legs[0].userData.z; } done(f === 'xsanta' ? 'look' : 'spin'); } } }
         else if (f === 'xmusic') { const fr = P(0, 0, 1.1);
           if (B.ph === 0) { if (go(fr, 1)) { const sec = Math.max(0, ((S.musicEnd || 0) - performance.now()) / 1000); if (sec < 1) { done(); } else { S.go('dance', sec); S.status('xmusic'); S.face('happy', sec); S.hearts(3); } } } }
@@ -617,7 +647,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         break; }
     } else p.hd += angTo(p.hd, faceCam) * 0.1;
     if (S.F) for (const k in S.F) { const a = S.F[k].userData.anim; if (a) a(t); }
-    S.followCam(dt);
+    S.critters(dt, t); S.followCam(dt);
     /* 家具擋到寵物的時候，那件家具變半透明，小朋友永遠看得到寵物 */
     if (S.F && S.cam && (S.fr % 6 === 0)) { const fs = Object.values(S.F), hide = new Set(); const c = S.cam.position, sc = p.root.scale.x;
       [1.0, 2.2].forEach(hy => { const tg = p.root.getWorldPosition(new T.Vector3()); tg.y += hy * sc; const dir = tg.clone().sub(c), dist = dir.length(); S.rcF = S.rcF || new T.Raycaster(); S.rcF.camera = S.cam; S.rcF.set(c, dir.normalize()); S.rcF.far = dist - 0.4 * sc;
@@ -701,7 +731,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const B = 1024, bc = document.createElement('canvas'); bc.width = bc.height = B; const y = bc.getContext('2d');
     const gr = y.createLinearGradient(0, 0, 0, B); gr.addColorStop(0, c0); gr.addColorStop(1, c1); y.fillStyle = gr; y.fillRect(0, 0, B, B);
     const pt = y.createPattern(cv, 'repeat'); y.save(); y.scale(B / 5 / N, B / 5 / N); y.fillStyle = pt; y.globalAlpha = 0.9; y.fillRect(0, 0, N * 5, N * 5); y.restore();
-    y.globalCompositeOperation = 'destination-in'; const v = y.createLinearGradient(0, 0, 0, B); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(0.42, 'rgba(0,0,0,0)'); v.addColorStop(0.5, 'rgba(0,0,0,1)'); v.addColorStop(0.6, 'rgba(0,0,0,1)'); v.addColorStop(0.7, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = v; y.fillRect(0, 0, B, B);
+    y.globalCompositeOperation = 'destination-in'; const v = y.createLinearGradient(0, 0, 0, B); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(0.14, 'rgba(0,0,0,0)'); v.addColorStop(0.24, 'rgba(0,0,0,1)'); // 地面往後延伸，放在後面的家具和聖誕朋友才會站在草地上 v.addColorStop(0.6, 'rgba(0,0,0,1)'); v.addColorStop(0.7, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = v; y.fillRect(0, 0, B, B);
     const h = y.createLinearGradient(0, 0, B, 0); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.1, 'rgba(0,0,0,1)'); h.addColorStop(0.9, 'rgba(0,0,0,1)'); h.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = h; y.fillRect(0, 0, B, B);
     const t = new T.CanvasTexture(bc); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
   }
