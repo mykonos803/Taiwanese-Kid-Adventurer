@@ -384,7 +384,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (!S.edit && !S.cleaning) { const cand = [...(S.pick || []), S.toy].filter(o => o && o !== S.carry); const h = hit(e, cand); if (h) { let o = h.object; while (o && !cand.includes(o)) o = o.parent; if (o) { const wp = o.getWorldPosition(new T.Vector3()); if (o.parent !== S.world) { S.world.attach(o); } o.userData.held = true; down.mode = 'item'; down.it = o; down.y0 = wp.y; o.userData.sc0 = o.userData.sc0 || o.scale.x; if (o.userData.from !== 'main' && o.userData.from !== 'floor') o.scale.setScalar(Math.max(o.scale.x, 0.9)); S.face('surprise', 0.6); return; } } }
       if (hit(e, [S.pet.root])) { down.mode = 'pet'; return; }
       if (!S.edit && !S.cleaning) { const fs = Object.values(S.F || {}); const h = hit(e, fs); if (h) { let o = h.object; while (o && !fs.includes(o)) o = o.parent; const id = Object.keys(S.F).find(k => S.F[k] === o); if (id) { down.mode = 'ftap'; down.id = id; } } } };
-    S.pm = e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved = Math.max(down.moved, Math.hypot(dx, dy)); down.path += Math.hypot(e.clientX - down.lx, e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY;
+    S.pm = e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved = Math.max(down.moved, Math.hypot(dx, dy)); down.path += Math.hypot(e.clientX - down.lx, e.clientY - down.ly); { const nt = performance.now(), sdt = nt - (down.lt || down.t); if (sdt > 0) down.vy = (e.clientY - down.ly) / sdt; down.lt = nt; } down.lx = e.clientX; down.ly = e.clientY;
       if (down.mode === 'food') { if (!S.food) return; const v = atPet(e); if (v) { S.world.worldToLocal(v); S.food.position.set(v.x, Math.max(0.3, v.y), v.z); S.food.userData.held = true; const hp = S.world.worldToLocal(S.pet.head.getWorldPosition(new T.Vector3())); if (S.food.position.distanceTo(hp) < 0.95) S.eatFood(); } return; }
       if (down.mode === 'item') { const g = onGround(e); if (g) { const it = down.it; it.position.set(Math.max(-5, Math.min(5, g.x)), 0.55, Math.max(-6, Math.min(3, g.z))); } return; }
       if (down.mode === 'furn') { const g = onGround(e); if (g) { const f = S.F[down.id]; f.position.x = Math.max(-5, Math.min(5, g.x)); f.position.z = Math.max(-6.2, Math.min(2.6, g.z)); } return; }
@@ -395,11 +395,12 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (d.mode === 'item') { S.dropItem(d.it); return; }
       if (d.mode === 'furn') { const f = S.F[d.id]; f.position.y = 0; SPOT[d.id][0] = f.position.x; SPOT[d.id][1] = f.position.z; S.block = Object.keys(S.F).filter(k => k !== 'rug' && k !== 'bed').map(k => [SPOT[k][0], SPOT[k][1]]); S.o.onFurnMove && S.o.onFurnMove(d.id, +f.position.x.toFixed(2), +f.position.z.toFixed(2)); return; }
       const dy = e.clientY - d.y, dx = e.clientX - d.x, dt = performance.now() - d.t;
-      if (d.mode !== 'pet' && dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 450 && !S.edit && !S.cleaning) { const r = S.doAct('fetch', null, [Math.max(-2.2, Math.min(2.2, dx / 80)), Math.max(-2.4, -0.6 + dy / 120)]); if (r !== 'sleeping') S.o.onFlick && S.o.onFlick(); return; }
+      /* 丟球要真的「往上用力一揮」：從空地開始、往上至少 90 點、0.08～0.5 秒內、放手前還在快速往上。只是點一下或慢慢滑，不會丟球 */
+      if (d.mode === 'rot' && dy < -90 && Math.abs(dy) > Math.abs(dx) * 1.5 && dt > 80 && dt < 500 && (d.vy || 0) < -0.45 && !S.edit && !S.cleaning) { const r = S.doAct('fetch', null, [Math.max(-2.2, Math.min(2.2, dx / 80)), Math.max(-2.4, -0.6 + dy / 120)]); if (r !== 'sleeping') S.o.onFlick && S.o.onFlick(); return; }
       if (d.moved < 6) { if (d.mode === 'ftap' && d.id === 'lamp') { S.toggleLamp(); return; } if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); return; }
         if (d.mode === 'ftap') { if (S.food || S.cleaning) return; S.useF(d.id); S.o.onFurnTap && S.o.onFurnTap(d.id); return; }
         if (d.mode === 'pet') { S.doAct('jump'); S.face('surprise', 0.8); S.hearts(3); S.o.onTap && S.o.onTap(); } } };
-    el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu); el.addEventListener('pointercancel', S.pu);
+    el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu); S.pc = () => { const d = down; down = null; if (d && d.mode === 'item') S.dropItem(d.it); if (d && d.mode === 'food' && S.food) S.food.userData.held = false; }; el.addEventListener('pointercancel', S.pc); // 被系統打斷（例如捲動頁面）時不算任何手勢
     S.last = performance.now(); S.touch = S.last; S.fr = 0;
     /* 省電：寵物在睡覺、發呆、坐著而且沒人碰的時候，少畫幾格（睡覺 1/3、安靜時 1/2）；切到背景時瀏覽器本來就會停 */
     S.loop = now => { if (!S.alive) return; S.raf = requestAnimationFrame(S.loop); if (S.hold) return; S.fr++; const idle = now - S.touch > 15000 && !S.act && !S.food && !S.edit && !S.cleaning;
@@ -678,9 +679,9 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.eatFood = function () { const S = this; if (!S.food) return; S.world.remove(S.food); S.food = null; S.feedId = S.foodId; S.go('eat', 3.2); S.face('happy', 3); S.hearts(4); const d = S.foodDone; S.foodDone = null; d && d(); };
   Stage.prototype.setEdit = function (on) { this.edit = !!on; this.poke(); };
   Stage.prototype.followCam = function (dt) { const S = this; if (!S.placeCam || S.camD === undefined) return; const full = S.edit || S.cleaning; const td = full ? S.camFull : S.camD;
-    let tx = 0; if (!full && S.camL > 0) { const v = S.pet.root.getWorldPosition(new T.Vector3()); tx = Math.max(-S.camL, Math.min(S.camL, v.x * 0.95)); }
+    let tx = 0; if (!full && S.camL > 0) { const v = S.pet.root.getWorldPosition(new T.Vector3()); tx = Math.max(-5.2, Math.min(5.2, v.x)); } // 鏡頭直接對準寵物（不再被房間邊界卡住），寵物跑到最左最右也看得到
     const ty = full ? 1.3 : 1.3 + Math.max(0, (S.B.ry || 0) - 0.3) * 0.75; S.camY += (ty - S.camY) * Math.min(1, dt * 2);
-    const k = Math.min(1, dt * 1.6); const nx = S.camX + (tx - S.camX) * k, nd = S.camNow + (td - S.camNow) * k; if (Math.abs(nx - S.camX) + Math.abs(nd - S.camNow) + Math.abs(ty - S.camY) > 0.0005) { S.camX = nx; S.camNow = nd; S.placeCam(); } };
+    const k = Math.min(1, dt * 2.4); const nx = S.camX + (tx - S.camX) * k, nd = S.camNow + (td - S.camNow) * k; if (Math.abs(nx - S.camX) + Math.abs(nd - S.camNow) + Math.abs(ty - S.camY) > 0.0005) { S.camX = nx; S.camNow = nd; S.placeCam(); } };
   // 3D 地面：顏色跟背景圖的地面一樣，越遠越淡，接到背景的地平線；有草、沙、雪、木紋等紋路，寵物走遠會有透視感
   const GROUND = { grass: ['#8ccf6a', '#6db552', 'grass'], alishan: ['#6a9a5a', '#4f7f42', 'grass'], autumn: ['#d9a45a', '#c48a42', 'leaf'], beach: ['#f5e0ae', '#ecca86', 'sand'], candy: ['#f8a9c8', '#f08ab5', 'dot'], castle: ['#a5e0a0', '#86c96a', 'grass'], forest: ['#6aa84f', '#4f8f3a', 'grass'], garden: ['#86c96a', '#68b052', 'grass'], nightmarket: ['#6b4a3a', '#4e342e', 'tile'], ocean: ['#e8d49a', '#d8bd7a', 'sand'], snow: ['#f4f8ff', '#dfe9f7', 'snow'], space: ['#cfd3dc', '#9aa1b0', 'crater'], sunmoon: ['#86c96a', '#6aa84f', 'grass'], taipei101: ['#3b4466', '#262c44', 'tile'], wood: ['#c98c52', '#b07440', 'plank'] };
   function groundTex(c0, c1, kind) {
@@ -760,7 +761,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   };
   Stage.prototype.destroy = function () {
     this.alive = false; cancelAnimationFrame(this.raf); this.ro.disconnect();
-    const el = this.el; el.removeEventListener('pointerdown', this.pd); el.removeEventListener('pointermove', this.pm); el.removeEventListener('pointerup', this.pu);
+    const el = this.el; el.removeEventListener('pointerdown', this.pd); el.removeEventListener('pointermove', this.pm); el.removeEventListener('pointerup', this.pu); if (this.pc) el.removeEventListener('pointercancel', this.pc);
     const c = renderer().domElement; if (c.parentNode === el) el.removeChild(c);
     this.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
   };
