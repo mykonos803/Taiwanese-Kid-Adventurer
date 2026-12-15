@@ -182,6 +182,10 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
 
   // 8 種新家具
+  // 一整條平滑、越來越細的管子（聖誕老公公的垂帽、麋鹿角用）：沿曲線做管子，再把每一圈縮放成指定粗細
+  function taperTube(pts, r0, r1, col, seg) { const cv = new T.CatmullRomCurve3(pts), N = seg || 24, R = 14, geo = new T.TubeGeometry(cv, N, 1, R, false), pos = geo.attributes.position, c = new T.Vector3(), v = new T.Vector3();
+    for (let i = 0; i <= N; i++) { cv.getPointAt(i / N, c); const rr = r0 + (r1 - r0) * Math.pow(i / N, 0.9); for (let j = 0; j <= R; j++) { const k = i * (R + 1) + j; v.fromBufferAttribute(pos, k).sub(c).multiplyScalar(rr).add(c); pos.setXYZ(k, v.x, v.y, v.z); } }
+    geo.computeVertexNormals(); const m = new T.Mesh(geo, M(col)); m.castShadow = true; return m; }
   const FURN2 = {
     /* ===== 聖誕節 ===== */
     xlights() { // 燈串：兩根拐杖糖柱子，中間一條垂下來的電線掛彩色燈泡，會輪流閃
@@ -193,15 +197,27 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         const b = new T.Mesh(new T.SphereGeometry(0.075, 12, 10), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.6, roughness: 0.4 })); b.scale.y = 1.35; b.position.set(x, y, 0); g.add(b, cyl(0.035, 0.035, 0.05, 0x555555, [x, y + 0.11, 0], 8)); bulbs.push(b); }
       let lt = 0; g.userData.anim = t => { const dt = Math.min(0.1, t - (lt || t)); lt = t; const ex = g.userData.ex > 0; if (ex) g.userData.ex -= dt; const night = g.userData.night;
         bulbs.forEach((b, i) => { const on = ex ? Math.floor(t * 8 + i) % 3 === 0 : Math.sin(t * 2 + i * 1.3) > -0.3; b.material.emissiveIntensity = on ? (night ? 2.2 : 1.2) : 0.15; }); }; return g; },
-    xsnow() { // 雪人：三顆雪球、木炭眼睛釦子、紅蘿蔔鼻子、紅圍巾、黑帽子、樹枝手
-      const g = new T.Group(), W = 0xf7fbff; g.add(sph(0.5, W, null, [0, 0.46, 0]), sph(0.37, W, null, [0, 1.12, 0]), sph(0.27, W, null, [0, 1.62, 0]));
-      [[-0.09, 1.68], [0.09, 1.68]].forEach(([x, y]) => g.add(sph(0.035, 0x222222, null, [x, y, 0.24], 10))); [0.98, 1.12, 1.26].forEach(y => g.add(sph(0.04, 0x222222, null, [0, y, 0.36], 10)));
-      const n = new T.Mesh(new T.ConeGeometry(0.05, 0.28, 12), M(0xff8a2a)); n.rotation.x = Math.PI / 2; n.position.set(0, 1.6, 0.38); g.add(n);
-      [-1, 0, 1].forEach(i => g.add(sph(0.022, 0x222222, null, [i * 0.07, 1.53 - Math.abs(i) * -0.02, 0.25], 8)));
-      const sc = new T.Mesh(new T.TorusGeometry(0.26, 0.07, 10, 28), M(0xe0393e)); sc.rotation.x = Math.PI / 2; sc.position.y = 1.4; g.add(sc, box(0.12, 0.34, 0.05, 0xe0393e, [0.14, 1.24, 0.27]));
-      const hat = new T.Group(); hat.add(cyl(0.3, 0.3, 0.03, 0x222222, [0, 0, 0], 24), cyl(0.19, 0.19, 0.32, 0x222222, [0, 0.17, 0], 24), cyl(0.195, 0.195, 0.06, 0xe0393e, [0, 0.06, 0], 24)); hat.position.y = 1.85; hat.rotation.z = 0.12; g.add(hat);
-      [-1, 1].forEach(sd => { const a = cyl(0.025, 0.02, 0.6, 0x7a4a24, [sd * 0.55, 1.25, 0], 6); a.rotation.z = sd * -1.0; g.add(a); });
-      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; hat.position.y = 1.85 + Math.abs(Math.sin(t * 9)) * 0.18; hat.rotation.z = 0.12 + Math.sin(t * 9) * 0.2; } else { hat.position.y = 1.85; hat.rotation.z = 0.12; } }; return g; },
+    xsnow() { // 雪人（細緻版）：雪堆底座、三顆微扁雪球、木炭眼睛眉毛笑臉、帶紋路的紅蘿蔔鼻子、粉紅臉頰、條紋圍巾＋流蘇、黑帽子插冬青、樹枝手有手指、鈕釦
+      const g = new T.Group(), W = 0xf7fbff, BK = 0x26262b;
+      [[0, 0.06, 0, 0.62, [1.25, 0.22, 1.2]], [0.35, 0.04, 0.25, 0.25, [1, 0.35, 1]], [-0.38, 0.04, -0.15, 0.22, [1, 0.35, 1]]].forEach(([x, y, z, r, sc]) => g.add(sph(r, 0xeef5ff, sc, [x, y, z], 24))); // 底下的雪堆
+      g.add(sph(0.5, W, [1, 0.94, 1], [0, 0.48, 0], 32), sph(0.37, W, [1, 0.95, 1], [0, 1.12, 0], 30), sph(0.28, W, null, [0, 1.6, 0], 28));
+      [-1, 1].forEach(sd => { g.add(sph(0.038, BK, [1, 1.1, 0.6], [sd * 0.1, 1.67, 0.245], 10), sph(0.014, 0xffffff, null, [sd * 0.1 + 0.012, 1.685, 0.27], 6), sph(0.05, 0xffb0c0, [1, 0.6, 0.3], [sd * 0.17, 1.56, 0.22], 10));
+        const br = box(0.09, 0.022, 0.02, BK, [sd * 0.1, 1.75, 0.235]); br.rotation.z = sd * -0.25; g.add(br); });
+      [-2, -1, 0, 1, 2].forEach(i => g.add(sph(0.022, BK, null, [i * 0.055, 1.5 + Math.abs(i) * 0.018, 0.255 - Math.abs(i) * 0.012], 8))); // 木炭笑臉
+      const n = new T.Group(); n.position.set(0, 1.6, 0.26); const cr = new T.Mesh(new T.ConeGeometry(0.055, 0.3, 16), M(0xff8a2a)); cr.rotation.x = Math.PI / 2; cr.position.z = 0.14; cr.castShadow = true; n.add(cr); [0.06, 0.13].forEach(z => { const rr = new T.Mesh(new T.TorusGeometry(0.045 - z * 0.15, 0.006, 6, 16), M(0xd96a14)); rr.position.z = z; n.add(rr); }); n.rotation.x = 0.1; g.add(n);
+      [0.92, 1.08, 1.24].forEach(y => g.add(sph(0.045, BK, [1, 1, 0.6], [0, y, 0.36 - (y - 1.08) * 0.1], 12))); // 鈕釦
+      // 條紋圍巾＋垂下來的尾巴和流蘇
+      const sc = new T.Mesh(new T.TorusGeometry(0.27, 0.075, 12, 36), M(0xe0393e)); sc.rotation.x = Math.PI / 2; sc.position.y = 1.35; g.add(sc);
+      [0, 1, 2, 3, 4, 5].forEach(k => { const a = k / 6 * Math.PI * 2; const st = new T.Mesh(new T.TorusGeometry(0.075, 0.012, 6, 14), M(0xffffff)); st.position.set(Math.sin(a) * 0.27, 1.35, Math.cos(a) * 0.27); st.rotation.y = a; g.add(st); });
+      const tl = new T.Group(); tl.position.set(0.16, 1.32, 0.25); tl.rotation.set(0.25, 0, 0.12); g.add(tl); tl.add(box(0.13, 0.42, 0.05, 0xe0393e, [0, -0.21, 0]), box(0.135, 0.04, 0.055, 0xffffff, [0, -0.12, 0]), box(0.135, 0.04, 0.055, 0xffffff, [0, -0.28, 0]));
+      for (let k = 0; k < 4; k++) tl.add(cyl(0.008, 0.008, 0.08, 0xe0393e, [-0.045 + k * 0.03, -0.46, 0], 4));
+      // 帽子＋冬青葉＋紅果子
+      const hat = new T.Group(); hat.add(cyl(0.3, 0.3, 0.03, BK, [0, 0, 0], 28), cyl(0.19, 0.2, 0.34, BK, [0, 0.18, 0], 28), cyl(0.205, 0.205, 0.07, 0xe0393e, [0, 0.06, 0], 28));
+      [-1, 1].forEach(sd => { const lf = sph(0.06, 0x2e8b57, [1.6, 0.35, 0.8], [0.16 + sd * 0.05, 0.1, 0.12], 10); lf.rotation.y = sd * 0.6; hat.add(lf); }); [0, 1, 2].forEach(k => hat.add(sph(0.025, 0xd01f2a, null, [0.15 + (k - 1) * 0.03, 0.12 + (k % 2) * 0.025, 0.16], 8)));
+      hat.position.y = 1.85; hat.rotation.z = 0.12; g.add(hat);
+      // 樹枝手：主幹＋兩根小手指
+      [-1, 1].forEach(sd => { const a = new T.Group(); a.position.set(sd * 0.3, 1.2, 0); a.rotation.z = sd * -0.95; g.add(a); a.add(cyl(0.025, 0.018, 0.6, 0x6e4422, [0, 0.3, 0], 6)); [[0.5, 0.5], [-0.6, 0.45]].forEach(([rz, y]) => { const f = cyl(0.012, 0.01, 0.16, 0x6e4422, [0, y + 0.07, 0], 5); f.rotation.z = rz; a.add(f); }); });
+      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; hat.position.y = 1.85 + Math.abs(Math.sin(t * 9)) * 0.18; hat.rotation.z = 0.12 + Math.sin(t * 9) * 0.2; tl.rotation.z = 0.12 + Math.sin(t * 9) * 0.25; } else { hat.position.y = 1.85; hat.rotation.z = 0.12; tl.rotation.z = 0.12 + Math.sin(t * 1.5) * 0.04; } }; return g; },
     xsanta() { // 聖誕老公公（細緻版）：圓滾滾紅外套＋白毛邊、黑腰帶金扣、黑靴子、白手套、蓬蓬白鬍子和八字鬍、白眉毛、小圓眼鏡、紅臉頰、往後垂的帽子＋毛球、綁好的禮物袋
       const g = new T.Group(), RD = 0xd42a30, RD2 = 0xb01f26, WH = 0xfafafa, FUR = 0xf4f1ea, SK = 0xffd6b8, BK = 0x2a2a2e, GD = 0xf2c230;
       const fluff = (r, p, sc) => { const m = sph(r, FUR, sc, p, 18); return m; };
@@ -229,8 +245,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       // 帽子：白毛邊＋往後彎垂下來的紅帽＋毛球
       hd.add(new T.Mesh(new T.TorusGeometry(0.27, 0.075, 12, 36), M(FUR))); hd.children[hd.children.length - 1].rotation.x = Math.PI / 2 - 0.15; hd.children[hd.children.length - 1].position.set(0, 0.2, -0.01);
       const hat = new T.Group(); hat.position.set(0, 0.22, -0.02); hd.add(hat);
-      let r = 0.26, y = 0, z = 0, a = 0; for (let k = 0; k < 10; k++) { const h = 0.075, seg = cyl(r * 0.87, r, h * 1.15, RD, [0, y + Math.cos(a) * h / 2, z - Math.sin(a) * h / 2], 20); seg.rotation.x = -a; hat.add(seg); y += Math.cos(a) * h; z -= Math.sin(a) * h; r *= 0.87; a += k < 3 ? 0.08 : 0.3; }
-      hat.add(sph(0.075, WH, null, [0, y, z - 0.03], 14));
+      hat.add(taperTube([new T.Vector3(0, -0.02, 0), new T.Vector3(0, 0.2, -0.02), new T.Vector3(0, 0.38, -0.12), new T.Vector3(0, 0.42, -0.3), new T.Vector3(0, 0.3, -0.42)], 0.27, 0.035, RD, 28), sph(0.15, RD, [1.75, 0.4, 1.75], [0, 0.0, 0], 20)); // 一整片平滑的垂帽
+      hat.add(sph(0.08, WH, null, [0, 0.27, -0.45], 14));
       // 手臂：袖口白毛邊、白手套；右手會揮
       const arm = sd => { const a = new T.Group(); a.position.set(sd * 0.46, 1.12, 0); a.add(cyl(0.11, 0.12, 0.46, RD, [0, -0.2, 0], 16), cyl(0.13, 0.13, 0.07, FUR, [0, -0.44, 0], 16), sph(0.1, WH, [1, 1.05, 0.9], [0, -0.53, 0], 14), sph(0.045, WH, null, [sd * 0.06, -0.5, 0.05], 10)); a.rotation.z = sd * 0.32; g.add(a); return a; };
       arm(-1); const armR = arm(1);
@@ -244,13 +260,21 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         g.add(box(w, h, w, c, [x, h / 2, z]), box(w + 0.01, h, 0.08, rb, [x, h / 2, z]), box(0.08, h, w + 0.01, rb, [x, h / 2, z]));
         const lid = new T.Group(); lid.position.set(x, h, z); lid.add(box(w + 0.06, 0.08, w + 0.06, c, [0, 0.04, 0]), box(w + 0.07, 0.09, 0.09, rb, [0, 0.04, 0]), box(0.09, 0.09, w + 0.07, rb, [0, 0.04, 0]), sph(0.09, rb, [1.4, 0.8, 0.8], [-0.08, 0.13, 0], 10), sph(0.09, rb, [1.4, 0.8, 0.8], [0.08, 0.13, 0], 10)); lid.userData.y = h; g.add(lid); lids.push(lid); });
       g.userData.anim = t => { const ex = g.userData.ex > 0; if (ex) g.userData.ex -= 0.016; lids.forEach((l, i) => { l.position.y = l.userData.y + (ex ? Math.max(0, Math.sin(t * 8 + i * 2)) * 0.3 : 0); l.rotation.z = ex ? Math.sin(t * 8 + i) * 0.2 : 0; }); }; return g; },
-    xdeer() { // 小麋鹿：咖啡色身體、細腳、鹿角、紅鼻子
-      const g = new T.Group(), BR = 0xa8703f, BR2 = 0x7a4a24; g.add(sph(0.45, BR, [0.85, 0.75, 1.3], [0, 0.85, 0]), sph(0.2, 0xf0dcc0, [1, 0.6, 1.4], [0, 0.72, 0.05]));
-      [[-0.2, 0.35], [0.2, 0.35], [-0.2, -0.35], [0.2, -0.35]].forEach(([x, z]) => g.add(cyl(0.06, 0.05, 0.6, BR2, [x, 0.3, z], 8)));
-      const head = new T.Group(); head.position.set(0, 1.3, 0.48); g.add(head); head.add(cyl(0.12, 0.15, 0.4, BR, [0, -0.15, -0.08], 12), sph(0.25, BR, [1, 0.95, 1.15], [0, 0.08, 0.05]), sph(0.08, 0xe0393e, null, [0, 0.02, 0.33], 12));
-      [-1, 1].forEach(sd => { head.add(sph(0.035, 0x222222, null, [sd * 0.11, 0.15, 0.25], 8), sph(0.07, BR, [0.5, 1, 0.3], [sd * 0.22, 0.24, -0.02], 8)); const a = new T.Group(); a.position.set(sd * 0.1, 0.3, -0.02); a.rotation.z = sd * -0.4; a.add(cyl(0.025, 0.03, 0.35, 0x5a3a1a, [0, 0.17, 0], 6)); const b = cyl(0.02, 0.025, 0.18, 0x5a3a1a, [sd * 0.07, 0.25, 0], 6); b.rotation.z = sd * -0.9; a.add(b); head.add(a); });
-      g.add(sph(0.08, 0xffffff, null, [0, 0.95, -0.55], 10));
-      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; head.rotation.x = Math.sin(t * 8) * 0.25; head.rotation.y = Math.sin(t * 4) * 0.3; } else { head.rotation.x = Math.sin(t * 0.7) * 0.06; head.rotation.y = 0; } }; return g; },
+    xdeer() { // 小麋鹿（細緻版）：圓胸口、淺色肚子和嘴巴、會跑的四條腿（膝蓋＋深色蹄）、紅項圈金鈴鐺、分叉鹿角、亮晶晶的眼睛、會發亮的紅鼻子、白色短尾巴
+      const g = new T.Group(), BR = 0xa8703f, LT = 0xf0dcc0, DK = 0x4a2e18, body = new T.Group(); g.add(body);
+      body.add(sph(0.44, BR, [0.82, 0.74, 1.3], [0, 0.88, 0], 30), sph(0.32, BR, [0.95, 1, 0.9], [0, 0.98, 0.38], 26), sph(0.22, LT, [1, 0.62, 1.5], [0, 0.72, 0.05], 20), sph(0.17, LT, [1, 1, 0.6], [0, 1.0, 0.6], 18));
+      const legs = []; [[-0.2, 0.4], [0.2, 0.4], [-0.2, -0.38], [0.2, -0.38]].forEach(([x, z], k) => { const L = new T.Group(); L.position.set(x, 0.72, z); L.add(cyl(0.075, 0.06, 0.34, BR, [0, -0.17, 0], 12), sph(0.065, BR, null, [0, -0.34, 0], 10), cyl(0.055, 0.05, 0.3, BR, [0, -0.5, 0], 10), cyl(0.06, 0.065, 0.08, DK, [0, -0.68, 0.01], 10)); body.add(L); legs.push(L); });
+      const col = new T.Mesh(new T.TorusGeometry(0.21, 0.04, 10, 28), M(0xd42a30)); col.position.set(0, 1.14, 0.42); col.scale.setScalar(1.15); col.rotation.x = Math.PI / 2 - 0.35; body.add(col, sph(0.07, 0xf2c230, null, [0, 1.0, 0.66], 14), cyl(0.012, 0.012, 0.05, 0x8a6a10, [0, 0.94, 0.7], 6));
+      const head = new T.Group(); head.position.set(0, 1.38, 0.5); body.add(head);
+      head.add(cyl(0.12, 0.16, 0.38, BR, [0, -0.14, -0.06], 14), sph(0.24, BR, [1, 0.95, 1.1], [0, 0.08, 0.04], 26), sph(0.15, LT, [1.05, 0.8, 1], [0, 0.0, 0.22], 20));
+      const nose = new T.Mesh(new T.SphereGeometry(0.075, 16, 12), new T.MeshStandardMaterial({ color: 0xe0202a, emissive: 0xff2030, emissiveIntensity: 0.35, roughness: 0.3 })); nose.position.set(0, 0.03, 0.36); head.add(nose);
+      [-1, 1].forEach(sd => { head.add(sph(0.045, 0x1e1410, [1, 1.15, 0.6], [sd * 0.11, 0.15, 0.24], 12), sph(0.015, 0xffffff, null, [sd * 0.11 + 0.015, 0.17, 0.27], 6), sph(0.04, 0xff9e9e, [1, 0.6, 0.3], [sd * 0.13, 0.04, 0.27], 8));
+        const ear = sph(0.08, BR, [0.45, 1, 0.3], [sd * 0.23, 0.22, -0.02], 12); ear.rotation.z = sd * -0.9; head.add(ear, sph(0.05, LT, [0.35, 0.8, 0.2], [sd * 0.235, 0.215, 0.01], 8));
+        const v = (x, y, z) => new T.Vector3(sd * x, y, z); head.add(taperTube([v(0.09, 0.26, -0.02), v(0.14, 0.42, -0.06), v(0.2, 0.56, -0.12), v(0.24, 0.68, -0.2)], 0.035, 0.018, 0x6b4421, 12));
+        head.add(taperTube([v(0.15, 0.45, -0.07), v(0.08, 0.55, -0.02), v(0.06, 0.64, 0.02)], 0.022, 0.012, 0x6b4421, 8), taperTube([v(0.2, 0.57, -0.13), v(0.3, 0.62, -0.1), v(0.36, 0.7, -0.08)], 0.02, 0.011, 0x6b4421, 8)); });
+      const tail = sph(0.08, 0xffffff, [1, 1.2, 0.8], [0, 1.0, -0.56], 12); body.add(tail);
+      g.userData.legs = legs;
+      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; head.rotation.x = Math.sin(t * 8) * 0.25; head.rotation.y = Math.sin(t * 4) * 0.3; tail.rotation.y = Math.sin(t * 20) * 0.5; nose.material.emissiveIntensity = 1 + Math.sin(t * 10) * 0.6; } else { head.rotation.x = Math.sin(t * 0.7) * 0.06; head.rotation.y = 0; nose.material.emissiveIntensity = 0.35; } }; return g; },
     xmusic() { // 聖誕音樂盒：木盒子、金色把手，上面一棵會轉的小聖誕樹
       const g = new T.Group(); g.add(box(0.7, 0.4, 0.5, 0xc0392b, [0, 0.2, 0]), box(0.72, 0.05, 0.52, 0xffc21a, [0, 0.42, 0]), box(0.72, 0.05, 0.52, 0xffc21a, [0, 0.03, 0]));
       const crank = new T.Group(); crank.position.set(0.37, 0.22, 0); crank.add(cyl(0.025, 0.025, 0.1, 0xffc21a, [0.05, 0, 0], 8)); crank.children[0].rotation.z = Math.PI / 2; crank.add(box(0.03, 0.18, 0.03, 0xffc21a, [0.1, 0.08, 0]), sph(0.04, 0xffffff, null, [0.12, 0.17, 0], 8)); g.add(crank);
@@ -503,7 +527,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       cr.ph += dt * (moving ? 9 : 1.2);
       f.position.y = moving ? Math.abs(Math.sin(cr.ph)) * c.hop * (FSC[id] || 1) : 0;
       const rock = moving ? Math.sin(cr.ph) * (id === 'xsanta' ? 0.12 : 0.06) : Math.sin(cr.ph) * 0.02;
-      if (b[0]) f.rotation.z = rock; } };
+      if (b[0]) f.rotation.z = rock; if (u.legs) u.legs.forEach((L, i) => { L.rotation.x = moving ? Math.sin(cr.ph * 0.8 + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.5 : 0; }); } };
   const BEDS = ['bed', 'home', 'tent'];
   Stage.prototype.hasBed = function () { return !!(this.F && BEDS.some(k => this.F[k])); };
   // 這次去哪裡睡：有的地方隨機挑一個（小床、寵物的家、帳篷）
