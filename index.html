@@ -704,7 +704,9 @@ function petSound(e){try{AC=AC||new (window.AudioContext||window.webkitAudioCont
  else if(k==='bear'||k==='panda'){tone(t0,140,[[180,.25],[120,.55]],.6,'sawtooth',.4,'lowpass',500,9)}
  else if(k==='fox'){tone(t0,600,[[900,.25],[700,.55]],.6,'triangle',.35,'bandpass',1300,7)}
  else for(let i=0;i<n2+1;i++)tone(t0+i*.13,1300,1900,.09,'sine',.35)}catch(e){}}
-const greet=()=>{if(HAS.has('hi-'+hiIdx()))return playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);const w=magpie('chirp');setTimeout(()=>say([[`${hiWord()}！今天誰要跟我玩呀？`]],true),w)};
+/* 一打開 App 還沒碰過螢幕時，iPad 不准自動出聲：先記著，小朋友第一次碰螢幕（還在選人畫面）就補說一次 */
+let GREETQ=false;
+const greet=()=>{try{const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)GREETQ=true}catch(e){}if(HAS.has('hi-'+hiIdx()))return playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);const w=magpie('chirp');setTimeout(()=>say([[`${hiWord()}！今天誰要跟我玩呀？`]],true),w)};
 let AC=null;
 /* 答對時：家長區可選「只有音效／音效＋語音／音效＋家長錄音」；之後都會再唸一次答案 */
 function praiseParts(q){const ap=ansParts(q),m=S.set.praise||'sfx';if(m==='voice')return [[pick(['答對了！','好棒！','太厲害了！'])],...ap];if(m==='rec'){const ks=['#ok-0','#ok-1'].filter(k=>CUST[k]);if(ks.length)return [[pick(ks)],...ap]}return ap}
@@ -2414,7 +2416,7 @@ function show(v){setTimeout(()=>{try{maybeUpdate()}catch(e){}},400);if(timeUp()&
   if(v==='home'&&hungry(p)&&learned(p)){setTimeout(()=>{if(cur==='home')PET3D.act('beg')},900);const k=dkey()+p.id;if(hungrySaid!==k){hungrySaid=k;setTimeout(()=>{if(cur==='home')say([[p.petName],['肚子餓了，點黃色的按鈕去餵牠吧']])},1600)}}}}
 let hungrySaid=null;
 
-let unlocked=false;document.addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AU.muted=true;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const pr=AU.play();if(pr&&pr.then)pr.then(()=>{AU.pause();AU.muted=false}).catch(()=>{AU.muted=false});else AU.muted=false}catch(e){AU.muted=false}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{capture:true});
+let unlocked=false;document.addEventListener('pointerdown',e=>{if(unlocked)return;unlocked=true;if(GREETQ){GREETQ=false;const onCard=e.target&&e.target.closest&&e.target.closest('[data-pick],[data-newp],[data-parent],[data-lockpress],button');setTimeout(()=>{if(cur==='who'&&!onCard)greet()},250)}try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AU.muted=true;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const pr=AU.play();if(pr&&pr.then)pr.then(()=>{AU.pause();AU.muted=false}).catch(()=>{AU.muted=false});else AU.muted=false}catch(e){AU.muted=false}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{capture:true});
 let lpT=null;
 app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lockpress]');if(!t)return;t.classList.add('hold');lpT=setTimeout(()=>{t.classList.remove('hold');lpT='fired';gate(()=>{ptab=pHome();show('parent')})},1500)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(lpT&&lpT!=='fired')clearTimeout(lpT);app.querySelectorAll('.elock.hold').forEach(b=>b.classList.remove('hold'))}));
