@@ -518,7 +518,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
-<script src="pet3d.js?v=47"></script>
+<script src="pet3d.js?v=48"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -2311,7 +2311,7 @@ function show(v){setTimeout(()=>{try{maybeUpdate()}catch(e){}},400);if(timeUp()&
  if(v==='learn')learnRun();if(v==='lock')mountMascot(app);if(v==='cset')csetRun();
  if(v==='result')resultRun();if(v==='mole')moleRun();if(v==='write')writeRun();if(v==='anim')animRun();if(v==='trace')traceRun();if(v==='zlearn')zlearnRun();
  const pe=app.querySelector('[data-pet3d]');if(pe&&window.PET3D&&P()){const p=P(),st=document.getElementById('pstat');
-  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),room:p.room||'grass',love:p.love,onTime:h=>dayTint(h),onRub:()=>petLove(p,'rub'),onFlick:()=>{say([['去撿球！']]);petLove(p,'fetch')},onFurnMove:(id,x,z)=>{p.fpos=p.fpos||{};p.fpos[id]=[x,z];save()},onItemDrop:(e,w,x,z,byPet)=>itemDrop(p,e,w,x,z,byPet),onSweep:n=>{sfx(true);if(n)toast(`還有 ${n} 個地方`,1200)},name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onSleepTap:n=>{toast(`噓…${p.petName}睡得好熟（再點 ${4-n} 下會醒來）`,2000);if(n===1)say([['噓'],[p.petName],['在睡覺']])},onWake:()=>{say([[p.petName],['醒來了！']]);toast(`${p.petName}醒來了！`)},onTap:()=>{if(v==='home'&&hungry(p)&&!learned(p)){say([[p.petName],['想看你先學一關，學完再來吃點心']]);return}if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}stopClip();try{speechSynthesis.cancel()}catch(e){}petSound(p.pet);if(Math.random()<.4)toast(pick([`${p.petName}很開心`,`${p.petName}在跟你撒嬌`,`${p.petName}喜歡你摸摸牠`,`${p.petName}想跟你玩`]),1600)}});
+  PET3D.mount(pe,{pet:p.pet,wear:p.wear,toy:p.toy,home:homeOf(p),room:p.room||'grass',love:p.love,onTime:h=>dayTint(h),onRub:()=>petLove(p,'rub'),onFlick:()=>{say([['去撿球！']]);petLove(p,'fetch')},onFurnMove:(id,x,z)=>{p.fpos=p.fpos||{};p.fpos[id]=[x,z];save()},onItemDrop:(e,w,x,z,byPet)=>itemDrop(p,e,w,x,z,byPet),onLamp:on=>{ding(on?9:3);say([[on?'開燈了':'關燈了']])},onSweep:n=>{sfx(true);if(n)toast(`還有 ${n} 個地方`,1200)},name:p.petName,mood:v==='lock'?'sleep':null,radius:v==='pet'?1.5:1.1,onStatus:t=>{if(st)st.textContent=t},onSleepTap:n=>{toast(`噓…${p.petName}睡得好熟（再點 ${4-n} 下會醒來）`,2000);if(n===1)say([['噓'],[p.petName],['在睡覺']])},onWake:()=>{say([[p.petName],['醒來了！']]);toast(`${p.petName}醒來了！`)},onTap:()=>{if(v==='home'&&hungry(p)&&!learned(p)){say([[p.petName],['想看你先學一關，學完再來吃點心']]);return}if(v==='home'&&hungry(p)){say([[p.petName],['肚子餓了，我們去吃點心！']]);shop={tab:'food',sel:null,confirm:false};return show('pet')}stopClip();try{speechSynthesis.cancel()}catch(e){}petSound(p.pet);if(Math.random()<.4)toast(pick([`${p.petName}很開心`,`${p.petName}在跟你撒嬌`,`${p.petName}喜歡你摸摸牠`,`${p.petName}想跟你玩`]),1600)}});
   if(v==='pet'){PET3D.setDirt(dirtN(p));gcHit('pet',1)}
   if(v==='home'&&hungry(p)&&learned(p)){setTimeout(()=>{if(cur==='home')PET3D.act('beg')},900);const k=dkey()+p.id;if(hungrySaid!==k){hungrySaid=k;setTimeout(()=>{if(cur==='home')say([[p.petName],['肚子餓了，點黃色的按鈕去餵牠吧']])},1600)}}}}
 let hungrySaid=null;

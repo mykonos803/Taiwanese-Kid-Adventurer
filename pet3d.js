@@ -232,6 +232,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       const ham = cyl(0.42, 0.42, 0.08, 0xf2c14e, [0, 0.35, 0.55], 20); ham.scale.set(1, 1, 0.6); g.add(ham); return g; }
   };
   const HOME_NAME = { dog: '狗屋', cat: '貓跳台', rabbit: '兔子窩', panda: '竹子屋', fox: '樹洞', penguin: '冰屋', bear: '熊熊洞穴', koala: '尤加利樹' };
+  const glowTx = {};
+  function glowTex(a, b) { const k = a + b; if (glowTx[k]) return glowTx[k]; const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, a); gr.addColorStop(1, b); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return glowTx[k] = new T.CanvasTexture(c); }
   function makeFurn(id, kind) {
     const NEW = FURN2[id]; if (NEW) { const g = NEW(); g.userData.kind = id; g.userData.slots = []; return g; }
     if (id === 'home') { const g = (HOME[kind] || HOME.dog)(); g.userData.kind = 'home'; g.userData.slots = []; return g; }
@@ -264,7 +266,11 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (id === 'lamp') {
       const bulb = new T.Mesh(new T.SphereGeometry(0.12, 16, 12), new T.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffd66b, emissiveIntensity: 0.9 })); bulb.position.y = 1.62;
       const shade = new T.Mesh(new T.CylinderGeometry(0.2, 0.36, 0.34, 28, 1, true), new T.MeshStandardMaterial({ color: 0xffe9a8, roughness: 0.8, side: T.DoubleSide, emissive: 0xffd66b, emissiveIntensity: 0.25 })); shade.position.y = 1.66; shade.castShadow = true;
-      g.add(cyl(0.26, 0.28, 0.06, 0x5b4a3a, [0, 0.03, 0]), cyl(0.035, 0.035, 1.6, 0x5b4a3a, [0, 0.82, 0], 12), bulb, shade);
+      const light = new T.PointLight(0xffc46b, 0, 9, 1.6); light.position.y = 1.55; // 燈打開時照亮附近的地面和寵物
+      const gm = (a, b) => new T.SpriteMaterial({ map: glowTex(a, b), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 });
+      const halo = new T.Sprite(gm('rgba(255,214,120,0.9)', 'rgba(255,190,90,0)')); halo.scale.setScalar(1.6); halo.position.y = 1.62; // 燈罩周圍的光暈
+      const pool = new T.Mesh(new T.CircleGeometry(1.5, 40), new T.MeshBasicMaterial({ map: glowTex('rgba(255,210,120,0.75)', 'rgba(255,200,110,0)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.02; // 地上一圈暖暖的光
+      g.add(cyl(0.26, 0.28, 0.06, 0x5b4a3a, [0, 0.03, 0]), cyl(0.035, 0.035, 1.6, 0x5b4a3a, [0, 0.82, 0], 12), bulb, shade, light, halo, pool); g.userData.lamp = { bulb, shade, light, halo, pool };
     }
     return g;
   }
@@ -324,7 +330,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (S.cleaning && S.dirt && S.dirt.length) { const h = hit(e, S.dirt); if (h) { let o = h.object; while (o && !S.dirt.includes(o)) o = o.parent; if (o) S.sweep(o); down = null; return; } }
       if (S.edit) { const h = hit(e, Object.values(S.F)); if (h) { let o = h.object; while (o && !Object.values(S.F).includes(o)) o = o.parent; const id = Object.keys(S.F).find(k => S.F[k] === o); if (id && id !== 'rug') { down.mode = 'furn'; down.id = id; o.position.y = 0.25; return; } } }
       if (!S.edit && !S.cleaning) { const cand = [...(S.pick || []), S.toy].filter(o => o && o !== S.carry); const h = hit(e, cand); if (h) { let o = h.object; while (o && !cand.includes(o)) o = o.parent; if (o) { const wp = o.getWorldPosition(new T.Vector3()); if (o.parent !== S.world) { S.world.attach(o); } o.userData.held = true; down.mode = 'item'; down.it = o; down.y0 = wp.y; o.userData.sc0 = o.userData.sc0 || o.scale.x; if (o.userData.from !== 'main' && o.userData.from !== 'floor') o.scale.setScalar(Math.max(o.scale.x, 0.9)); S.face('surprise', 0.6); return; } } }
-      if (hit(e, [S.pet.root])) down.mode = 'pet'; };
+      if (hit(e, [S.pet.root])) { down.mode = 'pet'; return; }
+      if (!S.edit && !S.cleaning && S.F.lamp && hit(e, [S.F.lamp])) down.mode = 'lamp'; };
     S.pm = e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved = Math.max(down.moved, Math.hypot(dx, dy)); down.path += Math.hypot(e.clientX - down.lx, e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY;
       if (down.mode === 'food') { if (!S.food) return; const v = atPet(e); if (v) { S.world.worldToLocal(v); S.food.position.set(v.x, Math.max(0.3, v.y), v.z); S.food.userData.held = true; const hp = S.world.worldToLocal(S.pet.head.getWorldPosition(new T.Vector3())); if (S.food.position.distanceTo(hp) < 0.95) S.eatFood(); } return; }
       if (down.mode === 'item') { const g = onGround(e); if (g) { const it = down.it; it.position.set(Math.max(-5, Math.min(5, g.x)), 0.55, Math.max(-6, Math.min(3, g.z))); } return; }
@@ -337,7 +344,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (d.mode === 'furn') { const f = S.F[d.id]; f.position.y = 0; SPOT[d.id][0] = f.position.x; SPOT[d.id][1] = f.position.z; S.block = Object.keys(S.F).filter(k => k !== 'rug' && k !== 'bed').map(k => [SPOT[k][0], SPOT[k][1]]); S.o.onFurnMove && S.o.onFurnMove(d.id, +f.position.x.toFixed(2), +f.position.z.toFixed(2)); return; }
       const dy = e.clientY - d.y, dx = e.clientX - d.x, dt = performance.now() - d.t;
       if (d.mode !== 'pet' && dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 450 && !S.edit && !S.cleaning) { const r = S.doAct('fetch', null, [Math.max(-2.2, Math.min(2.2, dx / 80)), Math.max(-2.4, -0.6 + dy / 120)]); if (r !== 'sleeping') S.o.onFlick && S.o.onFlick(); return; }
-      if (d.moved < 6) { if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); return; }
+      if (d.moved < 6) { if (d.mode === 'lamp') { S.toggleLamp(); return; } if (S.B.name === 'sleep' && S.o.mood !== 'sleep') { S.sleepTaps = (S.sleepTaps || 0) + 1; if (S.sleepTaps <= 3) { S.B.stir = 0.6; S.o.onSleepTap && S.o.onSleepTap(S.sleepTaps); return; } S.onBed = false; S.wokeAt = performance.now(); S.o.onWake && S.o.onWake(); S.go('stretch', 2.4); return; }
         if (d.mode === 'pet') { S.doAct('jump'); S.face('surprise', 0.8); S.hearts(3); S.o.onTap && S.o.onTap(); } } };
     el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu); el.addEventListener('pointercancel', S.pu);
     S.last = performance.now(); S.touch = S.last; S.fr = 0;
@@ -373,6 +380,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       q = q || [(Math.random() - 0.5) * 4, 1]; it.position.set(q[0], 0, q[1]); it.rotation.y = (e.length * 1.7) % 6; S.world.add(it); S.items.push(it); S.pick.push(it); });
     S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
     if (S.resize) S.resize(); S.block = ['shelf', 'box', 'plant', 'lamp', 'home', 'sofa', 'tent', 'aquarium', 'table', 'slide', 'swing', 'xtree'].filter(k => S.F[k]).map(k => [SPOT[k][0], SPOT[k][1]]);
+    S.applyLamp();
     if (S.B && S.B.name === 'sleep' && !(S.sleepAt && S.F[S.sleepAt])) { S.onBed = false; S.inTent = false; }
   };
   Stage.prototype.hearts = function (n) {
@@ -586,8 +594,14 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const S = this; if (h === undefined) { const d = new Date(); h = d.getHours() + d.getMinutes() / 60; } S.hour = h; const L = S.L; if (!L) return;
     const P = h >= 6.5 && h < 16.5 ? [0xfff6e0, 0.8, 0xffffff, 0.85] : h >= 16.5 && h < 18.5 ? [0xffd9b0, 0.7, 0xffc58a, 0.75] : h >= 5.5 && h < 6.5 ? [0xffe2c4, 0.65, 0xffd0a0, 0.6] : [0x9fb3e6, 0.5, 0xbcd0ff, 0.35];
     L.hemi.color.setHex(P[0]); L.hemi.intensity = P[1]; L.sun.color.setHex(P[2]); L.sun.intensity = P[3];
-    S.o.onTime && S.o.onTime(h);
+    S.o.onTime && S.o.onTime(h); S.applyLamp();
   };
+  /* 檯燈：傍晚到早上自動亮（17:30–6:00），小朋友點一下可以開關；手動開關只算到下一次天亮或天黑，之後又自動 */
+  const lampAuto = h => h >= 17.5 || h < 6;
+  Stage.prototype.lampOn = function () { const a = lampAuto(this.hour || 12); return this.lampMan && this.lampMan.auto === a ? this.lampMan.on : a; };
+  Stage.prototype.applyLamp = function () { const f = this.F && this.F.lamp, u = f && f.userData.lamp; if (!u) return; const on = this.lampOn(), night = lampAuto(this.hour || 12);
+    u.bulb.material.emissiveIntensity = on ? 2.4 : 0.02; u.bulb.material.color.setHex(on ? 0xfff3b0 : 0xd8d2c0); u.shade.material.emissiveIntensity = on ? (night ? 0.9 : 0.5) : 0; u.light.intensity = on ? (night ? 1.7 : 0.8) : 0; u.halo.material.opacity = on ? (night ? 0.9 : 0.35) : 0; u.pool.material.opacity = on ? (night ? 0.8 : 0.2) : 0; };
+  Stage.prototype.toggleLamp = function () { const S = this, on = !S.lampOn(); S.lampMan = { on, auto: lampAuto(S.hour || 12) }; S.applyLamp(); S.face('surprise', 0.7); if (S.B.name !== 'sleep') { const sp = SPOT.lamp; S.manHd = Math.atan2(sp[0] - S.pet.x, sp[1] - S.pet.z); S.manT = performance.now() + 1500; } S.o.onLamp && S.o.onLamp(on); if (!on && lampAuto(S.hour || 12) && S.B.name !== 'sleep' && S.hasBed()) setTimeout(() => { if (S.alive && S.B.name !== 'sleep' && !S.lampOn()) S.go('sleep', 150); }, 1200); }; // 晚上關燈：寵物去睡覺
   // 成長：陪伴值越高，身體大一點點（最多大 15%）
   // 成長：剛養的時候小小隻（50%），陪伴值越高慢慢長大，陪伴 100 長到最大（115%）；變大時是慢慢長的，不是一下子跳
   Stage.prototype.setLove = function (love) { const k = Math.min(1, (love || 0) / 100); this.tScale = 0.5 + 0.65 * k; if (!this.grown) { this.pet.root.scale.setScalar(this.tScale); this.grown = true; } this.lv = Math.floor((love || 0) / 10); };
