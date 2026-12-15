@@ -779,9 +779,10 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     /* 一整張大圖：紋路重複 6×6，再把「越遠越透明、左右兩邊也淡掉」直接做進透明度（不用 alphaMap，r128 的 alphaMap 會跟著紋路一起重複） */
     const B = 1024, bc = document.createElement('canvas'); bc.width = bc.height = B; const y = bc.getContext('2d');
     const gr = y.createLinearGradient(0, 0, 0, B); gr.addColorStop(0, c0); gr.addColorStop(1, c1); y.fillStyle = gr; y.fillRect(0, 0, B, B);
-    const pt = y.createPattern(cv, 'repeat'); y.save(); y.scale(B / 5 / N, B / 5 / N); y.fillStyle = pt; y.globalAlpha = 0.9; y.fillRect(0, 0, N * 5, N * 5); y.restore();
-    y.globalCompositeOperation = 'destination-in'; const v = y.createLinearGradient(0, 0, 0, B); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(0.14, 'rgba(0,0,0,0)'); v.addColorStop(0.24, 'rgba(0,0,0,1)'); // 地面往後延伸，放在後面的家具和聖誕朋友才會站在草地上 v.addColorStop(0.6, 'rgba(0,0,0,1)'); v.addColorStop(0.7, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = v; y.fillRect(0, 0, B, B);
-    const h = y.createLinearGradient(0, 0, B, 0); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.1, 'rgba(0,0,0,1)'); h.addColorStop(0.9, 'rgba(0,0,0,1)'); h.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = h; y.fillRect(0, 0, B, B);
+    const RP = 7.7; const pt = y.createPattern(cv, 'repeat'); y.save(); y.scale(B / RP / N, B / RP / N); y.fillStyle = pt; y.globalAlpha = 0.9; y.fillRect(0, 0, N * RP, N * RP); y.restore(); // 地面 40×40，紋路密度跟原本一樣
+    y.globalCompositeOperation = 'destination-in'; // 前後：房間後面（z 約 -7）以前都是草地、再慢慢淡進背景的山丘；前面也慢慢淡掉
+    const v = y.createLinearGradient(0, 0, 0, B); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(0.24, 'rgba(0,0,0,0)'); v.addColorStop(0.335, 'rgba(0,0,0,1)'); v.addColorStop(0.57, 'rgba(0,0,0,1)'); v.addColorStop(0.64, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = v; y.fillRect(0, 0, B, B);
+    const h = y.createLinearGradient(0, 0, B, 0); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.04, 'rgba(0,0,0,0)'); h.addColorStop(0.2, 'rgba(0,0,0,1)'); h.addColorStop(0.8, 'rgba(0,0,0,1)'); h.addColorStop(0.96, 'rgba(0,0,0,0)'); h.addColorStop(1, 'rgba(0,0,0,0)'); // 左右：在畫面外就淡掉，看不到地板的邊 y.fillStyle = h; y.fillRect(0, 0, B, B);
     const t = new T.CanvasTexture(bc); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
   }
   let FADE = null;
@@ -791,7 +792,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.setGround = function (room) {
     const S = this, G = GROUND[room] || GROUND.grass; if (S.gnd) { S.scene.remove(S.gnd); S.gnd.material.map.dispose(); }
     const m = new T.MeshStandardMaterial({ map: groundTex(G[0], G[1], G[2]), color: 0xd8d8d8, transparent: true, roughness: 1, depthWrite: false });
-    const g = new T.Mesh(new T.PlaneGeometry(26, 26), m); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.002, 0); g.receiveShadow = false; g.renderOrder = -1; S.scene.add(g); S.gnd = g; S.room = room;
+    const g = new T.Mesh(new T.PlaneGeometry(40, 40), m); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.002, 0); g.receiveShadow = false; g.renderOrder = -1; S.scene.add(g); S.gnd = g; S.room = room;
   };
   // 跟著真實時間：白天亮、傍晚偏橘、晚上變暗（燈、魚缸會比較顯眼），晚上寵物比較常打哈欠、想睡覺
   Stage.prototype.setTime = function (h) {
