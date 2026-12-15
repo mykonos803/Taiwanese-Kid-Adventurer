@@ -81,13 +81,20 @@ window.PET3D = (function () {
     if (peng) tail = sph(0.2, C.main, [1, 0.5, 1], [0, 0.35, -0.95], 14);
     if (tail) body.add(tail);
     const wear = new T.Group(); head.add(wear);
-    return { root, body, head, eyes, ears, tail, legs, flaps, wear, kind, cheeks };
+    const neck = new T.Group(); neck.userData.ry = peng ? 1.05 : 0.92; body.add(neck); // 脖子、背上的配件掛在身體上，不跟著頭轉，也不會插進身體
+    return { root, body, head, eyes, ears, tail, legs, flaps, wear, neck, kind, cheeks };
   }
 
   /* ---------- 衣服配件（戴在頭上） ---------- */
 
   // 15 種新裝扮（掛在頭上：頭頂 y≈0.86、臉前 z≈0.86、脖子 y≈-0.6）
   const brimHat = (c1, c2, r, h, brim) => { const g = new T.Group(); g.add(cyl(brim, brim, 0.05, c1, [0, 0, 0], 32), cyl(r * 0.92, r, h, c1, [0, h / 2, 0], 30), cyl(r * 1.01, r * 1.01, 0.09, c2, [0, 0.07, 0], 30)); return g; };
+  const NECK = ['scarf', 'bowtie', 'bell', 'cape'];
+  const neckR = (y, ry) => Math.sqrt(Math.max(0, 1 - ((y - 0.95) / (ry || 0.92)) ** 2));
+  // 脖子那一圈：前面低（下巴下面）、後面高（頭的後面），貼著身體繞一圈，不會插進臉或身體
+  const NY = 1.33, ND = 0.12;
+  function collar(ry, gap, thick, col) { const pts = []; for (let i = 0; i < 48; i++) { const t = i / 48 * Math.PI * 2, y = NY - ND * Math.cos(t), r = neckR(y, ry) + gap; pts.push(new T.Vector3(Math.sin(t) * r, y, Math.cos(t) * r)); }
+    const m = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts, true), 64, thick, 10, true), M(col)); m.castShadow = true; return m; }
   const WEAR_MAKERS = {
     cap() { const g = new T.Group(); const d = new T.Mesh(new T.SphereGeometry(0.5, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(0x2f7de1)); d.castShadow = true; g.add(d); const v = cyl(0.36, 0.36, 0.04, 0x2f7de1, [0, 0.02, 0.42], 24); v.scale.set(1, 1, 0.7); g.add(v, sph(0.07, 0xffffff, null, [0, 0.5, 0], 10)); g.position.set(0, 0.74, 0.02); g.rotation.x = -0.12; return g; },
     beanie() { const g = new T.Group(); const d = new T.Mesh(new T.SphereGeometry(0.52, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(0xe05a5a)); g.add(d, cyl(0.53, 0.53, 0.16, 0xf3e7d3, [0, 0.03, 0], 28), sph(0.15, 0xf3e7d3, null, [0, 0.56, 0], 14)); g.position.set(0, 0.72, 0); return g; },
@@ -100,14 +107,24 @@ window.PET3D = (function () {
     straw() { const g = brimHat(0xf0d58c, 0xe0504a, 0.36, 0.3, 0.8); g.position.set(0, 0.86, 0); g.rotation.z = -0.1; return g; },
     flower() { const g = new T.Group(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.add(sph(0.12, [0xff8fb1, 0xffd54f, 0xffffff][i % 3], [1, 0.7, 1], [Math.sin(a) * 0.5, 0, Math.cos(a) * 0.5], 12)); if (i % 3 === 0) g.add(sph(0.08, 0x6fbf4a, [1.4, 0.5, 0.8], [Math.sin(a + 0.35) * 0.52, -0.03, Math.cos(a + 0.35) * 0.52], 8)); } g.position.set(0, 0.74, 0); g.rotation.x = -0.15; return g; },
     helmet() { const g = new T.Group(); const d = new T.Mesh(new T.SphereGeometry(0.56, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(0xffc21a)); d.castShadow = true; g.add(d, box(0.12, 0.08, 1.0, 0xffc21a, [0, 0.55, 0]), cyl(0.6, 0.6, 0.05, 0xffc21a, [0, 0, 0.05], 28)); g.position.set(0, 0.68, 0); return g; },
-    scarf() { const g = new T.Group(); const r = new T.Mesh(new T.TorusGeometry(0.56, 0.13, 12, 32), M(0x3fa66b)); r.rotation.x = Math.PI / 2; g.add(r); const t = box(0.22, 0.45, 0.1, 0x3fa66b, [0.3, -0.25, 0.5]); t.rotation.z = 0.2; g.add(t, box(0.23, 0.06, 0.11, 0xffffff, [0.33, -0.36, 0.5])); g.position.set(0, -0.62, 0.05); return g; },
-    bowtie() { const g = new T.Group(); g.add(sph(0.16, 0xe0393e, [1.4, 1, 0.5], [-0.2, 0, 0], 14), sph(0.16, 0xe0393e, [1.4, 1, 0.5], [0.2, 0, 0], 14), sph(0.08, 0xb02a2e, null, [0, 0, 0.05], 10)); g.position.set(0, -0.62, 0.62); return g; },
-    bell() { const g = new T.Group(); const r = new T.Mesh(new T.TorusGeometry(0.55, 0.06, 10, 32), M(0xe0393e)); r.rotation.x = Math.PI / 2; g.add(r, sph(0.13, 0xffc21a, null, [0, -0.12, 0.58], 16), cyl(0.03, 0.03, 0.04, 0x9a7a10, [0, -0.22, 0.65], 8)); g.position.set(0, -0.6, 0.02); return g; },
-    cape() { const g = new T.Group(); const c = new T.Mesh(new T.CylinderGeometry(0.55, 1.05, 1.3, 26, 1, true, Math.PI * 0.6, Math.PI * 0.8), new T.MeshStandardMaterial({ color: 0xe0393e, roughness: 0.85, side: T.DoubleSide })); c.position.set(0, -1.1, -0.05); c.castShadow = true; g.add(c); const r = new T.Mesh(new T.TorusGeometry(0.52, 0.06, 8, 28), M(0xffc21a)); r.rotation.x = Math.PI / 2; r.position.y = -0.52; g.add(r); g.position.set(0, 0, 0); return g; }
+    // 以下四件戴在脖子／背上：座標是身體的（地面 y=0），ry 是身體的高度半徑，算出脖子那一圈的粗細
+    scarf(ry) { const g = new T.Group(); g.add(collar(ry, 0.1, 0.15, 0x3fa66b)); const y = NY - ND;
+      const t = new T.Group(); t.add(box(0.26, 0.5, 0.1, 0x3fa66b, [0, -0.25, 0]), box(0.27, 0.07, 0.11, 0xffffff, [0, -0.38, 0]), box(0.27, 0.07, 0.11, 0xffffff, [0, -0.2, 0])); t.position.set(0.32, y - 0.02, neckR(y - 0.3, ry) + 0.1); t.rotation.set(-0.35, 0, 0.18); g.add(t); return g; },
+    bowtie(ry) { const g = new T.Group(); g.add(collar(ry, 0.03, 0.05, 0xb02a2e)); const y = NY - ND, R = neckR(y, ry); const b = new T.Group(); b.add(sph(0.17, 0xe0393e, [1.4, 1, 0.5], [-0.21, 0, 0], 14), sph(0.17, 0xe0393e, [1.4, 1, 0.5], [0.21, 0, 0], 14), sph(0.09, 0xb02a2e, null, [0, 0, 0.05], 10)); b.position.set(0, y, R + 0.08); b.rotation.x = -0.35; g.add(b); return g; },
+    bell(ry) { const g = new T.Group(); g.add(collar(ry, 0.05, 0.07, 0xe0393e)); const y = NY - ND, R = neckR(y, ry); g.add(sph(0.15, 0xffc21a, null, [0, y - 0.15, R + 0.1], 16), cyl(0.03, 0.03, 0.05, 0x9a7a10, [0, y - 0.27, R + 0.17], 8)); return g; },
+    cape(ry) { const g = new T.Group(), y1 = 0.22, NU = 24, NV = 18, A = 1.25, pos = [], idx = [];
+      for (let j = 0; j <= NV; j++) { const v = j / NV;
+        for (let i = 0; i <= NU; i++) { const a = (i / NU * 2 - 1) * A * (0.8 + 0.2 * v), yt = NY + ND * Math.cos(a), y = yt - (yt - y1) * v; const r = (y > 0.95 ? neckR(y, ry) : 1 + (0.95 - y) * 0.2) + 0.06 + 0.04 * v; pos.push(Math.sin(a) * r, y, -Math.cos(a) * r); } }
+      for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const k = j * (NU + 1) + i; idx.push(k, k + 1, k + NU + 1, k + 1, k + NU + 2, k + NU + 1); }
+      const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+      const c = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xe0393e, roughness: 0.85, side: T.DoubleSide })); c.castShadow = true; g.add(c);
+      g.add(collar(ry, 0.06, 0.06, 0xffc21a)); const y = NY - ND, R = neckR(y, ry) + 0.06; g.add(sph(0.12, 0xffc21a, [1, 1, 0.45], [-0.3, y + 0.02, R * 0.95], 12), sph(0.12, 0xffc21a, [1, 1, 0.45], [0.3, y + 0.02, R * 0.95], 12)); return g; }
   };
   function setWear(pet, emoji) {
-    const g = pet.wear; while (g.children.length) g.remove(g.children[0]);
+    const g = pet.wear; while (g.children.length) g.remove(g.children[0]); if (pet.neck) while (pet.neck.children.length) pet.neck.remove(pet.neck.children[0]);
+    if (pet.tail) pet.tail.visible = emoji !== 'cape'; // 披風蓋住尾巴，尾巴不會穿出來
     if (!emoji) return;
+    if (NECK.includes(emoji)) { const w = WEAR_MAKERS[emoji](pet.neck ? pet.neck.userData.ry : 0.92); if (pet.neck) pet.neck.add(w); else g.add(w); return; }
     if (emoji === '🎀') { const b = new T.Group(); b.add(sph(0.18, 0xff5c8a, [1.4, 1, 0.6], [-0.22, 0, 0], 18), sph(0.18, 0xff5c8a, [1.4, 1, 0.6], [0.22, 0, 0], 18), sph(0.1, 0xff2d6a, null, [0, 0, 0.04], 12)); b.position.set(0.5, 0.62, 0.35); b.rotation.z = -0.3; g.add(b); }
     if (emoji === '👑') { const c = new T.Group(); c.add(cyl(0.42, 0.42, 0.22, 0xffc21a, [0, 0, 0], 28)); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; c.add(cone(0.1, 0.24, 0xffc21a, [Math.sin(a) * 0.36, 0.2, Math.cos(a) * 0.36], [0, 0, 0])); c.add(sph(0.05, i % 2 ? 0xe0504a : 0x3d8fe0, null, [Math.sin(a) * 0.43, 0.02, Math.cos(a) * 0.43], 8)); } c.position.set(0, 0.86, 0); c.rotation.z = -0.12; g.add(c); }
     if (emoji === '🎩') { const h = new T.Group(); h.add(cyl(0.56, 0.56, 0.05, 0x2a2346, [0, 0, 0], 30), cyl(0.36, 0.36, 0.55, 0x2a2346, [0, 0.3, 0], 30), cyl(0.37, 0.37, 0.1, 0xe0504a, [0, 0.08, 0], 30)); h.position.set(0, 0.86, -0.02); h.rotation.z = 0.15; g.add(h); }
@@ -160,7 +177,8 @@ const SPOT0 = JSON.parse(JSON.stringify(SPOT));
 const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   function makeWearItem(emoji) {
     const holder = { wear: new T.Group() }; setWear(holder, emoji); const g = new T.Group(); const c = holder.wear.children[0]; if (!c) return g;
-    c.position.set(0, emoji === '🕶️' ? 0.2 : emoji === '🎀' || emoji === 'bowtie' ? 0.18 : ['scarf', 'bell'].includes(emoji) ? 0.12 : emoji === 'cape' ? 1.2 : 0.1, 0); c.rotation.set(0, 0, 0); g.add(c); return g;
+    if (NECK.includes(emoji)) { c.position.set(0, 0, 0); if (emoji !== 'cape') c.scale.setScalar(0.8); c.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(c); c.position.set(0, -bb.min.y, 0); g.add(c); return g; }
+    c.position.set(0, emoji === '🕶️' ? 0.2 : emoji === '🎀' ? 0.18 : 0.1, 0); c.rotation.set(0, 0, 0); g.add(c); return g;
   }
 
   // 8 種新家具
@@ -444,7 +462,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       case 'yawn': p.hd += angTo(p.hd, faceCam) * 0.05; { const k = Math.sin(Math.min(1, B.t / B.dur) * Math.PI); headX = -0.4 * k; eyesOpen = k < 0.5; lean = -0.08 * k; } if (B.t > B.dur) S.go('sit', 3); break;
       case 'dirty': { const dd = S.dirt && S.dirt[0]; if (!dd) { S.go('idle', 1); break; } const d = walkTo(dd.position.x, dd.position.z, 0.9, 0.8); if (d < 1) { headX = 0.35; headYaw = Math.sin(B.t * 3) * 0.3; S.face('sad', 0.3); } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
       case 'carry': { const it = B.it; if (!it || (!it.parent)) { S.go('idle', 1); break; }
-        if (B.ph === 0) { const d = walkTo(it.position.x, it.position.z, 0.75, 1.2); if (d < 0.8) { headX = 0.4; headDY = -0.2; if (B.t > 0.6) { B.ph = 1; B.sc = it.scale.x; it.userData.held = true; p.head.attach(it); it.position.set(0, -0.45, 0.95); it.rotation.set(0, 0, 0); it.scale.setScalar(Math.min(0.75, B.sc) / (p.root.scale.x || 1)); S.carry = it; [B.tx, B.tz] = B.spot(1.5); B.t = 0; S.face('happy', 2); S.status('carry'); } } else B.t = 0; }
+        if (B.ph === 0) { const d = walkTo(it.position.x, it.position.z, 0.75, 1.2); if (d < 0.8) { headX = 0.4; headDY = -0.2; if (B.t > 0.6) { B.ph = 1; B.sc = it.scale.x; it.userData.held = true; p.head.attach(it); it.position.set(0, -0.45, 0.95); it.rotation.set(0, 0, 0); it.scale.setScalar(Math.min(0.75, B.sc) / 0.85); /* 跟著寵物大小：小時候叼小小的，長大叼大的 */ S.carry = it; [B.tx, B.tz] = B.spot(1.5); B.t = 0; S.face('happy', 2); S.status('carry'); } } else B.t = 0; }
         else if (B.ph === 1) { tailSpeed *= 2.5; hop = Math.abs(Math.sin(t * 10)) * 0.08; if (walkTo(B.tx, B.tz, 0.05, 1.0) < 0.08 || B.t > 6) { B.ph = 2; B.t = 0; } }
         else { headX = 0.35; if (B.t > 0.5) { S.world.attach(it); it.position.y = 0; it.rotation.x = it.rotation.z = 0; it.scale.setScalar(B.sc); it.userData.held = false; S.carry = null; const u = it.userData; if (u.from === 'main') { u.from = 'main'; } S.o.onItemDrop && S.o.onItemDrop(u.e, u.from === 'main' ? 'main' : 'floor', +it.position.x.toFixed(2), +it.position.z.toFixed(2), true); S.go('sit', 2.5); } }
         break; }
