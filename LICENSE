@@ -15,6 +15,7 @@ Copyright (c) 2026 Darren Lee 與原作者（「學習樂園」「菲菲練生�
 - 故事（stories/）：StoryWeaver（Pratham Books）各故事標示的授權，多為 CC BY 4.0
 - 國語小字典內容：中華民國教育部，CC BY-ND 3.0 台灣（不得修改）
 - 新臺幣硬幣圖片（img/coins/）：中央銀行、中央銀行券幣數位博物館，政府資料開放授權條款－第1版
+- 注音符號真人錄音（voice/zy/）：中華民國教育部《國語注音符號手冊》音檔，CC BY 4.0（已切除前後空白、調整音量）
 - 英文字母真人錄音（voice/en/L4-*）：維基共享資源各檔案標示的授權，見 voice/en/letters-credits.txt
 - 部分食物、玩具、家具的 3D 模型檔（只限 models/kenney/ 資料夾裡的 .glb）：Kenney（kenney.nl），CC0 公眾領域
 - 立體表情圖（emoji/）：Microsoft Fluent Emoji 3D，MIT License

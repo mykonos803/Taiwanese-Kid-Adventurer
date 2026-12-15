@@ -1,0 +1,6 @@
+注音 37 音檔（網站整合版）
+- audio/：37 個 MP3，純英文檔名（如 01_bo.mp3），避免中文檔名在網址編碼時出問題
+- zhuyin.json：符號、拼音、分類（聲母/介音/韻母）、檔名對照，可直接給網站或 Claude 讀
+- index.html：點符號播放的檢查頁，解壓後用瀏覽器開啟即可逐一聽
+音檔來源：教育部《國語注音符號手冊》https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/index.html
+授權：創用 CC 姓名標示 4.0 國際版本（CC BY 4.0），使用時請標示來源為教育部。

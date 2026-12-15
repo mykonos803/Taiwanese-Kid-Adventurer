@@ -59,6 +59,7 @@ App 裡固定會講的句子（招呼、鼓勵、遊戲說明、單字…）可�
 | `vendor/three.min.js` | 3D 繪圖元件（[three.js](https://threejs.org) r128，MIT 授權） |
 | `vendor/hanzi-writer.min.js` | 寫字和筆順動畫元件（[Hanzi Writer](https://hanziwriter.org)，MIT 授權） |
 | `img/coins/` | 新臺幣硬幣圖片（[中央銀行](https://www.cbc.gov.tw)網站、[券幣數位博物館](https://museum.cbc.gov.tw)，[政府資料開放授權條款－第1版](https://data.gov.tw/license)） |
+| `voice/zy/` | 37 個注音符號真人錄音（[教育部《國語注音符號手冊》](https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/index.html)，CC BY 4.0；已切除前後空白、調整音量） |
 | `models/kenney/` | 3D 食物、玩具、家具模型（[Kenney](https://kenney.nl)，CC0 公眾領域） |
 | `emoji/` | 立體表情圖（Microsoft Fluent Emoji 3D，MIT 授權） |
 | `sw.js` | 離線快取。改版後把裡面的 `VERSION` 加 1，iPad 才會拿到新版 |

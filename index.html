@@ -634,6 +634,9 @@ function pickVoices(){try{const vs=speechSynthesis.getVoices();const sc=v=>(/pre
 pickVoices();try{speechSynthesis.onvoiceschanged=pickVoices}catch(e){}
 /* 預錄的自然語音（BreezyVoice 產生，voice/manifest.json：句子 → 音檔）；同一個 audio 元件重複使用，iPad 才不會擋播放 */
 let VOICE={};try{fetch('voice/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{VOICE=j||{}}).catch(()=>{})}catch(e){}
+/* 37 個注音符號的真人錄音：教育部《國語注音符號手冊》音檔（CC BY 4.0，voice/zy/），單獨唸一個注音時優先用；家長設定可以改回合成聲音 */
+let ZYMOE={};try{fetch('voice/zy/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{ZYMOE=j||{}}).catch(()=>{})}catch(e){}
+const zyMoe=t=>{if(S.set.zymoe===false)return null;const m=String(t).trim().replace(/[，。！？、\s]/g,'');return /^[\u3105-\u3129]$/.test(m)?ZYMOE[m]||null:null};
 const AU=new Audio();AU.preload='auto';let CLIP=null;
 const VQ={id:0,busy:false};
 function stopClip(){VQ.id++;VQ.busy=false;try{AU.pause()}catch(e){}CLIP=null}
@@ -656,7 +659,7 @@ function playSrc(src,done,fail){try{AU.onended=done;AU.onerror=fail;AU.src=src;C
 function djb(t){let h=5381;for(const c of t)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(16)}
 function say(parts,bird){BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
  const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const lv=/^[A-Za-z]$/.test(t0)&&((S.set.lvar||{})[t0.toLowerCase()]||(realOn(t0.toLowerCase())?'L4':''));const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?(lv==='tts'?'_none':(lv||'L')+'-'+t0.toLowerCase()):/\s/.test(t0.trim())?'S-'+djb(t0.trim()):'W-'+t0.toLowerCase();
-  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const file=zh?(CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t])):ENV[ek];
+  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const file=zh?(zyMoe(t0)||CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t])):ENV[ek];
   if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else tts(t,lang,next)};
  next()}
 const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tka-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -2266,6 +2269,7 @@ function pSetAll(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?
 </div></details>
 <details class="pgrp" data-pg="snd" ${PGO.has('snd')?'open':''}><summary><span class="pgi">🔊</span><span><b>聲音</b><small>答對的聲音、說明語音、家長錄音</small></span></summary><div class="pgb">
  <div class="srow"><b>聲音不對、或剛重做過聲音？</b><span class="note" style="display:block">iPad 會把聲音存起來方便離線使用。按這裡會清掉存著的舊聲音，重新下載最新的。</span><button class="btn ghost" data-sndreset style="margin:6px 0 14px">🔄 更新聲音</button>
+ <b>注音符號的唸法</b><div class="chips">${[[true,'教育部真人錄音'],[false,'合成語音']].map(([v,n])=>`<button class="chip sm ${(S.set.zymoe!==false)===v?'on':''}" data-zymoe="${v?1:0}">${n}</button>`).join('')}</div><span class="note" style="display:block;margin-bottom:10px">真人錄音來自教育部《國語注音符號手冊》（CC BY 4.0）。</span>
  <b>英文字母的唸法</b><div class="chips">${[['ahio','A、H、I、O 用真人錄音'],['all','全部字母用真人錄音'],['none','都用合成語音']].map(([v,n])=>`<button class="chip sm ${(S.set.lreal===true?'all':S.set.lreal===false?'none':(S.set.lreal||'ahio'))===v?'on':''}" data-lreal="${v}">${n}</button>`).join('')}</div><b style="margin-top:8px;display:block">A、H、I、O 個別選</b><span class="note" style="display:block">這四個字母有幾種不同的聲音，點一下試聽，選聽起來最正確的（會套用到所有遊戲）</span>
  ${['a','h','i','o'].map(l=>`<div class="lvrow"><b class="lvl">${l.toUpperCase()}</b>${[['L4','真人錄音'],['L','聲音 1'],['L2','聲音 2'],['L3','聲音 3'],['tts','iPad 語音']].map(([v,n])=>`<button class="chip sm ${((S.set.lvar||{})[l]||(realOn(l)?'L4':'L'))===v?'on':''}" data-lvar="${l}:${v}" ${v!=='tts'&&!ENV[v+'-'+l]?'disabled':''}>${n}</button>`).join('')}</div>`).join('')}</div>
  <div class="setrow"><b>答對的時候</b><div class="chips">${[['sfx','只有音效'],['voice','音效＋語音'],['rec','音效＋家長錄音']].map(([k,n])=>`<button class="chip ${(S.set.praise||'sfx')===k?'on':''}" data-praise="${k}">${n}</button>`).join('')}</div>
@@ -2341,6 +2345,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.padc){const p=app.querySelector('.pad');p.dataset.pen=d.padc;p.querySelectorAll('.padc').forEach(b=>b.classList.toggle('sel',b.dataset.padc===d.padc));return}
  if(d.padclr!==undefined){padIn();return}
  if(d.minisay){const m=MINI&&MINI[d.minisay];if(m)say([[d.minisay],[m[3].replace(/\(\d+\)/g,'，').replace(/(\d+)\./g,'，').replace(/[「」]/g,'').replace(/如：/g,'例如，').slice(0,220)]]);return}
+ if(d.zymoe!==undefined){S.set.zymoe=d.zymoe==='1';save();say([['ㄅ'],['ㄆ'],['ㄇ']]);return show('parent')}
  if(d.lreal!==undefined){S.set.lreal=d.lreal;save();return show('parent')}
  if(d.lvar){const [l,v]=d.lvar.split(':');S.set.lvar=S.set.lvar||{};S.set.lvar[l]=v;save();say([[l.toUpperCase(),'en-US']]);return show('parent')}
  if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[g.n],['再點一次開始']]);return}
