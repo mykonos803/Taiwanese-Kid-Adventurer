@@ -518,7 +518,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
-<script src="pet3d.js?v=41"></script>
+<script src="pet3d.js?v=42"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -1380,7 +1380,7 @@ function genCubes(){const lv=LV();const L=cubeLayout(lv);const n=L.n;
   ...opts(n,[...new Set([n+1,n-1,n+2,n-2])].filter(x=>x>0&&x!==n).slice(0,2))}}
 const CUBE=(()=>{let ren,scene,cam,grp,raf,cubes=[],el0,drag=null,auto=true,rot=-.6,tilt=.55;
  const COLORS=[0xff8a65,0x4fc3f7,0xffd54f,0x81c784,0xba68c8,0xf06292];
- function stop(){cancelAnimationFrame(raf);raf=0;if(ren){ren.dispose();ren.domElement.remove()}ren=null;cubes=[]}
+ function stop(){cancelAnimationFrame(raf);raf=0;if(ren){ren.dispose();try{ren.forceContextLoss()}catch(e){};ren.domElement.remove()}ren=null;cubes=[]}
  function mount(el,L){stop();if(!el||!window.THREE)return;el0=el;const T=THREE;const w=el.clientWidth,h=el.clientHeight;
   ren=new T.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(w,h);el.appendChild(ren.domElement);
   scene=new T.Scene();cam=new T.PerspectiveCamera(32,w/h,.1,100);scene.add(new T.HemisphereLight(0xffffff,0x8899aa,.9));const d=new T.DirectionalLight(0xffffff,.7);d.position.set(3,6,4);scene.add(d);

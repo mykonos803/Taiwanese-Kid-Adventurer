@@ -256,6 +256,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     R = new T.WebGLRenderer({ antialias: true, alpha: true });
     R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.outputEncoding = T.sRGBEncoding;
     R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
+    const me = R; R.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); if (R === me) R = null; }); // 被系統收回時，下次開小屋重新建一個，不會一直空白
     return R;
   }
 
@@ -308,7 +309,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     el.addEventListener('pointerdown', S.pd); el.addEventListener('pointermove', S.pm); el.addEventListener('pointerup', S.pu); el.addEventListener('pointercancel', S.pu);
     S.last = performance.now(); S.touch = S.last; S.fr = 0;
     /* 省電：寵物在睡覺、發呆、坐著而且沒人碰的時候，少畫幾格（睡覺 1/3、安靜時 1/2）；切到背景時瀏覽器本來就會停 */
-    S.loop = now => { if (!S.alive) return; S.raf = requestAnimationFrame(S.loop); S.fr++; const idle = now - S.touch > 15000 && !S.act && !S.food && !S.edit && !S.cleaning;
+    S.loop = now => { if (!S.alive) return; S.raf = requestAnimationFrame(S.loop); if (S.hold) return; S.fr++; const idle = now - S.touch > 15000 && !S.act && !S.food && !S.edit && !S.cleaning;
       const skip = !idle ? 1 : S.B.name === 'sleep' ? 3 : ['idle', 'sit', 'look'].includes(S.B.name) ? 2 : 1; if (S.fr % skip) return; S.tick(now); if (S.fr % 1800 === 0) S.setTime(); }; S.raf = requestAnimationFrame(S.loop);
   }
   Stage.prototype.setToy = function (emoji) {
@@ -611,8 +612,12 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
 
   /* ---------- 商品 3D 預覽：可以轉、會動 ---------- */
+  /* 商店「3D 看看」：共用同一個畫布（WebGL）。iPad 的 Safari 能同時開的 3D 畫布很少，以前每開一次就新建一個、關掉也沒真的釋放，
+     開幾次之後就變成一片空白（家長回報）。現在只建一次、重複使用，開著的時候小屋先暫停畫 */
+  let VREN = null;
   function viewer(el, o) {
-    const r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; el.appendChild(r.domElement);
+    if (VREN && VREN.getContext().isContextLost()) VREN = null; const r = VREN || (VREN = new T.WebGLRenderer({ antialias: true, alpha: true })); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; r.setClearColor(0x000000, 0); el.appendChild(r.domElement);
+    if (active) active.hold = true;
     const scene = new T.Scene(); lights(scene); const gr = new T.Mesh(new T.CircleGeometry(3, 40), new T.ShadowMaterial({ opacity: 0.16 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; scene.add(gr);
     const holder = new T.Group(); scene.add(holder); let obj, pet = null, anim = null, look = [0, 0.5, 0], dist = 3.2;
     if (o.k === 'wear') { pet = build(KIND[o.pet] || 'dog'); setWear(pet, o.id); holder.add(pet.root); look = [0, 1.5, 0]; dist = 6.6; anim = t => { pet.head.rotation.z = Math.sin(t * 1.2) * 0.12; pet.head.rotation.x = Math.sin(t * 0.8) * 0.08; pet.root.position.y = Math.abs(Math.sin(t * 2.4)) * 0.08; }; }
@@ -630,11 +635,11 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     const size = () => { const w = el.clientWidth || 300, h = el.clientHeight || 300; r.setSize(w, h, false); cam.aspect = w / h; cam.position.set(0, look[1] + dist * 0.42, dist); cam.lookAt(...look); cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(size); ro.observe(el); size();
     let rot = -0.5, drag = null, idle = 0, alive = true; const c = r.domElement; c.style.touchAction = 'none';
-    c.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rot }; c.setPointerCapture(e.pointerId); });
-    c.addEventListener('pointermove', e => { if (drag) { rot = drag.r + (e.clientX - drag.x) * 0.012; idle = performance.now(); } });
-    c.addEventListener('pointerup', () => { drag = null; });
+    c.onpointerdown = e => { drag = { x: e.clientX, r: rot }; try { c.setPointerCapture(e.pointerId); } catch (_) {} };
+    c.onpointermove = e => { if (drag) { rot = drag.r + (e.clientX - drag.x) * 0.012; idle = performance.now(); } };
+    c.onpointerup = c.onpointercancel = () => { drag = null; };
     const loop = now => { if (!alive) return; const t = now / 1000; if (!drag && now - idle > 2000) rot += 0.008; holder.rotation.y = rot; anim && anim(t); r.render(scene, cam); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-    return { destroy() { alive = false; ro.disconnect(); r.dispose(); c.remove(); } };
+    return { destroy() { alive = false; ro.disconnect(); c.remove(); r.renderLists.dispose(); if (active) active.hold = false; } };
   }
 
   /* ---------- 代表角色：台灣藍鵲「小藍」 ---------- */
@@ -690,7 +695,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       blink -= dt; const bl = blink < 0 && blink > -0.14 ? 0.15 : 1; if (blink < -0.14) blink = 2 + Math.random() * 3; m.eyes.forEach(e => e.scale.y = bl);
       if (excite > 0) excite -= dt; r.render(scene, cam); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
-    function stop() { alive = false; ro.disconnect(); r.dispose(); c.remove(); }
+    function stop() { alive = false; ro.disconnect(); r.dispose(); try { r.forceContextLoss(); } catch (_) {} c.remove(); } // 真的釋放 3D 畫布（iPad 能同時開的數量很少）
     return { stop, hop() { excite = 1.6; } };
   }
   function previewWear(e) { if (active) setWear(active.pet, e); }
