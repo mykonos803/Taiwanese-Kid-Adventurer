@@ -194,7 +194,17 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     aquarium() { const g = new T.Group(); g.add(box(1.2, 0.5, 0.6, 0x6b4a2e, [0, 0.25, 0])); const glass = new T.Mesh(new T.BoxGeometry(1.15, 0.75, 0.55), new T.MeshStandardMaterial({ color: 0x9fdcf5, transparent: true, opacity: 0.45, roughness: 0.1 })); glass.position.y = 0.88; g.add(glass);
       g.add(box(1.1, 0.06, 0.5, 0xf2dc9b, [0, 0.53, 0])); [[-0.3, 0.2], [0.35, 0.25]].forEach(([x, h]) => g.add(cyl(0.03, 0.03, h, 0x3fa66b, [x, 0.56 + h / 2, -0.12], 6))); const fish = [0xff8a3d, 0xffd54f].map((c, i) => { const f = new T.Group(); f.add(sph(0.08, c, [1.5, 1, 0.6], [0, 0, 0], 10)); const tl = new T.Mesh(new T.ConeGeometry(0.06, 0.1, 8), M(c)); tl.rotation.z = Math.PI / 2; tl.position.x = -0.14; f.add(tl); f.position.y = 0.8 + i * 0.18; g.add(f); return f; });
       g.userData.anim = t => fish.forEach((f, i) => { const a = t * (0.6 + i * 0.25) + i * 2; f.position.x = Math.sin(a) * 0.4; f.position.z = Math.cos(a * 1.3) * 0.12; f.rotation.y = Math.cos(a) > 0 ? 0 : Math.PI; }); return g; },
-    tent() { const g = new T.Group(); const c = new T.Mesh(new T.ConeGeometry(1.0, 1.4, 4), M(0xf08a24)); c.position.y = 0.7; c.rotation.y = Math.PI / 4; c.castShadow = true; g.add(c); const d = new T.Mesh(new T.CircleGeometry(0.42, 3), M(0x5b3d24)); d.position.set(0, 0.4, 0.71); d.rotation.set(-0.45, 0, Math.PI / 2); g.add(d); g.add(cyl(0.02, 0.02, 0.5, 0x5b4a3a, [0, 1.55, 0], 6), box(0.3, 0.18, 0.02, 0xffc21a, [0.16, 1.7, 0])); return g; },
+    tent() { // 小木屋形狀的帳篷：前面門簾綁開，寵物可以走進去睡；裡面夠高，長大了也躺得下
+      const g = new T.Group(), W = 1.1, H1 = 0.95, H2 = 1.75, D = 0.85, col = 0xf08a24, col2 = 0xffc078;
+      const cloth = c => new T.MeshStandardMaterial({ color: c, roughness: 0.9, side: T.DoubleSide });
+      const quad = (a, b, c2, d, c) => { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute([...a, ...b, ...c2, ...d], 3)); geo.setIndex([0, 1, 2, 0, 2, 3]); geo.computeVertexNormals(); const m = new T.Mesh(geo, cloth(c)); m.castShadow = true; m.receiveShadow = true; return m; };
+      [-1, 1].forEach(sd => { g.add(quad([sd * W, 0, -D], [sd * W, 0, D], [sd * W, H1, D], [sd * W, H1, -D], col2)); g.add(quad([sd * W, H1, -D], [sd * W, H1, D], [0, H2, D], [0, H2, -D], col)); });
+      const back = new T.Shape(); back.moveTo(-W, 0); back.lineTo(W, 0); back.lineTo(W, H1); back.lineTo(0, H2); back.lineTo(-W, H1); back.closePath(); const bk = new T.Mesh(new T.ShapeGeometry(back), cloth(col2)); bk.position.z = -D; bk.castShadow = true; g.add(bk);
+      const top = new T.Shape(); top.moveTo(-W, H1); top.lineTo(0, H2); top.lineTo(W, H1); top.lineTo(W * 0.62, H1); top.lineTo(0, H2 - 0.32); top.lineTo(-W * 0.62, H1); top.closePath(); const fr = new T.Mesh(new T.ShapeGeometry(top), cloth(col)); fr.position.z = D; g.add(fr);
+      [-1, 1].forEach(sd => { const f = new T.Mesh(new T.CylinderGeometry(0.16, 0.3, H1, 10, 1, true), cloth(col)); f.position.set(sd * (W - 0.18), H1 / 2, D + 0.02); f.scale.z = 0.35; f.castShadow = true; g.add(f, cyl(0.035, 0.035, 0.34, 0xffc21a, [sd * (W - 0.18), H1 * 0.55, D + 0.08], 8)); });
+      const mat = box(W * 1.9, 0.04, D * 1.9, 0x8fc6e8, [0, 0.02, 0]); mat.receiveShadow = true; g.add(mat, cyl(0.06, 0.06, 0.18, 0x9e7a52, [0, 0.11, -0.2], 8));
+      const pil = sph(0.3, 0xffffff, [1.3, 0.45, 0.9], [0, 0.12, -0.45], 14); g.add(pil);
+      g.add(cyl(0.02, 0.02, 0.45, 0x5b4a3a, [0, H2 + 0.2, D], 6), box(0.3, 0.18, 0.02, 0xffc21a, [0.16, H2 + 0.33, D], 6)); return g; },
     xtree() { const g = new T.Group(); g.add(cyl(0.14, 0.16, 0.4, 0x8a5a36, [0, 0.2, 0], 10)); [[0.9, 0.9, 0.7], [0.72, 0.8, 1.25], [0.52, 0.7, 1.75]].forEach(([r, h, y]) => { const c = new T.Mesh(new T.ConeGeometry(r, h, 20), M(0x3f8f4a)); c.position.y = y; c.castShadow = true; g.add(c); });
       for (let i = 0; i < 12; i++) { const a = i * 2.4, y = 0.6 + (i % 4) * 0.35, r = 0.75 - (i % 4) * 0.15; g.add(sph(0.07, [0xe0393e, 0xffc21a, 0x4fc3f7][i % 3], null, [Math.sin(a) * r, y, Math.cos(a) * r], 8)); } const st = new T.Mesh(new T.OctahedronGeometry(0.16), new T.MeshStandardMaterial({ color: 0xffd54f, emissive: 0xffc21a, emissiveIntensity: 0.5 })); st.position.y = 2.2; g.add(st); return g; }
   };
@@ -363,12 +373,17 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       q = q || [(Math.random() - 0.5) * 4, 1]; it.position.set(q[0], 0, q[1]); it.rotation.y = (e.length * 1.7) % 6; S.world.add(it); S.items.push(it); S.pick.push(it); });
     S.boxFull = !!(S.F.box && (h.box || []).length); S.shelfFull = !!(S.F.shelf && (h.shelf || []).length);
     if (S.resize) S.resize(); S.block = ['shelf', 'box', 'plant', 'lamp', 'home', 'sofa', 'tent', 'aquarium', 'table', 'slide', 'swing', 'xtree'].filter(k => S.F[k]).map(k => [SPOT[k][0], SPOT[k][1]]);
-    if (S.B && S.B.name === 'sleep' && !S.F.bed) S.onBed = false;
+    if (S.B && S.B.name === 'sleep' && !(S.sleepAt && S.F[S.sleepAt])) { S.onBed = false; S.inTent = false; }
   };
   Stage.prototype.hearts = function (n) {
     const S = this; if (reduce) return; if (!S.heartTex) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#ff5a7a'; x.font = '52px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('♥', 32, 36); S.heartTex = new T.CanvasTexture(c); }
     S.fx = S.fx || []; for (let i = 0; i < n; i++) { const m = new T.Sprite(new T.SpriteMaterial({ map: S.heartTex, transparent: true, depthWrite: false })); m.scale.setScalar(0.35 + Math.random() * 0.15); m.position.set(S.pet.x + (Math.random() - 0.5) * 0.8, 1.9 + Math.random() * 0.3, S.pet.z + 0.3); m.userData = { t: 0, d: 1.2 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.3, delay: i * 0.12 }; S.world.add(m); S.fx.push(m); } };
-  Stage.prototype.sleepSpot = function () { return this.F.home ? this.front('home', 0.75 * KR('home')) : SPOT.bed; };
+  const BEDS = ['bed', 'home', 'tent'];
+  Stage.prototype.hasBed = function () { return !!(this.F && BEDS.some(k => this.F[k])); };
+  // 這次去哪裡睡：有的地方隨機挑一個（小床、寵物的家、帳篷）
+  Stage.prototype.pickBed = function () { const own = BEDS.filter(k => this.F && this.F[k]); this.sleepAt = own.length ? own[Math.floor(Math.random() * own.length)] : null; };
+  Stage.prototype.tentDoor = function () { return this.front('tent', 1.35 * KR('tent')); };
+  Stage.prototype.sleepSpot = function () { if (!(this.sleepAt && this.F[this.sleepAt])) this.pickBed(); const k = this.sleepAt && this.F[this.sleepAt] ? this.sleepAt : BEDS.find(b => this.F[b]); if (k === 'tent') return this.front('tent', -0.15 * KR('tent')); if (k === 'home') return this.front('home', 0.75 * KR('home')); return SPOT.bed; };
   Stage.prototype.front = function (id, d) { const sp = SPOT[id]; return [sp[0] + Math.sin(sp[2]) * d, sp[1] + Math.cos(sp[2]) * d]; };
   Stage.prototype.status = function (name) { this.o.onStatus && this.o.onStatus(`${this.o.name || ''}${LABEL[name] || ''}`); };
   Stage.prototype.go = function (name, dur) {
@@ -379,7 +394,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (name === 'ball' || name === 'toy') { B.kicks = 0; B.roll = 1; }
     if (name !== 'fetch' && S.fball) { S.world.remove(S.fball); S.fball = null; }
     S.ride = false;
-    if (name === 'sleep') { S.onBed = false; S.sleepTaps = 0; }
+    if (name === 'sleep') { S.onBed = false; S.sleepTaps = 0; S.pickBed(); B.door = 0; }
     if (name === 'zoom') B.pts = [0, 1, 2].map(() => spot(1.2));
     if (name === 'eat') { if (S.bowlFood) { S.bowl.remove(S.bowlFood); S.bowlFood = null; } if (S.feedId && GLB[S.feedId]) { S.bowlFood = addGLB(new T.Group(), S.feedId, 0.42); S.bowlFood.position.y = 0.14; S.bowl.add(S.bowlFood); S.bowl.children[1].visible = false; } else S.bowl.children[1].visible = true; S.bowl.visible = true; S.bowl.position.set(p.x + Math.sin(p.hd) * 0.95, 0, p.z + Math.cos(p.hd) * 0.95); }
     B.spot = spot; S.status(name);
@@ -394,7 +409,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (nap || night) w.push(['sleep', night ? 1.2 : 0.3]);
     if (toy) w.push([toy.ball ? 'ball' : 'toy', 2.2]);
     if (S.F && S.F.swing) w.push(['ride', 0.6]); if (S.F && S.F.sandbox) w.push(['sand', 0.6]);
-    if (S.boxFull) w.push(['box', 0.9]); if (S.shelfFull) w.push(['shelf', 0.7]); if (nap && S.F && (S.F.bed || S.F.home)) w.push(['sleep', 0.3]);
+    if (S.boxFull) w.push(['box', 0.9]); if (S.shelfFull) w.push(['shelf', 0.7]); if (nap && S.hasBed()) w.push(['sleep', 0.3]);
     let r = Math.random() * w.reduce((a, b) => a + b[1], 0);
     for (const [n, x] of w) if ((r -= x) < 0) return S.go(n, { carry: 9, sniff: 3, yawn: 2.2, dirty: 2.5, look: 3, sit: 4 + Math.random() * 3, sleep: 120 + Math.random() * 60, spin: 1.8, toy: 5, box: 3.5, shelf: 3, ride: 8, sand: 5, stretch: 2.4, scratch: 2.6, chase: 2.8, roll: 3.2, zoom: 4 }[n] || 3);
   };
@@ -425,16 +440,20 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     let bodyY = 0, lean = 0, headX = 0, headYaw = 0, eyesOpen = true, breath = 2.2, amp = 1, legPhase = null, tailSpeed = p.kind === 'dog' ? 9 : 2.5, hop = 0, headDY = 0;
     const faceCam = -world.rotation.y;
     const walkTo = (x, z, stop, speed) => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz), want = Math.atan2(dx, dz); p.hd += angTo(p.hd, want) * 0.13; if (d > stop && Math.abs(angTo(p.hd, want)) < 0.7) { const sp = Math.min(d - stop, speed * dt); p.x += dx / d * sp; p.z += dz / d * sp; legPhase = t * (speed > 1.2 ? 13 : 9); } return d; };
-    if (!reduce) switch (B.name) {
+    if (S.inTent && B.name !== 'sleep') { const dr = S.tentDoor(); if (walkTo(dr[0], dr[1], 0.05, 0.8) < 0.12) S.inTent = false; else B.t = Math.min(B.t, 0.05); } // 睡醒先從帳篷門口走出來
+    else if (!reduce) switch (B.name) {
       case 'idle': p.hd += angTo(p.hd, faceCam) * 0.06; headYaw = Math.sin(t * 0.8) * 0.15; if (B.t > B.dur) S.next(); break;
       case 'look': p.hd += angTo(p.hd, faceCam) * 0.05; headYaw = Math.sin(B.t * 2.2) * 0.6; headX = -0.08; if (B.t > B.dur) S.next(); break;
       case 'walk': if (walkTo(B.tx, B.tz, 0.04, 0.9) < 0.05) S.go(Math.random() < 0.5 ? 'idle' : 'look', 2); break;
       case 'sit': p.hd += angTo(p.hd, faceCam) * 0.05; bodyY = -0.1; lean = -0.12; tailSpeed *= 1.6; headX = -0.06; if (B.t > B.dur) S.next(); break;
       case 'box': { const f = S.front('box', 1.15 * KR('box')); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.box; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = 0.35 + Math.max(0, Math.sin(B.t * 9)) * 0.25; headDY = -0.12; tailSpeed *= 2.2; hop = Math.abs(Math.sin(B.t * 4.5)) * 0.05; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('spin', 1.6); break; }
       case 'shelf': { const f = S.front('shelf', 1.25 * KR('shelf')); const d = walkTo(f[0], f[1], 0.04, 1.0); if (d < 0.08) { const sp = SPOT.shelf; p.hd += angTo(p.hd, Math.atan2(sp[0] - p.x, sp[1] - p.z)) * 0.2; headX = -0.32; headYaw = Math.sin(B.t * 1.4) * 0.35; tailSpeed *= 1.4; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
-      case 'sleep': if (S.F && (S.F.home || S.F.bed) && S.o.mood !== 'sleep' && !S.onBed) { const sp = S.sleepSpot(); const d = walkTo(sp[0], sp[1], 0.03, 0.9); B.t = 0; if (d < 0.06) { S.onBed = true; S.status('sleep'); } else { if (B.lab !== 1) { B.lab = 1; S.status('bed'); } break; } }
-        if (S.o.mood === 'sleep' && S.F && (S.F.home || S.F.bed) && !S.onBed) { const sp = S.sleepSpot(); p.x = sp[0]; p.z = sp[1]; S.onBed = true; }
-        if (S.onBed && S.F.home && !S.F.bed) p.hd += angTo(p.hd, Math.PI) * 0.1;
+      case 'sleep': if (S.hasBed() && S.o.mood !== 'sleep' && !S.onBed) { const tent = S.sleepAt === 'tent';
+          if (tent && !B.door) { const dr = S.tentDoor(); B.t = 0; if (walkTo(dr[0], dr[1], 0.05, 0.9) < 0.1) B.door = 1; else { if (B.lab !== 1) { B.lab = 1; S.status('bed'); } break; } } // 帳篷要從門口走進去
+          const sp = S.sleepSpot(); const d = walkTo(sp[0], sp[1], 0.03, tent ? 0.6 : 0.9); B.t = 0; if (d < 0.06) { S.onBed = true; S.inTent = tent; S.status('sleep'); } else { if (B.lab !== 1) { B.lab = 1; S.status('bed'); } break; } }
+        if (S.o.mood === 'sleep' && S.hasBed() && !S.onBed) { const sp = S.sleepSpot(); p.x = sp[0]; p.z = sp[1]; S.onBed = true; S.inTent = S.sleepAt === 'tent'; }
+        if (S.onBed && S.sleepAt === 'tent') p.hd += angTo(p.hd, SPOT.tent[2]) * 0.1; // 頭朝門口睡
+        else if (S.onBed && S.sleepAt === 'home') p.hd += angTo(p.hd, Math.PI) * 0.1;
         bodyY = -0.28; headDY = -0.35; headX = 0.32; eyesOpen = false; breath = 1.1; amp = 1.8; tailSpeed = 0; if (B.stir > 0) { B.stir -= dt; headYaw = Math.sin(B.stir * 18) * 0.12; } if (B.t > B.dur) { S.onBed = false; S.wokeAt = performance.now(); S.go('stretch', 2.4); } break;
       case 'ride': { const sp = SPOT.swing; if (!S.ride) { const f = S.front('swing', 1.0 * KR('swing')); if (walkTo(f[0], f[1], 0.05, 1.1) < 0.08) { S.ride = true; p.x = sp[0]; p.z = sp[1]; } B.t = Math.min(B.t, 0.1); } else { p.hd = sp[2]; bodyY = -0.1; lean = -0.1; tailSpeed *= 2; eyesOpen = Math.sin(t * 1.6) > -0.6; } if (B.t > B.dur) { S.ride = false; const f = S.front('swing', 1.0 * KR('swing')); p.x = f[0]; p.z = f[1]; S.go('spin', 1.4); } break; }
       case 'sand': { const sp = SPOT.sandbox; const d = walkTo(sp[0], sp[1] - 0.1, 0.4, 1.0); if (d < 0.45) { headX = 0.35 + Math.max(0, Math.sin(B.t * 10)) * 0.25; headDY = -0.15; tailSpeed *= 2; if (p.legs[0]) p.legs[0].position.y = p.legs[0].userData.y + Math.abs(Math.sin(B.t * 12)) * 0.15; } else B.t = Math.min(B.t, 0.1); if (B.t > B.dur) S.go('look', 2); break; }
