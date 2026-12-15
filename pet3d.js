@@ -168,11 +168,11 @@ window.PET3D = (function () {
   /* ---------- 家具與收納 ---------- */
   const WOOD = 0xd39a63, WOOD2 = 0xb07a48;
   // 家具擺放位置：[x, z, 轉向]
-  const SPOT = { sofa: [-1.4, -4.4, 0.1], tent: [4.0, -3.5, -0.3], aquarium: [4.7, -0.6, -1.4], table: [3.9, 1.5, -1.0], slide: [-4.4, 0.9, 1.3], swing: [-4.0, -3.9, 0.7], sandbox: [-3.0, 2.7, 0.5], xtree: [-0.1, -5.6, 0], home: [1.5, -3.6, -0.25], rug: [0, 0.15, 0], bed: [-2.5, 0.7, 0.5], shelf: [-2.6, -2.4, 0.35], box: [2.5, -1.9, -0.35], plant: [-2.9, -5.8, 0.3], lamp: [-4.3, -1.3, 0.5] };
+  const SPOT = { sofa: [-1.4, -4.4, 0.1], tent: [4.0, -3.5, -0.3], aquarium: [4.7, -0.6, -1.4], table: [3.9, 1.5, -1.0], slide: [-4.4, 0.9, 1.3], swing: [-4.0, -3.9, 0.7], sandbox: [-3.0, 2.7, 0.5], xtree: [-0.1, -5.6, 0], home: [1.5, -3.6, -0.25], rug: [0, 0.15, 0], bed: [-2.5, 0.7, 0.5], shelf: [-2.6, -2.4, 0.35], box: [2.5, -1.9, -0.35], plant: [-2.9, -5.8, 0.3], lamp: [-4.3, -1.3, 0.5], xlights: [-1.4, -6.4, 0.1], xsnow: [-4.6, -2.6, 0.6], xsanta: [3.0, -5.4, -0.35], xgifts: [0.9, -4.9, -0.2], xdeer: [4.6, 1.2, -1.1], xmusic: [1.7, 0.4, -0.3] };
   // 家具相對寵物的大小（原本偏小）
   // 以寵物身高（約 3.4）為基準，照真實比例放大：狗屋、帳篷要比寵物大（進得去），沙發、床、鞦韆、溜滑梯是寵物尺寸，燈和聖誕樹比寵物高
-const FSC0 = { sofa: 1.1, tent: 1.2, aquarium: 1.1, table: 1.1, slide: 1.2, swing: 1.2, sandbox: 1.1, xtree: 1.3, home: 1.45, rug: 1.1, bed: 1.3, shelf: 1.35, box: 1.4, plant: 1.55, lamp: 1.35 };
-const FSC = { sofa: 1.7, tent: 1.9, aquarium: 1.7, table: 1.6, slide: 1.9, swing: 2.0, sandbox: 1.5, xtree: 1.8, home: 2.4, rug: 1.5, bed: 1.6, shelf: 1.75, box: 1.6, plant: 2.0, lamp: 1.9 };
+const FSC0 = { sofa: 1.1, tent: 1.2, aquarium: 1.1, table: 1.1, slide: 1.2, swing: 1.2, sandbox: 1.1, xtree: 1.3, home: 1.45, rug: 1.1, bed: 1.3, shelf: 1.35, box: 1.4, plant: 1.55, lamp: 1.35, xlights: 1.4, xsnow: 1.3, xsanta: 1.35, xgifts: 1.2, xdeer: 1.3, xmusic: 1.2 };
+const FSC = { sofa: 1.7, tent: 1.9, aquarium: 1.7, table: 1.6, slide: 1.9, swing: 2.0, sandbox: 1.5, xtree: 1.8, home: 2.4, rug: 1.5, bed: 1.6, shelf: 1.75, box: 1.6, plant: 2.0, lamp: 1.9, xlights: 1.9, xsnow: 1.7, xsanta: 1.8, xgifts: 1.4, xdeer: 1.7, xmusic: 1.5 };
 const SPOT0 = JSON.parse(JSON.stringify(SPOT));
 const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   function makeWearItem(emoji) {
@@ -183,6 +183,54 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
 
   // 8 種新家具
   const FURN2 = {
+    /* ===== 聖誕節 ===== */
+    xlights() { // 燈串：兩根拐杖糖柱子，中間一條垂下來的電線掛彩色燈泡，會輪流閃
+      const g = new T.Group(), W = 1.25, H = 1.5, bulbs = [], cols = [0xff4d4d, 0xffc21a, 0x3fd06b, 0x4fa8ff, 0xff7ad9];
+      [-1, 1].forEach(sd => { g.add(cyl(0.06, 0.06, H, 0xffffff, [sd * W, H / 2, 0], 12)); for (let i = 0; i < 5; i++) { const st = cyl(0.065, 0.065, 0.1, 0xe0393e, [sd * W, 0.15 + i * 0.3, 0], 12); g.add(st); } g.add(sph(0.09, 0xffc21a, null, [sd * W, H + 0.06, 0], 12)); });
+      const pts = []; for (let i = 0; i <= 24; i++) { const x = -W + (2 * W) * i / 24, y = H - 0.05 - 0.38 * (1 - Math.pow(x / W, 2)); pts.push(new T.Vector3(x, y, 0)); }
+      const wire = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 40, 0.015, 6), M(0x2e5a2e)); g.add(wire);
+      for (let i = 1; i < 12; i++) { const x = -W + (2 * W) * i / 12, y = H - 0.05 - 0.38 * (1 - Math.pow(x / W, 2)) - 0.09, c = cols[i % cols.length];
+        const b = new T.Mesh(new T.SphereGeometry(0.075, 12, 10), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.6, roughness: 0.4 })); b.scale.y = 1.35; b.position.set(x, y, 0); g.add(b, cyl(0.035, 0.035, 0.05, 0x555555, [x, y + 0.11, 0], 8)); bulbs.push(b); }
+      let lt = 0; g.userData.anim = t => { const dt = Math.min(0.1, t - (lt || t)); lt = t; const ex = g.userData.ex > 0; if (ex) g.userData.ex -= dt; const night = g.userData.night;
+        bulbs.forEach((b, i) => { const on = ex ? Math.floor(t * 8 + i) % 3 === 0 : Math.sin(t * 2 + i * 1.3) > -0.3; b.material.emissiveIntensity = on ? (night ? 2.2 : 1.2) : 0.15; }); }; return g; },
+    xsnow() { // 雪人：三顆雪球、木炭眼睛釦子、紅蘿蔔鼻子、紅圍巾、黑帽子、樹枝手
+      const g = new T.Group(), W = 0xf7fbff; g.add(sph(0.5, W, null, [0, 0.46, 0]), sph(0.37, W, null, [0, 1.12, 0]), sph(0.27, W, null, [0, 1.62, 0]));
+      [[-0.09, 1.68], [0.09, 1.68]].forEach(([x, y]) => g.add(sph(0.035, 0x222222, null, [x, y, 0.24], 10))); [0.98, 1.12, 1.26].forEach(y => g.add(sph(0.04, 0x222222, null, [0, y, 0.36], 10)));
+      const n = new T.Mesh(new T.ConeGeometry(0.05, 0.28, 12), M(0xff8a2a)); n.rotation.x = Math.PI / 2; n.position.set(0, 1.6, 0.38); g.add(n);
+      [-1, 0, 1].forEach(i => g.add(sph(0.022, 0x222222, null, [i * 0.07, 1.53 - Math.abs(i) * -0.02, 0.25], 8)));
+      const sc = new T.Mesh(new T.TorusGeometry(0.26, 0.07, 10, 28), M(0xe0393e)); sc.rotation.x = Math.PI / 2; sc.position.y = 1.4; g.add(sc, box(0.12, 0.34, 0.05, 0xe0393e, [0.14, 1.24, 0.27]));
+      const hat = new T.Group(); hat.add(cyl(0.3, 0.3, 0.03, 0x222222, [0, 0, 0], 24), cyl(0.19, 0.19, 0.32, 0x222222, [0, 0.17, 0], 24), cyl(0.195, 0.195, 0.06, 0xe0393e, [0, 0.06, 0], 24)); hat.position.y = 1.85; hat.rotation.z = 0.12; g.add(hat);
+      [-1, 1].forEach(sd => { const a = cyl(0.025, 0.02, 0.6, 0x7a4a24, [sd * 0.55, 1.25, 0], 6); a.rotation.z = sd * -1.0; g.add(a); });
+      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; hat.position.y = 1.85 + Math.abs(Math.sin(t * 9)) * 0.18; hat.rotation.z = 0.12 + Math.sin(t * 9) * 0.2; } else { hat.position.y = 1.85; hat.rotation.z = 0.12; } }; return g; },
+    xsanta() { // 聖誕老公公：紅衣服、白毛邊、黑腰帶、白鬍子、紅帽子、背著禮物袋，被看到會揮手
+      const g = new T.Group(), RD = 0xd8282e, WH = 0xffffff, SK = 0xffd2b0;
+      g.add(cyl(0.12, 0.12, 0.3, 0x222222, [-0.17, 0.15, 0.02], 12), cyl(0.12, 0.12, 0.3, 0x222222, [0.17, 0.15, 0.02], 12));
+      g.add(sph(0.52, RD, [1, 1.05, 0.9], [0, 0.78, 0]), cyl(0.5, 0.5, 0.1, 0x222222, [0, 0.72, 0], 28), box(0.2, 0.15, 0.06, 0xffc21a, [0, 0.72, 0.45]));
+      g.add(box(0.12, 0.85, 0.05, WH, [0, 0.8, 0.44]));
+      g.add(sph(0.3, SK, null, [0, 1.42, 0.02]), sph(0.3, WH, [1, 1.05, 0.7], [0, 1.26, 0.16]), sph(0.06, 0xff9e8a, null, [0, 1.42, 0.3], 12));
+      [-1, 1].forEach(sd => g.add(sph(0.035, 0x222222, null, [sd * 0.1, 1.5, 0.27], 10), sph(0.07, WH, [1.3, 0.5, 0.6], [sd * 0.1, 1.58, 0.26], 10)));
+      const hat = new T.Mesh(new T.ConeGeometry(0.28, 0.55, 24), M(RD)); hat.position.set(0, 1.86, -0.02); hat.rotation.x = -0.35; g.add(hat, cyl(0.31, 0.31, 0.1, WH, [0, 1.62, 0.01], 24), sph(0.09, WH, null, [0, 2.06, -0.2], 12));
+      const armL = new T.Group(); armL.position.set(-0.48, 1.12, 0); armL.add(cyl(0.1, 0.1, 0.5, RD, [0, -0.22, 0], 12), sph(0.1, WH, null, [0, -0.5, 0], 12)); armL.rotation.z = -0.35; g.add(armL);
+      const armR = new T.Group(); armR.position.set(0.48, 1.12, 0); armR.add(cyl(0.1, 0.1, 0.5, RD, [0, -0.22, 0], 12), sph(0.1, WH, null, [0, -0.5, 0], 12)); armR.rotation.z = 0.35; g.add(armR);
+      g.add(sph(0.42, 0x9a6a3a, [1, 1.1, 0.9], [0.1, 1.0, -0.5]), cyl(0.12, 0.16, 0.12, 0x7a4a24, [0.1, 1.45, -0.5], 12));
+      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; armR.rotation.z = 2.6 + Math.sin(t * 10) * 0.35; } else armR.rotation.z = 0.35; }; return g; },
+    xgifts() { // 禮物堆：三個禮物盒，點了蓋子會彈起來
+      const g = new T.Group(), lids = []; [[-0.32, 0, 0.5, 0.45, 0xe0393e, 0xffc21a], [0.3, 0.05, 0.42, 0.38, 0x3fae6b, 0xe0393e], [0, -0.35, 0.36, 0.6, 0x4fa8ff, 0xffffff]].forEach(([x, z, w, h, c, rb]) => {
+        g.add(box(w, h, w, c, [x, h / 2, z]), box(w + 0.01, h, 0.08, rb, [x, h / 2, z]), box(0.08, h, w + 0.01, rb, [x, h / 2, z]));
+        const lid = new T.Group(); lid.position.set(x, h, z); lid.add(box(w + 0.06, 0.08, w + 0.06, c, [0, 0.04, 0]), box(w + 0.07, 0.09, 0.09, rb, [0, 0.04, 0]), box(0.09, 0.09, w + 0.07, rb, [0, 0.04, 0]), sph(0.09, rb, [1.4, 0.8, 0.8], [-0.08, 0.13, 0], 10), sph(0.09, rb, [1.4, 0.8, 0.8], [0.08, 0.13, 0], 10)); lid.userData.y = h; g.add(lid); lids.push(lid); });
+      g.userData.anim = t => { const ex = g.userData.ex > 0; if (ex) g.userData.ex -= 0.016; lids.forEach((l, i) => { l.position.y = l.userData.y + (ex ? Math.max(0, Math.sin(t * 8 + i * 2)) * 0.3 : 0); l.rotation.z = ex ? Math.sin(t * 8 + i) * 0.2 : 0; }); }; return g; },
+    xdeer() { // 小麋鹿：咖啡色身體、細腳、鹿角、紅鼻子
+      const g = new T.Group(), BR = 0xa8703f, BR2 = 0x7a4a24; g.add(sph(0.45, BR, [0.85, 0.75, 1.3], [0, 0.85, 0]), sph(0.2, 0xf0dcc0, [1, 0.6, 1.4], [0, 0.72, 0.05]));
+      [[-0.2, 0.35], [0.2, 0.35], [-0.2, -0.35], [0.2, -0.35]].forEach(([x, z]) => g.add(cyl(0.06, 0.05, 0.6, BR2, [x, 0.3, z], 8)));
+      const head = new T.Group(); head.position.set(0, 1.3, 0.48); g.add(head); head.add(cyl(0.12, 0.15, 0.4, BR, [0, -0.15, -0.08], 12), sph(0.25, BR, [1, 0.95, 1.15], [0, 0.08, 0.05]), sph(0.08, 0xe0393e, null, [0, 0.02, 0.33], 12));
+      [-1, 1].forEach(sd => { head.add(sph(0.035, 0x222222, null, [sd * 0.11, 0.15, 0.25], 8), sph(0.07, BR, [0.5, 1, 0.3], [sd * 0.22, 0.24, -0.02], 8)); const a = new T.Group(); a.position.set(sd * 0.1, 0.3, -0.02); a.rotation.z = sd * -0.4; a.add(cyl(0.025, 0.03, 0.35, 0x5a3a1a, [0, 0.17, 0], 6)); const b = cyl(0.02, 0.025, 0.18, 0x5a3a1a, [sd * 0.07, 0.25, 0], 6); b.rotation.z = sd * -0.9; a.add(b); head.add(a); });
+      g.add(sph(0.08, 0xffffff, null, [0, 0.95, -0.55], 10));
+      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; head.rotation.x = Math.sin(t * 8) * 0.25; head.rotation.y = Math.sin(t * 4) * 0.3; } else { head.rotation.x = Math.sin(t * 0.7) * 0.06; head.rotation.y = 0; } }; return g; },
+    xmusic() { // 聖誕音樂盒：木盒子、金色把手，上面一棵會轉的小聖誕樹
+      const g = new T.Group(); g.add(box(0.7, 0.4, 0.5, 0xc0392b, [0, 0.2, 0]), box(0.72, 0.05, 0.52, 0xffc21a, [0, 0.42, 0]), box(0.72, 0.05, 0.52, 0xffc21a, [0, 0.03, 0]));
+      const crank = new T.Group(); crank.position.set(0.37, 0.22, 0); crank.add(cyl(0.025, 0.025, 0.1, 0xffc21a, [0.05, 0, 0], 8)); crank.children[0].rotation.z = Math.PI / 2; crank.add(box(0.03, 0.18, 0.03, 0xffc21a, [0.1, 0.08, 0]), sph(0.04, 0xffffff, null, [0.12, 0.17, 0], 8)); g.add(crank);
+      const tr = new T.Group(); tr.position.y = 0.45; tr.add(cyl(0.16, 0.16, 0.04, 0xffffff, [0, 0.02, 0], 20)); [[0.18, 0.2, 0.15], [0.14, 0.17, 0.3], [0.09, 0.14, 0.43]].forEach(([r, h, y]) => { const c = new T.Mesh(new T.ConeGeometry(r, h, 16), M(0x2e8b57)); c.position.y = y; c.castShadow = true; tr.add(c); }); tr.add(sph(0.035, 0xffc21a, null, [0, 0.53, 0], 8)); [0, 2, 4].forEach(i => tr.add(sph(0.025, [0xe0393e, 0x4fa8ff, 0xffc21a][i / 2], null, [Math.sin(i) * 0.1, 0.22 + i * 0.03, Math.cos(i) * 0.1], 6))); g.add(tr);
+      g.userData.anim = t => { if (g.userData.ex > 0) { g.userData.ex -= 0.016; tr.rotation.y = t * 2; crank.rotation.x = t * 4; } }; return g; },
     sofa() { const g = new T.Group(), c = 0x5aa2d8, d = 0x3f85bd; g.add(box(1.7, 0.4, 0.8, c, [0, 0.3, 0]), box(1.7, 0.7, 0.22, d, [0, 0.65, -0.32]), box(0.22, 0.55, 0.8, d, [-0.84, 0.48, 0]), box(0.22, 0.55, 0.8, d, [0.84, 0.48, 0])); [-0.38, 0.38].forEach(x => g.add(sph(0.36, 0x7cc0ea, [1.05, 0.38, 0.95], [x, 0.56, 0.02], 18))); g.add(sph(0.18, 0xffc21a, [1, 1, 0.5], [0.55, 0.78, -0.1], 12)); [-0.75, 0.75].forEach(x => [-0.3, 0.3].forEach(z => g.add(cyl(0.05, 0.05, 0.12, 0x5b4a3a, [x, 0.06, z], 8)))); return g; },
     table() { const g = new T.Group(); g.add(cyl(0.62, 0.62, 0.08, 0xd39a63, [0, 0.62, 0], 30), cyl(0.07, 0.1, 0.6, 0xb07a48, [0, 0.31, 0], 12), cyl(0.3, 0.3, 0.04, 0xb07a48, [0, 0.02, 0], 20)); [[-0.95, 0], [0.95, 0]].forEach(([x, z]) => { g.add(cyl(0.28, 0.28, 0.06, 0xf08a5d, [x, 0.4, z], 20), cyl(0.04, 0.05, 0.38, 0xb07a48, [x, 0.2, z], 8)); }); g.add(cyl(0.1, 0.08, 0.16, 0xffffff, [0.2, 0.74, 0.1], 14), sph(0.12, 0xff6b6b, null, [-0.2, 0.75, -0.05], 12)); return g; },
     swing() { const g = new T.Group(), c = 0xe0504a; [-1, 1].forEach(sd => [-1, 1].forEach(fz => { const l = cyl(0.05, 0.05, 1.9, c, [sd * 0.95, 0.9, fz * 0.32], 10); l.rotation.x = fz * 0.35; g.add(l); })); g.add(cyl(0.06, 0.06, 2.0, 0xffc21a, [0, 1.8, 0], 10)); g.children[g.children.length - 1].rotation.z = Math.PI / 2;
@@ -301,7 +349,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
 
   /* ---------- 會動的舞台 ---------- */
-  const LABEL = { carry: '叼著玩具到處走', wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西', sofa: '坐在沙發上，好舒服', slide: '在溜滑梯！', slidego: '咻——溜下來了！', aquarium: '在看魚游來游去', table: '坐在小椅子上等點心', xtree: '看聖誕樹亮晶晶', plant: '在聞盆栽…', sneeze: '哈啾！', tent: '躲在帳篷裡', homepeek: '在家門口探頭', rug: '在地毯上打滾', lamp: '在看檯燈', usego: '跑過去囉' };
+  const LABEL = { carry: '叼著玩具到處走', wave: '在跟你揮手', bow: '在跟你鞠躬', flip: '翻了一個跟斗！', heart: '在跟你比愛心', sniff: '在東聞聞西聞聞', yawn: '打了一個大哈欠', dirty: '覺得這裡有點髒髒的', ride: '在盪鞦韆', sand: '在沙坑挖沙', stretch: '伸了個懶腰', scratch: '在抓癢', chase: '在追自己的尾巴', roll: '在打滾', zoom: '在跑來跑去', fetch: '去撿球！', fetchok: '把球撿回來了！', dance: '在跳舞', shake: '在跟你握手', home: '在家裡', box: '在玩具箱裡翻東西', shelf: '在看展示櫃', bed: '要去睡覺了', idle: '在發呆', look: '東張西望', walk: '在散步', sit: '坐下來休息', sleep: '睡著了', ball: '在玩球', toy: '在玩玩具', spin: '追自己的尾巴', eat: '在吃東西', sofa: '坐在沙發上，好舒服', slide: '在溜滑梯！', slidego: '咻——溜下來了！', aquarium: '在看魚游來游去', table: '坐在小椅子上等點心', xtree: '看聖誕樹亮晶晶', plant: '在聞盆栽…', sneeze: '哈啾！', tent: '躲在帳篷裡', homepeek: '在家門口探頭', rug: '在地毯上打滾', lamp: '在看檯燈', usego: '跑過去囉', xlights: '看燈串一閃一閃', xsnow: '在跟雪人玩', xsanta: '跟聖誕老公公打招呼', xgifts: '在拆禮物！', xdeer: '跟小麋鹿玩', xmusic: '聽音樂盒跳舞' };
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const angTo = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
   function Stage(el, o) {
@@ -394,7 +442,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   // 家具上的一點（家具自己的座標）→ 寵物用的座標
   Stage.prototype.fpt = function (id, x, y, z) { const f = this.F[id]; f.updateMatrixWorld(true); const v = f.localToWorld(new T.Vector3(x, y, z)); this.world.updateMatrixWorld(true); return this.world.worldToLocal(v); };
   /* 去用某一件家具：小朋友點家具、或寵物自己想玩的時候 */
-  const USE = ['sofa', 'slide', 'aquarium', 'table', 'xtree', 'plant', 'tent', 'home', 'rug'];
+  const USE = ['sofa', 'slide', 'aquarium', 'table', 'xtree', 'plant', 'tent', 'home', 'rug', 'xlights', 'xsnow', 'xsanta', 'xgifts', 'xdeer', 'xmusic'];
   Stage.prototype.useF = function (id) { const S = this; if (!S.F || !S.F[id]) return;
     if (id === 'lamp') return S.toggleLamp(); if (id === 'bed') { S.forceBed = 'bed'; return S.go('sleep', 25 + Math.random() * 15); }
     if (id === 'swing') return S.go('ride', 8); if (id === 'sandbox') return S.go('sand', 5); if (id === 'box') return S.go('box', 3.5); if (id === 'shelf') return S.go('shelf', 3);
@@ -513,6 +561,17 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         else if (f === 'home') { const fr = S.front('home', 0.95 * KR('home'));
           if (B.ph === 0) { if (go(new T.Vector3(fr[0], 0, fr[1]), 1)) S.status('homepeek'); }
           else { if (B.t < 2.5) { p.hd += angTo(p.hd, fd + Math.PI) * 0.15; headX = 0.3; lean = 0.15; tailSpeed *= 2.5; } else { p.hd += angTo(p.hd, faceCam) * 0.12; if (B.t < 2.6) S.face('happy', 2); hop = Math.abs(Math.sin(B.t * 6)) * 0.12; } if (B.t > 4.2) done(); } }
+        else if (['xlights', 'xsnow', 'xsanta', 'xgifts', 'xdeer'].includes(f)) { const fr = P(0, 0, f === 'xgifts' ? 1.0 : 1.2), sp = SPOT[f];
+          if (B.ph === 0) { if (go(fr, 1)) { S.status(f); F.userData.ex = 4.5; S.face(f === 'xgifts' || f === 'xsanta' ? 'surprise' : 'happy', 1); } }
+          else { const dur = 4.5; face(sp[0], sp[1], 0.2);
+            if (f === 'xlights') { headX = -0.35; headYaw = Math.sin(B.t * 2) * 0.35; tailSpeed *= 2.5; }
+            else if (f === 'xsnow') { headX = B.t < 1.5 ? 0.1 + Math.max(0, Math.sin(B.t * 14)) * 0.06 : -0.15; hop = B.t > 1.6 ? Math.abs(Math.sin(B.t * 6)) * 0.2 : 0; if (B.t > 1.5 && B.t < 1.6) S.face('happy', 3); }
+            else if (f === 'xsanta') { if (p.legs[0]) { p.legs[0].position.y = p.legs[0].userData.y + 0.4 + Math.sin(B.t * 10) * 0.08; p.legs[0].position.z = p.legs[0].userData.z + 0.15; } headX = -0.2; tailSpeed *= 3; if (B.t > 1 && B.t < 1.1) S.hearts(3); }
+            else if (f === 'xgifts') { headX = 0.2; hop = Math.abs(Math.sin(B.t * 5)) * 0.15; tailSpeed *= 3; if (B.t > 1.2 && B.t < 1.3) { S.face('happy', 3); S.hearts(4); } }
+            else { const a = B.t * 1.6, r = 1.15 * KR(f), cx = sp[0] * 0.85, cz = sp[1] * 0.85; p.x = Math.max(-5, Math.min(5, cx + Math.sin(a) * r)); p.z = cz + Math.cos(a) * r; p.hd = a + Math.PI / 2; legPhase = t * 12; hop = Math.abs(Math.sin(B.t * 8)) * 0.12; }
+            if (B.t > dur) { if (p.legs[0]) { p.legs[0].position.y = p.legs[0].userData.y; p.legs[0].position.z = p.legs[0].userData.z; } done(f === 'xsanta' ? 'look' : 'spin'); } } }
+        else if (f === 'xmusic') { const fr = P(0, 0, 1.1);
+          if (B.ph === 0) { if (go(fr, 1)) { S.status('xmusic'); const sec = (S.o.onMusic && S.o.onMusic()) || 12; F.userData.ex = sec; S.go('dance', sec); S.status('xmusic'); S.face('happy', sec); S.hearts(3); } } }
         else if (f === 'rug') { const c = SPOT.rug; if (walkTo(c[0], c[1] + 0.2, 0.05, 1.1) < 0.1) { S.status('rug'); done('roll'); } else B.t = 0; }
         break; }
       case 'ride': { const sp = SPOT.swing; if (!S.ride) { const f = S.front('swing', 1.0 * KR('swing')); if (walkTo(f[0], f[1], 0.05, 1.1) < 0.08) { S.ride = true; p.x = sp[0]; p.z = sp[1]; } B.t = Math.min(B.t, 0.1); } else { p.hd = sp[2]; bodyY = -0.1; lean = -0.1; tailSpeed *= 2; eyesOpen = Math.sin(t * 1.6) > -0.6; } if (B.t > B.dur) { S.ride = false; const f = S.front('swing', 1.0 * KR('swing')); p.x = f[0]; p.z = f[1]; S.go('spin', 1.4); } break; }
@@ -663,8 +722,8 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   /* 檯燈：傍晚到早上自動亮（17:30–6:00），小朋友點一下可以開關；手動開關只算到下一次天亮或天黑，之後又自動 */
   const lampAuto = h => h >= 17.5 || h < 6;
   Stage.prototype.lampOn = function () { const a = lampAuto(this.hour || 12); return this.lampMan && this.lampMan.auto === a ? this.lampMan.on : a; };
-  Stage.prototype.applyLamp = function () { const f = this.F && this.F.lamp, u = f && f.userData.lamp; if (!u) return; const on = this.lampOn(), night = lampAuto(this.hour || 12);
-    u.bulb.material.emissiveIntensity = on ? 2.4 : 0.02; u.bulb.material.color.setHex(on ? 0xfff3b0 : 0xd8d2c0); u.shade.material.emissiveIntensity = on ? (night ? 0.9 : 0.5) : 0; u.light.intensity = on ? (night ? 1.7 : 0.8) : 0; u.halo.material.opacity = on ? (night ? 0.9 : 0.35) : 0; u.pool.material.opacity = on ? (night ? 0.8 : 0.2) : 0; };
+  Stage.prototype.applyLamp = function () { if (this.F && this.F.xlights) this.F.xlights.userData.night = lampAuto(this.hour || 12); const f = this.F && this.F.lamp, u = f && f.userData.lamp; if (!u) return; const on = this.lampOn(), night = lampAuto(this.hour || 12);
+    u.bulb.material.emissiveIntensity = on ? 2.4 : 0.02; u.bulb.material.color.setHex(on ? 0xfff3b0 : 0xd8d2c0); u.shade.material.emissiveIntensity = on ? (night ? 0.9 : 0.5) : 0; u.light.intensity = on ? (night ? 1.7 : 0.8) : 0; if (this.F.xlights) this.F.xlights.userData.night = night; u.halo.material.opacity = on ? (night ? 0.9 : 0.35) : 0; u.pool.material.opacity = on ? (night ? 0.8 : 0.2) : 0; };
   Stage.prototype.toggleLamp = function () { const S = this, on = !S.lampOn(); S.lampMan = { on, auto: lampAuto(S.hour || 12) }; S.applyLamp(); S.face('surprise', 0.7); if (S.B.name !== 'sleep') { const sp = SPOT.lamp; S.manHd = Math.atan2(sp[0] - S.pet.x, sp[1] - S.pet.z); S.manT = performance.now() + 1500; } S.o.onLamp && S.o.onLamp(on); if (!on && lampAuto(S.hour || 12) && S.B.name !== 'sleep' && S.hasBed()) setTimeout(() => { if (S.alive && S.B.name !== 'sleep' && !S.lampOn()) S.go('sleep', 150); }, 1200); }; // 晚上關燈：寵物去睡覺
   // 成長：陪伴值越高，身體大一點點（最多大 15%）
   // 成長：剛養的時候小小隻（50%），陪伴值越高慢慢長大，陪伴 100 長到最大（115%）；變大時是慢慢長的，不是一下子跳
