@@ -479,7 +479,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (S.act === 'pet') { p.head.rotation.z = Math.sin(S.actT * 14) * 0.22 * (1 - S.actT / 1.2); p.eyes.forEach(e => e.scale.y = 0.25); if (S.actT > 1.2) S.act = null; } }
     if (S.tScale) { const sc = p.root.scale.x; if (Math.abs(sc - S.tScale) > 0.002) p.root.scale.setScalar(sc + (S.tScale - sc) * Math.min(1, dt * 1.5)); }
     if (S.food && !S.food.userData.held) { S.food.position.y = 0.6 + Math.sin(t * 3) * 0.08; S.food.rotation.y += dt; } if (S.food && S.food.userData.ring) S.food.userData.ring.material.opacity = 0.5 + Math.sin(t * 5) * 0.35;
-    if (S.cleaning && S.dirt) S.dirt.forEach((d, i) => { d.scale.setScalar(1 + Math.sin(t * 6 + i) * 0.08); });
+    if (S.dirt) S.dirt.forEach((d, i) => { if (S.cleaning) d.scale.setScalar(1 + Math.sin(t * 6 + i) * 0.08); if (d.userData.ring) d.userData.ring.material.opacity = S.cleaning ? 0.55 + Math.sin(t * 6 + i) * 0.35 : 0; (d.userData.flies || []).forEach((f, j) => { const a = t * (3 + j) + j * 2.1; f.position.set(Math.cos(a) * 0.35, 0.45 + Math.sin(t * 7 + j) * 0.12, Math.sin(a * 1.3) * 0.3); }); });
     /* 表情：開心瞇眼＋臉紅、驚訝眼睛變大、有點難過眼睛半閉 */
     { const ex = S.ex && S.ex.t > 0 ? S.ex.k : ''; if (S.ex) S.ex.t -= dt; const ck = ex === 'happy' || S.act === 'pet' ? 1.55 : 1;
       p.cheeks.forEach(c => { const v = c.scale.x / 1.2; const nv = v + (ck - v) * 0.15; c.scale.set(1.2 * nv, 0.7 * nv, 0.4); c.material.opacity = 0.55 + 0.45 * Math.min(1, (nv - 1) * 2 + 0.6); });
@@ -556,13 +556,21 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   Stage.prototype.setLove = function (love) { const k = Math.min(1, (love || 0) / 100); this.tScale = 0.5 + 0.65 * k; if (!this.grown) { this.pet.root.scale.setScalar(this.tScale); this.grown = true; } this.lv = Math.floor((love || 0) / 10); };
   // 打掃：髒髒的地方（落葉、泥巴、灰塵球）散在地上，打掃模式時點一下就掃乾淨
   Stage.prototype.setDirt = function (n) {
-    const S = this; (S.dirt || []).forEach(d => S.world.remove(d)); S.dirt = []; let sd = 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    /* 髒髒的地方要「一眼看得出來」：放在畫面前半部（離鏡頭近）、深色泥巴＋飛來飛去的小蒼蠅、亂丟的果皮紙屑、大灰塵球；位置分散、避開家具和玩具 */
+    const S = this; (S.dirt || []).forEach(d => S.world.remove(d)); S.dirt = [];
+    const SP = [[1.7, 1.1], [-1.8, 1.2], [2.5, -0.2], [-2.6, 0.1], [0.5, 2.0], [-0.6, 2.1], [3.0, 1.4], [-3.1, 1.5]];
+    const free = (x, z) => !(S.block || []).some(b => Math.hypot(b[0] - x, b[1] - z) < 1.3) && !(S.items || []).some(o => Math.hypot(o.position.x - x, o.position.z - z) < 0.8) && Math.hypot(x, z) > 1.0 && !S.dirt.some(d => Math.hypot(d.position.x - x, d.position.z - z) < 1);
+    const spots = SP.filter(([x, z]) => free(x, z));
     for (let i = 0; i < n; i++) { const g = new T.Group(), k = i % 3;
-      if (k === 0) { const m = new T.Mesh(new T.CircleGeometry(0.42, 18), new T.MeshStandardMaterial({ color: 0x7a5534, roughness: 1, transparent: true, opacity: 0.85 })); m.rotation.x = -Math.PI / 2; m.scale.set(1, 0.7, 1); m.position.y = 0.01; g.add(m, sph(0.09, 0x6b4a2c, [1, 0.5, 1], [0.2, 0.03, 0.1], 8)); }
-      if (k === 1) for (let j = 0; j < 5; j++) { const l = sph(0.11, [0xb5651d, 0xd9a14a, 0x8a6b2e][j % 3], [1.6, 0.25, 0.9], [(j - 2) * 0.13, 0.03, (j % 2) * 0.12], 8); l.rotation.y = j; g.add(l); }
-      if (k === 2) [[0, 0.12, 0, 0.16], [0.18, 0.09, 0.05, 0.11], [-0.15, 0.08, 0.08, 0.1]].forEach(([x, y, z, r]) => g.add(sph(r, 0xb9b3a8, null, [x, y, z], 10)));
-      let x0, z0, tries = 0; do { x0 = (rnd() - 0.5) * 6; z0 = -0.5 + (rnd() - 0.6) * 3.4; tries++; } while (tries < 20 && ((S.block || []).some(b => Math.hypot(b[0] - x0, b[1] - z0) < 1.3) || Math.hypot(x0, z0) < 0.9));
-      g.position.set(x0, 0, z0); const hit = new T.Mesh(new T.SphereGeometry(0.5, 8, 6), new T.MeshBasicMaterial({ visible: false })); g.add(hit); S.world.add(g); S.dirt.push(g); }
+      if (k === 0) { const m = new T.Mesh(new T.CircleGeometry(0.55, 22), new T.MeshStandardMaterial({ color: 0x4a2e16, roughness: 1 })); m.rotation.x = -Math.PI / 2; m.scale.set(1.15, 0.8, 1); m.position.y = 0.012; g.add(m);
+        [[0.25, 0.1], [-0.2, -0.15], [0.05, 0.2]].forEach(([x, z]) => g.add(sph(0.1, 0x3a2410, [1, 0.45, 1], [x, 0.03, z], 8)));
+        g.userData.flies = [0, 1, 2].map(f => { const fl = sph(0.045, 0x222222, null, [0, 0.6, 0], 6); g.add(fl); return fl; }); }
+      if (k === 1) { [[0x8bc34a, 0.1, 0], [0xffc107, -0.22, 0.12], [0xd9502f, 0.2, -0.15]].forEach(([c, x, z], j) => { const l = sph(0.16, c, [1.7, 0.22, 0.8], [x, 0.04, z], 8); l.rotation.y = j * 1.3; g.add(l); });
+        const pap = new T.Mesh(new T.IcosahedronGeometry(0.17, 0), new T.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.9, flatShading: true })); pap.position.set(-0.05, 0.14, -0.05); g.add(pap); }
+      if (k === 2) [[0, 0.2, 0, 0.24], [0.26, 0.14, 0.08, 0.16], [-0.22, 0.12, 0.1, 0.14]].forEach(([x, y, z, r]) => g.add(sph(r, 0x8e8b86, null, [x, y, z], 10)));
+      const q = spots[i] || [(i % 2 ? 1 : -1) * (1.4 + i * 0.3), 1.3]; g.position.set(q[0], 0, q[1]);
+      const ring = new T.Mesh(new T.RingGeometry(0.62, 0.74, 32), new T.MeshBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02; g.add(ring); g.userData.ring = ring;
+      const hit = new T.Mesh(new T.SphereGeometry(0.6, 8, 6), new T.MeshBasicMaterial({ visible: false })); g.add(hit); S.world.add(g); S.dirt.push(g); }
   };
   Stage.prototype.setCleaning = function (on, done) { this.cleaning = !!on; this.cleanDone = done; this.poke(); (this.dirt || []).forEach(d => { d.userData.glow = on; }); };
   Stage.prototype.sweep = function (g) { const S = this; S.world.remove(g); S.dirt = S.dirt.filter(d => d !== g); S.sparkle(g.position); S.o.onSweep && S.o.onSweep(S.dirt.length); if (!S.dirt.length) { S.cleaning = false; S.doAct('clean'); const d = S.cleanDone; S.cleanDone = null; d && d(); } };
