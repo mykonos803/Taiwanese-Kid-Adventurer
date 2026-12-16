@@ -33,6 +33,34 @@ input{user-select:text;-webkit-user-select:text}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 剩下時間：電子式（led 夜光／lcd 液晶錶／ring 光點圓環，家長可選） */
+.top .pill.tm{--c:#5df2b0;flex:none;padding:0;min-width:0;gap:0;background:none;box-shadow:none;border:0;position:relative;line-height:1}
+.tm .seg{display:block}.tm .seg .on{fill:var(--c)}.tm .seg .off{fill:var(--c);opacity:.09}.tm .seg .col{fill:var(--c);animation:tblk 1s steps(1) infinite}@keyframes tblk{50%{opacity:.22}}
+.top .pill.tm.st-led{display:grid;gap:4px;background:linear-gradient(160deg,#1d2638,#0e131d);border-radius:16px;padding:6px 10px;box-shadow:inset 0 0 0 2px #2b3650,inset 0 2px 8px rgba(0,0,0,.6),0 3px 0 rgba(0,0,0,.12)}
+.tm.st-led .seg{width:108px;height:40px;filter:drop-shadow(0 0 3px var(--c))}
+.tm .tbar{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.top .pill.tm .tbar i{height:5px;border-radius:2px;background:var(--c);opacity:.12}.top .pill.tm .tbar i.l{opacity:1;box-shadow:0 0 4px var(--c)}
+.top .pill.tm.st-lcd{--c:#1f2a1c;display:flex;align-items:center;gap:7px;margin:0 6px;background:linear-gradient(#c9d4b4,#b5c29c);border-radius:12px;padding:6px 10px;box-shadow:inset 0 0 0 3px #8d9978,inset 0 3px 6px rgba(0,0,0,.25),0 0 0 4px #3b3f45,0 0 0 6px #23262a,0 4px 0 6px rgba(0,0,0,.1)}
+.tm.st-lcd .seg{width:92px;height:33px}.tm .tic{width:20px;height:20px;flex:none}
+.tm .bat{display:grid;grid-template-columns:repeat(5,4px);gap:2px;padding:2px;border:1.5px solid var(--c);border-radius:3px}.top .pill.tm .bat i{height:8px;border-radius:0;background:var(--c);opacity:.1}.top .pill.tm .bat i.l{opacity:.85}
+.top .pill.tm.st-ring{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle,#18202e 55%,#0d121b);box-shadow:inset 0 0 0 3px #2b3650,0 3px 0 rgba(0,0,0,.15);display:block}
+.tm .tdots{position:absolute;inset:0;width:100%;height:100%}.tm .tdots circle{fill:var(--c);opacity:.12}.tm .tdots circle.l{opacity:1}
+.tm .tmid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.tm .tmid .seg{width:38px;height:25px;filter:drop-shadow(0 0 3px var(--c))}.tm .tmid small{font-size:11px;font-weight:800;color:var(--c)}
+.top .pill.tm i{display:block;width:auto;place-items:initial;font-size:0;color:inherit}.top .pill.tm.low{--c:#ffb347}.top .pill.tm.last{--c:#ff5f57;animation:tpls 1s ease-in-out infinite}.top .pill.tm.st-lcd.low,.top .pill.tm.st-lcd.last{--c:#1f2a1c}@keyframes tpls{50%{transform:scale(1.06)}}
+@media(max-width:480px){.tm.st-led .seg{width:78px;height:29px}.tm.st-lcd .seg{width:70px;height:25px}.tm.st-lcd .tic{display:none}.top .pill.tm.st-ring{width:54px;height:54px}.tm .tmid .seg{width:30px;height:20px}}
+/* 首頁：撕頁日曆＋時間管理時鐘 */
+.hcal{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;margin:0 0 12px}
+.hcal .cal{position:relative;background:#fff;border-radius:20px;text-align:center;padding-bottom:10px;color:#2b2418;box-shadow:0 1px 0 #eadfca,0 3px 0 #f4ecdc,0 5px 0 #e9dfca,0 8px 14px rgba(70,50,20,.12)}
+.hcal .chd{background:linear-gradient(#ee5a4f,#d9433a);color:#fff;border-radius:20px 20px 0 0;padding:13px 0 7px;font-weight:900;font-size:17px;letter-spacing:.04em;position:relative}
+.hcal .chd::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:6px;background:radial-gradient(circle at 6px 0,transparent 3px,#fff 3.5px) 0 0/12px 6px}
+.hcal .rings{position:absolute;left:0;right:0;top:-7px;display:flex;justify-content:space-around;padding:0 34px;z-index:1}.hcal .rings i{width:9px;height:18px;border-radius:5px;background:linear-gradient(90deg,#9a9a9a,#e8e8e8 45%,#8d8d8d);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.hcal .cdd{font:700 66px/1 Fredoka,var(--font);margin-top:8px;letter-spacing:-.02em}.hcal .cwd{font-weight:900;font-size:17px;color:#3d7f2a;margin-top:2px}
+.hcal .cwk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:8px 10px 0;font-size:12px;font-weight:800;color:#a89878}.hcal .cwk span{border-radius:7px;padding:2px 0}.hcal .cwk .we{color:#d4776f}.hcal .cwk .td{background:#e0483e;color:#fff}
+.hcal .tcard{background:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 14px;color:#2b2418;box-shadow:0 4px 0 #e9dfca,0 8px 14px rgba(70,50,20,.1)}
+.hcal .tcard svg{width:min(160px,100%);height:auto;flex:0 1 160px;filter:drop-shadow(0 3px 4px rgba(60,40,10,.18))}
+.hcal .tt{line-height:1.25}.hcal .tt small{display:block;color:#6f604a;font-weight:900;font-size:16px}.hcal .tt b{display:block;font:600 42px/1 Fredoka,var(--font);font-variant-numeric:tabular-nums}.hcal .tt b em{font-style:normal;font-size:21px;color:#b3a283;margin-left:2px}
+.hcal .hlg{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#6f604a;margin-top:8px}.hcal .hlg i{width:14px;height:14px;border-radius:4px;background:#6cc04a;flex:none}.hcal .hlg.low i{background:#ff9a3c}
+@media(max-width:560px){.hcal{grid-template-columns:128px minmax(0,1fr);gap:8px}.hcal .cdd{font-size:48px}.hcal .chd{font-size:14px}.hcal .cwk{font-size:10px;margin:6px 5px 0}.hcal .tcard{gap:8px;padding:8px}.hcal .tt b{font-size:28px}.hcal .tt b em{font-size:15px}.hcal .hlg{font-size:12px}}
 </style>
 </head>
 <body>
@@ -40,11 +68,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 #app{max-width:780px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:10px;min-height:56px;margin-bottom:12px}
 .top h1{flex:1;font-size:clamp(18px,5vw,24px);margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:440px){.top{gap:6px}.top .pill{padding-left:6px;padding-right:10px}.tm{min-width:96px}.tm span{font-size:20px}.back{width:50px;height:50px}}
+@media(max-width:440px){.top{gap:6px}.top .pill{padding-left:6px;padding-right:10px}.back{width:50px;height:50px}}
 .back{width:56px;height:56px;border-radius:18px;background:var(--card);font-size:26px;box-shadow:var(--shadow);flex:none}
 .pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px 6px 8px;font:700 20px "Fredoka",sans-serif;box-shadow:var(--shadow);flex:none}
 .pill i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--star);color:#3a2600;font-style:normal;font-size:16px}
-.tm{position:relative;overflow:hidden;padding:6px 16px;min-width:112px;justify-content:center}.tm b{position:absolute;inset:0;background:color-mix(in srgb,var(--pri) 22%,transparent);transform-origin:left;pointer-events:none}.tm span{position:relative;font:700 24px "Azeret Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}.tm.low span{color:var(--bad)}.tm.low{animation:pop 1s infinite}
+
 .card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:10px 24px;border-radius:20px;background:var(--pri);color:var(--btn-ink);font-weight:800;font-size:20px;box-shadow:var(--btnsh)}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
@@ -87,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .whochip .wn{display:grid;text-align:left;line-height:1.1;min-width:0}.whochip b{font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .whochip small{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--pri);opacity:.9}.whochip small svg{width:14px;height:14px}
 .parbtn{display:grid;place-items:center;gap:1px;width:56px;height:56px;border-radius:18px;border:0;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 10%,transparent);color:color-mix(in srgb,var(--ink) 60%,transparent);cursor:pointer;flex:none}
-@media(max-width:480px){.whochip{padding-right:10px;gap:6px}.whochip .me{width:40px;height:40px}.whochip b{font-size:17px}.whochip small{font-size:12px}.parbtn{width:46px;height:46px;border-radius:15px}.top .pill.tm{min-width:0;padding:6px 9px}.top .pill.tm span{font-size:18px}.top .pill{font-size:17px}}.parbtn svg{width:20px;height:20px}.feedme.learnme{background:var(--pri);color:#fff}.feedme.learnme small{color:#fff;opacity:.9}.em3.lm{width:40px;height:40px;flex:none}.te.hasimg>:not(.pf){visibility:hidden}.grp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;max-width:100%;line-height:1}.grp i{font-style:normal;display:inline-block}.grp.grid{display:grid;grid-template-columns:repeat(5,auto);gap:4px}.grp.row{flex-wrap:nowrap}.grp.wide{gap:30px;flex-wrap:nowrap}.grp.tight{gap:0;flex-wrap:nowrap}.grp.empty{font-size:18px;opacity:.6}
+@media(max-width:480px){.whochip{padding-right:10px;gap:6px}.whochip .me{width:40px;height:40px}.whochip b{font-size:17px}.whochip small{font-size:12px}.parbtn{width:46px;height:46px;border-radius:15px}.top .pill{font-size:17px}}.parbtn svg{width:20px;height:20px}.feedme.learnme{background:var(--pri);color:#fff}.feedme.learnme small{color:#fff;opacity:.9}.em3.lm{width:40px;height:40px;flex:none}.te.hasimg>:not(.pf){visibility:hidden}.grp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;max-width:100%;line-height:1}.grp i{font-style:normal;display:inline-block}.grp.grid{display:grid;grid-template-columns:repeat(5,auto);gap:4px}.grp.row{flex-wrap:nowrap}.grp.wide{gap:30px;flex-wrap:nowrap}.grp.tight{gap:0;flex-wrap:nowrap}.grp.empty{font-size:18px;opacity:.6}
 .cmpbox{display:flex;gap:14px;justify-content:center;margin:6px 0}.cmpbox>span{flex:1;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);display:grid;place-items:center;min-height:110px}
 .hl{color:var(--pri)}.story{font-size:24px;line-height:1.6;text-align:left;padding:4px 8px}.tenrows{display:grid;gap:4px;justify-items:start;font-size:22px;margin:8px auto;width:max-content}.pairrows{display:grid;gap:6px;justify-items:start;font-size:32px;width:max-content;margin:8px auto}.pairrows>div{display:flex}.pairrows i{font-style:normal;width:46px;text-align:center}.hint{font-size:16px;opacity:.7;margin-top:4px}.linkbtn{display:block;margin:14px auto 0;border:0;background:none;color:var(--pri);font-weight:700;font-size:16px;text-decoration:underline;cursor:pointer}.lpw{border:0;background:none;font:inherit;cursor:pointer;padding:0}.lhint{display:block;font-size:13px;opacity:.6;margin-top:2px}.v3d canvas{width:100%!important;height:100%!important;display:block}.parbtn small{font-size:11px;font-weight:700;letter-spacing:.05em}.parbtn:active{transform:scale(.94)}
 .foot .btn{min-height:52px;font-size:17px;padding:8px 16px}
@@ -789,7 +817,7 @@ const timeUp=()=>P()&&day().app>=limitSec();
 const counting=()=>{const c=S.set.count||'all';if(cur==='pet'&&S.set.petTime===false)return false;if(c==='play')return PLAYV.includes(cur)||cur==='result';if(c==='nohome')return !['home','subj'].includes(cur);return true};
 setInterval(()=>{if(RESTT>0){restTick();return}if(!P()||document.visibilityState!=='visible'||['who','new','parent','lock'].includes(cur)||!counting())return;
  const d=day();d.app++;if(d.app%10===0)save();
- const tm=document.getElementById('tm');if(tm&&S.set.limit){const left=Math.max(0,limitSec()-d.app);tm.querySelector('b').style.transform=`scaleX(${left/limitSec()})`;tm.querySelector('span').textContent=mmss(left);tm.classList.toggle('low',left<=120)}
+ const tm=document.getElementById('tm');if(tm&&S.set.limit)tmUpd(tm,Math.max(0,limitSec()-d.app));
  if(S.set.limit&&limitSec()-d.app===120)toast('再 2 分鐘就要休息囉',2200);
  if(timeUp()&&!PLAYV.includes(cur))show('lock');
  /* 連續使用才算：平板闔上、切到別的 App、或畫面停很久沒在用，中間空了 2 分鐘以上就當作已經休息過，重新算 10 分鐘（家長回報：打開平板就叫我休息） */
@@ -809,7 +837,41 @@ function endRound(){if(!G||G.ended)return;G.ended=true;act();try{advCheck()}catc
  S.log.push({pid:S.cur,t:Date.now(),g:G.g.n,gid:G.g.id,cu:G.g.custom||'',s:G.subj,r:G.right,n:['mole','learn'].includes(G.g.custom)?0:(G.total||RN()),e:G.earned,sec});if(S.log.length>400)S.log=S.log.slice(-400);save()}
 
 const mmss=t=>`${pad(Math.floor(t/60))}:${pad(Math.floor(t%60))}`;
-const top=(title,back,game,extra='')=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.6c1.1-.7 2.5.1 2.5 1.4v12c0 1.3-1.4 2.1-2.5 1.4L6.8 13.4a1.6 1.6 0 0 1 0-2.8z" fill="currentColor"/></svg></button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&cur!=='parent'?`<div class="pill tm ${limitSec()-day().app<=120?'low':''}" id="tm" aria-label="剩下時間"><b style="transform:scaleX(${Math.max(0,limitSec()-day().app)/limitSec()})"></b><span>${mmss(Math.max(0,limitSec()-day().app))}</span></div>`:''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}${extra}</div>`};
+/* ---- 電子式七段數字（自己畫的，不用外部字型） ---- */
+const SEG7={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg',' ':''},SEGR={a:[3,0,14,4],b:[16,3,4,14],c:[16,19,4,14],d:[3,32,14,4],e:[0,19,4,14],f:[0,3,4,14],g:[3,16,14,4]};
+const seg7=(ch,x,y,k)=>{const on=SEG7[ch]||'';let g=`<g transform="translate(${x} ${y}) scale(${k}) skewX(-7)">`;for(const q in SEGR){const[a,b,w,h]=SEGR[q];g+=`<rect class="${on.includes(q)?'on':'off'}" x="${a}" y="${b}" width="${w}" height="${h}" rx="2"/>`}return g+'</g>'};
+const TMSTS=[['led','夜光 LED'],['lcd','液晶錶'],['ring','光點圓環']];
+const tmSt=()=>TMSTS.some(x=>x[0]===S.set.tmst)?S.set.tmst:'led';
+function tmInner(left,st){const r=Math.max(0,Math.ceil(left)),mm=pad(Math.min(99,Math.floor(r/60))),ss=pad(r%60),f=Math.max(0,Math.min(1,left/limitSec()));
+ const col=(x1,x2,y1,y2,rr)=>`<circle class="col" cx="${x1}" cy="${y1}" r="${rr}"/><circle class="col" cx="${x2}" cy="${y2}" r="${rr}"/>`;
+ if(st==='ring'){const v=(r>60?String(Math.floor(r/60)):String(r)).padStart(2,' '),lit=r>60?Math.ceil(f*60):r;let d='';for(let i=0;i<60;i++){const a=i*Math.PI/30;d+=`<circle class="${i<lit?'l':''}" cx="${(48+41*Math.sin(a)).toFixed(1)}" cy="${(48-41*Math.cos(a)).toFixed(1)}" r="${i%5?1.9:2.6}"/>`}
+  return `<svg class="tdots" viewBox="0 0 96 96" aria-hidden="true">${d}</svg><span class="tmid"><svg class="seg" viewBox="0 0 54 37" aria-hidden="true">${seg7(v[0],3,0,.95)+seg7(v[1],28,0,.95)}</svg><small>${r>60?'分':'秒'}</small></span>`}
+ if(st==='lcd')return `<svg class="tic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="7" fill="none" stroke="#1f2a1c" stroke-width="2.2"/><path d="M10 7v4l3 2M7 2h6" stroke="#1f2a1c" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="seg" viewBox="0 0 106 38" aria-hidden="true">${seg7(mm[0],4,2,.95)+seg7(mm[1],27,2,.95)+col(53,51,13,27,2.4)+seg7(ss[0],60,2,.95)+seg7(ss[1],83,2,.95)}</svg><span class="bat">${[...Array(5)].map((_,i)=>`<i class="${i<Math.ceil(f*5)?'l':''}"></i>`).join('')}</span>`;
+ return `<svg class="seg" viewBox="0 0 117 46" aria-hidden="true">${seg7(mm[0],4,2,1.15)+seg7(mm[1],32,2,1.15)+col(63,61,15,31,2.8)+seg7(ss[0],74,11,.85)+seg7(ss[1],95,11,.85)}</svg><span class="tbar">${[...Array(12)].map((_,i)=>`<i class="${i<Math.ceil(f*12)?'l':''}"></i>`).join('')}</span>`}
+const tmCls=l=>l<=60&&l>0?'last':l<=300?'low':'';
+const tmLbl=l=>l>=60?`剩下 ${Math.floor(l/60)} 分鐘`:`剩下 ${Math.ceil(l)} 秒`;
+const tmHTML=l=>{const st=tmSt();return `<div class="pill tm st-${st} ${tmCls(l)}" id="tm" role="timer" aria-label="${tmLbl(l)}">${tmInner(l,st)}</div>`};
+function tmUpd(el,l){const st=tmSt();el.className=`pill tm st-${st} ${tmCls(l)}`;el.setAttribute('aria-label',tmLbl(l));el.innerHTML=tmInner(l,st)}
+/* ---- 首頁：撕頁日曆＋時鐘。綠色扇形從分針開始，代表今天還可以玩的時間（剩 5 分鐘變橘色） ---- */
+const WDN='日一二三四五六',hPart=h=>h<5?'半夜':h<11?'早上':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上';
+function homeCal(){const d=new Date(),wd=d.getDay();
+ return `<div class="hcal"><div class="cal" aria-label="今天是${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日，星期${WDN[wd]}"><div class="rings"><i></i><i></i></div><div class="chd">${d.getFullYear()}年 ${d.getMonth()+1}月</div><div class="cdd">${d.getDate()}</div><div class="cwd">星期${WDN[wd]}</div><div class="cwk" aria-hidden="true">${[1,2,3,4,5,6,0].map(i=>`<span class="${i===wd?'td':''}${i===0||i===6?' we':''}">${WDN[i]}</span>`).join('')}</div></div>
+ <div class="tcard"><svg id="hclk" viewBox="0 0 200 200" role="img" aria-label="時鐘"></svg><div class="tt"><small id="hpart">${hPart(d.getHours())}</small><b id="hhm"></b>${S.set.limit?`<div class="hlg" id="hlg"><i></i><span id="hlgt"></span></div>`:''}</div></div></div>`}
+function clockFace(svg){let f='<defs><radialGradient id="hfg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3ead6"/></radialGradient><linearGradient id="hbz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a33"/><stop offset="1" stop-color="#2e2416"/></linearGradient></defs><circle cx="100" cy="100" r="97" fill="url(#hbz)"/><circle cx="100" cy="100" r="89" fill="url(#hfg)"/><path data-k="sec" opacity=".38"/><path data-k="sece" fill="none" stroke-width="3" opacity=".7"/>';
+ for(let i=0;i<60;i++){const a=i*Math.PI/30,big=i%5===0,r1=big?74:79,sn=Math.sin(a),cs=Math.cos(a);f+=`<line x1="${(100+r1*sn).toFixed(1)}" y1="${(100-r1*cs).toFixed(1)}" x2="${(100+84*sn).toFixed(1)}" y2="${(100-84*cs).toFixed(1)}" stroke="${big?'#3a2c1c':'#b9a888'}" stroke-width="${big?3.4:1.4}" stroke-linecap="round"/>`}
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6;f+=`<text x="${(100+60*Math.sin(a)).toFixed(1)}" y="${(100-60*Math.cos(a)+7.5).toFixed(1)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="21" fill="#2b2418">${i}</text>`}
+ f+='<path data-k="hh" d="M100 112 L95.5 100 L100 50 L104.5 100Z" fill="#2b2418"/><path data-k="mh" d="M100 114 L97 100 L100 26 L103 100Z" fill="#2b2418"/><g data-k="sh"><line x1="100" y1="124" x2="100" y2="20" stroke="#e0483e" stroke-width="2.2" stroke-linecap="round"/><circle cx="100" cy="122" r="5" fill="#e0483e"/></g><circle cx="100" cy="100" r="7" fill="#2b2418"/><circle cx="100" cy="100" r="3.4" fill="#e0483e"/>';
+ svg.innerHTML=f;svg._k={};svg.querySelectorAll('[data-k]').forEach(e=>svg._k[e.dataset.k]=e)}
+(function hclkLoop(){requestAnimationFrame(hclkLoop);const svg=document.getElementById('hclk');if(!svg||document.visibilityState!=='visible')return;if(!svg._k)clockFace(svg);const K=svg._k;
+ const d=new Date(),h=d.getHours(),m=d.getMinutes(),sc=d.getSeconds()+d.getMilliseconds()/1000,ma=(m+sc/60)*6;
+ K.hh.setAttribute('transform',`rotate(${((h%12)+m/60+sc/3600)*30} 100 100)`);K.mh.setAttribute('transform',`rotate(${ma} 100 100)`);K.sh.setAttribute('transform',`rotate(${sc*6} 100 100)`);
+ const hm=document.getElementById('hhm'),txt=`${h%12||12}:${pad(m)}<em>:${pad(d.getSeconds())}</em>`;if(hm&&hm._t!==txt){hm._t=txt;hm.innerHTML=txt;const pp=document.getElementById('hpart');if(pp)pp.textContent=hPart(h)}
+ let left=0;if(S.set.limit&&P())left=Math.max(0,limitSec()-day().app);const low=left<=300,span=Math.min(359.9,left/10);
+ if(span>.2){const pt=a=>[(100+86*Math.sin(a*Math.PI/180)).toFixed(2),(100-86*Math.cos(a*Math.PI/180)).toFixed(2)],[x0,y0]=pt(ma),[x1,y1]=pt(ma+span),lg=span>180?1:0;K.sec.setAttribute('d',`M100 100L${x0} ${y0}A86 86 0 ${lg} 1 ${x1} ${y1}Z`);K.sece.setAttribute('d',`M${x0} ${y0}A86 86 0 ${lg} 1 ${x1} ${y1}`)}else{K.sec.setAttribute('d','');K.sece.setAttribute('d','')}
+ K.sec.setAttribute('fill',low?'#ff9a3c':'#6cc04a');K.sece.setAttribute('stroke',low?'#e07b1a':'#4aa22c');
+ const lg=document.getElementById('hlg');if(lg){lg.classList.toggle('low',low);const t=left>=60?`還可以玩 ${Math.floor(left/60)} 分`:left>0?'快要休息囉':'時間到了';const sp=lg.lastChild;if(sp.textContent!==t)sp.textContent=t}})();
+
+const top=(title,back,game,extra='')=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.6c1.1-.7 2.5.1 2.5 1.4v12c0 1.3-1.4 2.1-2.5 1.4L6.8 13.4a1.6 1.6 0 0 1 0-2.8z" fill="currentColor"/></svg></button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&cur!=='parent'&&cur!=='home'?tmHTML(Math.max(0,limitSec()-day().app)):''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}${extra}</div>`};
 
 /* ========== 畫面 ========== */
 const V={};
@@ -865,6 +927,7 @@ const petHTML=(p,big)=>`<div class="pet3d ${big?'big':''}" data-pet3d>`+petEmoji
 const petEmoji=p=>`<div class="pet float"><span class="body">${p.pet}</span>${p.wear?`<span class="wear">${p.wear}</span>`:''}${p.toy?`<span class="toy">${p.toy}</span>`:''}</div>`;
 /* 首頁上方：左邊是「我是誰」名牌（點了換人），右邊是星星和家長鎖；底下不再放按鈕，畫面更乾淨 */
 V.home=()=>{const p=P();return `${top(`<button class="whochip" data-swap aria-label="換人，現在是${esc(p.name)}"><span class="me" style="--hc:${p.color||COLORS[0][0]}">${face(p.pet,p.wear,120)}</span><span class="wn"><b>${esc(p.name)}</b><small>${ic("swap")}換人</small></span></button>`,0,0,`<button class="parbtn" data-parent="parent" aria-label="家長區"><span>${ic("lock")}</span><small>家長</small></button>`)}
+ ${homeCal()}
  <div class="room hroom2 ${roomCls(p)}">${petHTML(p)}
   <div class="pinfo"><h2>${esc(p.petName)}</h2><div class="plv">Lv.${1+Math.floor(p.love/5)} 好朋友</div>
   <div class="love" aria-label="親密度">${ic('heart').repeat(p.love%5)}${ic('heart0').repeat(5-p.love%5)}</div><div class="pstat" id="pstat"></div>${learned(p)&&hungry(p)?'<div class="phun">肚子有點餓</div>':''}</div>
@@ -2395,6 +2458,7 @@ function pSetAll(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?
  <div class="setrow"><b>冒險地圖：每天要玩幾科才前進一站</b><div class="chips">${[2,3,4].map(m=>`<button class="chip ${advNeed()===m?'on':''}" data-advneed="${m}">${m} 科</button>`).join('')}</div><span class="note">每天在不同的科目各玩完一關，玩滿就往前走一站（一天最多一站），解鎖一張台灣縣市的知識卡。</span></div>
  <div class="setrow"><b>每一科每天可以玩幾關</b>${SUBJ.map(x=>`<div class="scaprow"><span>${x.n}</span><div class="chips">${[2,3,5,0].map(m=>`<button class="chip sm ${sCap(x.id)===m?'on':''}" data-scap="${x.id}:${m}">${m?m+' 關':'不限'}</button>`).join('')}</div></div>`).join('')}<span class="note">玩到關數後，那一科今天會顯示「明天再玩」，並推薦今天玩比較少的科目，讓孩子多嘗試不同的學習。「先聽聽看」的自由練習不受限制。</span></div>
  <div class="setrow"><b>每天可以玩多久</b><div class="chips">${[15,20,30,45,60,0].map(m=>`<button class="chip ${S.set.limit===m?'on':''}" data-limit="${m}">${m?m+' 分':'不限'}</button>`).join('')}</div><span class="note">時間到會顯示休息畫面，家長回答問題後可以再加 10 分鐘。</span></div>
+ <div class="setrow"><b>倒數計時的樣子</b><div class="chips">${TMSTS.map(([k,n])=>`<button class="chip ${tmSt()===k?'on':''}" data-tmst="${k}">${n}</button>`).join('')}</div><span class="note">遊戲畫面右上角顯示剩下多少時間。剩 5 分鐘變橘色，最後 1 分鐘變紅色並輕輕跳動。</span></div>
  <div class="setrow"><b>哪些時間要算進去</b><div class="chips">${[['all','全部都算'],['nohome','主畫面不算'],['play','只算玩遊戲']].map(([k,n])=>`<button class="chip ${(S.set.count||'all')===k?'on':''}" data-cnt="${k}">${n}</button>`).join('')}</div>
  <span class="note">${({all:'只要打開 App 就開始算，包含首頁和選遊戲的畫面。',nohome:'停在首頁或選遊戲的畫面不算，玩遊戲才算。',play:'只有在遊戲中才算，其他畫面都不算。'})[S.set.count||'all']}</span></div>
  <div class="setrow"><b>照顧寵物（餵食、買東西）</b><div class="chips">${[[true,'算時間'],[false,'不算時間']].map(([k,n])=>`<button class="chip ${(S.set.petTime!==false)===k?'on':''}" data-pett="${k?1:0}">${n}</button>`).join('')}</div>
@@ -2663,6 +2727,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.advneed){S.set.advneed=+d.advneed;save();return show('parent')}
  if(d.scap){const [k,v]=d.scap.split(':');S.set.scap=S.set.scap||{};S.set.scap[k]=+v;save();return show('parent')}
  if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
+ if(d.tmst){S.set.tmst=d.tmst;save();return show('parent')}
  if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
  if(d.backup!==undefined)return saveBackup();
