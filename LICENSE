@@ -19,6 +19,7 @@ Copyright (c) 2026 Darren Lee 與原作者（「學習樂園」「菲菲練生�
 - 英文字母真人錄音（voice/en/L4-*）：維基共享資源各檔案標示的授權，見 voice/en/letters-credits.txt
 - 部分食物、玩具、家具的 3D 模型檔（只限 models/kenney/ 資料夾裡的 .glb）：Kenney（kenney.nl），CC0 公眾領域
 - 立體表情圖（emoji/）：Microsoft Fluent Emoji 3D，MIT License
+- 冒險地圖的台灣縣市界線（data/twmap.json）：內政部國土測繪中心「直轄市、縣市界線」，依政府資料開放授權條款第 1 版使用；由 taiwan-atlas（MIT License）整理成 TopoJSON，本專案再簡化成 SVG 路徑
 - 自然語音（voice/）：由 BreezyVoice、Kokoro 等開源語音模型產生，依各模型的授權使用
 
 詳細出處見 README.md 的「專案結構」與各資料夾內的說明檔。

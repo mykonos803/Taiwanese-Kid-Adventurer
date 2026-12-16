@@ -62,6 +62,7 @@ App 裡固定會講的句子（招呼、鼓勵、遊戲說明、單字…）可�
 | `voice/zy/` | 37 個注音符號真人錄音（[教育部《國語注音符號手冊》](https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/index.html)，CC BY 4.0；已切除前後空白、調整音量） |
 | `models/kenney/` | 3D 食物、玩具、家具模型（[Kenney](https://kenney.nl)，CC0 公眾領域） |
 | `emoji/` | 立體表情圖（Microsoft Fluent Emoji 3D，MIT 授權） |
+| `data/twmap.json` | 冒險地圖的台灣縣市界線（內政部國土測繪中心，政府資料開放授權條款；taiwan-atlas 整理，MIT） |
 | `sw.js` | 離線快取。改版後把裡面的 `VERSION` 加 1，iPad 才會拿到新版 |
 | `manifest.webmanifest`、`icons/` | 加到主畫面用的名稱和圖示 |
 | `.github/workflows/fetch-textbooks.yml` | 下載 36 冊題庫的自動流程 |
