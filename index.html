@@ -61,6 +61,38 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .hcal .tt{line-height:1.25}.hcal .tt small{display:block;color:#6f604a;font-weight:900;font-size:16px}.hcal .tt b{display:block;font:600 42px/1 Fredoka,var(--font);font-variant-numeric:tabular-nums}.hcal .tt b em{font-style:normal;font-size:21px;color:#b3a283;margin-left:2px}
 .hcal .hlg{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#6f604a;margin-top:8px}.hcal .hlg i{width:14px;height:14px;border-radius:4px;background:#6cc04a;flex:none}.hcal .hlg.low i{background:#ff9a3c}
 @media(max-width:560px){.hcal{grid-template-columns:128px minmax(0,1fr);gap:8px}.hcal .cdd{font-size:48px}.hcal .chd{font-size:14px}.hcal .cwk{font-size:10px;margin:6px 5px 0}.hcal .tcard{gap:8px;padding:8px}.hcal .tt b{font-size:28px}.hcal .tt b em{font-size:15px}.hcal .hlg{font-size:12px}}
+
+/* 時間到：成果卡 */
+.lkpg{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 40px);background:linear-gradient(#22315e,#3a4f86 55%,#6e6fa8);border-radius:30px;padding:16px;position:relative;overflow:hidden}
+.lkpg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 26% 30%,#fff,transparent),radial-gradient(2px 2px at 48% 6%,#fff,transparent),radial-gradient(1.5px 1.5px at 66% 20%,#fff,transparent),radial-gradient(2px 2px at 86% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 34%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 52%,#fff,transparent);opacity:.8;pointer-events:none}
+.lkpg>*{position:relative}
+.lkdeck{position:relative;flex:1;min-height:min(62vh,600px);touch-action:pan-y}
+.lkc{position:absolute;inset:0;background:#fffaf0;color:#2b2418;border-radius:30px;border:4px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 18px;text-align:center;transition:transform .55s cubic-bezier(.3,1.3,.5,1),opacity .4s;z-index:1}
+.lkc.cur{z-index:3}.lkc.before{transform:translateX(-115%) rotate(-10deg);opacity:0;pointer-events:none}.lkc.after{transform:translateX(30px) scale(.92) rotate(3deg);opacity:0;pointer-events:none}.lkc.after.peek{opacity:.5}
+.lkc h3{margin:0;font-size:clamp(28px,5vw,38px);font-weight:900}
+.lktag{position:absolute;top:16px;left:18px;width:46px;height:46px;border-radius:50%;background:var(--pri);color:#fff;font:700 24px/46px Fredoka,sans-serif}
+.lkjar{width:min(230px,52vw)}.lkjar svg{width:100%;height:auto;display:block;overflow:visible}
+.lkc .s{transform-box:fill-box;transform-origin:center;opacity:0}.lkc.cur .s{animation:lkpop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lkpop{0%{transform:scale(0) rotate(-20deg);opacity:0}70%{transform:scale(1.25);opacity:1}100%{transform:none;opacity:1}}
+.lknum{display:flex;align-items:center;gap:8px;font:700 54px/1 Fredoka,sans-serif}.lknum svg{width:46px;height:46px}
+.lkclk{width:min(270px,62vw);height:auto;filter:drop-shadow(0 4px 5px rgba(20,10,0,.2))}.lkc.cur .sw{animation:lkfade 1.2s ease .3s both}@keyframes lkfade{from{opacity:0}}
+.lkstk{display:grid;grid-template-columns:repeat(3,auto);gap:22px 18px;justify-content:center}
+.lkst{position:relative;width:min(104px,24vw);aspect-ratio:1;border-radius:28px;background:var(--c);display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.18),inset 0 -7px 0 rgba(0,0,0,.12);rotate:var(--r)}.lkc.cur .lkst{animation:lkpop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
+.lkst .em3{width:66%;height:66%}.lkst b{color:#fff;font-size:24px}
+.lkst.off{background:#e5ddcc;box-shadow:inset 0 -7px 0 rgba(0,0,0,.06)}.lkst.off .em3{filter:grayscale(1);opacity:.45}
+.lkst .ck{position:absolute;right:-9px;top:-9px;width:34px;height:34px;border-radius:50%;background:#3dbb4f;border:3px solid #fff;display:grid;place-items:center;color:#fff}.lkst .ck svg{width:18px;height:18px}
+.lkst .dots{position:absolute;bottom:-13px;left:50%;translate:-50% 0;display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px 6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}.lkst .dots i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.lkmoon{background:linear-gradient(#2c3f74,#4a5c99);border-radius:26px;padding:14px 18px 6px;width:100%;max-width:440px}
+.lkbed{position:relative;width:100%;max-width:340px;aspect-ratio:280/170;margin:0 auto}.lkbed>svg{position:absolute;inset:0;width:100%;height:100%}
+.lkpf{position:absolute;left:18%;top:8%;width:34%;height:auto;font-size:60px}.lkbed .zz{position:absolute;left:52%;top:4%;font:700 24px Fredoka,sans-serif;color:#fff;font-style:normal;animation:lkzz 2.4s ease-out infinite}.lkbed .zz:nth-of-type(2){animation-delay:.8s;font-size:18px}.lkbed .zz:nth-of-type(3){animation-delay:1.6s;font-size:14px}
+@keyframes lkzz{0%{transform:translate(0,0) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(18px,-34px) scale(1.1);opacity:0}}
+.lktomo{display:flex;align-items:center;gap:12px}.lktomo span{text-align:left;line-height:1.2}.lktomo b{display:block;font-size:30px;font-weight:900}.lktomo small{color:#6f604a;font-weight:800;font-size:16px}
+.lksun{width:64px;height:64px;animation:lkbob 2s ease-in-out infinite}@keyframes lkbob{50%{transform:translateY(-5px)}}
+.lknav{display:flex;align-items:center;justify-content:center;gap:18px}
+.lkarr{width:72px;height:72px;border-radius:50%;border:0;background:#fff;color:#2b2418;box-shadow:0 4px 0 rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}.lkarr:disabled{opacity:.35}.lkarr svg{width:30px;height:30px}
+.lkpips{display:flex;gap:8px}.lkpips i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.4);transition:width .3s}.lkpips i.on{background:#ffc23a;width:32px}
+.lkpg .lockbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lkpg .lockbtn .btn{background:rgba(255,255,255,.92)}
+@media(max-width:560px){.lkstk{gap:18px 10px}.lkst{width:min(96px,21vw);border-radius:22px}.lkc{padding:20px 12px}.lkc{gap:12px}.lknum{font-size:42px}.lknum svg{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -546,7 +578,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
-<script src="pet3d.js?v=61"></script>
+<script src="pet3d.js?v=62"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -2320,17 +2352,41 @@ function shopAct(a){const p=P(),k=shop.tab,[e,n,pr]=itemOf(k,shop.sel)||[];if(!e
  if(a==='goal'){p.goal=e;save();toast('設成目標了！學習賺星星吧',2000);say([[`好！我們一起存星星買${n}`]]);shopRefresh();return}}
 /* ---- 時間到 ---- */
 /* 時間到：安靜、好看的結束畫面（沒有動畫），一句完整的語音 */
-V.lock=()=>{const p=P(),d=day();say([['今天的學習時間，結束囉！'],['我們明天再一起玩。']]);
- const t0=new Date();t0.setHours(0,0,0,0);const tl=S.log.filter(x=>x.pid===S.cur&&x.t>=+t0),st=tl.reduce((a,x)=>a+(x.e||0),0),rq=tl.filter(x=>x.n>0).reduce((a,x)=>a+(x.r||0),0);/* 答對題目：只算有題目的關卡 */
- const subs=SUBJ.filter(x=>(d.subj||{})[x.id]>=30);
- return `<div class="lockpg">
- <div class="lockcard">
-  <div class="lockhd"><div class="mascot3d still" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div>
-   <div><small class="lockk">今天的學習時間</small><h2>結束囉！</h2><p>${esc(p.name)}今天好認真，我們明天再一起玩。</p></div></div>
-  <div class="lockkpi"><div><b>${Math.max(1,Math.round(d.study/60))}</b><small>學習分鐘</small></div><div><b>${st}</b><small>拿到星星</small></div><div><b>${rq}</b><small>答對題目</small></div></div>
-  ${subs.length?`<div class="locksub"><small>今天練習了</small><div>${subs.map(x=>`<span style="--c:${x.c}">${x.n}</span>`).join('')}</div></div>`:''}
-  <div class="lockrest"><small>休息的時候可以</small><div><span>💧 喝喝水</span><span>👀 看看遠方</span><span>🧸 收好玩具</span></div></div>
- </div>
+/* ---- 時間到：一張一張翻的成果卡（給還看不懂國字的孩子）：① 星星罐 ② 學了多久的時鐘 ③ 今天學了哪幾科 ④ 寵物睡覺、明天見。每翻一張叮一聲、唸一句；可以按箭頭或左右滑 ---- */
+const cnum=n=>{n=Math.max(0,Math.round(n));const D='零一二三四五六七八九';if(n<10)return D[n];if(n<20)return '十'+(n%10?D[n%10]:'');if(n<100)return D[Math.floor(n/10)]+'十'+(n%10?D[n%10]:'');return String(n)};
+const LKSTAR='<path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7 5.6 21.2 7 14.1 1.7 9.1l7.2-.9z" fill="#ffc23a" stroke="#e09a12" stroke-width="1.3" stroke-linejoin="round"/>';
+function lkJar(n){const k=Math.min(n,20);let st='';for(let i=0;i<k;i++){const row=Math.floor(i/4),col=i%4,x=42+col*22+(row%2?6:0),y=148-row*21;st+=`<g class="s" style="animation-delay:${.35+i*.12}s"><g transform="translate(${x-12} ${y-12}) rotate(${(i*37)%40-20} 12 12)">${LKSTAR}</g></g>`}
+ return `<div class="lkjar"><svg viewBox="0 0 150 170" aria-hidden="true"><rect x="40" y="6" width="70" height="16" rx="5" fill="#c98f4c"/><rect x="36" y="18" width="78" height="10" rx="4" fill="#a8743a"/><path d="M30 30h90q8 0 8 10v112q0 14-14 14H36q-14 0-14-14V40q0-10 8-10z" fill="rgba(220,240,255,.55)" stroke="#9cc3dc" stroke-width="3"/>${st}<path d="M36 44q-4 30 0 90" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/></svg></div><div class="lknum"><svg viewBox="0 0 24 24" aria-hidden="true">${LKSTAR}</svg>${n}</div>`}
+function lkClock(min,lim){const R=86,P=a=>[(100+R*Math.sin(a*Math.PI/180)).toFixed(1),(100-R*Math.cos(a*Math.PI/180)).toFixed(1)],sec=(a1,fill,op)=>{if(a1<.5)return'';const[x0,y0]=P(0),[x1,y1]=P(a1);return `<path d="M100 100L${x0} ${y0}A${R} ${R} 0 ${a1>180?1:0} 1 ${x1} ${y1}Z" fill="${fill}" opacity="${op}"/>`};
+ let f=`<svg class="lkclk" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#3a2c1c"/><circle cx="100" cy="100" r="89" fill="#fffdf7"/>${lim?sec(Math.min(lim,59.9)*6,'#e8dfcb',.7):''}<g class="sw">${sec(Math.min(min,59.9)*6,'#ffc23a',.85)}</g>`;
+ for(let i=0;i<60;i++){const t=i*Math.PI/30,b=i%5===0,r1=b?74:79;f+=`<line x1="${(100+r1*Math.sin(t)).toFixed(1)}" y1="${(100-r1*Math.cos(t)).toFixed(1)}" x2="${(100+84*Math.sin(t)).toFixed(1)}" y2="${(100-84*Math.cos(t)).toFixed(1)}" stroke="${b?'#3a2c1c':'#b9a888'}" stroke-width="${b?3.4:1.4}" stroke-linecap="round"/>`}
+ for(let i=1;i<=12;i++){const t=i*Math.PI/6;f+=`<text x="${(100+60*Math.sin(t)).toFixed(1)}" y="${(100-60*Math.cos(t)+7.5).toFixed(1)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="21" fill="#2b2418">${i}</text>`}
+ return f+`<circle cx="100" cy="100" r="31" fill="#fff" stroke="#ffc23a" stroke-width="4"/><text x="100" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="27" fill="#2b2418">${min}</text><text x="100" y="124" text-anchor="middle" font-weight="900" font-size="11" fill="#6f604a">分鐘</text></svg>`}
+function lkBed(p){const u=window.PET3D&&PET3D.snapshot(p.pet,p.wear,'sleep',220);
+ return `<div class="lkbed"><svg viewBox="0 0 280 170" aria-hidden="true"><circle cx="236" cy="30" r="20" fill="#ffe9a8"/><circle cx="246" cy="23" r="18" fill="#3a4c86"/><rect x="22" y="96" width="236" height="50" rx="16" fill="#ffb5a0"/><rect x="14" y="74" width="30" height="86" rx="10" fill="#b5754a"/><rect x="238" y="90" width="26" height="70" rx="9" fill="#b5754a"/><ellipse cx="96" cy="98" rx="40" ry="17" fill="#fff"/></svg>
+  ${u?`<img class="lkpf" src="${u}" alt="">`:`<span class="lkpf gly">${p.pet}</span>`}<svg class="lkblk" viewBox="0 0 280 170" aria-hidden="true"><path d="M44 108h214v38a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14z" fill="#7fb6ff"/><path d="M44 108h214v12H44z" fill="#a9ceff"/><circle cx="110" cy="140" r="4" fill="#fff" opacity=".6"/><circle cx="160" cy="132" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="144" r="4" fill="#fff" opacity=".6"/></svg><i class="zz">Z</i><i class="zz">z</i><i class="zz">z</i></div>`}
+const LKSUN='<svg class="lksun" viewBox="0 0 56 56" aria-hidden="true"><g stroke="#ffb020" stroke-width="4" stroke-linecap="round">'+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="${(28+18*Math.cos(a)).toFixed(1)}" y1="${(28+18*Math.sin(a)).toFixed(1)}" x2="${(28+25*Math.cos(a)).toFixed(1)}" y2="${(28+25*Math.sin(a)).toFixed(1)}"/>`}).join('')+'</g><circle cx="28" cy="28" r="13" fill="#ffc23a"/><path d="M22 29q6 6 12 0" fill="none" stroke="#7a4a00" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="25" r="1.8" fill="#7a4a00"/><circle cx="33" cy="25" r="1.8" fill="#7a4a00"/></svg>';
+let LK={i:0,n:4,say:[]};
+function lockGo(k){const n=Math.max(0,Math.min(LK.n-1,LK.i+k));if(n===LK.i)return;LK.i=n;
+ document.querySelectorAll('.lkc').forEach((c,j)=>{c.classList.toggle('cur',j===n);c.classList.toggle('before',j<n);c.classList.toggle('after',j>n);c.classList.toggle('peek',j===n+1);c.setAttribute('aria-hidden',j===n?'false':'true')});
+ document.querySelectorAll('.lkpips i').forEach((x,j)=>x.classList.toggle('on',j===n));const bp=document.querySelector('[data-lk="-1"]'),bn=document.querySelector('[data-lk="1"]');if(bp)bp.disabled=n===0;if(bn)bn.disabled=n===LK.n-1;
+ ding(n*2);say(LK.say[n])}
+{let sx=null;document.addEventListener('pointerdown',e=>{sx=e.target.closest&&e.target.closest('.lkdeck')?e.clientX:null},{passive:true});document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50&&cur==='lock')lockGo(dx<0?1:-1)},{passive:true})}
+V.lock=()=>{const p=P(),d=day();
+ const t0=new Date();t0.setHours(0,0,0,0);const tl=S.log.filter(x=>x.pid===S.cur&&x.t>=+t0),st=tl.reduce((a,x)=>a+(x.e||0),0);
+ const min=Math.max(1,Math.round((d.app||0)/60)),lim=S.set.limit?S.set.limit+(d.bonus||0):0,baby=isBaby(p);
+ const subs=SUBJ.map(s=>[s,sPlays(s.id)||((d.subj||{})[s.id]>=30?1:0)]),did=subs.filter(x=>x[1]);
+ const tmr=new Date(Date.now()+864e5);
+ const cards=[`<h3>拿到星星</h3>${lkJar(st)}`,`<h3>學了這麼久</h3>${lkClock(min,lim)}`];
+ LK.say=[[['今天的學習時間，結束囉！'],[`你今天拿到${cnum(st)}顆星星`]],[[`你今天學了${cnum(min)}分鐘`]]];
+ if(!baby){cards.push(`<h3>今天學了</h3><div class="lkstk">${subs.map(([s,n],i)=>`<div class="lkst ${n?'':'off'}" style="--c:${s.c};--r:${i%2?3:-3}deg;animation-delay:${.3+i*.12}s" aria-label="${s.n}${n?`，玩了 ${n} 關`:'，今天沒玩'}">${EMS&&EMS.has(emKey(SEM[s.id]))?emImg(SEM[s.id]):`<b>${s.sym}</b>`}${n?`<span class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dots">${'<i></i>'.repeat(Math.min(n,5))}</span>`:''}</div>`).join('')}</div>`);
+  LK.say.push(did.length?[['你今天練習了'],...did.map(x=>[x[0].n])]:[['今天先休息一下']])}
+ cards.push(`<div class="lkmoon">${lkBed(p)}</div><h3>時間到囉！</h3><div class="lktomo">${LKSUN}<span><b>明天見</b><small>${tmr.getMonth()+1}/${tmr.getDate()} 再一起玩</small></span></div>`);
+ LK.say.push([[p.petName],['要去睡覺了，我們明天見！']]);
+ LK.n=cards.length;LK.i=0;setTimeout(()=>{if(cur==='lock')say(LK.say[0])},300);
+ return `<div class="lockpg lkpg">
+ <div class="lkdeck">${cards.map((c,i)=>`<div class="lkc ${i?'after':'cur'}${i===1?' peek':''}" aria-hidden="${i?'true':'false'}"><span class="lktag">${i+1}</span>${c}</div>`).join('')}</div>
+ <div class="lknav"><button class="lkarr" data-lk="-1" aria-label="上一張" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="lkpips">${cards.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><button class="lkarr" data-lk="1" aria-label="下一張"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  <div class="lockbtn"><button class="btn ghost" data-go="who">${ic("swap")}換人</button><button class="btn ghost" data-parent="dash">📊 今天的報表</button><button class="btn ghost" data-parent="unlock">${ic("parent")}家長解鎖</button></div></div>`};
 
 /* ---- 家長區 ---- */
@@ -2728,6 +2784,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.scap){const [k,v]=d.scap.split(':');S.set.scap=S.set.scap||{};S.set.scap[k]=+v;save();return show('parent')}
  if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
  if(d.tmst){S.set.tmst=d.tmst;save();return show('parent')}
+ if(d.lk){lockGo(+d.lk);return}
  if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
  if(d.backup!==undefined)return saveBackup();

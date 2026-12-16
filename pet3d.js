@@ -4,7 +4,7 @@
  *   PET3D.mount(el, {pet:'🐶', wear:'👑', toy:'⚽', name:'麻糬', mood:'sleep', onStatus:txt=>{}})
  *   PET3D.act('jump' | 'pet' | 'feed')
  *   PET3D.unmount()
- *   PET3D.snapshot('🐶', '👑', 'face' | 'full', 256) -> dataURL（頭像用）
+ *   PET3D.snapshot('🐶', '👑', 'face' | 'full' | 'sleep', 256) -> dataURL（頭像用）
  * 裝置不支援 WebGL 時 window.PET3D 為 null，App 會改用 emoji。
  */
 window.PET3D = (function () {
@@ -861,6 +861,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (!SR) { SR = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); SR.outputEncoding = T.sRGBEncoding; SR.shadowMap.enabled = true; }
       SR.setPixelRatio(1); SR.setSize(size, size, false);
       const scene = new T.Scene(); lights(scene); const pet = build(KIND[petEmoji] || 'dog'); setWear(pet, wear); pet.root.rotation.y = -0.25; scene.add(pet.root);
+      if (mode === 'sleep') { (pet.eyes || []).forEach(e => e.scale.y = 0.12); if (pet.head) pet.head.rotation.x = 0.25; mode = 'face'; } /* 時間到的卡片：閉眼睡覺的頭像 */
       const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
       if (mode === 'face') { cam.position.set(0, 2.35, 5.2); cam.lookAt(0, 2.0, 0); } else { cam.position.set(0, 3.0, 8.4); cam.lookAt(0, 1.45, 0); }
       cam.updateProjectionMatrix(); SR.render(scene, cam);
