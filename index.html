@@ -861,11 +861,13 @@ setInterval(()=>{if(RESTT>0){restTick();return}if(!P()||document.visibilityState
  if(S.set.limit&&limitSec()-d.app===120)toast('再 2 分鐘就要休息囉',2200);
  if(timeUp()&&!PLAYV.includes(cur))show('lock');
  /* 連續使用才算：平板闔上、切到別的 App、或畫面停很久沒在用，中間空了 2 分鐘以上就當作已經休息過，重新算 10 分鐘（家長回報：打開平板就叫我休息） */
- const nw=Date.now();if(nw-(S.brkT||0)>120000)S.brk=0;S.brkT=nw;
- S.brk=(S.brk||0)+1;if(S.set.brk!==false&&S.brk>=600&&['home','subj','result'].includes(cur)&&!document.getElementById('ov'))moveBreak()},1000);
+ /* 每個小孩各算各的（家長回報：哥哥玩完換妹妹，妹妹玩 1、2 分鐘就被叫去休息，因為之前整台平板共用一個計數） */
+ const nw=Date.now(),bk=brkOf();if(nw-bk.t>120000)bk.n=0;bk.t=nw;
+ bk.n++;if(S.set.brk!==false&&bk.n>=600&&['home','subj','result'].includes(cur)&&!document.getElementById('ov'))moveBreak()},1000);
 /* 每 10 分鐘暫時休息 1 分鐘（家長區可關）：畫面只有文字和倒數，沒有動畫，不能操作；休息時間不算使用時間 */
 let RESTT=0;
-function moveBreak(){S.brk=0;RESTT=60;const d=day();d.rests=(d.rests||0)+1;save();try{stopClip()}catch(e){}
+const brkOf=(pid=S.cur)=>{if(S.brk!==undefined||S.brkT!==undefined){delete S.brk;delete S.brkT}S.brkP=S.brkP||{};return S.brkP[pid]=S.brkP[pid]||{n:0,t:0}};
+function moveBreak(){brkOf().n=0;RESTT=60;const d=day();d.rests=(d.rests||0)+1;save();try{stopClip()}catch(e){}
  dialog(`<div class="rest"><h2>暫時休息一下</h2><p>現在不能操作，休息 1 分鐘</p><div class="restn" id="restn">60</div><p class="restm">讓眼睛看看遠方，休息完就可以繼續玩</p></div>`,{});
  const o=document.getElementById('ov');if(o){o.classList.add('restov');o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},true)}
  say([['暫時休息一下。現在不能操作，休息一分鐘。']])}
@@ -1993,7 +1995,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{if(n!==undefined){S.brk=n;S.brkT=t}return S.brk};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{const b=brkOf();if(n!==undefined){b.n=n;b.t=t}return b.n};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
