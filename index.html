@@ -101,6 +101,26 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 @keyframes hcpop{0%{transform:scale(1)}40%{transform:scale(1.28) rotate(-4deg)}100%{transform:none}}
 .hcal .tcard.tap svg{animation:hcring .8s ease-in-out}.hcal .tcard.tap .tt b{animation:hcpop .7s .15s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hcring{0%,100%{transform:none}10%,30%,50%,70%{transform:rotate(-8deg) scale(1.06)}20%,40%,60%,80%{transform:rotate(8deg) scale(1.06)}}
+
+/* 小屋提醒卡 */
+.dlg:has(>.pnudge){padding:0;background:none;box-shadow:none;max-width:min(560px,94vw);overflow:visible}
+.pnudge{position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(#bfe3f7 0 46%,#8fd07a 46%);box-shadow:0 12px 0 rgba(0,0,0,.18),0 20px 40px rgba(0,0,0,.25);padding:20px 20px 22px;text-align:center;border:5px solid #fff}
+.pnsky i{position:absolute;top:22px;width:90px;height:30px;border-radius:20px;background:#fff;opacity:.9;animation:pncl 14s linear infinite}.pnsky i::before{content:'';position:absolute;left:18px;top:-16px;width:44px;height:36px;border-radius:50%;background:#fff}.pnsky i:nth-child(1){left:-10%}.pnsky i:nth-child(2){left:55%;top:48px;transform:scale(.7);animation-duration:18s}.pnsky i:nth-child(3){left:85%;top:14px;transform:scale(.55);animation-duration:22s}
+@keyframes pncl{to{translate:40px 0}}
+.pnpet{position:relative;width:min(240px,56vw);margin:0 auto;animation:pnbob 2.2s ease-in-out infinite}.pnpet img{width:100%;display:block;filter:drop-shadow(0 8px 6px rgba(30,60,20,.25))}.pnpet .gly{font-size:140px}
+@keyframes pnbob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.pnheart{position:absolute;right:8%;top:30%;color:#ff6b8a;font-size:26px;animation:pnh 2.6s ease-out infinite;opacity:0}.pnheart:nth-of-type(2){right:16%;animation-delay:.9s;font-size:20px}.pnheart:nth-of-type(3){right:4%;animation-delay:1.7s;font-size:16px}
+@keyframes pnh{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(14px,-70px) scale(1.1);opacity:0}}
+.pnbub{position:relative;background:#fff;border-radius:24px;padding:14px 18px 16px;margin:-6px auto 0;max-width:460px;box-shadow:0 5px 0 rgba(0,0,0,.08);color:#2b2418;animation:pnpop .5s cubic-bezier(.3,1.5,.5,1) both .15s}
+.pnbub::before{content:'';position:absolute;left:50%;top:-14px;translate:-50% 0;border:14px solid transparent;border-bottom-color:#fff;border-top:0}
+.pnbub b{display:block;font-size:22px;font-weight:900;color:var(--pri)}.pnbub p{margin:4px 0 0;font-size:clamp(19px,4.6vw,24px);font-weight:800;line-height:1.45}
+@keyframes pnpop{from{transform:scale(.7);opacity:0}}
+.pnwait{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 8px;font-weight:800;color:#1f4a1a;font-size:17px}
+.pnbars{display:inline-flex;gap:3px;align-items:flex-end;height:20px}.pnbars i{width:5px;border-radius:3px;background:#2f6b25;animation:pnbar .9s ease-in-out infinite}.pnbars i:nth-child(2){animation-delay:.15s}.pnbars i:nth-child(3){animation-delay:.3s}.pnbars i:nth-child(4){animation-delay:.45s}
+@keyframes pnbar{0%,100%{height:5px}50%{height:20px}}.pnudge.ready .pnbars{display:none}
+.pnbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pnbtns .btn{flex:1 1 0;white-space:nowrap;min-height:68px;font-size:clamp(17px,4.4vw,21px);padding:0 12px;transition:opacity .3s,transform .3s}.pnbtns .btn:disabled{opacity:.45;filter:grayscale(.4)}
+.pnudge.ready .pnok{animation:pnpop .45s cubic-bezier(.3,1.6,.5,1)}.pnno{background:rgba(255,255,255,.9)!important}
+@media(prefers-reduced-motion:reduce){.pnpet,.pnheart,.pnsky i,.pnbars i{animation:none}}
 </style>
 </head>
 <body>
@@ -860,6 +880,7 @@ const timeUp=()=>P()&&learnSec()>=limitSec();
 const counting=()=>true; /* App 使用時間（報表、每 10 分鐘休息眼睛）照舊全部都算；每天的上限改看學習時間 */
 setInterval(()=>{if(RESTT>0){restTick();return}if(!P()||document.visibilityState!=='visible'||['who','new','parent','lock'].includes(cur)||!counting())return;
  const d=day();d.app++;if(d.app%10===0)save();
+ if(cur==='pet'){HOUSET++;if(HOUSET>=PETMAX&&!document.getElementById('ov'))petNudge()}else HOUSET=0;
  const rem=S.set.limit?limitSec()-learnSec():Infinity,tm=document.getElementById('tm');if(tm&&S.set.limit)tmUpd(tm,Math.max(0,rem));
  if(S.set.limit&&rem<=120&&REMLAST!==null&&REMLAST>120)toast('再 2 分鐘就要休息囉',2200);REMLAST=rem;
  if(timeUp()&&!PLAYV.includes(cur))show('lock');
@@ -870,6 +891,18 @@ setInterval(()=>{if(RESTT>0){restTick();return}if(!P()||document.visibilityState
 /* 每 10 分鐘暫時休息 1 分鐘（家長區可關）：畫面只有文字和倒數，沒有動畫，不能操作；休息時間不算使用時間 */
 let RESTT=0;
 const brkOf=(pid=S.cur)=>{if(S.brk!==undefined||S.brkT!==undefined){delete S.brk;delete S.brkT}S.brkP=S.brkP||{};return S.brkP[pid]=S.brkP[pid]||{n:0,t:0}};
+
+/* 在寵物小屋連續待 5 分鐘：寵物出來溫柔提醒去學一關（軟性提醒，不鎖住）。寵物把話說完之前按鈕不能按，避免孩子沒聽就直接關掉 */
+let HOUSET=0;const PETMAX=300;
+function petNudge(){const p=P();if(!p)return;HOUSET=0;const u=window.PET3D&&PET3D.snapshot(p.pet,p.wear,'full',420),nm=esc(p.petName||'寵物'),baby=isBaby(p),r=baby?null:recSubj(p);
+ dialog(`<div class="pnudge"><div class="pnsky"><i></i><i></i><i></i></div><div class="pnpet">${u?`<img src="${u}" alt="">`:`<span class="gly">${p.pet}</span>`}<span class="pnheart">♥</span><span class="pnheart">♥</span><span class="pnheart">♥</span></div>
+ <div class="pnbub"><b>${nm}</b><p>陪我玩好久囉！我們先去${baby?'玩一關':`學一關「${esc(r.n)}」`}，學完再回來找我，好不好？</p></div>
+ <div class="pnwait" id="pnwait"><span class="pnbars"><i></i><i></i><i></i><i></i></span>先聽${nm}說完喔</div>
+ <div class="pnbtns"><button class="btn pnok" data-dlg="go" disabled>${baby?'去玩一關':`去學「${esc(r.n)}」`}</button><button class="btn ghost pnno" data-dlg="stay" disabled>再陪一下</button></div></div>`,
+ {go:()=>{closeDlg();HOUSET=0;if(baby)return show('home');subj=r.id;show('subj')},stay:()=>{closeDlg();HOUSET=0;try{PET3D.act('heart')}catch(e){}}});
+ try{PET3D.act('wave')}catch(e){}
+ say([[p.petName||'寵物'],['陪我玩好久囉！我們先去學一關，學完再回來找我，好不好？']]);
+ const t0=Date.now();let seen=false;const iv=setInterval(()=>{const ov=document.querySelector('.pnudge');if(!ov){clearInterval(iv);return}if(VQ.busy)seen=true;const el=Date.now()-t0;if((seen&&!VQ.busy&&el>1500)||el>14000){clearInterval(iv);ov.querySelectorAll('.pnbtns button').forEach(b=>b.disabled=false);ov.classList.add('ready');const w=document.getElementById('pnwait');if(w)w.textContent='要去學習，還是再陪一下下？'}},200)}
 function moveBreak(){brkOf().n=0;RESTT=60;const d=day();d.rests=(d.rests||0)+1;save();try{stopClip()}catch(e){}
  dialog(`<div class="rest"><h2>暫時休息一下</h2><p>現在不能操作，休息 1 分鐘</p><div class="restn" id="restn">60</div><p class="restm">讓眼睛看看遠方，休息完就可以繼續玩</p></div>`,{});
  const o=document.getElementById('ov');if(o){o.classList.add('restov');o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},true)}
@@ -921,7 +954,7 @@ function clockFace(svg){let f='<defs><radialGradient id="hfg" cx="50%" cy="40%" 
  K.sec.setAttribute('fill',low?'#ff9a3c':'#6cc04a');K.sece.setAttribute('stroke',low?'#e07b1a':'#4aa22c');
  const lg=document.getElementById('hlg');if(lg){lg.classList.toggle('low',low);const t=left>=60?`還可以學 ${Math.floor(left/60)} 分`:left>0?'快要學完囉':'今天學完了';const sp=lg.lastChild;if(sp.textContent!==t)sp.textContent=t}})();
 
-const top=(title,back,game,extra='')=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.6c1.1-.7 2.5.1 2.5 1.4v12c0 1.3-1.4 2.1-2.5 1.4L6.8 13.4a1.6 1.6 0 0 1 0-2.8z" fill="currentColor"/></svg></button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&cur!=='parent'&&cur!=='home'?tmHTML(Math.max(0,limitSec()-day().app)):''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}${extra}</div>`};
+const top=(title,back,game,extra='')=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.6c1.1-.7 2.5.1 2.5 1.4v12c0 1.3-1.4 2.1-2.5 1.4L6.8 13.4a1.6 1.6 0 0 1 0-2.8z" fill="currentColor"/></svg></button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&!['parent','home','pet'].includes(cur)?tmHTML(Math.max(0,limitSec()-day().app)):''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}${extra}</div>`};
 
 /* ========== 畫面 ========== */
 const V={};
@@ -1998,7 +2031,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__shop=()=>SHOP;window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{const b=brkOf();if(n!==undefined){b.n=n;b.t=t}return b.n};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__shop=()=>SHOP;window.__petNudge=()=>petNudge();window.__pets=n=>{if(n!==undefined)HOUSET=n;return HOUSET};window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{const b=brkOf();if(n!==undefined){b.n=n;b.t=t}return b.n};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
