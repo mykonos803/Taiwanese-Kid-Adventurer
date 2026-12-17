@@ -137,7 +137,7 @@ window.PET3D = (function () {
 
   /* ---------- Kenney CC0 模型（GLB）：背景載入，好了再放進場景 ---------- */
   const GLB = { apple: 'food-kit/apple', banana: 'food-kit/banana', strawberry: 'food-kit/strawberry', watermelon: 'food-kit/watermelon', grapes: 'food-kit/grapes', cherries: 'food-kit/cherries', orange: 'food-kit/orange', carrot: 'food-kit/carrot', corn: 'food-kit/corn', 'rice-ball': 'food-kit/rice-ball', 'dim-sum': 'food-kit/dim-sum', fish: 'food-kit/fish', 'meat-cooked': 'food-kit/meat-cooked', 'egg-cooked': 'food-kit/egg-cooked', cookie: 'food-kit/cookie', 'donut-sprinkles': 'food-kit/donut-sprinkles', cupcake: 'food-kit/cupcake', pancakes: 'food-kit/pancakes', 'ice-cream': 'food-kit/ice-cream', 'cake-birthday': 'food-kit/cake-birthday',
-    racer: 'toy-car-kit/vehicle-racer', monster: 'toy-car-kit/vehicle-monster-truck', vintage: 'toy-car-kit/vehicle-vintage-racer', suv: 'toy-car-kit/vehicle-suv', truck: 'toy-car-kit/vehicle-truck', train: 'holiday-kit/train-locomotive', snowman: 'holiday-kit/snowman', sled: 'holiday-kit/sled', reindeer: 'holiday-kit/reindeer', dreidel: 'holiday-kit/hanukkah-dreidel', nutcracker: 'holiday-kit/nutcracker', gingerbread: 'holiday-kit/gingerbread-man', present: 'holiday-kit/present-a-cube', lantern: 'holiday-kit/lantern', candycane: 'holiday-kit/candy-cane-red' };
+    racer: 'toy-car-kit/vehicle-racer', monster: 'toy-car-kit/vehicle-monster-truck', vintage: 'toy-car-kit/vehicle-vintage-racer', suv: 'toy-car-kit/vehicle-suv', truck: 'toy-car-kit/vehicle-truck', train: 'holiday-kit/train-locomotive', snowman: 'holiday-kit/snowman', sled: 'holiday-kit/sled', reindeer: 'holiday-kit/reindeer', dreidel: 'holiday-kit/hanukkah-dreidel', nutcracker: 'holiday-kit/nutcracker', gingerbread: 'holiday-kit/gingerbread-man', present: 'holiday-kit/present-a-cube', candycane: 'holiday-kit/candy-cane-red' };
   const CARS = ['racer', 'monster', 'vintage', 'suv', 'truck', 'train'];
   const glbCache = {}; let glbLoader = null; let glbBase = 'models/kenney/';
   function loadGLB(id) {
@@ -155,6 +155,27 @@ window.PET3D = (function () {
       .catch(() => { clearTimeout(tm); delete glbCache[id]; if (!ph) { ph = thumbSprite(id, size); g.add(ph); } }); return g; }
   function makeToy(emoji) {
     const g = new T.Group(); g.userData.kind = emoji;
+    if (emoji === 'lantern') { /* 小燈籠：紅色紙燈籠放在金色小架子上，上面有提把、下面有流蘇；晚上自己亮，點一下開／關 */
+      const prof = [[0.115, 0], [0.19, 0.05], [0.25, 0.14], [0.27, 0.24], [0.25, 0.34], [0.19, 0.43], [0.115, 0.48]].map(([r, y]) => new T.Vector2(r, y + 0.25));
+      const bodyM = new T.MeshStandardMaterial({ color: 0xb8161c, roughness: 0.6, emissive: 0xff3a12, emissiveIntensity: 0.05, side: T.DoubleSide });
+      const body = new T.Mesh(new T.LatheGeometry(new T.SplineCurve(prof).getPoints(24), 32), bodyM); body.castShadow = true; g.add(body);
+      const ribM = new T.MeshStandardMaterial({ color: 0x8e1416, roughness: 0.7 }); const curve = new T.SplineCurve(prof);
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, pts = curve.getPoints(20).map(p => new T.Vector3(Math.cos(a) * (p.x + 0.004), p.y, Math.sin(a) * (p.x + 0.004))); g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 24, 0.007, 4, false), ribM)); }
+      const gold = new T.MeshStandardMaterial({ color: 0xf2c14e, metalness: 0.65, roughness: 0.3 });
+      const ring = (r, y, tube) => { const m = new T.Mesh(new T.TorusGeometry(r, tube || 0.014, 8, 32), gold); m.rotation.x = Math.PI / 2; m.position.y = y; g.add(m); };
+      const capT = new T.Mesh(new T.CylinderGeometry(0.1, 0.125, 0.06, 24), gold); capT.position.y = 0.755; const capB = new T.Mesh(new T.CylinderGeometry(0.125, 0.1, 0.06, 24), gold); capB.position.y = 0.225; g.add(capT, capB);
+      ring(0.125, 0.73); ring(0.125, 0.25); ring(0.2, 0.31, 0.01); ring(0.2, 0.67, 0.01);
+      const knob = new T.Mesh(new T.SphereGeometry(0.035, 12, 8), gold); knob.position.y = 0.8; g.add(knob);
+      const bail = new T.Mesh(new T.TorusGeometry(0.1, 0.011, 6, 24, Math.PI), gold); bail.position.y = 0.8; g.add(bail);
+      const base = new T.Mesh(new T.CylinderGeometry(0.2, 0.22, 0.035, 28), new T.MeshStandardMaterial({ color: 0x7a4b2a, roughness: 0.8 })); base.position.y = 0.018; base.receiveShadow = true; g.add(base);
+      for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5, leg = new T.Mesh(new T.CylinderGeometry(0.011, 0.011, 0.22, 6), gold); leg.position.set(Math.cos(a) * 0.12, 0.13, Math.sin(a) * 0.12); leg.rotation.set(Math.sin(a) * 0.14, 0, -Math.cos(a) * 0.14); g.add(leg); }
+      const tas = new T.Group(); tas.add(new T.Mesh(new T.SphereGeometry(0.022, 10, 8), gold)); const fr = new T.Mesh(new T.ConeGeometry(0.035, 0.12, 10, 1, true), new T.MeshStandardMaterial({ color: 0xc81e24, roughness: 0.9, side: T.DoubleSide })); fr.rotation.x = Math.PI; fr.position.y = -0.075; tas.add(fr); tas.position.y = 0.18; g.add(tas);
+      const light = new T.PointLight(0xff8a4a, 0, 4.5, 1.6); light.position.y = 0.49; g.add(light);
+      const halo = new T.Sprite(new T.SpriteMaterial({ map: glowTex('rgba(255,140,80,0.9)', 'rgba(255,90,40,0)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); halo.scale.setScalar(1.05); halo.position.y = 0.49; g.add(halo);
+      g.userData.lantern = true; g.userData.lit = () => g.userData.man !== undefined ? g.userData.man : !!g.userData.night;
+      const set = (on, k) => { bodyM.emissiveIntensity = on ? 0.7 * k : 0.03; light.intensity = on ? 1.3 * k : 0; halo.material.opacity = on ? 0.85 * k : 0; };
+      g.userData.anim = t => { const on = g.userData.lit(); set(on, 1 + Math.sin(t * 7.3) * 0.04 + Math.sin(t * 3.1) * 0.05); tas.rotation.z = Math.sin(t * 1.6) * 0.12; };
+      set(true, 1); g.scale.setScalar(0.95); return g; }
     if (GLB[emoji]) { addGLB(g, emoji, CARS.includes(emoji) ? 0.85 : ['snowman', 'reindeer', 'nutcracker', 'lantern', 'candycane'].includes(emoji) ? 0.8 : 0.6); if (CARS.includes(emoji)) { g.userData.ball = true; g.userData.car = true; } return g; }
     if (emoji === '⚽') { g.add(sph(0.26, 0xfdfbf7, null, [0, 0.26, 0], 24)); [[0, 1, 0], [0.9, 0.3, 0.3], [-0.6, 0.2, 0.75], [0.2, -0.1, -0.97], [-0.7, 0.5, -0.5]].forEach(d => { const v = new T.Vector3(d[0], d[1], d[2]).normalize().multiplyScalar(0.24); const p = sph(0.07, 0x2a2346, [1, 1, 0.4], [v.x, v.y + 0.26, v.z], 10); p.lookAt(0, 0.26, 0); g.add(p); }); g.userData.ball = true; }
     if (emoji === '🧸') { const b = new T.Group(); b.add(sph(0.26, 0xb07a4f, [1, 1.1, 0.9], [0, 0.28, 0], 18), sph(0.2, 0xb07a4f, null, [0, 0.62, 0.02], 18), sph(0.08, 0xb07a4f, null, [-0.15, 0.78, 0], 10), sph(0.08, 0xb07a4f, null, [0.15, 0.78, 0], 10), sph(0.08, 0xe8c9a4, [1.2, 0.9, 0.8], [0, 0.57, 0.17], 10), sph(0.1, 0xe0504a, [1.6, 0.7, 0.6], [0, 0.46, 0.15], 10)); g.add(b); }
@@ -302,8 +323,37 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       const mat = box(W * 1.9, 0.04, D * 1.9, 0x8fc6e8, [0, 0.02, 0]); mat.receiveShadow = true; g.add(mat, cyl(0.06, 0.06, 0.18, 0x9e7a52, [0, 0.11, -0.2], 8));
       const pil = sph(0.3, 0xffffff, [1.3, 0.45, 0.9], [0, 0.12, -0.45], 14); g.add(pil);
       g.add(cyl(0.02, 0.02, 0.45, 0x5b4a3a, [0, H2 + 0.2, D], 6), box(0.3, 0.18, 0.02, 0xffc21a, [0.16, H2 + 0.33, D], 6)); return g; },
-    xtree() { const g = new T.Group(); g.add(cyl(0.14, 0.16, 0.4, 0x8a5a36, [0, 0.2, 0], 10)); [[0.9, 0.9, 0.7], [0.72, 0.8, 1.25], [0.52, 0.7, 1.75]].forEach(([r, h, y]) => { const c = new T.Mesh(new T.ConeGeometry(r, h, 20), M(0x3f8f4a)); c.position.y = y; c.castShadow = true; g.add(c); });
-      const orn = []; for (let i = 0; i < 12; i++) { const a = i * 2.4, y = 0.6 + (i % 4) * 0.35, r = 0.75 - (i % 4) * 0.15, c = [0xe0393e, 0xffc21a, 0x4fc3f7][i % 3]; const o = new T.Mesh(new T.SphereGeometry(0.08, 10, 8), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.1, roughness: 0.5 })); o.position.set(Math.sin(a) * r, y, Math.cos(a) * r); g.add(o); orn.push(o); } const st = new T.Mesh(new T.OctahedronGeometry(0.16), new T.MeshStandardMaterial({ color: 0xffd54f, emissive: 0xffc21a, emissiveIntensity: 0.5 })); st.position.y = 2.2; g.add(st); let lt = 0; g.userData.anim = t => { const dt = Math.min(0.1, t - (lt || t)); lt = t; const on = g.userData.ex > 0; if (on) g.userData.ex -= dt; orn.forEach((o, i) => { o.material.emissiveIntensity = on ? (Math.sin(t * 6 + i * 1.7) > 0 ? 1.6 : 0.2) : 0.1; }); st.material.emissiveIntensity = on ? 1.4 + Math.sin(t * 8) * 0.4 : 0.5; st.rotation.y = on ? t * 3 : 0; }; return g; }
+    /* 聖誕樹：五層有鋸齒邊的枝葉、金色緞帶繞圈、亮晶晶的彩球、會閃的小燈串、立體星星、樹下的紅色樹裙和三個小禮物。點一下會閃爍、星星轉圈；晚上小燈自己亮 */
+    xtree() { const g = new T.Group(), rnd = (i => () => (i = (i * 16807) % 2147483647) / 2147483647)(7);
+      const skirt = new T.Mesh(new T.CylinderGeometry(0.95, 1.0, 0.04, 40), M(0xc62f36)); skirt.position.y = 0.02; skirt.receiveShadow = true; g.add(skirt);
+      const rim = new T.Mesh(new T.TorusGeometry(0.98, 0.045, 8, 48), M(0xfdfbf7)); rim.rotation.x = Math.PI / 2; rim.position.y = 0.04; g.add(rim);
+      g.add(cyl(0.11, 0.14, 0.42, 0x7a4b2a, [0, 0.24, 0], 12));
+      const fol = new T.Group(); g.add(fol);
+      const TIERS = [[0.98, 0.78, 0.62], [0.82, 0.7, 0.98], [0.66, 0.62, 1.32], [0.5, 0.54, 1.62], [0.34, 0.46, 1.88]], GR = [0x1d6a32, 0x22763a, 0x1b632f, 0x278040, 0x207037];
+      TIERS.forEach(([r, h, y], k) => { const geo = new T.ConeGeometry(r, h, 18, 3, true), pos = geo.attributes.position, v = new T.Vector3();
+        for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); const rr = Math.hypot(v.x, v.z); if (rr > 1e-4) { const a = Math.atan2(v.z, v.x), bottom = v.y < -h / 2 + 1e-3; const j = 1 + (rnd() - 0.5) * 0.08; let x = v.x * j, z = v.z * j, yy = v.y; if (bottom) { const sc = Math.cos(a * 9); yy -= 0.06 + Math.max(0, sc) * 0.07; x *= 1 + Math.max(0, sc) * 0.07; z *= 1 + Math.max(0, sc) * 0.07; } pos.setXYZ(i, x, yy, z); } }
+        geo.computeVertexNormals(); const c = new T.Mesh(geo, new T.MeshStandardMaterial({ color: GR[k], roughness: 0.9, flatShading: true })); c.position.y = y; c.castShadow = true; fol.add(c);
+        const under = new T.Mesh(new T.CircleGeometry(r * 0.96, 18), M(0x1f5a2b)); under.rotation.x = Math.PI / 2; under.position.y = y - h / 2 - 0.05; fol.add(under); });
+      const surf = (y, a, out) => { let r = 0; for (const [tr, th, ty] of TIERS) { const b = ty - th / 2, t = ty + th / 2; if (y >= b && y <= t) r = Math.max(r, tr * (t - y) / th); } return new T.Vector3(Math.cos(a) * (r + out), y, Math.sin(a) * (r + out)); };
+      const pts = []; for (let i = 0; i <= 160; i++) { const f = i / 160; pts.push(surf(0.42 + f * 1.62, f * Math.PI * 2 * 3.2, 0.035)); }
+      const tinsel = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 320, 0.022, 6, false), new T.MeshStandardMaterial({ color: 0xffcf4a, metalness: 0.7, roughness: 0.3, emissive: 0x6a4a00, emissiveIntensity: 0.25 })); fol.add(tinsel);
+      const BC = [0xe0393e, 0xffc21a, 0x3d7fe0, 0xd9dde6, 0xb03ad0], orn = [];
+      for (let i = 0; i < 26; i++) { const y = 0.42 + (1 - Math.sqrt(rnd())) * 1.5, a = i * 2.39996 + rnd() * 0.4, c = BC[i % BC.length], rr = 0.055 + rnd() * 0.03, pp = surf(y, a, rr * 0.6);
+        const b = new T.Mesh(new T.SphereGeometry(rr, 14, 10), new T.MeshStandardMaterial({ color: c, metalness: 0.55, roughness: 0.22, emissive: c, emissiveIntensity: 0.05 })); b.position.copy(pp); b.castShadow = true; fol.add(b);
+        const cap = new T.Mesh(new T.CylinderGeometry(rr * 0.35, rr * 0.35, rr * 0.35, 8), M(0xd8c27a)); cap.position.set(pp.x, pp.y + rr * 0.95, pp.z); fol.add(cap); orn.push(b); }
+      const bulbs = []; const LC = [0xffd27a, 0xff6b6b, 0x7ad7ff, 0xa8ff8a, 0xffa3e0];
+      for (let i = 0; i < 44; i++) { const f = i / 44, y = 0.4 + f * 1.62, a = -f * Math.PI * 2 * 3.6 + 1.3, c = LC[i % LC.length]; const m = new T.Mesh(new T.SphereGeometry(0.026, 8, 6), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.15 })); m.position.copy(surf(y, a, 0.03)); m.userData.ph = rnd() * 6.28; fol.add(m); bulbs.push(m); }
+      const shp = new T.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.075 : 0.19; i ? shp.lineTo(Math.cos(a) * r, Math.sin(a) * r) : shp.moveTo(Math.cos(a) * r, Math.sin(a) * r); } shp.closePath();
+      const sg = new T.ExtrudeGeometry(shp, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.02, bevelSegments: 2 }); sg.center();
+      const st = new T.Mesh(sg, new T.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.6, roughness: 0.25, emissive: 0xffb300, emissiveIntensity: 0.5 })); st.position.y = 2.28; st.castShadow = true; g.add(st);
+      const halo = new T.Sprite(new T.SpriteMaterial({ map: glowTex('rgba(255,220,120,0.85)', 'rgba(255,200,80,0)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.35 })); halo.scale.setScalar(0.9); halo.position.y = 2.28; g.add(halo);
+      [[0.55, 0.32, 0xe0393e, 0xffd54f, 0.26], [-0.5, 0.42, 0x3d7fe0, 0xfdfbf7, 0.22], [0.1, 0.72, 0x2fa35a, 0xe0393e, 0.2]].forEach(([x, z, c, rb, w]) => { const gb = new T.Group(); gb.add(box(w, w * 0.85, w, c, [0, w * 0.43, 0]), box(w + 0.005, w * 0.85 + 0.005, w * 0.18, rb, [0, w * 0.43, 0]), box(w * 0.18, w * 0.85 + 0.005, w + 0.005, rb, [0, w * 0.43, 0]));
+        [-1, 1].forEach(sd => { const bw = new T.Mesh(new T.TorusGeometry(w * 0.16, w * 0.05, 6, 12), M(rb)); bw.position.set(sd * w * 0.13, w * 0.9, 0); bw.rotation.y = sd * 0.5; gb.add(bw); }); gb.position.set(x, 0.04, z); gb.rotation.y = x * 2; g.add(gb); });
+      let lt = 0; g.userData.anim = t => { const dt = Math.min(0.1, t - (lt || t)); lt = t; const on = g.userData.ex > 0, nt = g.userData.night; if (on) g.userData.ex -= dt;
+        bulbs.forEach((b, i) => { b.material.emissiveIntensity = on ? (Math.sin(t * 7 + b.userData.ph) > 0 ? 2.2 : 0.3) : nt ? 1.1 + Math.sin(t * 2 + b.userData.ph) * 0.5 : 0.35 + Math.sin(t * 1.5 + b.userData.ph) * 0.15; });
+        orn.forEach((o, i) => { o.material.emissiveIntensity = on ? (Math.sin(t * 5 + i) > 0.3 ? 0.6 : 0.05) : 0.05; });
+        st.material.emissiveIntensity = on ? 1.5 + Math.sin(t * 8) * 0.4 : nt ? 1.1 : 0.5; halo.material.opacity = on ? 0.9 : nt ? 0.75 : 0.3; st.rotation.y = on ? t * 3 : Math.sin(t * 0.6) * 0.35;
+        fol.rotation.z = on ? Math.sin(t * 25) * 0.025 * Math.min(1, g.userData.ex) : 0; }; return g; }
   };
   // 每種寵物自己的家（面向 +z，門口在前面）
   const HOME = {
@@ -441,7 +491,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
       if (down.moved >= 6 && Math.abs(dx) > Math.abs(dy)) { S.manHd = down.r + dx * 0.014; S.manT = performance.now() + 2500; } };
     S.pu = e => { const d = down; down = null; if (!d) return;
       if (d.mode === 'food') { if (S.food) S.food.userData.held = false; return; }
-      if (d.mode === 'item') { S.dropItem(d.it); return; }
+      if (d.mode === 'item') { if (d.moved < 6 && d.it.userData.lantern) { const L = d.it; L.userData.man = !L.userData.lit(); L.userData.manAt = !!L.userData.night; S.face('surprise', 0.7); S.o.onLantern && S.o.onLantern(L.userData.man); } S.dropItem(d.it); return; }
       if (d.mode === 'furn') { const f = S.F[d.id]; f.position.y = 0; SPOT[d.id][0] = f.position.x; SPOT[d.id][1] = f.position.z; S.block = Object.keys(S.F).filter(k => k !== 'rug' && k !== 'bed').map(k => [SPOT[k][0], SPOT[k][1]]); S.o.onFurnMove && S.o.onFurnMove(d.id, +f.position.x.toFixed(2), +f.position.z.toFixed(2)); return; }
       const dy = e.clientY - d.y, dx = e.clientX - d.x, dt = performance.now() - d.t;
       // 丟球改成下面的「丟球」按鈕，畫面上滑動不會丟球
@@ -456,7 +506,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
   Stage.prototype.setToy = function (emoji) {
     if (this.toy) this.world.remove(this.toy); this.toy = null; if (!emoji) return;
-    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.5); this.toy.position.set(1.35, 0, 0.55); this.toy.userData.e = emoji; this.toy.userData.from = 'main'; this.world.add(this.toy);
+    this.toy = makeToy(emoji); this.toy.scale.setScalar(1.5); this.toy.position.set(1.35, 0, 0.55); this.toy.userData.e = emoji; this.toy.userData.from = 'main'; this.world.add(this.toy); if (this.applyLamp) this.applyLamp();
   };
   // 商店裡選了還沒買的玩具：放在旁邊的小展示台上、放大、慢慢自轉；寵物先坐到另一邊，不會跟商品疊在一起
   Stage.prototype.showcase = function (e) {
@@ -696,6 +746,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
         break; }
     } else p.hd += angTo(p.hd, faceCam) * 0.1;
     if (S.F) for (const k in S.F) { const a = S.F[k].userData.anim; if (a) a(t); }
+    [S.toy, ...(S.pick || [])].forEach(o => { if (o && o.userData.anim) o.userData.anim(t); });
     S.critters(dt, t); S.followCam(dt);
     /* 家具擋到寵物的時候，那件家具變半透明，小朋友永遠看得到寵物 */
     if (S.F && S.cam && (S.fr % 6 === 0)) { const fs = Object.values(S.F), hide = new Set(); const c = S.cam.position, sc = p.root.scale.x;
@@ -804,7 +855,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   /* 檯燈：傍晚到早上自動亮（17:30–6:00），小朋友點一下可以開關；手動開關只算到下一次天亮或天黑，之後又自動 */
   const lampAuto = h => h >= 17.5 || h < 6;
   Stage.prototype.lampOn = function () { const a = lampAuto(this.hour || 12); return this.lampMan && this.lampMan.auto === a ? this.lampMan.on : a; };
-  Stage.prototype.applyLamp = function () { if (this.F && this.F.xlights) this.F.xlights.userData.night = lampAuto(this.hour || 12); const f = this.F && this.F.lamp, u = f && f.userData.lamp; if (!u) return; const on = this.lampOn(), night = lampAuto(this.hour || 12);
+  Stage.prototype.applyLamp = function () { const nt = lampAuto(this.hour || 12); if (this.F && this.F.xlights) this.F.xlights.userData.night = nt; if (this.F && this.F.xtree) this.F.xtree.userData.night = nt; [this.toy, ...(this.pick || [])].forEach(o => { if (o && o.userData.lantern) { if (o.userData.man !== undefined && o.userData.manAt !== nt) delete o.userData.man; o.userData.night = nt; } }); const f = this.F && this.F.lamp, u = f && f.userData.lamp; if (!u) return; const on = this.lampOn(), night = lampAuto(this.hour || 12);
     u.bulb.material.emissiveIntensity = on ? 2.4 : 0.02; u.bulb.material.color.setHex(on ? 0xfff3b0 : 0xd8d2c0); u.shade.material.emissiveIntensity = on ? (night ? 0.9 : 0.5) : 0; u.light.intensity = on ? (night ? 1.7 : 0.8) : 0; if (this.F.xlights) this.F.xlights.userData.night = night; u.halo.material.opacity = on ? (night ? 0.9 : 0.35) : 0; u.pool.material.opacity = on ? (night ? 0.8 : 0.2) : 0; };
   Stage.prototype.toggleLamp = function () { const S = this, on = !S.lampOn(); S.lampMan = { on, auto: lampAuto(S.hour || 12) }; S.applyLamp(); S.face('surprise', 0.7); if (S.B.name !== 'sleep') { const sp = SPOT.lamp; S.manHd = Math.atan2(sp[0] - S.pet.x, sp[1] - S.pet.z); S.manT = performance.now() + 1500; } S.o.onLamp && S.o.onLamp(on); if (!on && lampAuto(S.hour || 12) && S.B.name !== 'sleep' && S.hasBed()) setTimeout(() => { if (S.alive && S.B.name !== 'sleep' && !S.lampOn()) S.go('sleep', 150); }, 1200); }; // 晚上關燈：寵物去睡覺
   // 成長：陪伴值越高，身體大一點點（最多大 15%）
