@@ -93,6 +93,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .lkpips{display:flex;gap:8px}.lkpips i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.4);transition:width .3s}.lkpips i.on{background:#ffc23a;width:32px}
 .lkpg .lockbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lkpg .lockbtn .btn{background:rgba(255,255,255,.92)}
 @media(max-width:560px){.lkstk{gap:18px 10px}.lkst{width:min(96px,21vw);border-radius:22px}.lkc{padding:20px 12px}.lkc{gap:12px}.lknum{font-size:42px}.lknum svg{width:36px;height:36px}}
+
+.hcal button.cal,.hcal button.tcard{font:inherit;border:0;margin:0;cursor:pointer;width:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hcal button.cal{display:block;padding:0 0 10px;perspective:500px}.hcal button.cal:active,.hcal button.tcard:active{transform:translateY(2px)}
+.hcal .cal.tap .chd{animation:hcflip .75s cubic-bezier(.3,1.4,.5,1)}.hcal .cal.tap .cdd{animation:hcpop .7s cubic-bezier(.3,1.6,.5,1)}.hcal .cal.tap .cwk .td{animation:hcpop .7s .25s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hcflip{0%{transform:none}35%{transform:rotateX(-55deg) translateY(-4px)}100%{transform:none}}
+@keyframes hcpop{0%{transform:scale(1)}40%{transform:scale(1.28) rotate(-4deg)}100%{transform:none}}
+.hcal .tcard.tap svg{animation:hcring .8s ease-in-out}.hcal .tcard.tap .tt b{animation:hcpop .7s .15s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hcring{0%,100%{transform:none}10%,30%,50%,70%{transform:rotate(-8deg) scale(1.06)}20%,40%,60%,80%{transform:rotate(8deg) scale(1.06)}}
 </style>
 </head>
 <body>
@@ -114,7 +122,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .pop{animation:pop .35s ease-out}@keyframes pop{40%{transform:scale(1.12)}}
 .shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .float{animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
-.toast{position:fixed;left:50%;top:max(80px,calc(env(safe-area-inset-top) + 68px));transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:22px;padding:14px 26px;font-size:24px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;z-index:30;white-space:nowrap}
+.toast{position:fixed;left:50%;top:max(80px,calc(env(safe-area-inset-top) + 68px));transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:22px;padding:14px 26px;font-size:24px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;z-index:30;width:max-content;max-width:min(640px,calc(100vw - 32px));text-align:center;line-height:1.35;text-wrap:balance}@media(max-width:560px){.toast{font-size:19px;padding:12px 18px;border-radius:18px}}
 .ov{position:fixed;inset:0;background:rgba(20,16,40,.55);display:grid;place-items:center;padding:20px;z-index:20}
 .dlg{background:var(--card);color:var(--ink);border-radius:30px;padding:24px 20px;width:min(420px,100%);text-align:center;display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .dlg h2{margin:0;font-size:26px}.dlg .big{font:800 60px/1 "Fredoka",var(--font);color:var(--sc,var(--pri))}.dlg .big .i{width:72px;height:72px}.dlg .big svg.m{width:110px;height:100px}
@@ -884,11 +892,16 @@ const tmCls=l=>l<=60&&l>0?'last':l<=300?'low':'';
 const tmLbl=l=>l>=60?`剩下 ${Math.floor(l/60)} 分鐘`:`剩下 ${Math.ceil(l)} 秒`;
 const tmHTML=l=>{const st=tmSt();return `<div class="pill tm st-${st} ${tmCls(l)}" id="tm" role="timer" aria-label="${tmLbl(l)}">${tmInner(l,st)}</div>`};
 function tmUpd(el,l){const st=tmSt();el.className=`pill tm st-${st} ${tmCls(l)}`;el.setAttribute('aria-label',tmLbl(l));el.innerHTML=tmInner(l,st)}
+
+/* 點首頁日曆：「今天是西元二零二六年，十二月，十七日，星期四」；點時鐘：「現在是下午，四點，十三分」 */
+const yrW=y=>'西元'+String(y).split('').map(c=>'零一二三四五六七八九'[+c]).join('')+'年',hrW=h=>(h===2?'兩':cnum(h))+'點',mnW=m=>(m<10?'零':'')+cnum(m)+'分';
+function sayDate(){const d=new Date();say([['今天是'],[yrW(d.getFullYear())],[cnum(d.getMonth()+1)+'月'],[cnum(d.getDate())+'日'],['星期'+WDN[d.getDay()]]])}
+function sayTime(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),h12=h%12||12;say([['現在是'],[hPart(h)],...(m?[[hrW(h12)],[mnW(m)]]:[[hrW(h12)+'整']])])}
 /* ---- 首頁：撕頁日曆＋時鐘。綠色扇形從分針開始，代表今天還可以玩的時間（剩 5 分鐘變橘色） ---- */
 const WDN='日一二三四五六',hPart=h=>h<5?'半夜':h<11?'早上':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上';
 function homeCal(){const d=new Date(),wd=d.getDay();
- return `<div class="hcal"><div class="cal" aria-label="今天是${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日，星期${WDN[wd]}"><div class="rings"><i></i><i></i></div><div class="chd">${d.getFullYear()}年 ${d.getMonth()+1}月</div><div class="cdd">${d.getDate()}</div><div class="cwd">星期${WDN[wd]}</div><div class="cwk" aria-hidden="true">${[1,2,3,4,5,6,0].map(i=>`<span class="${i===wd?'td':''}${i===0||i===6?' we':''}">${WDN[i]}</span>`).join('')}</div></div>
- <div class="tcard"><svg id="hclk" viewBox="0 0 200 200" role="img" aria-label="時鐘"></svg><div class="tt"><small id="hpart">${hPart(d.getHours())}</small><b id="hhm"></b>${S.set.limit?`<div class="hlg" id="hlg"><i></i><span id="hlgt"></span></div>`:''}</div></div></div>`}
+ return `<div class="hcal"><button class="cal" data-hcal="d" aria-label="今天是${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日，星期${WDN[wd]}，點一下聽日期"><div class="rings"><i></i><i></i></div><div class="chd">${d.getFullYear()}年 ${d.getMonth()+1}月</div><div class="cdd">${d.getDate()}</div><div class="cwd">星期${WDN[wd]}</div><div class="cwk" aria-hidden="true">${[1,2,3,4,5,6,0].map(i=>`<span class="${i===wd?'td':''}${i===0||i===6?' we':''}">${WDN[i]}</span>`).join('')}</div></button>
+ <button class="tcard" data-hcal="t" aria-label="時鐘，點一下聽現在幾點"><svg id="hclk" viewBox="0 0 200 200" role="img" aria-label="時鐘"></svg><div class="tt"><small id="hpart">${hPart(d.getHours())}</small><b id="hhm"></b>${S.set.limit?`<div class="hlg" id="hlg"><i></i><span id="hlgt"></span></div>`:''}</div></button></div>`}
 function clockFace(svg){let f='<defs><radialGradient id="hfg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3ead6"/></radialGradient><linearGradient id="hbz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a33"/><stop offset="1" stop-color="#2e2416"/></linearGradient></defs><circle cx="100" cy="100" r="97" fill="url(#hbz)"/><circle cx="100" cy="100" r="89" fill="url(#hfg)"/><path data-k="sec" opacity=".38"/><path data-k="sece" fill="none" stroke-width="3" opacity=".7"/>';
  for(let i=0;i<60;i++){const a=i*Math.PI/30,big=i%5===0,r1=big?74:79,sn=Math.sin(a),cs=Math.cos(a);f+=`<line x1="${(100+r1*sn).toFixed(1)}" y1="${(100-r1*cs).toFixed(1)}" x2="${(100+84*sn).toFixed(1)}" y2="${(100-84*cs).toFixed(1)}" stroke="${big?'#3a2c1c':'#b9a888'}" stroke-width="${big?3.4:1.4}" stroke-linecap="round"/>`}
  for(let i=1;i<=12;i++){const a=i*Math.PI/6;f+=`<text x="${(100+60*Math.sin(a)).toFixed(1)}" y="${(100-60*Math.cos(a)+7.5).toFixed(1)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="21" fill="#2b2418">${i}</text>`}
@@ -2785,6 +2798,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.limit!==undefined){S.set.limit=+d.limit;save();return show('parent')}
  if(d.tmst){S.set.tmst=d.tmst;save();return show('parent')}
  if(d.lk){lockGo(+d.lk);return}
+ if(d.hcal){t.classList.remove('tap');void t.offsetWidth;t.classList.add('tap');setTimeout(()=>t.classList.remove('tap'),900);ding(4);d.hcal==='d'?sayDate():sayTime();return}
  if(d.ratio){S.set.ratio=+d.ratio;save();return show('parent')}
  if(d.sk){S.skin=d.sk;save();applySkin();return show('parent')}
  if(d.backup!==undefined)return saveBackup();
