@@ -1,4 +1,4 @@
-"""產生小屋 15 種房間背景（rooms/<id>.svg）。
+"""產生小屋 16 種房間背景（rooms/<id>.svg）。
 畫面 1600×900，地平線在 58%（y=522），寵物站在地面上；遠景→中景→近景分層，近處地面有細節。
 用法：python3 tools/build_rooms.py"""
 import math, random, pathlib
@@ -266,6 +266,64 @@ R['space'] = svg(lg('sky', [(0, '#0b0f2e'), (1, '#2a1f5c')]) + rg('neb', [(0, '#
     + f'<path d="M0 {HZ} Q400 {HZ - 20} 800 {HZ + 4} T{W} {HZ - 6} L{W} {H} L0 {H}Z" fill="url(#moon)"/>' + ground_shade('#000', .5)
     + ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .35:.0f}" fill="#8a91a0"/><ellipse cx="{x}" cy="{y - r * .08:.0f}" rx="{r * .8:.0f}" ry="{r * .25:.0f}" fill="#b0b6c3"/>' for x, y, r in [(200, 640, 70), (1300, 700, 90), (700, 820, 110), (1100, 600, 40), (450, 560, 30)])
     + '<g transform="translate(1450 600)"><path d="M0 0 v-120" stroke="#bbb" stroke-width="5"/><path d="M0 -120 h70 v44 h-70z" fill="#e53935"/><path d="M0 -112 h70 M0 -98 h70 M0 -84 h70" stroke="#fff" stroke-width="5"/></g>')
+
+# 運河城堡：紅磚歐風城堡、深灰斜屋頂、兩座時鐘塔、運河倒影、岸邊欄杆和古典路燈（原創插畫）
+def _canal_building():
+    B, BD, ST, SL, SL2, WN = '#b65b44', '#9c4a36', '#f1e4cf', '#4b5468', '#6b768c', '#5b6d86'
+    y0 = 448; g = []
+    def block(x, w, top, roof_h, roof='mansard', dormers=0):
+        h = y0 - top; o = [f'<rect x="{x}" y="{top}" width="{w}" height="{h}" fill="{B}"/>']
+        for yy in range(top + 26, y0, 34): o.append(f'<rect x="{x}" y="{yy}" width="{w}" height="4" fill="{ST}" opacity=".85"/>')
+        cols = max(2, int(w // 26))
+        for i in range(cols):
+            wx = x + 8 + i * (w - 16) / cols + 3; ww = (w - 16) / cols - 8
+            for yy in range(top + 34, y0 - 40, 34): o.append(f'<rect x="{wx:.1f}" y="{yy}" width="{ww:.1f}" height="22" rx="2" fill="{WN}"/><rect x="{wx:.1f}" y="{yy}" width="{ww:.1f}" height="22" rx="2" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/><line x1="{wx + ww / 2:.1f}" y1="{yy}" x2="{wx + ww / 2:.1f}" y2="{yy + 22}" stroke="#fff" stroke-width="1.5" opacity=".7"/>')
+            o.append(f'<path d="M{wx:.1f} {y0} v-24 a{ww / 2:.1f} {ww / 2:.1f} 0 0 1 {ww:.1f} 0 v24z" fill="{WN}" stroke="#fff" stroke-width="2"/>')
+        if roof == 'mansard':
+            o.append(f'<path d="M{x - 6} {top} L{x + 14} {top - roof_h} L{x + w - 14} {top - roof_h} L{x + w + 6} {top}Z" fill="{SL}"/><path d="M{x + 14} {top - roof_h} h{w - 28}" stroke="{SL2}" stroke-width="5"/><rect x="{x - 8}" y="{top - 4}" width="{w + 16}" height="7" fill="{ST}"/>')
+            for i in range(dormers):
+                dx = x + 18 + i * (w - 36) / max(1, dormers - 1) if dormers > 1 else x + w / 2
+                o.append(f'<path d="M{dx - 11:.1f} {top - 6} v-{roof_h - 20} l11 -12 l11 12 v{roof_h - 20}z" fill="{ST}"/><rect x="{dx - 6:.1f}" y="{top - roof_h + 14}" width="12" height="{roof_h - 28}" fill="{WN}"/>')
+        return ''.join(o)
+    def tower(x, w, top):
+        o = [block(x, w, top, 0, roof='none')]
+        rh = 86
+        o.append(f'<path d="M{x - 8} {top} L{x + 6} {top - rh} L{x + w - 6} {top - rh} L{x + w + 8} {top}Z" fill="{SL}"/><path d="M{x + 6} {top - rh} h{w - 12}" stroke="{SL2}" stroke-width="5"/><rect x="{x - 10}" y="{top - 5}" width="{w + 20}" height="8" fill="{ST}"/>')
+        o.append(f'<rect x="{x + w / 2 - 14}" y="{top - rh - 22}" width="28" height="22" fill="{ST}"/><path d="M{x + w / 2 - 18} {top - rh - 22} L{x + w / 2} {top - rh - 52} L{x + w / 2 + 18} {top - rh - 22}Z" fill="{SL}"/><line x1="{x + w / 2}" y1="{top - rh - 52}" x2="{x + w / 2}" y2="{top - rh - 74}" stroke="{SL}" stroke-width="3"/>')
+        cx, cy = x + w / 2, top + 40
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="21" fill="#fdfbf3" stroke="{ST}" stroke-width="5"/>' + ''.join(f'<circle cx="{cx + 16 * math.sin(a * math.pi / 6):.1f}" cy="{cy - 16 * math.cos(a * math.pi / 6):.1f}" r="1.8" fill="#4b5468"/>' for a in range(12)) + f'<path d="M{cx} {cy} v-12 M{cx} {cy} l9 4" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>')
+        return ''.join(o)
+    g.append(block(250, 280, 300, 52, dormers=5))
+    g.append(block(1010, 250, 306, 50, dormers=4))
+    g.append(block(1260, 110, 340, 40, dormers=2))
+    g.append(block(640, 220, 262, 60, dormers=3))
+    g.append(f'<path d="M700 202 L750 150 L800 202Z" fill="{SL}"/><rect x="742" y="120" width="16" height="36" fill="{ST}"/><path d="M738 120 L750 86 L762 120Z" fill="{SL}"/>')
+    g.append(tower(530, 120, 190)); g.append(tower(890, 120, 196))
+    return ''.join(g)
+
+_canal_trees = ''.join(tree(x, 470, s, leaf, leaf2) for x, s, leaf, leaf2 in [(180, .9, '#4f9d4a', '#68b85c'), (300, .7, '#5aa64a', '#7cc26a'), (420, .8, '#e08a3a', '#f2a65a'), (560, .75, '#4f9d4a', '#68b85c'), (700, .65, '#d9b04a', '#ecc96a'), (840, .8, '#5aa64a', '#7cc26a'), (980, .7, '#4f9d4a', '#68b85c'), (1110, .85, '#e08a3a', '#f2a65a'), (1240, .7, '#5aa64a', '#7cc26a')])
+def _lamp(x, s=1):
+    k = s
+    return (f'<g transform="translate({x} {HZ}) scale({k})"><rect x="-9" y="-16" width="18" height="16" fill="#23262d"/><rect x="-5" y="-250" width="10" height="236" fill="#2b2f38"/>'
+            f'<path d="M-46 -214 q46 -26 92 0" stroke="#2b2f38" stroke-width="6" fill="none"/>'
+            + ''.join(f'<g transform="translate({dx} -214)"><path d="M-12 0 h24 l-4 -30 h-16z" fill="#fff5d6" stroke="#2b2f38" stroke-width="4"/><path d="M-16 -30 h32 l-16 -14z" fill="#2b2f38"/></g>' for dx in (-46, 46))
+            + '<g transform="translate(0 -262)"><path d="M-15 0 h30 l-5 -40 h-20z" fill="#fff5d6" stroke="#2b2f38" stroke-width="4"/><path d="M-20 -40 h40 l-20 -22z" fill="#2b2f38"/><circle cy="-66" r="5" fill="#2b2f38"/></g></g>')
+_rail = (f'<rect x="980" y="{HZ - 46}" width="{W - 980}" height="7" fill="#2b2f38"/><rect x="980" y="{HZ - 14}" width="{W - 980}" height="5" fill="#2b2f38"/>'
+         + ''.join(f'<rect x="{x}" y="{HZ - 46}" width="4" height="40" fill="#2b2f38"/>' for x in range(990, W, 22))
+         + ''.join(f'<rect x="{x - 8}" y="{HZ - 62}" width="16" height="62" fill="#2b2f38"/><circle cx="{x}" cy="{HZ - 70}" r="11" fill="#2b2f38"/>' for x in range(1000, W + 1, 150)))
+_bld = _canal_building()
+R['canal'] = svg(lg('sky', [(0, '#7fbde8'), (.7, '#cfe8f7'), (1, '#eef7fc')]) + lg('wat', [(0, '#5d97b8'), (1, '#86bcd6')]) + lg('cg2', [(0, '#c97a5e'), (1, '#b2654a')]) + GSH
+    + '<clipPath id="wclip"><rect x="0" y="452" width="1600" height="70"/></clipPath>',
+    f'<rect width="{W}" height="{H}" fill="url(#sky)"/>' + cloud(150, 130, 1.6) + cloud(520, 80, 1.1) + cloud(1050, 120, 1.5) + cloud(1420, 210, 1.2) + cloud(820, 300, .8, o=.8)
+    + hills(450, 16, 5, '#7fa88a', 31, .7)
+    + f'<g id="bld">{_bld}</g>' + _canal_trees
+    + f'<rect x="0" y="452" width="{W}" height="70" fill="url(#wat)"/>'
+    + '<g clip-path="url(#wclip)" opacity=".28"><use href="#bld" transform="translate(0 904) scale(1 -1)"/></g>'
+    + ''.join(f'<rect x="{x}" y="{y}" width="{w}" height="3" rx="1.5" fill="#fff" opacity=".55"/>' for x, y, w in [(120, 470, 80), (400, 488, 120), (760, 476, 70), (980, 500, 110), (1300, 484, 90), (560, 508, 60)])
+    + f'<rect x="0" y="446" width="{W}" height="8" fill="#9aa4a8"/>'
+    + _rail + _lamp(1130, .95) + _lamp(1470, 1.05)
+    + f'<rect y="{HZ}" width="{W}" height="{H - HZ}" fill="url(#cg2)"/>' + ground_shade('#000', .3)
+    + ''.join(f'<path d="M0 {y} H{W}" stroke="#a65a42" stroke-width="2" opacity=".5"/>' for y in range(HZ + 30, H, 34)))
 
 for k, v in R.items():
     (out / f'{k}.svg').write_text(v, encoding='utf-8')

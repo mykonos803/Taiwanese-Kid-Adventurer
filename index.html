@@ -574,7 +574,7 @@ h3{margin:22px 0 10px;font-size:20px}
 .bg-alishan,.sw.bg-alishan{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/alishan.svg) var(--bgx,center) var(--bgy,58%)/var(--bgs,cover) no-repeat!important}
 .bg-nightmarket,.sw.bg-nightmarket{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/nightmarket.svg) var(--bgx,center) var(--bgy,58%)/var(--bgs,cover) no-repeat!important}
 .bg-taipei101,.sw.bg-taipei101{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/taipei101.svg) var(--bgx,center) var(--bgy,58%)/var(--bgs,cover) no-repeat!important}
-.bg-castle,.sw.bg-castle{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/castle.svg) var(--bgx,center) var(--bgy,58%)/var(--bgs,cover) no-repeat!important}
+.bg-castle,.sw.bg-castle{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/castle.svg) var(--bgx,center) var(--bgy,58%)/var(--bgs,cover) no-repeat!important}.bg-canal{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/canal.svg) var(--bgx,center) var(--bgy,58%)/var(--bgs,cover) no-repeat!important}
 .bg-space,.sw.bg-space{background:var(--dim,linear-gradient(transparent,transparent)),url(rooms/space.svg) var(--bgx,center) var(--bgy,58%)/var(--bgs,cover) no-repeat!important}
 .pgrp{background:var(--card);border-radius:22px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
 .pgrp>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;min-height:64px}
@@ -609,7 +609,7 @@ h3{margin:22px 0 10px;font-size:20px}
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script>
-<script src="pet3d.js?v=70"></script>
+<script src="pet3d.js?v=71"></script>
 <script>
 {
 /* ========== 資料 ========== */
@@ -695,7 +695,7 @@ const SHOP={food:[['apple','蘋果',4],['banana','香蕉',4],['orange','橘子',
  wear:[['🎀','蝴蝶結',30],['scarf','圍巾',30],['bowtie','領結',30],['party','生日帽',30],['cap','棒球帽',35],['beanie','毛線帽',35],['bell','鈴鐺項圈',35],['straw','草帽',40],['helmet','安全帽',40],['🕶️','太陽眼鏡',45],['flower','花圈',45],['chef','廚師帽',50],['santa','聖誕帽',50],['🎩','紳士帽',60],['cowboy','牛仔帽',60],['pirate','海盜帽',70],['🎓','博士帽',80],['wizard','魔法帽',90],['cape','超人披風',100],['👑','王冠',120]],
  toy:[['candycane','拐杖糖',20],['🪀','溜溜球',25],['dreidel','陀螺',25],['gingerbread','薑餅人',30],['lantern','小燈籠',30],['⚽','足球',35],['present','禮物盒',35],['truck','小卡車',40],['sled','雪橇',40],['suv','吉普車',45],['snowman','雪人',45],['🪁','風箏',50],['racer','賽車',50],['vintage','老爺車',55],['nutcracker','玩具兵',55],['🧸','小熊娃娃',60],['reindeer','小馴鹿',65],['monster','怪獸卡車',70],['train','小火車',80],['🚀','火箭',100]],
  furn:[['home','寵物的家',120],['plant','盆栽',30],['rug','地毯',40],['lamp','檯燈',50],['box','玩具箱',60],['table','小桌子',60],['bed','小床',80],['sandbox','沙坑',80],['sofa','沙發',90],['xtree','聖誕樹',40],['xlights','聖誕燈串',12],['xgifts','禮物堆',10],['xsnow','雪人',15],['xdeer','小麋鹿',18],['xsanta','聖誕老公公',20],['xmusic','聖誕音樂盒',25],['shelf','展示櫃',100],['tent','帳篷',100],['aquarium','魚缸',110],['swing','鞦韆',120],['slide','溜滑梯',140]],
- room:[['grass','草地',0],['wood','木頭小房間',100],['beach','海邊',150],['snow','雪地',150],['forest','森林',150],['autumn','秋天楓葉',150],['garden','花園',160],['candy','糖果屋',200],['ocean','海底世界',200],['sunmoon','日月潭',200],['alishan','阿里山日出',220],['nightmarket','夜市',220],['taipei101','台北101夜景',250],['castle','彩虹城堡',250],['space','外太空',300]]};
+ room:[['grass','草地',0],['wood','木頭小房間',100],['beach','海邊',150],['snow','雪地',150],['forest','森林',150],['autumn','秋天楓葉',150],['garden','花園',160],['candy','糖果屋',200],['ocean','海底世界',200],['sunmoon','日月潭',200],['alishan','阿里山日出',220],['nightmarket','夜市',220],['taipei101','台北101夜景',250],['castle','彩虹城堡',250],['canal','運河城堡',260],['space','外太空',300]]};
 // 沒有縮圖時先顯示的小圖
 const ITEM_EMO={apple:'🍎',banana:'🍌',orange:'🍊',carrot:'🥕',cookie:'🍪',strawberry:'🍓',grapes:'🍇',cherries:'🍒',corn:'🌽','egg-cooked':'🍳',watermelon:'🍉','rice-ball':'🍙',fish:'🐟','donut-sprinkles':'🍩','dim-sum':'🥟','meat-cooked':'🍖',cupcake:'🧁',pancakes:'🥞','ice-cream':'🍦','cake-birthday':'🎂',candycane:'🍭',dreidel:'🌀',gingerbread:'🍪',lantern:'🏮',present:'🎁',truck:'🚚',sled:'🛷',suv:'🚙',snowman:'⛄',racer:'🏎️',vintage:'🚗',nutcracker:'💂',reindeer:'🦌',monster:'🛻',train:'🚂'};
 // 舊版的點心（emoji）換成新的品項
@@ -2409,6 +2409,7 @@ const AMBK={
  nightmarket:{every:{steam:.35,lglow:.12}},
  taipei101:{every:{twinkle:.06,firework:4.5}},
  castle:{every:{spark:.2,cloud:10}},
+ canal:{every:{cloud:8,bird:7,cglint:.3,lamp:.25},night:{}},
  space:{every:{twinkle:.05,shoot:3.5}}};
 function ambSpawn(k,x,y){const N=ambNight();switch(k){
  case 'cloud':return ambAdd({k,x:-200,y:R_(60,260),v:R_(10,22),s:R_(.5,.9),life:400});
@@ -2427,6 +2428,8 @@ function ambSpawn(k,x,y){const N=ambNight();switch(k){
  case 'bubble':return ambAdd({k:'bub',x:x??R_(0,1600),y:y??R_(700,900),vy:-R_(40,90),r:R_(6,15),ph:R_(0,6),life:30});
  case 'fish':{const dir=Math.random()<.5?1:-1;return ambAdd({k:'fish',x:x??(dir>0?-60:1660),y:y??R_(150,480),v:dir*R_(50,90),s:R_(1.2,1.9),c:['#ff9a3c','#ffd54f','#ff6b9a','#4fd1c5'][Math.floor(R_(0,4))],ph:R_(0,6),life:40})}
  case 'ray':return ambAdd({k:'ray',x:R_(100,1500),w:R_(60,140),life:R_(4,7),t:0});
+ case 'cglint':return ambAdd({k:'spark',x:R_(0,1600),y:R_(462,515),s:R_(.5,.9),life:1.2,t:0,c:'#ffffff'});
+ case 'lamp':{if(!ambNight())return;const L=[[1130,273],[1088,319],[1172,319],[1470,247],[1420,297],[1520,297]];L.forEach(([lx,ly])=>ambAdd({k:'lglow',x:lx,y:ly,life:R_(.9,1.3),t:0}));return}
  case 'glint':return ambAdd({k:'spark',x:R_(0,1600),y:R_(530,590),s:R_(.6,1),life:1.2,t:0,c:'#ffffff'});
  case 'spark':return ambAdd({k:'spark',x:x??R_(300,1300),y:y??R_(60,470),s:R_(.6,1.2),life:1.4,t:0,c:['#fff','#ffe07a','#ffb3e6','#b3f0ff'][Math.floor(R_(0,4))]});
  case 'boat':return ambAdd({k:'boat',x:-80,y:R_(552,575),v:R_(12,20),life:200});
@@ -2491,6 +2494,7 @@ function ambTap(ix,iy){const r=AMB.room,N=ambNight(),n=(k,c,f)=>{for(let i=0;i<c
  if(r==='garden')return N?burst(10,['#e6ff96']):n(0,3,()=>ambSpawn('fly',ix+R_(-60,60),iy+R_(-30,30)));
  if(r==='castle'||r==='wood')return burst(12,['#fff','#ffe07a','#ffb3e6','#b3f0ff']);
  if(r==='sunmoon')return burst(10,['#fff','#bfe9ff']);
+ if(r==='canal')return iy<300?ambSpawn('bird',ix<800?-40:1640,iy):burst(10,['#fff','#bfe9ff']);
  if(N)return burst(10,['#fff','#ffe07a']);
  return ambSpawn(r==='beach'?'gull':'bird',ix<800?-40:1640,iy)}
 
