@@ -1148,6 +1148,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
     if (S.F) for (const k in S.F) { const a = S.F[k].userData.anim; if (a) a(t); }
     [S.toy, ...(S.pick || [])].forEach(o => { if (o && o.userData.anim) o.userData.anim(t); });
     S.critters(dt, t); S.followCam(dt);
+    if (S.o.onHorizon && S.cam) { const v = new T.Vector3(S.camX || 0, 0, -9).project(S.cam), f = (1 - v.y) / 2; if (S.hzF === undefined || Math.abs(f - S.hzF) > 0.002) { S.hzF = f; S.o.onHorizon(f); } } /* 告訴外面 3D 地平線在畫面哪裡，讓背景插畫對齊 */
     /* 家具擋到寵物的時候，那件家具變半透明，小朋友永遠看得到寵物 */
     if (S.F && S.cam && (S.fr % 6 === 0)) { const fs = Object.values(S.F), hide = new Set(); const c = S.cam.position, sc = p.root.scale.x;
       [1.0, 2.2].forEach(hy => { const tg = p.root.getWorldPosition(new T.Vector3()); tg.y += hy * sc; const dir = tg.clone().sub(c), dist = dir.length(); S.rcF = S.rcF || new T.Raycaster(); S.rcF.camera = S.cam; S.rcF.set(c, dir.normalize()); S.rcF.far = dist - 0.4 * sc;
@@ -1238,7 +1239,7 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
   }
   let FADE = null;
   function fadeTex() { if (FADE) return FADE; const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, '#000'); g.addColorStop(0.42, '#fff'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    const g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, '#000'); g.addColorStop(0.2, '#000'); g.addColorStop(0.33, '#fff'); g.addColorStop(1, '#fff'); /* 草地只在地平線附近一小段變透明，不再整片霧霧地蓋住背景的城堡、房子 */ x.fillStyle = g; x.fillRect(0, 0, N, N);
     const h = x.createLinearGradient(0, 0, N, 0); h.addColorStop(0, '#000'); h.addColorStop(0.12, 'rgba(0,0,0,0)'); h.addColorStop(0.88, 'rgba(0,0,0,0)'); h.addColorStop(1, '#000'); x.fillStyle = h; x.fillRect(0, 0, N, N); return (FADE = new T.CanvasTexture(cv)); }
   Stage.prototype.setGround = function (room) {
     const S = this, G = GROUND[room] || GROUND.grass; if (S.gnd) { S.scene.remove(S.gnd); S.gnd.material.map.dispose(); }
