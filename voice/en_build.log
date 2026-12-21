@@ -5,329 +5,91 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   WeightNorm.apply(module, name, dim)
 Collecting en-core-web-sm==3.8.0
   Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 34.8 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 100.3 MB/s  0:00:00
 Installing collected packages: en-core-web-sm
 Successfully installed en-core-web-sm-3.8.0
-
-[notice] A new release of pip is available: 26.3 -> 26.3.1
-[notice] To update, run: pip install --upgrade pip
-/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
-  warnings.warn(
-單字 312
+單字 313
 句子 50
 WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
 [38;5;2m✔ Download and installation successful[0m
 You can now load the package via spacy.load('en_core_web_sm')
-ok W-about 0.90s
-ok W-after 0.93s
-ok W-again 0.88s
-ok W-all 0.70s
-ok W-always 1.00s
-ok W-am 0.65s
-ok W-an 0.62s
-ok W-and 0.70s
-ok W-any 0.78s
-ok W-apple 0.90s
-ok W-are 0.70s
-ok W-around 0.95s
-ok W-as 0.75s
-ok W-ask 0.80s
-ok W-at 0.65s
-ok W-ate 0.78s
-ok W-away 0.78s
-ok W-bag 0.50s
-ok W-ball 0.42s
-ok W-banana 1.00s
-ok W-be 0.80s
-ok W-bear 0.40s
-ok W-because 1.00s
-ok W-bed 0.38s
-ok W-bee 0.80s
-ok W-been 0.72s
-ok W-before 0.95s
-ok W-bell 0.38s
-ok W-best 0.57s
-ok W-better 0.80s
-ok W-big 0.38s
-ok W-bike 0.70s
-ok W-bird 0.47s
-ok W-black 0.78s
-ok W-blue 0.72s
-ok W-boat 0.82s
-ok W-book 0.40s
-ok W-both 0.78s
-ok W-box 0.88s
-ok W-bread 0.45s
-ok W-bring 0.55s
-ok W-brown 0.53s
-ok W-bus 0.75s
-ok W-but 0.68s
-ok W-butterfly 1.00s
-ok W-buy 0.47s
-ok W-by 0.47s
-ok W-cake 0.78s
-ok W-call 0.78s
-ok W-came 0.88s
-ok W-can 0.80s
-ok W-candy 0.93s
-ok W-car 0.50s
-ok W-carrot 0.90s
-ok W-carry 0.88s
-ok W-cat 0.78s
-ok W-chair 0.78s
-ok W-chicken 0.90s
-ok W-clean 0.82s
-ok W-clock 0.85s
-ok W-cloud 0.95s
-ok W-cold 0.90s
-ok W-come 0.85s
-ok W-cookie 0.88s
-ok W-corn 0.53s
-ok W-could 0.78s
-ok W-cow 0.78s
-ok W-crown 0.57s
-ok W-cup 0.70s
-ok W-cut 0.78s
-ok W-did 0.72s
-ok W-do 0.75s
-ok W-does 0.88s
-ok W-dog 0.42s
-ok W-dolphin 1.00s
-ok W-don't 0.88s
-ok W-done 0.82s
-ok W-door 0.42s
-ok W-down 0.80s
-ok W-draw 0.53s
-ok W-drink 0.85s
-ok W-drum 0.85s
-ok W-duck 0.62s
-ok W-ear 0.78s
-ok W-eat 0.78s
-ok W-egg 0.70s
-ok W-eight 0.78s
-ok W-elephant 1.00s
-ok W-every 0.93s
-ok W-eye 0.68s
-ok W-fall 0.80s
-ok W-far 0.42s
-ok W-fast 0.85s
-ok W-find 0.93s
-ok W-first 0.90s
-ok W-fish 0.85s
-ok W-five 0.82s
-ok W-flower 0.90s
-ok W-fly 0.60s
-ok W-foot 0.78s
-ok W-for 0.70s
-ok W-found 0.93s
-ok W-four 0.78s
-ok W-frog 0.50s
-ok W-from 0.72s
-ok W-full 0.35s
-ok W-funny 0.88s
-ok W-gave 0.62s
-ok W-get 0.78s
-ok W-gift 0.80s
-ok W-giraffe 0.72s
-ok W-give 0.38s
-ok W-go 0.72s
-ok W-goes 0.93s
-ok W-going 0.97s
-ok W-good 0.78s
-ok W-got 0.80s
-ok W-grape 0.82s
-ok W-grapes 0.93s
-ok W-green 0.65s
-ok W-grow 0.55s
-ok W-had 0.70s
-ok W-hand 0.50s
-ok W-has 0.88s
-ok W-hat 0.75s
-ok W-have 0.75s
-ok W-he 0.50s
-ok W-help 0.42s
-ok W-her 0.70s
-ok W-here 0.75s
-ok W-him 0.82s
-ok W-his 0.82s
-ok W-hold 0.72s
-ok W-horse 0.88s
-ok W-hot 0.82s
-ok W-house 0.82s
-ok W-how 0.72s
-ok W-hurt 0.78s
-ok W-ice cream 1.18s
-ok W-if 0.62s
-ok W-in 0.57s
-ok W-into 0.80s
-ok W-is 0.78s
-ok W-it 0.62s
-ok W-its 0.65s
-ok W-juice 0.88s
-ok W-jump 0.78s
-ok W-just 0.75s
-ok W-keep 0.75s
-ok W-key 0.78s
-ok W-kind 0.93s
-ok W-kite 0.82s
-ok W-know 0.72s
-ok W-laugh 0.75s
-ok W-lemon 0.57s
-ok W-let 0.70s
-ok W-light 0.85s
-ok W-like 0.68s
-ok W-lion 0.65s
-ok W-little 0.82s
-ok W-live 0.50s
-ok W-long 0.90s
-ok W-look 0.72s
-ok W-made 0.78s
-ok W-make 0.72s
-ok W-many 0.82s
-ok W-may 0.68s
-ok W-me 0.68s
-ok W-milk 0.47s
-ok W-monkey 0.95s
-ok W-moon 0.88s
-ok W-mouse 0.80s
-ok W-much 0.78s
-ok W-must 0.72s
-ok W-my 0.68s
-ok W-myself 1.02s
-ok W-never 0.85s
-ok W-new 0.75s
-ok W-no 0.72s
-ok W-nose 0.93s
-ok W-not 0.75s
-ok W-now 0.72s
-ok W-of 0.70s
-ok W-off 0.65s
-ok W-old 0.80s
-ok W-on 0.70s
-ok W-once 0.88s
-ok W-one 0.78s
-ok W-only 0.93s
-ok W-open 0.80s
-ok W-or 0.62s
-ok W-orange 0.97s
-ok W-our 0.72s
-ok W-out 0.78s
-ok W-over 0.82s
-ok W-owl 0.80s
-ok W-own 0.82s
-ok W-panda 0.90s
-ok W-peach 0.85s
-ok W-pen 0.47s
-ok W-penguin 0.95s
-ok W-piano 1.02s
-ok W-pick 0.53s
-ok W-pig 0.53s
-ok W-pizza 0.93s
-ok W-plane 0.55s
-ok W-play 0.80s
-ok W-please 0.95s
-ok W-pretty 0.90s
-ok W-pull 0.38s
-ok W-put 0.50s
-ok W-queen 0.60s
-ok W-rabbit 0.93s
-ok W-rain 0.72s
-ok W-rainbow 1.00s
-ok W-ran 0.50s
-ok W-read 0.85s
-ok W-red 0.38s
-ok W-rice 0.85s
-ok W-ride 0.85s
-ok W-right 0.85s
-ok W-rocket 0.97s
-ok W-round 0.90s
-ok W-run 0.45s
-ok W-said 0.75s
-ok W-saw 0.35s
-ok W-say 0.72s
-ok W-see 0.75s
-ok W-seven 0.93s
-ok W-shall 0.70s
-ok W-she 0.57s
-ok W-sheep 0.78s
-ok W-shoe 0.72s
-ok W-show 0.80s
-ok W-sing 0.85s
-ok W-sit 0.80s
-ok W-six 0.85s
-ok W-sleep 0.85s
-ok W-small 0.90s
-ok W-snake 0.90s
-ok W-snow 0.85s
-ok W-so 0.72s
-ok W-sock 0.82s
-ok W-some 0.72s
-ok W-soon 0.88s
-ok W-star 0.57s
-ok W-start 0.90s
-ok W-stop 0.82s
-ok W-sun 0.78s
-ok W-take 0.82s
-ok W-tell 0.38s
-ok W-ten 0.85s
-ok W-thank 0.80s
-ok W-that 0.68s
-ok W-the 0.53s
-ok W-their 0.72s
-ok W-them 0.75s
-ok W-then 0.78s
-ok W-there 0.72s
-ok W-these 0.93s
-ok W-they 0.62s
-ok W-think 0.80s
-ok W-this 0.72s
-ok W-those 0.93s
-ok W-three 0.88s
-ok W-tiger 0.95s
-ok W-to 0.53s
-ok W-today 0.53s
-ok W-together 0.95s
-ok W-too 0.75s
-ok W-train 0.57s
-ok W-tree 0.80s
-ok W-try 0.72s
-ok W-turtle 0.88s
-ok W-two 0.75s
-ok W-umbrella 1.00s
-ok W-under 0.90s
-ok W-up 0.62s
-ok W-upon 0.60s
-ok W-us 0.72s
-ok W-use 0.90s
-ok W-very 0.90s
-ok W-violin 1.02s
-ok W-walk 0.80s
-ok W-want 0.85s
-ok W-warm 0.62s
-ok W-was 0.82s
-ok W-wash 0.93s
-ok W-water 0.90s
-ok W-we 0.53s
-ok W-well 0.40s
-ok W-went 0.82s
-ok W-were 0.62s
-ok W-whale 0.85s
-ok W-what 0.70s
-ok W-when 0.70s
-ok W-where 0.68s
-ok W-which 0.75s
-ok W-white 0.85s
-ok W-who 0.60s
-ok W-why 0.75s
-ok W-will 0.30s
-ok W-wish 0.82s
-ok W-with 0.65s
-ok W-work 0.78s
-ok W-would 0.75s
-ok W-write 0.85s
-ok W-yellow 0.85s
-ok W-yes 0.85s
-ok W-you 0.60s
-ok W-your 0.68s
-ok W-zebra 0.93s
-英文音檔 447
+Traceback (most recent call last):
+  File "/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/tools/build_en_voice.py", line 56, in <module>
+    pipe = KPipeline(lang_code='a')
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kokoro/pipeline.py", line 113, in __init__
+    self.g2p = en.G2P(trf=trf, british=lang_code=='b', fallback=fallback, unk='')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/misaki/en.py", line 503, in __init__
+    self.nlp = spacy.load(name, enable=components)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/__init__.py", line 81, in load
+    return util.load_model(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 524, in load_model
+    return load_model_from_package(name, **kwargs)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 560, in load_model_from_package
+    return cls.load(
+           ^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/en_core_web_sm/__init__.py", line 10, in load
+    return load_model_from_init_py(__file__, **overrides)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 743, in load_model_from_init_py
+    return load_model_from_path(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 600, in load_model_from_path
+    nlp = load_model_from_config(
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 648, in load_model_from_config
+    nlp = lang_cls.from_config(
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/language.py", line 1861, in from_config
+    nlp = lang_cls(
+          ^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/language.py", line 192, in __init__
+    util.registry._entry_point_factories.get_all()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/catalogue/__init__.py", line 110, in get_all
+    result.update(self.get_entry_points())
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/catalogue/__init__.py", line 125, in get_entry_points
+    result[entry_point.name] = entry_point.load()
+                               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/metadata/__init__.py", line 202, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1126, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/pipeline/__init__.py", line 1, in <module>
+    from .transformer import CuratedTransformer
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/pipeline/transformer.py", line 24, in <module>
+    from ..models.listeners import ListenerStateUtils
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/models/__init__.py", line 1, in <module>
+    from .architectures import (
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/models/architectures.py", line 6, in <module>
+    from curated_transformers.models.albert import AlbertConfig, AlbertEncoder
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/__init__.py", line 3, in <module>
+    from .albert.encoder import AlbertEncoder
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/albert/__init__.py", line 1, in <module>
+    from .config import AlbertConfig, AlbertLayerConfig
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/albert/config.py", line 3, in <module>
+    from ..bert import BertConfig, BertAttentionConfig, BertEmbeddingConfig
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/bert/__init__.py", line 8, in <module>
+    from .encoder import BertEncoder
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/bert/encoder.py", line 11, in <module>
+    from ..output import PyTorchTransformerOutput
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/output.py", line 9, in <module>
+    @torch.jit.script
+     ^^^^^^^^^^^^^^^^
+AttributeError: module 'torch.jit' has no attribute 'script'. Did you mean: '_script'?
