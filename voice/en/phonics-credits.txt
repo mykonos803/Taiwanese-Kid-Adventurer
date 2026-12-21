@@ -1,0 +1,12 @@
+自然發音的字母聲音（P-a.mp3 … P-z.mp3）。由 tools/build_phonics.py 製作：切除前後空白、統一音量。
+
+23 個字母（l、r、v 以外）：
+  Open Letter Sounds，Purple Computer／Tavi Nathanson
+  https://github.com/tavinathanson/nemophones（sounds/en-us/marin/，commit 4f3263b）
+  授權：CC0 1.0（公眾領域貢獻宣告）。聲音由 AI 語音模型產生，再經人工挑選。
+
+l、r、v：
+  LettersPractice audio，錄音者 Colin Kennedy
+  https://github.com/patched-network/letterspractice-audio（voices/c/phonemes/cons_l、cons_r、cons_v，commit f6a3f8e）
+  Recordings © 2025–2026 Colin Kennedy，授權：CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/）
+  已修改：切除前後空白、淡入、調整音量。僅限非商業使用；若要商業使用需另外取得作者同意。

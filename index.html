@@ -200,6 +200,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .q{position:relative;text-align:center;padding:24px 14px;min-height:220px;display:grid;place-items:center;gap:10px}
 .q .pic{font-size:96px;line-height:1}.q .pic .i{width:84px;height:84px;color:var(--pri)}.q .word{font-size:40px;font-weight:800;letter-spacing:.08em}
 .q .ask{font-size:22px;font-weight:800}
+.blt{display:flex;gap:14px;justify-content:center;touch-action:none;margin:4px 0 2px}.blk{font:700 84px/1 "Fredoka",var(--font);width:1.05em;height:1.2em;border:0;border-radius:18px;background:#3570c4;color:#fff;box-shadow:0 6px 0 #24508f;cursor:pointer;padding:0;transition:transform .15s}.blk.v{background:#d9573f;box-shadow:0 6px 0 #a83a27}.blk.hot{animation:blhot .45s ease}@keyframes blhot{35%{transform:scale(1.13) rotate(-3deg)}}.blhint{font-size:16px;color:var(--soft);font-weight:700;margin-top:10px}@media (max-width:560px){.blk{font-size:60px}.blt{gap:10px;margin-right:52px}}
+.opt .phl{font:700 64px/1 "Fredoka",var(--font)}.opt .phl.v{color:#d9573f}.cov-eb{display:flex;gap:4px;justify-content:center}.cov-eb b{font:700 34px/1 "Fredoka";color:#fff;background:#3570c4;border-radius:9px;width:40px;height:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #24508f}.cov-eb b.v{background:#d9573f;box-shadow:0 3px 0 #a83a27}
 .q .big{font-size:56px;font-weight:800;line-height:1.15;font-family:"Fredoka",var(--font)}
 .q .seq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:46px}
 .q .seq .hole{width:64px;height:64px;border-radius:16px;border:4px dashed var(--pri);display:grid;place-items:center;font-size:34px;color:var(--pri)}
@@ -1178,6 +1180,23 @@ function grp(n,e,lay='scat',size=30){if(!n)return `<span class="grp empty">（�
 const opts=(right,wrong)=>{const o=shuffle([right,...wrong]);return{opts:o,ans:o.indexOf(right)}};
 /* 難度：選項數（幼幼班 3、大班 3、國小 4）；詞庫依年級（幼幼班只出兩個字以內的常見詞） */
 const NW=()=>[2,2,3,3,3][LVX()],zwPool=()=>{const lv=LV();return lv?ZW:ZW.filter(w=>w[1].length<=2)},ewPool=()=>{const lv=LV();return EW.filter(w=>w[1].length<=[4,6,99][lv])};
+/* 自然發音：字母聲音（voice/en/P-*，tools/build_phonics.py）。照常用的教學順序 s a t p i n… 由少到多開放；
+   拼拼看用三個字母的短母音單字（c-a-t），字母可以點、也可以用手指從左滑到右一個一個聽 */
+const PHO='satpinmdgockeurhbflvwjyzxq',phPool=()=>PHO.slice(0,[10,18,26][LV()]).split(''),isV=c=>'aeiou'.includes(c);
+const phLab=x=>`<span class="phl${isV(x)?' v':''}">${x}</span>`;
+function genPhon(){const P=phPool(),l=pick(P),a=ABC.find(x=>x[0]===l.toUpperCase()),w=a[1],o=opts(l,others(P,l,NW()));
+ return{item:'ph'+l,say:[['聽聽看，這是哪個字母的聲音？'],[`/${l}/`,'en-US']],rep:[[`/${l}/`,'en-US'],[`/${l}/`,'en-US']],ok:[[`/${l}/`,'en-US'],[w,'en-US']],
+  why:`<b>${l}</b> 的聲音，就是 <b>${w}</b> ${a[2]} ${w[0]===l?'開頭':'結尾'}的聲音`,prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...o,labels:o.opts.map(phLab)}}
+const CVC=['cat','dog','sun','pig','bus','hat','bed','cup','pen','bag'],cvcPool=()=>CVC.map(w=>EW.find(e=>e[1]===w)).filter(Boolean);
+function genBlend(){const P=cvcPool(),w=pick(P),ws=w[1],snd=[...ws].map(c=>[`/${c}/`,'en-US']);
+ return{item:'bl'+ws,say:[['聽聽看，拼起來是什麼？'],...snd],rep:snd,ok:[[ws,'en-US']],why:`${[...ws].join(' ‑ ')} → <b>${ws}</b> ${w[0]}`,
+  prompt:`<div class="blt">${[...ws].map((c,i)=>`<button class="blk${isV(c)?' v':''}" data-bl="${i}" aria-label="${c} 的聲音">${c}</button>`).join('')}</div><div class="blhint">點字母聽聲音，或用手指從左滑到右</div>`,
+  ...opts(w[0],others(P,w,NW()).map(v=>v[0]))}}
+function blTap(i){const q=G&&G.q;if(!q||!/^bl/.test(q.item))return;const c=q.item.slice(2)[i];if(!c)return;const t=app.querySelector(`[data-bl="${i}"]`);if(t){t.classList.remove('hot');void t.offsetWidth;t.classList.add('hot')}act();say([[`/${c}/`,'en-US']])}
+let blDown=null;/* 按下字母就發音（手指滑開不會有 click）；隨後的 click 不重複唸 */
+{let bs=null;addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.card.q'),b=c&&c.querySelector('.blt');if(!b){bs=null;return}const k=e.target.closest('[data-bl]');bs={b,last:k?+k.dataset.bl:-1};if(k){blDown={i:+k.dataset.bl,t:Date.now()};blTap(+k.dataset.bl)}},{passive:true});
+ addEventListener('pointermove',e=>{if(!bs)return;const el=document.elementFromPoint(e.clientX,e.clientY),k=el&&el.closest&&el.closest('[data-bl]');if(!k||!bs.b.contains(k))return;const i=+k.dataset.bl;if(i!==bs.last+1)return;bs.last=i;blTap(i)},{passive:true});
+ ['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{bs=null},{passive:true}))}
 /* 國小的注音干擾選項：跟答案很像（只差聲調，或ㄓ/ㄗ、ㄣ/ㄥ、ㄅ/ㄆ 這種容易混的），要看仔細 */
 const ZMIX=[['ㄓ','ㄗ'],['ㄔ','ㄘ'],['ㄕ','ㄙ'],['ㄣ','ㄥ'],['ㄅ','ㄆ'],['ㄉ','ㄊ'],['ㄍ','ㄎ'],['ㄢ','ㄤ'],['ㄈ','ㄏ'],['ㄋ','ㄌ']];
 function zyNear(z){const out=new Set();const sy=z.split(' ');for(let t=0;t<40&&out.size<3;t++){const a=sy.slice();const k=rnd(a.length);if(Math.random()<.5){const tn=['','ˊ','ˇ','ˋ'];const base=a[k].replace(/[ˊˇˋ]/g,'').replace(/^˙/,'');a[k]=base+pick(tn)}else{const pr=ZMIX.find(([x,y])=>a[k].includes(x)||a[k].includes(y));if(!pr)continue;a[k]=a[k].includes(pr[0])?a[k].replace(pr[0],pr[1]):a[k].replace(pr[1],pr[0])}const r=a.join(' ');if(r!==z)out.add(r)}return [...out]}
@@ -1206,10 +1225,10 @@ function bookQ(){const ids=blIds();const qs=BOOK.questions.filter(q=>ids.include
 const ICONS={"spk": "<path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "home": "<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M6.5 10v9h11v-9\"/><path d=\"M10.5 19v-4.5h3V19\"/>", "swap": "<path d=\"M7 7h11l-3-3M17 17H6l3 3\"/>", "parent": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.2\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a3.5 3.5 0 0 1 6 0\"/>", "pen": "<path d=\"M15.5 5.5l3 3L9 18l-4 1 1-4z\"/><path d=\"M13.5 7.5l3 3\"/>", "play": "<path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/>", "skip": "<path d=\"M6 6l7 6-7 6zM14 6l7 6-7 6z\" fill=\"currentColor\" stroke=\"none\"/>", "erase": "<path d=\"M9 19h11M4.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z\"/>", "flame": "<path d=\"M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.4-9.2-2.2 1.4-3.2 3.6-3.2 5.6C10 10.6 9.2 9.6 9 8.5c-1.8 1.6-3 3.9-3 6.7C6 18.6 8.4 21 12 21z\" fill=\"currentColor\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\" fill=\"currentColor\"/>", "heart0": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z\"/>", "mallet": "<rect x=\"4\" y=\"4.5\" width=\"11\" height=\"6\" rx=\"2\" transform=\"rotate(-35 9.5 7.5)\"/><path d=\"M12 10.5l6.5 9\"/>", "shapes": "<circle cx=\"7\" cy=\"8\" r=\"3\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M10.5 19.5 13.5 14l3 5.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>", "moon": "<path d=\"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z\"/>", "star": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z\" fill=\"currentColor\"/>", "zz": "<path d=\"M5 8h5l-5 6h5M13 5h6l-6 7h6\"/>", "food": "<path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4\"/>", "shirt": "<path d=\"M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0z\"/>", "ball": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4.5 9.5c5 1 10 1 15 0M4.5 14.5c5-1 10-1 15 0\"/>", "box": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "tap": "<path d=\"M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.8a2 2 0 0 1 1.6 2.2L17 19H9.5L6 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5\"/>", "replay": "<path d=\"M4.5 12a7.5 7.5 0 1 0 2.4-5.5\"/><path d=\"M4 4.5v4h4\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>", "cards": "<rect x=\"3\" y=\"5\" width=\"9\" height=\"13\" rx=\"2\"/><rect x=\"12\" y=\"6\" width=\"9\" height=\"13\" rx=\"2\" transform=\"rotate(8 16.5 12.5)\"/>", "basket": "<path d=\"M4 10h16l-2 9H6z\"/><path d=\"M8 10l4-6 4 6\"/>", "maze": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\"/><path d=\"M3.5 9h9M11.5 15h9M8 9v6M16 3.5V9\"/>", "book": "<path d=\"M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 2z\"/><path d=\"M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 2z\"/>", "ear": "<path d=\"M8 9a5 5 0 0 1 10 0c0 3-3 4-3.5 6.5S12 20 10 20\"/><path d=\"M11 9.5a2 2 0 0 1 4 0\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.5 2\"/>", "hand": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 12V6M12 12l4 2\"/><path d=\"M17 4l2-1M19 7l2-1\" />", "face": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2\"/><circle cx=\"9\" cy=\"10\" r=\".8\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"10\" r=\".8\" fill=\"currentColor\"/>", "light": "<rect x=\"8\" y=\"2.5\" width=\"8\" height=\"19\" rx=\"3\"/><circle cx=\"12\" cy=\"7\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"17\" r=\"1.6\"/>", "recycle": "<path d=\"M7 19h10M8 19l-2-11h12l-2 11M5 8h14M10 8V5h4v3\"/>", "drop": "<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>", "body": "<circle cx=\"12\" cy=\"5\" r=\"2.5\"/><path d=\"M12 8v7M7 10.5l5-1.5 5 1.5M9.5 21l2.5-6 2.5 6\"/>"};
 function ic(n){return `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`}
 function subjOf(g){return Object.keys(GAMES).find(k=>GAMES[k].includes(g))}
-const GEM={zl:'📖',zs:'✍️',z4:'👂',z5:'🧩',z6:'🎶',z3:'🎧',tr:'✏️',z1:'🖼️',z2:'🥇',mole:'🔨',ml:'🔢',m5:'⚡',m4:'🍪',m0:'🍎',m3:'⚖️',m6:'🧱',m9:'🔢',m7:'➕',m8:'✖️',m1:'➕',m2:'➖',el:'🔤',e4:'🔠',e2:'🎧',e1:'🖼️',e3:'🅰️',e5:'👀',l1:'🔁',l6:'🌗',l5:'🪆',l2:'🔍',l8:'🧦',l7:'🐛',l4:'🧱',l3:'🎲',l9:'🃏',l10:'🧺',l11:'🗺️',cl:'🕰️',c2:'⏰',c3:'🕒',c4:'🪙',c5:'📅',c6:'🧭',c7:'😊',c8:'🚦',c9:'🪥',c10:'♻️',c11:'🎨',c12:'🙋',ha:'🎬',h1:'🖌️',h3:'👂',h2:'📝',st:'📚'},SEM={zy:'📖',ma:'🔢',en:'🔤',lo:'🧩',hz:'✏️',li:'⏰'};
+const GEM={ep:'🔊',zl:'📖',zs:'✍️',z4:'👂',z5:'🧩',z6:'🎶',z3:'🎧',tr:'✏️',z1:'🖼️',z2:'🥇',mole:'🔨',ml:'🔢',m5:'⚡',m4:'🍪',m0:'🍎',m3:'⚖️',m6:'🧱',m9:'🔢',m7:'➕',m8:'✖️',m1:'➕',m2:'➖',el:'🔤',e4:'🔠',e2:'🎧',e1:'🖼️',e3:'🅰️',e5:'👀',l1:'🔁',l6:'🌗',l5:'🪆',l2:'🔍',l8:'🧦',l7:'🐛',l4:'🧱',l3:'🎲',l9:'🃏',l10:'🧺',l11:'🗺️',cl:'🕰️',c2:'⏰',c3:'🕒',c4:'🪙',c5:'📅',c6:'🧭',c7:'😊',c8:'🚦',c9:'🪥',c10:'♻️',c11:'🎨',c12:'🙋',ha:'🎬',h1:'🖌️',h3:'👂',h2:'📝',st:'📚'},SEM={zy:'📖',ma:'🔢',en:'🔤',lo:'🧩',hz:'✏️',li:'⏰'};
 function emImg(e,cls=''){const k=emKey(e);return EMS&&EMS.has(k)?`<img class="em3 ${cls}" src="emoji/${k}.webp" alt="" draggable="false">`:`<span class="gly">${e}</span>`}
 /* 自由練習的封面：用 3D 圖示和字卡組合 */
-const COVER={ew:()=>`<span class="cov cov-ew"><span class="cvc back">${emImg('🐱','cvi')}<b>cat</b></span><span class="cvc">${emImg('🍎','cvi')}<b>apple</b></span></span>`,
+const COVER={eb:()=>`<span class="cov cov-eb">${[...'cat'].map(c=>`<b class="${isV(c)?'v':''}">${c}</b>`).join('')}</span>`,ew:()=>`<span class="cov cov-ew"><span class="cvc back">${emImg('🐱','cvi')}<b>cat</b></span><span class="cvc">${emImg('🍎','cvi')}<b>apple</b></span></span>`,
  sw:()=>`<span class="cov cov-sw"><span class="cvb b1">the</span><span class="cvb b2">is</span><span class="cvb b3">can</span>${emImg('👂','cve')}</span>`};
 function gic(g){if(COVER[g.id])return COVER[g.id]();if(GEM[g.id]&&EMS&&EMS.has(emKey(GEM[g.id])))return emImg(GEM[g.id],'gi');const c=(SUBJ.find(x=>x.id===subjOf(g))||{}).c||"var(--pri)";return `<span style="color:${c};display:contents">${g.ic[0]==="@"?ic(g.ic.slice(1)):`<span class="gly">${g.ic}</span>`}</span>`}
 /* ====== 英文常見字（Dolch sight words，1936 年 E. W. Dolch 整理的 220 個最常見英文字）：分五級，跟著難度往上 ====== */
@@ -1297,11 +1316,13 @@ const GAMES={
   {id:'m8',n:'九九乘法',ic:'✖️',mb:5,gen(){return pickFmt(MULF).f()}}],
  en:[
   {id:'el',n:'ABC 字母',ic:'@book',custom:'learn'},{id:'ew',n:'看圖學單字',ic:'@book',custom:'learn'},{id:'sw',n:'聽常見字',ic:'@book',custom:'learn',mb:3},
+  {id:'ep',n:'聽聲音找字母',ic:'/a/',gen:genPhon},
   {id:'e4',n:'大小寫配對',ic:'Aa',gen:genCase},
   {id:'e2',n:'聽音選圖',ic:'@spk',gen(){const w=pick(ewPool());return{item:w[1],ansSay:[w[1],'en-US'],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 是 ${w[0]}`,say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...opts(w[0],others(ewPool(),w,NW(),v=>v[0]).map(v=>v[0]))}}},
   {id:'e1',n:'看圖選字',ic:'Aa',min:1,gen(){const P2=ewPool(),w=pick(P2);const sim=LV()>=2?shuffle(P2.filter(v=>v!==w&&(v[1][0]===w[1][0]||v[1].length===w[1].length))).slice(0,NW()):[];return{item:w[1],small:1,why:`${w[0]} 的英文是 <b>${w[1]}</b>`,rep:[[w[1],'en-US']],say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],(sim.length>=NW()?sim:others(P2,w,NW())).map(v=>v[1]))}}},
   {id:'e5',n:'常見字',ic:'👀',mb:3,gen(){return pickFmt(SWF).f()}},
-  {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=pick(ewPool());const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}}],
+  {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=pick(ewPool());const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}},
+  {id:'eb',n:'拼拼看',ic:'cat',min:1,gen:genBlend}],
  lo:[
   {id:'l1',n:'找規律',ic:'@shapes',gen:genPattern},
   {id:'l6',n:'影子配對',ic:'◐',gen:genShadow},
@@ -1620,7 +1641,7 @@ function mazeDrag(e){const t=document.elementFromPoint(e.clientX,e.clientY);cons
 /* ====== 基本學習模式：先「學」再「考」。一張一張照順序看，點了就唸；下面有整張表可以跳著看 ====== */
 const ZYPIC={ㄅ:'👨',ㄆ:'👵',ㄇ:'👩',ㄈ:'✈️',ㄉ:'👦',ㄊ:'🐰',ㄋ:'🥛',ㄌ:'🐯',ㄍ:'🧑',ㄎ:'🥤',ㄏ:'🚰',ㄐ:'🥚',ㄑ:'🚗',ㄒ:'🍉',ㄓ:'🕷️',ㄔ:'🍚',ㄕ:'🦁',ㄖ:'🌅',ㄗ:'📖',ㄘ:'🦔',ㄙ:'4️⃣',ㄧ:'👕',ㄨ:'🐢',ㄩ:'☂️',ㄚ:'👩‍🦱',ㄛ:'🐓',ㄜ:'😋',ㄝ:'🥥',ㄞ:'❤️',ㄟ:'☕',ㄠ:'🐱',ㄡ:'🕊️',ㄢ:'🦺',ㄣ:'🚪',ㄤ:'🍬',ㄥ:'🏮',ㄦ:'👂'};
 const ZYGRP=s=>BPMF.indexOf(s)<21?'聲母':'ㄧㄨㄩ'.includes(s)?'介音':'ㄚㄛㄜㄝ'.includes(s)?'單韻母':'ㄞㄟㄠㄡ'.includes(s)?'複韻母':'ㄢㄣㄤㄥ'.includes(s)?'聲隨韻母':'捲舌韻母';
-const ABC=[['A','apple','🍎'],['B','ball','⚽'],['C','cat','🐱'],['D','dog','🐶'],['E','egg','🥚'],['F','fish','🐟'],['G','grapes','🍇'],['H','hat','🎩'],['I','ice cream','🍦'],['J','juice','🧃'],['K','kite','🪁'],['L','lion','🦁'],['M','moon','🌙'],['N','nose','👃'],['O','orange','🍊'],['P','pig','🐷'],['Q','queen','👸'],['R','rabbit','🐰'],['S','sun','☀️'],['T','tree','🌳'],['U','umbrella','☂️'],['V','violin','🎻'],['W','whale','🐳'],['X','box','📦'],['Y','yo-yo','🪀'],['Z','zebra','🦓']];
+const ABC=[['A','apple','🍎'],['B','ball','⚽'],['C','cat','🐱'],['D','dog','🐶'],['E','egg','🥚'],['F','fish','🐟'],['G','grapes','🍇'],['H','hat','🎩'],['I','insect','🐛'],['J','juice','🧃'],['K','kite','🪁'],['L','lion','🦁'],['M','moon','🌙'],['N','nose','👃'],['O','octopus','🐙'],['P','pig','🐷'],['Q','queen','👸'],['R','rabbit','🐰'],['S','sun','☀️'],['T','tree','🌳'],['U','umbrella','☂️'],['V','violin','🎻'],['W','whale','🐳'],['X','box','📦'],['Y','yo-yo','🪀'],['Z','zebra','🦓']];
 const CN=n=>{const d='零一二三四五六七八九';if(n<=10)return n===10?'十':d[n];if(n<20)return '十'+d[n%10];return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')};
 /* 字母只唸名字（用拼音寫法，iPad 才不會唸成「Capital A」）；單字另外點圖片才唸，一次只聽一個 */
 /* 英文語音：voice/en/（Kokoro 產生）。L-字母名稱、P-自然發音、W-單字；沒有音檔時用裝置語音和近似拼法 */
@@ -1943,6 +1964,8 @@ const RULES={
  e2:['聽英文，點出對的圖片。','聽到 apple 就點 🍎'],
  e1:['看圖片，選出正確的英文單字。','🐱 → cat'],
  e3:['這個英文字是哪一個字母開頭的？','🍎 _pple → A a'],
+ ep:['聽字母的聲音，點出是哪一個字母。','聽到 sss 就點 s'],
+ eb:['把字母的聲音一個一個連起來，聽聽看是哪一個？','c ‑ a ‑ t → cat 🐱'],
  l1:['看看排列的規律，空格裡應該是什麼？空格可能在最前面、中間或最後面。','🔴🔵🔴❓🔴🔵 → 🔵'],
  l2:['有一個跟大家不一樣，把它找出來！','🐶🐱🐰🚗 → 🚗'],
  l3:['數字每次多多少、少多少？找出空格裡的數字。','2，4，❓，8 → 6'],
@@ -2771,6 +2794,8 @@ e2:['注意聽單字的第一個音','聽不清楚可以再聽一次'],
 e1:['先看圖，想想英文怎麼說','念念看每個字的開頭'],
 e5:['常見字多念幾次，就會變成好朋友','可以找找看故事裡有沒有這個字'],
 e3:['首字母就是單字最前面的那個字母','念單字的時候，第一個音就是首字母的聲音'],
+ep:['字母有名字，也有聲音','s 的名字是 ess，聲音是 sss'],
+eb:['先一個一個聽，再越唸越快','手指從左滑到右，聲音就會連起來'],
 l1:['找找看什麼一直重複出現','規律就像排隊，一個接一個照順序'],
 l6:['影子只看得到外面的形狀','看看耳朵、尾巴這些特別的地方'],
 l5:['從最小的開始排，一個比一個大','可以先找最大的和最小的'],
@@ -2909,6 +2934,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.lask!==undefined){G.ask=0;G.xl=Date.now();return learnAuto()}
  if(d.lprev!==undefined){xpCredit(true);return learnGo(G.k-1)}
  if(d.ewsay){if(cur==='learn')xpCredit(true);else act();return say([[d.ewsay,'en-US']])}
+ if(d.bl!==undefined){if(blDown&&blDown.i===+d.bl&&Date.now()-blDown.t<1500)return;return blTap(+d.bl)}
  if(d.phon){if(cur==='learn')xpCredit(true);else act();const l=d.phon.toLowerCase();return say([[d.phon,'en-US'],[`/${l}/`,'en-US'],[`/${l}/`,'en-US']])}
  if(d.teach){return teachStart(d.teach)}
  if(d.tquiz!==undefined){xpStop();return teachDone()}

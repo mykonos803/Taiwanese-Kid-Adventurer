@@ -1,6 +1,6 @@
 """用 Kokoro-82M（Apache 2.0，美式英文語音）產生英文音檔，放在 voice/en/。
 - L-a … L-z：字母名稱（A、B、C…）
-- P-a … P-z：自然發音（Phonics）的字母聲音，用音標直接合成，例如 B 是 /b/、C 是 /k/
+- P-a … P-z：自然發音的字母聲音已改用真人／精選錄音（tools/build_phonics.py），這裡不再產生
 - W-<單字>：遊戲裡所有英文單字（從 index.html 的 EW、ABC 和 DOLCH 常見字清單抓）
 - S-<雜湊>：常見字遊戲的看圖句子（SWS）
 已經有的檔案會跳過；REDO=yes 全部重做。最後寫 voice/en/manifest.json。"""
@@ -121,7 +121,7 @@ def save(key, audio):
 
 jobs = [(f'L-{k.lower()}', 'ps', LPS[k]) if k in LPS else (f'L-{k.lower()}', 'text', v) for k, v in LNAME.items()]
 # A、H、I、O 多做兩個版本讓家長在 App 裡試聽挑選：L2 = 音標合成、L3 = 拼法合成（L = 從單字切出來）
-jobs += [(f'L2-{k.lower()}', 'ps', LPS[k]) for k in LPS] + [(f'L3-{k.lower()}', 'text', LNAME[k]) for k in LPS] + [(f'P-{k}', 'ps', v) for k, v in PHON.items()] + [(f'W-{w}', 'ps', WPS[w]) if w in WPS else (f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
+jobs += [(f'L2-{k.lower()}', 'ps', LPS[k]) for k in LPS] + [(f'L3-{k.lower()}', 'text', LNAME[k]) for k in LPS] + [(f'W-{w}', 'ps', WPS[w]) if w in WPS else (f'W-{w}', 'text', w) for w in sorted(words)] + [(k, 'text', v) for k, v in sorted(sents.items())]
 for key, kind, val in jobs:
     redo = REDO or (ONLY and key.startswith(ONLY))
     if not redo and os.path.exists(os.path.join(out, key + '.mp3')):
