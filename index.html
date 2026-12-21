@@ -957,7 +957,7 @@ function clockFace(svg){let f='<defs><radialGradient id="hfg" cx="50%" cy="40%" 
  K.sec.setAttribute('fill',low?'#ff9a3c':'#6cc04a');K.sece.setAttribute('stroke',low?'#e07b1a':'#4aa22c');
  const lg=document.getElementById('hlg');if(lg){lg.classList.toggle('low',low);const t=left>=60?`還可以學 ${Math.floor(left/60)} 分`:left>0?'快要學完囉':'今天學完了';const sp=lg.lastChild;if(sp.textContent!==t)sp.textContent=t}})();
 
-const top=(title,back,game,extra='')=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.6c1.1-.7 2.5.1 2.5 1.4v12c0 1.3-1.4 2.1-2.5 1.4L6.8 13.4a1.6 1.6 0 0 1 0-2.8z" fill="currentColor"/></svg></button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&!['parent','home','pet'].includes(cur)?tmHTML(Math.max(0,limitSec()-day().app)):''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}${extra}</div>`};
+const top=(title,back,game,extra='')=>{const p=P();return `<div class="top">${back?`<button class="back" ${game?'data-leave':`data-go="${back}"`} aria-label="返回"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.6c1.1-.7 2.5.1 2.5 1.4v12c0 1.3-1.4 2.1-2.5 1.4L6.8 13.4a1.6 1.6 0 0 1 0-2.8z" fill="currentColor"/></svg></button>`:''}<h1>${title}</h1>${game&&G&&RULES[G.g.id]?`<button class="back help" data-help aria-label="怎麼玩">?</button>`:''}${p&&S.set.limit&&!['parent','home','pet'].includes(cur)?tmHTML(Math.max(0,limitSec()-learnSec())):''}${p&&cur!=='parent'?`<div class="pill"><i>★</i>${p.stars}</div>`:''}${extra}</div>`};
 
 /* ========== 畫面 ========== */
 const V={};
