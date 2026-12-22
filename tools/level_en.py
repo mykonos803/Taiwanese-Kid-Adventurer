@@ -17,14 +17,31 @@ def peak(f):
     return next((float(l.split('max_volume:')[1].split()[0]) for l in r.splitlines() if 'max_volume' in l), -1.0)
 
 
-def level(f):
-    i = lufs(f)
-    g = TARGET - i if i > -60 else -1.0 - peak(f)
-    g = max(-6.0, min(12.0, g))
+def _apply(f, g):
     tmp = f + '.tmp.mp3'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-af', f'volume={g:.1f}dB,alimiter=limit=0.89:attack=2:release=40:level=false', '-ac', '1', '-ar', '24000', '-b:a', '48k', tmp], check=True)
     os.replace(tmp, f)
-    return i, g
+
+
+def level(f):
+    """回傳（原本響度, 總增益）。峰值尖的單字（例如合成的單字先照峰值補齊後只有 -30 LUFS）
+    一次最多加 12 dB、又被限幅器壓掉一些，會補不到目標：再補一兩次，直到差 1.5 dB 以內。"""
+    i0 = i = lufs(f)
+    if i <= -60:
+        g = max(-6.0, min(12.0, -1.0 - peak(f)))
+        _apply(f, g)
+        return i0, g
+    total = 0.0
+    for _ in range(3):
+        g = max(-6.0, min(12.0, TARGET - i))
+        if abs(g) < 1.5 and total:
+            break
+        _apply(f, g)
+        total += g
+        i = lufs(f)
+        if abs(TARGET - i) < 1.5:
+            break
+    return i0, total
 
 
 if __name__ == '__main__':
