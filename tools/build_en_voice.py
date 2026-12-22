@@ -1,7 +1,7 @@
 """用 Kokoro-82M（Apache 2.0，美式英文語音）產生英文音檔，放在 voice/en/。
 - L-a … L-z：字母名稱（A、B、C…）
 - P-a … P-z：自然發音的字母聲音已改用真人／精選錄音（tools/build_phonics.py），這裡不再產生
-- W-<單字>：遊戲裡所有英文單字（從 index.html 的 EW、ABC 和 DOLCH 常見字清單抓）
+- W-<單字>：遊戲裡所有英文單字（從 index.html 的 EW、ABC、ETW 主題單字和 DOLCH 常見字清單抓）
 - S-<雜湊>：常見字遊戲的看圖句子（SWS）
 已經有的檔案會跳過；REDO=yes 全部重做。最後寫 voice/en/manifest.json。"""
 import os, re, json, subprocess, sys
@@ -35,7 +35,7 @@ STRETCH = dict(h=0.35, a=0.42, e=0.42, i=0.4, o=0.45, u=0.4, f=0.5, l=0.45, m=0.
 PHON_TXT = dict(a='a', b='buh', c='kuh', d='duh', e='eh', f='fff', g='guh', h='huh', i='ih', j='juh', k='kuh', l='lll', m='mmm', n='nnn', o='aw', p='puh', q='kwuh', r='rrr', s='sss', t='tuh', u='uh', v='vvv', w='wuh', x='ks', y='yuh', z='zzz')
 
 words = set()
-for m in re.finditer(r"const (?:EW|ABC)=\[(.*?)\];", html, re.S):
+for m in re.finditer(r"const (?:EW|ABC|ETW)=\[(.*?)\];", html, re.S):  # ETW：英文主題單字
     words |= {w.lower() for w in re.findall(r"'([A-Za-z][a-z ]+)'", m.group(1)) if len(w) > 1}
 m = re.search(r"const DOLCH=\[(.*?)\]\.map", html, re.S)
 if m:
