@@ -31,12 +31,14 @@ jobs:
       - name: 安裝
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
-          pip install -q "kokoro>=0.9.4" soundfile numpy
+          # torch 2.16 拿掉了 torch.jit.script，Kokoro 用到的 curated_transformers 會在載入時當掉（2026-12-21 的執行就是這樣）
+          pip install -q "torch<2.16" "kokoro>=0.9.4" soundfile numpy
       - name: 產生英文語音
         env:
           REDO: ${{ github.event.inputs.redo }}
           EN_VOICE: ${{ github.event.inputs.voice }}
           ONLY: ${{ github.event.inputs.only }}
+        shell: bash  # 有 pipefail：產生失敗時這一步會標成失敗，不會假裝成功
         run: python tools/build_en_voice.py . 2>&1 | tee voice/en_build.log
       - name: 存回 repo
         run: |
