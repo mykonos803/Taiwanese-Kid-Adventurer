@@ -200,7 +200,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .q{position:relative;text-align:center;padding:24px 14px;min-height:220px;display:grid;place-items:center;gap:10px}
 .q .pic{font-size:96px;line-height:1}.q .pic .i{width:84px;height:84px;color:var(--pri)}.q .word{font-size:40px;font-weight:800;letter-spacing:.08em}
 .q .ask{font-size:22px;font-weight:800}
-.ethm{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 4px;-webkit-overflow-scrolling:touch}.ethm button{flex:none;min-width:72px;min-height:68px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-size:28px;line-height:1;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 8px}.ethm button small{font-size:14px;font-weight:800;color:var(--soft)}.ethm button.on{border-color:var(--pri);background:var(--chip,#eaf4df)}.ethm button.on small{color:var(--pri)}
+.ethm{margin:0 0 8px}.etgs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}.etts{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;-webkit-overflow-scrolling:touch}.ethm button{flex:none;min-width:66px;min-height:60px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-size:26px;line-height:1;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 8px}.etgs button{min-width:0;min-height:56px;font-size:22px;border-radius:14px}@media (max-width:560px){.etgs small{display:none}.etgs button{min-height:52px;font-size:26px}}.ethm button small{font-size:14px;font-weight:800;color:var(--soft)}.ethm button.on{border-color:var(--pri);background:var(--chip,#eaf4df)}.ethm button.on small{color:var(--pri)}
 .numpic{display:inline-flex;flex-direction:column;align-items:center;line-height:1}.numpic b{font:700 1em/1 "Fredoka",var(--font);color:#3570c4}.numpic i{font-style:normal;font-size:.16em;letter-spacing:.08em;color:#eea92b;max-width:3.2em;word-break:break-all;text-align:center;margin-top:.08em}.etopt{font-size:64px;line-height:1}.etopt.n2{font-size:48px}.etopt.n3{font-size:38px}.etopt.n4,.etopt.n5{font-size:30px;display:inline-block;max-width:4.2em;line-height:1.15}.etopt .numpic b{font-size:64px}.etopt .numpic i{font-size:14px}
 [data-skin=space] .ewd{color:#8be8c2}[data-skin=space] .numpic b{color:#9cc2ff}[data-skin=space] .opt .phl.v{color:#ff9a85}[data-skin=space] .ethm button.on{background:rgba(255,193,90,.16)}
 .blt{display:flex;gap:14px;justify-content:center;touch-action:none;margin:4px 0 2px}.blk{font:700 84px/1 "Fredoka",var(--font);width:1.05em;height:1.2em;border:0;border-radius:18px;background:#3570c4;color:#fff;box-shadow:0 6px 0 #24508f;cursor:pointer;padding:0;transition:transform .15s}.blk.v{background:#d9573f;box-shadow:0 6px 0 #a83a27}.blk.hot{animation:blhot .45s ease}@keyframes blhot{35%{transform:scale(1.13) rotate(-3deg)}}.blhint{font-size:16px;color:var(--soft);font-weight:700;margin-top:10px}@media (max-width:560px){.blk{font-size:60px}.blt{gap:10px;margin-right:52px}}
@@ -1670,17 +1670,37 @@ const ETS=[['The heart is red.','愛心是紅色的。','❤️',['💙','💛']
  ['This is my mom.','這是我的媽媽。','👩',['👨','👶'],3],['This is my dad.','這是我的爸爸。','👨',['👩','👴'],3],['This is my baby sister.','這是我的妹妹，她還是小寶寶。','👶',['👵','👨'],3],['I love my grandma.','我愛我的奶奶。','👵',['👴','👩'],3],['I love my grandpa.','我愛我的爺爺。','👴',['👵','👦'],3],
  ['I am happy.','我很開心。','😀',['😢','😡'],4],['I am sad.','我很難過。','😢',['😀','😱'],4],['I am angry.','我很生氣。','😡',['😀','🥱'],4],['I am scared.','我很害怕。','😱',['😀','🥱'],4],['I am sleepy.','我想睡覺。','🥱',['😡','😀'],4],['I am sick.','我生病了。','🤒',['😀','😱'],4],
  ['I can run.','我會跑。','🏃',['🏊','😴'],5],['I can swim.','我會游泳。','🏊',['🏃','🎤'],5],['I can dance.','我會跳舞。','💃',['🎤','🍽️'],5],['I can sing.','我會唱歌。','🎤',['💃','🏊'],5],['I like to eat.','我喜歡吃東西。','🍽️',['😴','🏃'],5],['It is time to sleep.','睡覺的時間到了。','😴',['🏃','🍽️'],5],['The kangaroo can jump.','袋鼠會跳。','🦘',['🐢','🐟'],5],
+ ['The cow says moo.','牛會哞哞叫。','🐄',['🐶','🦆'],7],['The duck says quack.','鴨子會呱呱叫。','🦆',['🐄','🐷'],7],['The lion is strong.','獅子很強壯。','🦁',['🐭','🐰'],8],['The fish can swim.','魚會游泳。','🐟',['🐦','🐄'],9],['The bird can fly.','鳥會飛。','🐦',['🐟','🐢'],10],['The cat says meow.','貓會喵喵叫。','🐱',['🐶','🦆'],10],
+ ['I like strawberries.','我喜歡草莓。','🍓',['🍌','🍉'],11],['I eat a banana.','我吃一根香蕉。','🍌',['🍎','🍓'],11],['I drink milk.','我喝牛奶。','🥛',['🧃','🍞'],12],['I eat rice.','我吃飯。','🍚',['🍞','🍕'],12],
+ ['Put on your shoes.','穿上你的鞋子。','👟',['🧦','🧢'],13],['Put on your coat.','穿上你的外套。','🧥',['👗','👖'],13],['Open the door.','打開門。','🚪',['🪑','🛏️'],14],['Get your pencil.','拿你的鉛筆。','✏️',['✂️','📏'],15],
+ ['I go by bus.','我坐公車去。','🚌',['🚂','🚲'],16],['I ride my bike.','我騎腳踏車。','🚲',['🚗','⛵'],16],['It is raining.','下雨了。','🌧️',['☀️','❄️'],17],['It is snowing.','下雪了。','❄️',['🌧️','🌈'],17],['It is sunny.','今天出太陽。','☀️',['🌧️','☁️'],17],
+ ['It is a circle.','這是圓形。','⭕',['🟥','🔺'],18],['It is a triangle.','這是三角形。','🔺',['⭕','🟥'],18],['I fly my kite.','我放風箏。','🪁',['⚽','🥁'],19],['I play the drum.','我打鼓。','🥁',['🎹','🪁'],19],
  ['The elephant is big.','大象很大。','🐘',['🐭','🐱'],6],['The mouse is small.','老鼠很小。','🐭',['🐘','🦒'],6],['The fire is hot.','火很熱。','🔥',['🧊','❄️'],6],['The ice is cold.','冰很冷。','🧊',['🔥','☀️'],6],['The rabbit is fast.','兔子跑很快。','🐇',['🐢','🐌'],6],['The turtle is slow.','烏龜很慢。','🐢',['🐇','🐆'],6],['The sun is up.','太陽升起來了。','🌅',['🌙','🌧️'],6],['Good night!','晚安！','🌙',['☀️','🌈'],6]];
 /* 英文主題單字：[圖, 英文, 中文, 主題]。主題順序見 ETH；數字的「圖」是阿拉伯數字，畫成數字加圓點（etPic） */
-const ETH=[['🎨','顏色'],['🔢','數字'],['👃','身體'],['👪','家人'],['😀','心情'],['🏃','動作'],['🐘','相反詞']];
+const ETG=[['🙋','我自己'],['🎨','顏色數字'],['🐾','動物'],['🍽️','吃的'],['🏠','生活']];
+const ETH=[['🎨','顏色',1],['🔢','數字',1],['👃','身體',0],['👪','家人',0],['😀','心情',0],['🏃','動作',0],['🐘','相反詞',1],
+ ['🐷','農場動物',2],['🦁','野生動物',2],['🐳','海洋動物',2],['🐰','小動物',2],['🍎','水果',3],['🍞','食物',3],
+ ['👕','衣服',4],['🏠','家裡用品',4],['🎒','學校',4],['🚗','交通工具',4],['🌈','天氣自然',4],['🔺','形狀',1],['🧸','玩具樂器',4]];
+/* 看圖學單字（EW）的字也歸進主題：英文 → 主題序號（中文用 EWZ） */
+const EWT={pig:7,duck:7,cow:7,sheep:7,horse:7,chicken:7,lion:8,monkey:8,tiger:8,elephant:8,giraffe:8,zebra:8,panda:8,bear:8,snake:8,fish:9,whale:9,dolphin:9,turtle:9,penguin:9,
+ cat:10,dog:10,rabbit:10,mouse:10,bird:10,bee:10,frog:10,butterfly:10,owl:10,apple:11,banana:11,grape:11,orange:11,peach:11,lemon:11,egg:12,cake:12,milk:12,carrot:12,corn:12,bread:12,rice:12,pizza:12,cookie:12,candy:12,juice:12,water:12,
+ hat:13,shoe:13,sock:13,house:14,bed:14,chair:14,door:14,key:14,clock:14,cup:14,bell:14,book:15,pen:15,bag:15,car:16,bus:16,bike:16,train:16,boat:16,plane:16,rocket:16,
+ sun:17,moon:17,star:17,tree:17,flower:17,rain:17,cloud:17,rainbow:17,snow:17,ball:19,kite:19,drum:19,piano:19,gift:19,crown:19};
 const ETW=[['🔴','red','紅色',0],['🟠','orange','橘色',0],['🟡','yellow','黃色',0],['🟢','green','綠色',0],['🔵','blue','藍色',0],['🟣','purple','紫色',0],['🩷','pink','粉紅色',0],['🟤','brown','咖啡色',0],['⚫','black','黑色',0],['⚪','white','白色',0],
  ['1','one','一',1],['2','two','二',1],['3','three','三',1],['4','four','四',1],['5','five','五',1],['6','six','六',1],['7','seven','七',1],['8','eight','八',1],['9','nine','九',1],['10','ten','十',1],
  ['👁️','eye','眼睛',2],['👂','ear','耳朵',2],['👃','nose','鼻子',2],['👄','mouth','嘴巴',2],['🦷','tooth','牙齒',2],['👅','tongue','舌頭',2],['✋','hand','手',2],['💪','arm','手臂',2],['🦵','leg','腿',2],['🦶','foot','腳',2],
  ['👨','dad','爸爸',3],['👩','mom','媽媽',3],['👶','baby','寶寶',3],['👴','grandpa','爺爺',3],['👵','grandma','奶奶',3],['👦','brother','哥哥、弟弟',3],['👧','sister','姊姊、妹妹',3],['👪','family','家人',3],
  ['😀','happy','開心',4],['😢','sad','難過',4],['😡','angry','生氣',4],['😱','scared','害怕',4],['🥱','sleepy','想睡覺',4],['😮','surprised','嚇一跳',4],['🤒','sick','生病',4],
  ['🏃','run','跑',5],['🚶','walk','走路',5],['🦘','jump','跳',5],['🏊','swim','游泳',5],['💃','dance','跳舞',5],['🎤','sing','唱歌',5],['👏','clap','拍手',5],['😴','sleep','睡覺',5],['🍽️','eat','吃',5],['🥤','drink','喝',5],
+ ['🍓','strawberry','草莓',11],['🍉','watermelon','西瓜',11],['🍐','pear','梨子',11],['🐙','octopus','章魚',9],['🦀','crab','螃蟹',9],['🦈','shark','鯊魚',9],
+ ['👕','shirt','上衣',13],['👖','pants','褲子',13],['👗','dress','洋裝',13],['🧥','coat','外套',13],['🧤','gloves','手套',13],['🧣','scarf','圍巾',13],['👓','glasses','眼鏡',13],
+ ['✏️','pencil','鉛筆',15],['🖍️','crayon','蠟筆',15],['✂️','scissors','剪刀',15],['📏','ruler','尺',15],['🏫','school','學校',15],['🚚','truck','卡車',16],['🚕','taxi','計程車',16],
+ ['⭕','circle','圓形',18],['🟥','square','正方形',18],['🔺','triangle','三角形',18],['❤️','heart','愛心',18],['🔷','diamond','菱形',18],['⭐','star','星形',18],['🧸','teddy bear','泰迪熊',19],
  ['🐘','big','大',6],['🐭','small','小',6],['🔥','hot','熱',6],['🧊','cold','冷',6],['🐇','fast','快',6],['🐢','slow','慢',6],['⬆️','up','上',6],['⬇️','down','下',6],['☀️','day','白天',6],['🌙','night','晚上',6]];
-const etThm=()=>{const p=P();return Math.min(ETH.length-1,Math.max(0,(p&&p.thm)|0))},etWords=(t=etThm())=>ETW.filter(w=>w[3]===t);
+/* 換主題：記在小朋友身上，從那個主題上次看到的卡繼續；先唸分組或主題名稱，再唸卡片 */
+function etSet(i,grp){const p=P();p.thm=i;save();xpCredit(true);xpStop();G.k=undefined;show('learn');say([...(grp?[[grp]]:[]),[ETH[i][1]],...G.card.say])}
+let ETX=null;const etAll=()=>ETX||(ETX=[...ETW,...EW.filter(w=>EWT[w[1]]!==undefined).map(w=>[w[0],w[1],EWZ[w[1]]||'',EWT[w[1]]])]);
+const etThm=()=>{const p=P();return Math.min(ETH.length-1,Math.max(0,(p&&p.thm)|0))},etWords=(t=etThm())=>etAll().filter(w=>w[3]===t);
 const etPic=w=>/^\d+$/.test(w[0])?`<span class="numpic"><b>${w[0]}</b><i>${'●'.repeat(+w[0])}</i></span>`:w[0];
 const EWZ={apple:'蘋果',banana:'香蕉',cat:'貓',dog:'狗',fish:'魚',sun:'太陽',moon:'月亮',car:'汽車',egg:'蛋',bee:'蜜蜂',frog:'青蛙',cake:'蛋糕',milk:'牛奶',star:'星星',tree:'樹',ball:'球',pig:'豬',duck:'鴨子',rabbit:'兔子',panda:'熊貓',lion:'獅子',monkey:'猴子',cow:'牛',sheep:'羊',horse:'馬',bird:'鳥',bear:'熊',mouse:'老鼠',snake:'蛇',tiger:'老虎',elephant:'大象',giraffe:'長頸鹿',zebra:'斑馬',penguin:'企鵝',whale:'鯨魚',dolphin:'海豚',chicken:'雞',owl:'貓頭鷹',turtle:'烏龜',butterfly:'蝴蝶',grape:'葡萄',orange:'橘子',peach:'桃子',lemon:'檸檬',carrot:'紅蘿蔔',corn:'玉米',bread:'麵包',rice:'飯',pizza:'披薩',cookie:'餅乾',candy:'糖果',juice:'果汁',water:'水',book:'書',pen:'筆',bag:'包包',hat:'帽子',shoe:'鞋子',sock:'襪子',bed:'床',chair:'椅子',door:'門',key:'鑰匙',bus:'公車',bike:'腳踏車',train:'火車',boat:'船',plane:'飛機',rocket:'火箭',house:'房子',flower:'花',rain:'雨',cloud:'雲',rainbow:'彩虹',snow:'雪',kite:'風箏',drum:'鼓',piano:'鋼琴',gift:'禮物',clock:'時鐘',cup:'杯子',bell:'鈴鐺',crown:'皇冠',hand:'手',foot:'腳',eye:'眼睛',nose:'鼻子',ear:'耳朵'};
 const LEARN={
@@ -1698,7 +1718,7 @@ const LEARN={
   card:w=>{const x=SWS.find(r=>new RegExp('\\b'+w+'\\b','i').test(r[1]));return{big:`<button class="lpw" data-ewsay="${esc(w)}">${esc(w)}</button>`,cls:'abc swb',tag:DOLCHZ[w]||'',pic:x?x[0]:'',sub:x?`<button class="lpw ews" data-ewsay="${esc(x[1])}">${esc(x[1])}</button><small class="lhint">${x[3]}</small>`:'',say:[[w,'en-US'],...(S.set.ewzh!==false&&DOLCHZ[w]?[[zhSay(DOLCHZ[w])]]:[]),...(x?[[x[1],'en-US'],...(S.set.ewzh!==false?[[x[3]]]:[])]:[])]}},
   chip:w=>w},
  et:{t:'主題單字',all:()=>etWords(),get key(){return 'et'+etThm()},
-  head:()=>`<div class="ethm">${ETH.map((h,i)=>`<button class="${i===etThm()?'on':''}" data-thm="${i}" aria-label="${h[1]}">${h[0]}<small>${h[1]}</small></button>`).join('')}</div>`,
+  head:()=>{const t=etThm(),g=ETH[t][2];return `<div class="ethm"><div class="etgs">${ETG.map((x,gi)=>`<button class="${gi===g?'on':''}" data-thg="${gi}" aria-label="${x[1]}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div><div class="etts">${ETH.map((h,i)=>[h,i]).filter(([h])=>h[2]===g).map(([h,i])=>`<button class="${i===t?'on':''}" data-thm="${i}" aria-label="${h[1]}">${h[0]}<small>${h[1]}</small></button>`).join('')}</div></div>`},
   card:w=>({big:`<button class="lpw" data-ewsay="${w[1]}" aria-label="${w[1]}">${etPic(w)}</button>`,cls:'ewp',tag:'',sub:`<button class="lpw ewd" data-ewsay="${w[1]}">${w[1]}</button><span class="ewl">${w[1].split('').join(' ')}</span><span class="ewz">${w[2]}</span><small class="lhint">點圖片或單字再聽一次</small>`,say:[[w[1],'en-US'],...(S.set.ewzh!==false?[[w[2]]]:[])]}),
   chip:w=>w[0]},
  el:{t:'ABC 字母',all:()=>ABC,key:'el',
@@ -2977,7 +2997,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.lask!==undefined){G.ask=0;G.xl=Date.now();return learnAuto()}
  if(d.lprev!==undefined){xpCredit(true);return learnGo(G.k-1)}
  if(d.ewsay){if(cur==='learn')xpCredit(true);else act();return say([[d.ewsay,'en-US']])}
- if(d.thm!==undefined){const p=P();p.thm=+d.thm;save();xpCredit(true);xpStop();G.k=undefined;show('learn');return say([[ETH[+d.thm][1]],...G.card.say])}
+ if(d.thg!==undefined)return etSet(ETH.findIndex(h=>h[2]===+d.thg),ETG[+d.thg][1]);
+ if(d.thm!==undefined)return etSet(+d.thm);
  if(d.bl!==undefined){if(blDown&&blDown.i===+d.bl&&Date.now()-blDown.t<1500)return;return blTap(+d.bl)}
  if(d.phon){if(cur==='learn')xpCredit(true);else act();const l=d.phon.toLowerCase();return say([[d.phon,'en-US'],[`/${l}/`,'en-US'],[`/${l}/`,'en-US']])}
  if(d.teach){return teachStart(d.teach)}
