@@ -50,6 +50,9 @@ sents = {}
 m = re.search(r"const SWS=\[(.*?)\];", html, re.S)
 if m:
     for sen in re.findall(r"\['[^']*','([^']+)'", m.group(1)): sents['S-' + djb(sen)] = sen
+m = re.search(r"const ETS=\[(.*?)\];", html, re.S)  # 英文短句（聽句子選圖）：句子在第一欄
+if m:
+    for sen in re.findall(r"\['([A-Z][^']+)','", m.group(1)): sents['S-' + djb(sen)] = sen
 print('單字', len(words))
 print('句子', len(sents))
 
