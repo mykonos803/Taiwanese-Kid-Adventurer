@@ -5,58 +5,60 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   WeightNorm.apply(module, name, dim)
 Collecting en-core-web-sm==3.8.0
   Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 40.5 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 52.9 MB/s  0:00:00
 Installing collected packages: en-core-web-sm
 Successfully installed en-core-web-sm-3.8.0
 /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
   warnings.warn(
-單字 342
-句子 94
+單字 367
+句子 115
 WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
 [38;5;2m✔ Download and installation successful[0m
 You can now load the package via spacy.load('en_core_web_sm')
-ok S-10dc1a7e 2.30s
-ok S-1730f8bb 2.02s
-ok S-173c5e75 2.52s
-ok S-2d6e5d38 2.40s
-ok S-3c2defc6 2.60s
-ok S-43063c86 2.52s
-ok S-4a02e079 2.52s
-ok S-4f3c2c48 2.27s
-ok S-5150f7aa 2.67s
-ok S-57769dcb 2.70s
-ok S-59fce5cc 2.45s
-ok S-5a008302 2.45s
-ok S-5c93620c 2.30s
-ok S-5e4300b8 2.52s
-ok S-5e85293c 2.17s
-ok S-604f94c 2.20s
-ok S-631dc88f 2.60s
-ok S-650f68f9 2.38s
-ok S-71e71e43 2.30s
-ok S-7bc230e3 2.42s
-ok S-80f4b64b 2.58s
-ok S-82b51be6 2.73s
-ok S-83843ee1 2.62s
-ok S-8fb4014e 2.25s
-ok S-8fbdaa9d 2.25s
-ok S-9405e546 2.33s
-ok S-a8a9ad31 2.35s
-ok S-ae6c949d 2.35s
-ok S-b81ceced 2.62s
-ok S-b95114ac 2.70s
-ok S-bc92a469 2.15s
-ok S-bcae9909 2.80s
-ok S-bcaee9d4 2.75s
-ok S-bcba35bc 2.40s
-ok S-bd72d15e 2.45s
-ok S-ca44e08c 2.55s
-ok S-ed89ded 2.30s
-ok S-f30b4445 2.27s
-ok S-f4b61de3 2.52s
-ok S-fb1b2d78 2.20s
-ok S-fd187603 2.55s
-ok S-fd542671 2.98s
-ok S-fdf43a56 2.50s
-ok S-fec01f4 2.27s
-英文音檔 522
+ok W-circle 0.95s
+ok W-coat 0.80s
+ok W-crab 0.55s
+ok W-crayon 1.02s
+ok W-diamond 0.97s
+ok W-dress 0.88s
+ok W-glasses 1.15s
+ok W-gloves 0.97s
+ok W-heart 0.80s
+ok W-pants 0.88s
+ok W-pear 0.45s
+ok W-pencil 1.05s
+ok W-ruler 0.68s
+ok W-scarf 0.75s
+ok W-school 0.97s
+ok W-scissors 1.05s
+ok W-shark 0.78s
+ok W-shirt 0.85s
+ok W-square 0.60s
+ok W-strawberry 1.15s
+ok W-taxi 1.00s
+ok W-teddy bear 0.78s
+ok W-triangle 1.20s
+ok W-truck 0.68s
+ok W-watermelon 1.18s
+ok S-18454192 2.58s
+ok S-1e9242e9 2.27s
+ok S-329b8fc8 2.35s
+ok S-35dde7d6 2.48s
+ok S-36b00273 2.15s
+ok S-3af0a07f 2.55s
+ok S-3c16db50 2.55s
+ok S-46cafe11 2.25s
+ok S-4d070258 2.23s
+ok S-5111775 2.35s
+ok S-63f19ac 2.58s
+ok S-6533e69e 2.55s
+ok S-6b0c6e23 2.52s
+ok S-7750e24a 2.52s
+ok S-7980b691 2.42s
+ok S-869ae0ff 2.40s
+ok S-a0120bf3 2.20s
+ok S-ad7308b0 2.42s
+ok S-b4953dc 2.45s
+ok S-eaed048f 2.27s
+ok S-f49f2509 2.48s
+英文音檔 568
