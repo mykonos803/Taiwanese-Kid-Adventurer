@@ -7,7 +7,8 @@ TARGET = -13.0
 
 
 def lufs(f):
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    # 不加 framelog=quiet：GitHub 上的 ffmpeg 4.4 不認得這個參數，量測失敗就會整批沒調到音量
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostdin', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = re.findall(r'I:\s*([-0-9.]+) LUFS', r)
     return float(m[-1]) if m else -70.0
 
