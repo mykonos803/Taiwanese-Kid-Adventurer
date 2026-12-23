@@ -763,9 +763,9 @@ function zySplit(p){const [t,l]=p;if(l&&/^en/.test(l)||S.set.zymoe===false||type
  for(let i=0;i<t.length;i++){const c=t[i];if(/[\u3105-\u3129]/.test(c)&&!ZYR.test(t[i-1]||'')&&!ZYR.test(t[i+1]||'')&&ZYMOE[c]){out.push(buf,c);buf=''}else buf+=c}
  if(!out.length)return [p];out.push(buf);return out.map(f=>f.replace(/^[，。！？、：\s「」]+|[，。！？、：\s「」]+$/g,'')).filter(f=>f).map(f=>[f,l])}
 function say(parts,bird){parts=parts.flatMap(zySplit);BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
- const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const lv=/^[A-Za-z]$/.test(t0)&&((S.set.lvar||{})[t0.toLowerCase()]||(realOn(t0.toLowerCase())?'L4':''));const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?(lv==='tts'?'_none':(lv||'L')+'-'+t0.toLowerCase()):/\s/.test(t0.trim())?'S-'+djb(t0.trim()):'W-'+t0.toLowerCase();
-  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const file=zh?(zyMoe(t0)||CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t])):ENV[ek];
-  if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else tts(t,lang,next)};
+ const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l]=parts[i++];const lang=l||'zh-TW';const zh=!/^en/.test(lang);const lv=/^[A-Za-z]$/.test(t0)&&((S.set.lvar||{})[t0.toLowerCase()]||(realOn(t0.toLowerCase())?'L4':''));const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?(lv==='tts'?'_none':(lv||'L')+'-'+t0.toLowerCase()):/\s/.test(t0.trim())&&!ENV['W-'+t0.trim().toLowerCase()]?'S-'+djb(t0.trim()):'W-'+t0.trim().toLowerCase();
+  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const file=zh?(zyMoe(t0)||CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t0]||VOICE[t])):ENV[ek];/* 先用原文找（語音清單存的是原文，例：餅乾、單字「肺」），再用替換破音字後的文字找 */
+  if(file){let used=false;playSrc(file,next,()=>{if(!used){used=true;tts(t,lang,next)}})}else{if(window.__vmiss)__vmiss.push([t0,lang]);tts(t,lang,next)}};
  next()}
 const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tka-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
  const tx=(m,fn)=>db().then(d=>new Promise(res=>{const t=d.transaction('a',m),st=t.objectStore('a'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)})).catch(()=>null);
@@ -1183,24 +1183,35 @@ function grp(n,e,lay='scat',size=30){if(!n)return `<span class="grp empty">（�
 const opts=(right,wrong)=>{const o=shuffle([right,...wrong]);return{opts:o,ans:o.indexOf(right)}};
 /* 難度：選項數（幼幼班 3、大班 3、國小 4）；詞庫依年級（幼幼班只出兩個字以內的常見詞） */
 const NW=()=>[2,2,3,3,3][LVX()],zwPool=()=>{const lv=LV();return lv?ZW:ZW.filter(w=>w[1].length<=2)},ewPool=()=>{const lv=LV();return EW.filter(w=>w[1].length<=[4,6,99][lv])};
+/* 英文複習：從最近 30 天的答題紀錄算每個字「最近 14 天錯幾次、多久沒練」，出題時加權抽。
+   錯過的字、很久沒練或還沒出現過的字比較常出現；還是隨機抽，題目不會死板。各玩法共用同一份紀錄（聽音選圖錯了 apple，主題考考看也會多出 apple） */
+const ewKey=it=>{if(typeof it!=='string')return null;let m=/^ph([a-z])$/.exec(it);if(m)return 'ph:'+m[1];m=/^(?:et|bl)([a-z][a-z ]*)$/.exec(it);if(m)return m[1];m=/(?:^| )([a-z][a-z ]*)$/.exec(it);return m?m[1]:null};
+function ewStats(){if(G&&G._ews&&G._ewsT>Date.now()-60000)return G._ews;const st={},days=S.days[S.cur]||{},now=new Date(dkey()).getTime();
+ for(const [k,d] of Object.entries(days)){const ago=Math.round((now-new Date(k).getTime())/864e5);if(!(ago>=0&&ago<=30))continue;
+  for(const it of Object.keys(d.items||{})){const w=ewKey(it);if(!w)continue;const x=st[w]=st[w]||{ago:99,wr:0};x.ago=Math.min(x.ago,ago)}
+  if(ago<=14)for(const [it,n] of Object.entries(d.wrongs||{})){const w=ewKey(it);if(w)(st[w]=st[w]||{ago:99,wr:0}).wr+=n}}
+ if(G){G._ews=st;G._ewsT=Date.now()}return st}
+const ewWeight=(w,st)=>{const x=st[w];if(!x)return 2;return 1+(x.ago>=5?1:0)+Math.min(2,x.wr)};/* 沒出現過 2、很久沒練 +1、最近錯過 +1～2：一輪 10 題，錯過的字大約出現 2～3 次 */
+function ewPick(pool,key=v=>v[1]){const st=ewStats(),ws=pool.map(v=>ewWeight(key(v),st));let r=Math.random()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
+
 /* 聽句子選圖：句子來自 ETS，優先出孩子最後選的主題（一半機會），其他主題也會出 */
 const esPic=x=>{const n=[...x.matchAll(EMRE)].length;return `<span class="etopt n${Math.min(n,5)}">${x}</span>`};
 function genSent(){const t=etThm(),pool=ETS.filter(x=>x[4]===t),s=pick(pool.length&&Math.random()<.5?pool:ETS),o=opts(s[2],s[3]);
  return{item:'句'+s[0],ansSay:[s[0],'en-US'],rep:[[s[0],'en-US']],ok:[[s[0],'en-US'],...(S.set.ewzh!==false?[[s[1]]]:[])],why:`<b>${esc(s[0])}</b><br>${s[1]}`,
   say:[['聽聽看，是哪一個？'],[s[0],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="word" style="font-family:Fredoka;font-size:34px;letter-spacing:.02em">${esc(s[0])}</div>`,...o,labels:o.opts.map(esPic)}}
 /* 主題考考看：用「主題單字」最後選的主題，聽英文選圖；選項都來自同一個主題（顏色就跟顏色比） */
-function genTheme(){const P=etWords(),w=pick(P),o=opts(w[1],others(P,w,NW()).map(v=>v[1]));const W=k=>P.find(v=>v[1]===k);
+function genTheme(){const P=etWords(),w=ewPick(P),o=opts(w[1],others(P,w,NW()).map(v=>v[1]));const W=k=>P.find(v=>v[1]===k);
  return{item:'et'+w[1],ansSay:[w[1],'en-US'],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 是 ${etPic(w)} ${w[2]}`,say:[['聽聽看，是哪一個？'],[w[1],'en-US']],
   prompt:`<div class="pic">${ic("spk")}</div><div class="ask">${ETH[etThm()][0]} ${ETH[etThm()][1]}</div>`,...o,labels:o.opts.map(k=>`<span class="etopt">${etPic(W(k))}</span>`)}}
 /* 自然發音：字母聲音（voice/en/P-*，tools/build_phonics.py）。照常用的教學順序 s a t p i n… 由少到多開放；
    拼拼看用三個字母的短母音單字（c-a-t），字母可以點、也可以用手指從左滑到右一個一個聽 */
 const PHO='satpinmdgockeurhbflvwjyzxq',phPool=()=>PHO.slice(0,[10,18,26][LV()]).split(''),isV=c=>'aeiou'.includes(c);
 const phLab=x=>`<span class="phl${isV(x)?' v':''}">${x}</span>`;
-function genPhon(){const P=phPool(),l=pick(P),a=ABC.find(x=>x[0]===l.toUpperCase()),w=a[1],o=opts(l,others(P,l,NW()));
+function genPhon(){const P=phPool(),l=ewPick(P,x=>'ph:'+x),a=ABC.find(x=>x[0]===l.toUpperCase()),w=a[1],o=opts(l,others(P,l,NW()));
  return{item:'ph'+l,say:[['聽聽看，這是哪個字母的聲音？'],[`/${l}/`,'en-US']],rep:[[`/${l}/`,'en-US'],[`/${l}/`,'en-US']],ok:[[`/${l}/`,'en-US'],[w,'en-US']],
   why:`<b>${l}</b> 的聲音，就是 <b>${w}</b> ${a[2]} ${w[0]===l?'開頭':'結尾'}的聲音`,prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...o,labels:o.opts.map(phLab)}}
 const CVC=['cat','dog','sun','pig','bus','hat','bed','cup','pen','bag'],cvcPool=()=>CVC.map(w=>EW.find(e=>e[1]===w)).filter(Boolean);
-function genBlend(){const P=cvcPool(),w=pick(P),ws=w[1],snd=[...ws].map(c=>[`/${c}/`,'en-US']);
+function genBlend(){const P=cvcPool(),w=ewPick(P),ws=w[1],snd=[...ws].map(c=>[`/${c}/`,'en-US']);
  return{item:'bl'+ws,say:[['聽聽看，拼起來是什麼？'],...snd],rep:snd,ok:[[ws,'en-US']],why:`${[...ws].join(' ‑ ')} → <b>${ws}</b> ${w[0]}`,
   prompt:`<div class="blt">${[...ws].map((c,i)=>`<button class="blk${isV(c)?' v':''}" data-bl="${i}" aria-label="${c} 的聲音">${c}</button>`).join('')}</div><div class="blhint">點字母聽聲音，或用手指從左滑到右</div>`,
   ...opts(w[0],others(P,w,NW()).map(v=>v[0]))}}
@@ -1332,10 +1343,10 @@ const GAMES={
   {id:'eq',n:'主題考考看',ic:'@spk',gen:genTheme},
   {id:'es',n:'聽句子選圖',ic:'@spk',min:1,gen:genSent},
   {id:'e4',n:'大小寫配對',ic:'Aa',gen:genCase},
-  {id:'e2',n:'聽音選圖',ic:'@spk',gen(){const w=pick(ewPool());return{item:w[1],ansSay:[w[1],'en-US'],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 是 ${w[0]}`,say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...opts(w[0],others(ewPool(),w,NW(),v=>v[0]).map(v=>v[0]))}}},
-  {id:'e1',n:'看圖選字',ic:'Aa',min:1,gen(){const P2=ewPool(),w=pick(P2);const sim=LV()>=2?shuffle(P2.filter(v=>v!==w&&(v[1][0]===w[1][0]||v[1].length===w[1].length))).slice(0,NW()):[];return{item:w[1],small:1,why:`${w[0]} 的英文是 <b>${w[1]}</b>`,rep:[[w[1],'en-US']],say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],(sim.length>=NW()?sim:others(P2,w,NW())).map(v=>v[1]))}}},
+  {id:'e2',n:'聽音選圖',ic:'@spk',gen(){const w=ewPick(ewPool());return{item:w[1],ansSay:[w[1],'en-US'],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 是 ${w[0]}`,say:[['聽聽看，是哪一個？'],[w[1],'en-US']],prompt:`<div class="pic">${ic("spk")}</div><div class="ask">Listen!</div>`,...opts(w[0],others(ewPool(),w,NW(),v=>v[0]).map(v=>v[0]))}}},
+  {id:'e1',n:'看圖選字',ic:'Aa',min:1,gen(){const P2=ewPool(),w=ewPick(P2);const sim=LV()>=2?shuffle(P2.filter(v=>v!==w&&(v[1][0]===w[1][0]||v[1].length===w[1].length))).slice(0,NW()):[];return{item:w[1],small:1,why:`${w[0]} 的英文是 <b>${w[1]}</b>`,rep:[[w[1],'en-US']],say:[['這是什麼？選出英文單字']],ansSay:[w[1],'en-US'],prompt:`<div class="pic">${w[0]}</div>`,...opts(w[1],(sim.length>=NW()?sim:others(P2,w,NW())).map(v=>v[1]))}}},
   {id:'e5',n:'常見字',ic:'👀',mb:3,gen(){return pickFmt(SWF).f()}},
-  {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=pick(ewPool());const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}},
+  {id:'e3',n:'首字母',ic:'A＿',min:1,gen(){const w=ewPick(ewPool());const f=w[1][0].toUpperCase();return{item:w[1],ok:[[f,'en-US'],[w[1],'en-US']],rep:[[w[1],'en-US']],why:`<b>${w[1]}</b> 的第一個字母是 <b>${f}</b>`,say:[['這個字是哪個字母開頭？'],[w[1],'en-US']],prompt:`<div class="pic">${w[0]}</div><div class="word">_${w[1].slice(1)}</div>`,...opts(f,others('ABCDEFGHIJKLMNOPRSTW'.split(''),f,3)),lab:x=>`${x} ${x.toLowerCase()}`}}},
   {id:'eb',n:'拼拼看',ic:'cat',min:1,gen:genBlend}],
  lo:[
   {id:'l1',n:'找規律',ic:'@shapes',gen:genPattern},
@@ -1458,7 +1469,7 @@ const VAR={
   {t:0,f(){const o=pick(PAIR);const w=shuffle(PAIR.filter(x=>x!==o&&x[1]!==o[1])).map(x=>x[0]).filter((x,i,A)=>x!==o[0]&&A.indexOf(x)===i).slice(0,NW());
    return{item:`反配對 ${o[2]}`,say:[['它跟哪一個是一對？']],prompt:`<div class="pic">${o[1]}</div><div class="ask">跟哪一個是一對？</div>`,why:`${o[0]} ${o[1]}：${o[2]}`,whySay:[[o[2]]],...opts(o[0],w)}}},
   {t:1,f(){const ps=shuffle(PAIR).slice(0,4);const k=rnd(4);const sw=ps[(k+1)%4];const shown=ps.map((p,i)=>i===k?[p[0],sw[1]]:[p[0],p[1]]);if(PAIR.some(p=>p[0]===shown[k][0]&&p[1]===shown[k][1]))NOPE();
-   return{item:`哪一對錯 ${ps[k][2]}`,say:[['哪一對配錯了？']],ok:[[`${ps[k][0]}要配${ps[k][1]}`]],prompt:`<div class="ask big2">哪一對<b class="hl">配錯了</b>？</div>`,why:`${ps[k][0]} 應該配 ${ps[k][1]}：${ps[k][2]}`,whySay:[[ps[k][2]]],opts:[0,1,2,3],ans:k,labels:shown.map(p=>`<span style="font-size:40px;display:inline-flex;align-items:center;gap:6px">${p[0]}<i style="display:inline-block;width:22px;height:4px;border-radius:2px;background:currentColor;opacity:.4"></i>${p[1]}</span>`)}}}],
+   return{item:`哪一對錯 ${ps[k][2]}`,say:[['哪一對配錯了？']],ok:[[ps[k][2]]],prompt:`<div class="ask big2">哪一對<b class="hl">配錯了</b>？</div>`,why:`${ps[k][0]} 應該配 ${ps[k][1]}：${ps[k][2]}`,whySay:[[ps[k][2]]],opts:[0,1,2,3],ans:k,labels:shown.map(p=>`<span style="font-size:40px;display:inline-flex;align-items:center;gap:6px">${p[0]}<i style="display:inline-block;width:22px;height:4px;border-radius:2px;background:currentColor;opacity:.4"></i>${p[1]}</span>`)}}}],
  l3:[
   {t:0,f(){const e=pick(THEMES)[0],st=pick([1,1,2]),a=1;const seq=[0,1,2,3].map(k=>a+k*st),r=seq[3];
    return{item:`長大規律 ${st}`,say:[['一次多幾個？下一個是幾個？']],ok:[[`${r}個`]],prompt:`<div class="seq" style="align-items:flex-end;gap:16px">${seq.slice(0,3).map(n=>`<span style="font-size:22px;display:grid;grid-template-columns:repeat(${Math.min(n,4)},auto);line-height:1">${e.repeat(n)}</span>`).join('<em>→</em>')}<em>→</em><span class="hole hp">?</span></div><div class="ask">下一個會有幾個？</div>`,why:`每次多 <b>${st}</b> 個：${seq.join('、')}`,...opts(r,[...new Set([r+1,r-1,r+st,seq[2]])].filter(x=>x>0&&x!==r).slice(0,NW()))}}},
@@ -1959,14 +1970,14 @@ function genBody(){const lv=LV();const b=pick(BODY);const w=shuffle(BODY.filter(
  if(lv&&Math.random()<.5)return{item:`身體 ${b[1]}`,say:[[`我們用什麼${b[2]}？`]],ok:[[`用${b[1]}${b[2]}`]],prompt:`<div class="ask big2">我們用什麼<b>${b[2]}</b>？</div>`,why:`用<b>${b[1]}</b>${b[2]}`,opts:all.map(x=>x[1]),ans:all.indexOf(b),labels:all.map(x=>`${x[0]} ${x[1]}`)};
  return{item:`身體 ${b[1]}`,say:[[`哪一個是${b[1]}？`]],ok:[[b[1]]],prompt:`<div class="ask big2">哪一個是<b>${b[1]}</b>？</div>`,why:`${b[0]} 是${b[1]}，用來${b[2]}`,opts:all.map(x=>x[0]),ans:all.indexOf(b)}}
 
-let subj=null,selGame=null;
-V.subj=()=>{/* 遊戲分組：先聽聽看（自由練習）→ 入門 → 基礎 → 進階 → 挑戰；每個遊戲標上類別 */
 const GLV={zl:[0,'認識'],z3:[1,'聽'],z4:[1,'聽'],zs:[1,'寫'],z2:[2,'聽'],z1:[2,'看圖'],tr:[2,'寫'],mole:[2,'反應'],z5:[3,'拼音'],zd:[3,'聽寫'],z6:[3,'聲調'],
  ml:[0,'認識'],ew:[0,'單字'],sw:[0,'閱讀'],m0:[1,'數數'],m5:[1,'數數'],m3:[1,'比較'],m4:[2,'加減'],m1:[2,'加減'],m2:[2,'加減'],m9:[3,'加減'],m6:[3,'位值'],m7:[4,'加減'],m8:[4,'乘法'],
  el:[0,'認識'],et:[0,'單字'],ep:[1,'聲音'],eq:[1,'單字'],eb:[2,'拼讀'],es:[2,'句子'],e4:[1,'字母'],e2:[1,'聽'],e3:[2,'字母'],e1:[2,'單字'],e5:[3,'閱讀'],
  l6:[1,'觀察'],l5:[1,'比較'],l8:[1,'配對'],l9:[1,'記憶'],l2:[2,'觀察'],l1:[2,'規律'],l10:[2,'分類'],l11:[2,'空間'],l7:[3,'順序'],l4:[3,'空間'],l3:[3,'規律'],
  cl:[1,'時間'],c7:[1,'情緒'],c12:[1,'身體'],c11:[1,'顏色'],c6:[2,'方向'],c8:[2,'安全'],c9:[2,'習慣'],c10:[2,'環保'],c4:[2,'錢幣'],c2:[3,'時間'],c3:[3,'時間'],c5:[3,'時間'],
  ha:[1,'寫字'],st:[1,'閱讀'],h1:[2,'寫字'],h3:[2,'認字'],h2:[3,'詞語']};
+let subj=null,selGame=null;
+V.subj=()=>{/* 遊戲分組：先聽聽看（自由練習）→ 入門 → 基礎 → 進階 → 挑戰；每個遊戲標上類別 */
 const GSEC=[['🎧 先聽聽看','想聽幾次都可以'],['入門','從這裡開始'],['基礎','熟了再往下'],['進階','挑戰一下'],['挑戰','最難的']];
 const s=SUBJ.find(x=>x.id===subj),lv=OLDLV[band(P(),subj)];selGame=null;
  const p=P(),rb=rawBand(p,subj),age=ageBand(p,subj);const lvTxt=lvName(subj,rb)+(subj==='hz'&&BOOK?`・${esc(BOOK.label.split(' ')[0])}`:'');
@@ -2010,6 +2021,9 @@ const RULES={
  z4:['聽聲音，選出是哪一個注音。','聽到「玻」→ ㄅ'],
  ml:['一個一個數，認識每個數字有多少。','3 → 🍎🍎🍎'],
  el:['認識 A 到 Z，每個字母都有一個好記的單字。','A is for apple 🍎'],
+ ew:['看圖片，聽英文單字，再聽中文意思。','🍎 apple 蘋果'],
+ sw:['英文最常用的小字，聽一聽、看一看，再聽整句話。','I see a cat. 我看到一隻貓。'],
+ e5:['看圖讀短句，找出空格裡的字，或選出句子的意思。','I ___ a dog. → see'],
  zs:['跟著注音表的順序，看每個注音怎麼寫、一共幾筆。','可以按「一筆一筆看」'],
  z1:['看圖片和字，選出正確的注音。','🍎 蘋果 → ㄆㄧㄥˊ ㄍㄨㄛˇ'],
  z2:['這個詞的第一個音是什麼？選出開頭的注音。','🐟 魚 → ㄩ'],
@@ -2117,7 +2131,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__shop=()=>SHOP;window.__amb=()=>AMB;window.__ambTap=(x,y)=>ambTap(x,y);window.__petNudge=()=>petNudge();window.__pets=n=>{if(n!==undefined)HOUSET=n;return HOUSET};window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{const b=brkOf();if(n!==undefined){b.n=n;b.t=t}return b.n};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__shop=()=>SHOP;window.__amb=()=>AMB;window.__ambTap=(x,y)=>ambTap(x,y);window.__petNudge=()=>petNudge();window.__pets=n=>{if(n!==undefined)HOUSET=n;return HOUSET};/* 體檢用（tools/audit 的測試）：讀資料表、把播放和 iPad 語音換成記錄器 */window.__aud={t:()=>({GAMES,RULES,BTIPS,GLV,GEM,COVER,LEARN,ETH,P,say,VQ}),hook:(ps,tt)=>{playSrc=ps;tts=tt}};window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{const b=brkOf();if(n!==undefined){b.n=n;b.t=t}return b.n};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}
