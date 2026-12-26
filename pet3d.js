@@ -1339,9 +1339,9 @@ const KR = id => (FSC[id] || 1) / (FSC0[id] || 1);;
      開幾次之後就變成一片空白（家長回報）。現在只建一次、重複使用，開著的時候小屋先暫停畫 */
   let VREN = null;
   function viewer(el, o) {
-    if (VREN && VREN.getContext().isContextLost()) VREN = null; const r = VREN || (VREN = new T.WebGLRenderer({ antialias: true, alpha: true })); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; r.setClearColor(0x000000, 0); el.appendChild(r.domElement);
+    if (VREN && VREN.getContext().isContextLost()) VREN = null; const r = VREN || (VREN = new T.WebGLRenderer({ antialias: true, alpha: true })); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = !o.noGround; r.setClearColor(0x000000, 0); el.appendChild(r.domElement);
     if (active) active.hold = true;
-    const scene = new T.Scene(); lights(scene); const gr = new T.Mesh(new T.CircleGeometry(3, 40), new T.ShadowMaterial({ opacity: 0.16 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; scene.add(gr);
+    const scene = new T.Scene(); lights(scene); const gr = new T.Mesh(new T.CircleGeometry(3, 40), new T.ShadowMaterial({ opacity: 0.16 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; if (!o.noGround) scene.add(gr);  // 拍商店縮圖時不要地面陰影（軟體算繪的陰影很髒）
     const holder = new T.Group(); scene.add(holder); let obj, pet = null, anim = null, look = [0, 0.5, 0], dist = 3.2;
     if (o.k === 'wear') { pet = build(KIND[o.pet] || 'dog'); setWear(pet, o.id); holder.add(pet.root); look = [0, 1.5, 0]; dist = 6.6; anim = t => { pet.head.rotation.z = Math.sin(t * 1.2) * 0.12; pet.head.rotation.x = Math.sin(t * 0.8) * 0.08; pet.root.position.y = Math.abs(Math.sin(t * 2.4)) * 0.08; }; }
     else if (o.k === 'furn') { obj = makeFurn(o.id, KIND[o.pet] || o.pet); holder.add(obj); look = [0, 0.8, 0]; dist = o.id === 'rug' ? 6 : 5.2; anim = t => obj.userData.anim && obj.userData.anim(t); }
