@@ -1279,10 +1279,10 @@ const ZYT=['','ˊ','ˇ','ˋ','˙'],ZYMIX={ㄓ:'ㄗ',ㄗ:'ㄓ',ㄔ:'ㄘ',ㄘ:'ㄔ
 const zy1=z=>(z||'').split(/\s|\//)[0];
 const zyParse=z=>{z=zy1(z);if(z.startsWith('˙'))return[z.slice(1),4];const m=z.match(/[ˊˇˋ]$/);return m?[z.slice(0,-1),ZYT.indexOf(m[0])]:[z,0]};
 const zyMake=(b,t)=>t===4?'˙'+b:b+ZYT[t];
-function zySmart(z,k){z=zy1(z);const [b,t]=zyParse(z),known=new Set(allChars().map(x=>zy1(x[1])).filter(Boolean)),A=[],B=[];
+function zySmart(z,k,alt=[]){z=zy1(z);const [b,t]=zyParse(z),known=new Set(allChars().map(x=>zy1(x[1])).filter(Boolean)),A=[],B=[];
  for(let tt=0;tt<4;tt++)if(tt!==t)(known.has(zyMake(b,tt))?A:B).push(zyMake(b,tt));
  [...b].forEach((ch,i)=>{const m=ZYMIX[ch];if(m){const v=zyMake(b.slice(0,i)+m+b.slice(i+1),t);if(known.has(v))A.push(v)}});
- const out=[...new Set(shuffle(A).concat(shuffle(B)))].filter(v=>v!==z);
+ const out=[...new Set(shuffle(A).concat(shuffle(B)))].filter(v=>v!==z&&!alt.includes(v));  // 破音字的其他讀音也是對的，不能當錯誤選項
  if(out.length<k)out.push(...shuffle([...known].filter(v=>v!==z&&!out.includes(v))));return out.slice(0,k)}
 /* 看圖認詞：看圖片，選出寫對的詞（練認字；選項不標注音） */
 function genPicWord(){const w=pick(ZW);let wr=[];
@@ -1627,7 +1627,7 @@ const VAR={
    return{item:`付 ${p} 元`,say:[[`要付${p}元，哪一個剛好？`]],ok:[[`剛好${p}元`]],prompt:`<div class="ask big2">要付 <b class="hl">${p} 元</b>，<br>哪一個剛好？</div>`,why:`${ok.join(' + ')} = <b>${p}</b> 元`,opts:all.map(x=>x.join()),ans:all.indexOf(ok),labels:all.map(x=>`<span class="coins sm">${x.map(coin).join('')}</span>`),col:1}}}],
  /* 生字 */
  h3:[
-  {t:0,f(){const c=pick(pool());if(!c[1])NOPE();const w=zySmart(c[1],LV()>=2?3:2);
+  {t:0,f(){const c=pick(pool());if(!c[1])NOPE();const alt=MINI&&MINI[c[0]]?String(MINI[c[0]][2]).split(/\s*\/\s*/):null;if(!alt)NOPE();const w=zySmart(c[1],LV()>=2?3:2,alt);
    return{item:c[0],ok:[[c[0]]],rep:[[c[0]]],say:[['這個字怎麼唸？']],prompt:`<div class="big" style="font-size:96px">${c[0]}</div><div class="ask">這個字的注音是哪一個？</div>`,why:`<b>${c[0]}</b> 唸 ${zy1(c[1])}`,small:1,...opts(zy1(c[1]),w)}}},
   {t:1,f(){const c=pick(pool()),yes=Math.random()<.5,s=yes?c:pick(allChars().filter(v=>v[0]!==c[0]&&v[1]!==c[1]));
    return{item:c[0],rep:[[s[0]]],say:[['我唸'],[s[0]],['對不對？']],ok:[[yes?`對，是${c[0]}`:`不對，這是${c[0]}`]],prompt:`<div class="big" style="font-size:96px">${c[0]}</div><div class="ask">我唸的對不對？</div>`,why:yes?`對，<b>${c[0]}</b> 唸 ${c[1]}`:`剛剛唸的是「${s[0]}」，這個字是 <b>${c[0]}</b>，唸 ${c[1]}`,...OX(yes)}}}],
@@ -2200,7 +2200,7 @@ function sCount(sj,id){if(FREEG.has(id))return;const d=day(P().id);d.sp=d.sp||{}
 /* 推薦一科：今天還能玩、今天玩最少的；先推今天還沒碰過的 */
 function sSuggest(not){const ok=SUBJ.filter(x=>x.id!==not&&!sDone(x.id));ok.sort((a,b)=>sPlays(a.id)-sPlays(b.id));return ok[0]||null}
 function sBlocked(sj){const s0=SUBJ.find(x=>x.id===sj),sg=sSuggest(sj);say([[`${s0.n}今天玩完了，明天再來`],[sg?`去玩${sg.n}吧`:'今天辛苦了']]);toast(sg?`${s0.n}今天玩完了，去玩「${sg.n}」吧`:`${s0.n}今天玩完了`,2800);if(cur!=='home')show('home');if(sg)setTimeout(()=>{const b=app.querySelector(`[data-subj="${sg.id}"]`);if(b){b.classList.add('sugg');b.scrollIntoView({behavior:'smooth',block:'center'})}},300)}
-function startGame(id){if(!FREEG.has(id)&&sDone(subj))return sBlocked(subj);sCount(subj,id);gcHit(`game/${subj}/${GAMES[subj].find(x=>x.id===id)?.n||id}`,1);const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0,res:[],total:RN()};
+function startGame(id){if(!FREEG.has(id)&&sDone(subj))return sBlocked(subj);if(subj==='hz')try{loadWords()}catch(e){}  /* 生字：先載入字典（破音字的所有讀音） */sCount(subj,id);gcHit(`game/${subj}/${GAMES[subj].find(x=>x.id===id)?.n||id}`,1);const g=GAMES[subj].find(x=>x.id===id);const n=Date.now();G={g,subj,i:0,right:0,earned:0,active:0,last:n,fast:0,res:[],total:RN()};
  if(id==='mole')G.target=pick(BPMF.slice(0,21));
  const p=P();p.seen=p.seen||{};
  if(id==='mole'||(p.seen[id]||0)<3||(TEACH[id]&&!(p.taught||{})[id]))return show('intro');
