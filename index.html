@@ -1322,7 +1322,7 @@ function genESB(){const L=LV(),P=ETS.filter(e=>{const n=e[0].split(' ').length;r
 function sbPaint(){const q=G&&G.q,b=q&&q.sb;if(!b)return;const L=app.querySelector('.sbline'),P=app.querySelector('.sbpool');if(!L||!P)return;
  L.innerHTML=b.got.length?b.got.map((i,k)=>`<button class="sbc in" data-sbo="${k}">${esc(b.ch[i])}</button>`).join(''):`<span class="sbph">${b.lang?'點下面的單字':'點下面的詞語'}</span>`;
  P.innerHTML=b.ord.map(i=>b.got.includes(i)?`<span class="sbc ghost">${esc(b.ch[i])}</span>`:`<button class="sbc" data-sb="${i}">${esc(b.ch[i])}</button>`).join('')}
-function sbTap(i){const q=G&&G.q,b=q&&q.sb;if(!b||G.lock||b.got.includes(i))return;act();b.got.push(i);if(b.lang)say([[b.ch[i],b.lang]]);else ding(b.got.length);sbPaint();
+function sbTap(i){const q=G&&G.q,b=q&&q.sb;if(!b||G.lock||b.got.includes(i))return;act();b.got.push(i);if(b.lang)say([[b.ch[i],b.lang]]);else if(VOICE[b.ch[i]])say([[b.ch[i]]]);else ding(b.got.length);  /* 中文詞語有自然語音才唸（單字破音字不給 iPad 亂唸） */sbPaint();
  if(b.got.length<b.ch.length)return;const s=b.got.map(k=>b.ch[k]).join(b.sep||''),hid=app.querySelectorAll('.opt');
  if(b.ok.includes(s))return answer(q.ans,hid[q.ans]);
  b.fail++;const L=app.querySelector('.sbline');if(L){L.classList.remove('shake');void L.offsetWidth;L.classList.add('shake')}
