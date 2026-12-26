@@ -953,6 +953,12 @@ function moveBreak(){brkOf().n=0;RESTT=60;const d=day();d.rests=(d.rests||0)+1;s
  say([['暫時休息一下。現在不能操作，休息一分鐘。']])}
 function restTick(){RESTT--;const n=document.getElementById('restn');if(n)n.textContent=RESTT;if(RESTT<=0){RESTT=0;closeDlg();say([['休息好了，可以繼續囉！']])}}
 function act(){try{budPoke()}catch(e){}if(!G)return;const n=Date.now();G.active+=Math.min(n-G.last,60000);G.last=n}
+/* 家長報告顯示題目代號時換成看得懂的文字（新遊戲的代號有前綴） */
+function itLab(k){if(typeof k!=='string')return String(k);let m;
+ if((m=/^sb(.+)$/.exec(k)))return '排句子：'+m[1];if((m=/^eo(.+)$/.exec(k)))return '英文排句子：'+m[1];if((m=/^pw(.+)$/.exec(k)))return '看圖認詞：'+m[1];
+ if((m=/^shn(.+)$/.exec(k)))return '數一數：'+m[1];if((m=/^sh(.+)$/.exec(k)))return '形狀：'+m[1];if((m=/^len(最長|最短)/.exec(k)))return '比長短：找'+m[1];
+ if((m=/^wx(.+)$/.exec(k)))return '天氣：'+m[1];if((m=/^wr(.+)$/.exec(k)))return '要帶：'+m[1];if((m=/^ss(.+)$/.exec(k)))return '季節：'+m[1];if((m=/^sd[34](.+)$/.exec(k)))return '數獨：'+m[1];
+ if((m=/^ph([a-z])$/.exec(k)))return '字母聲音：'+m[1];if((m=/^bl([a-z]+)$/.exec(k)))return '拼讀：'+m[1];if((m=/^et([a-z][a-z ]*)$/.exec(k)))return '主題單字：'+m[1];return k}
 function logItem(item,ok,view){const d=day();d.items[item]=(d.items[item]||0)+1;if(view)return;if(ok)try{wbAdd(item)}catch(e){}/* 只是看、聽（看動畫、學筆順）：記下練過什麼，但不算答題 */d.total++;if(ok)d.right++;else{d.wrongs[item]=(d.wrongs[item]||0)+1;if(G&&G.subj){d.ws=d.ws||{};const w=d.ws[G.subj]=d.ws[G.subj]||{};w[item]=(w[item]||0)+1}}}
 
 function endRound(){if(!G||G.ended)return;G.ended=true;act();try{advCheck()}catch(e){}const sec=Math.round(G.active/1000),d=day();d.study+=sec;d.subj[G.subj]=(d.subj[G.subj]||0)+sec;
@@ -2942,8 +2948,8 @@ function pToday(pl){const d=day(pl.id);const acc=d.total?Math.round(d.right/d.to
   <div class="kpi"><small>第一次就答對</small><b>${d.total?acc+'<em> %</em>':'—'}</b></div></div>
  <h3>各科學習時間</h3>${subs.length?`<div class="bars">${subs.map(([k,s])=>`<div class="bar"><span>${SUBN[k]}</span><div class="tr"><i style="width:${s/mx*100}%;background:var(--${k})"></i></div><span>${mm(s)} 分</span></div>`).join('')}</div>`:'<p class="muted">今天還沒有開始。</p>'}
  ${roundTable(S.log.filter(l=>l.pid===pl.id&&dkey(new Date(l.t))===dkey()).reverse(),'今天的每一關')}
- <h3>今天練過的內容（${items.length}）</h3>${items.length?`<div class="tags">${items.map(([k,n])=>`<span>${esc(k)}${n>1?`<em>×${n}</em>`:''}</span>`).join('')}</div>`:'<p class="muted">—</p>'}
- <h3>需要多練</h3>${wr.length?`<div class="tags">${wr.map(([k,n])=>`<span class="w">${esc(k)}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">今天沒有答錯的題目</p>'}`}
+ <h3>今天練過的內容（${items.length}）</h3>${items.length?`<div class="tags">${items.map(([k,n])=>`<span>${esc(itLab(k))}${n>1?`<em>×${n}</em>`:''}</span>`).join('')}</div>`:'<p class="muted">—</p>'}
+ <h3>需要多練</h3>${wr.length?`<div class="tags">${wr.map(([k,n])=>`<span class="w">${esc(itLab(k))}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">今天沒有答錯的題目</p>'}`}
 function pReview(pl){const ds=[...Array(7)].map((_,i)=>{const t=new Date();t.setDate(t.getDate()-6+i);return dkey(t)});
  const rec=ds.map(k=>(S.days[pl.id]||{})[k]||{study:0,app:0});const mx=Math.max(10*60,...rec.map(r=>r.app));
  const wd='日一二三四五六';const tot=rec.reduce((a,r)=>a+r.study,0);
@@ -2953,7 +2959,7 @@ function pReview(pl){const ds=[...Array(7)].map((_,i)=>{const t=new Date();t.set
  return `<div class="kpis"><div class="kpi"><small>最近 7 天學習</small><b>${mm(tot)}<em> 分</em></b></div><div class="kpi"><small>平均每天</small><b>${mm(tot/7)}<em> 分</em></b></div><div class="kpi"><small>可換平板（7 天）</small><b>${Math.floor(mm(tot)/S.set.ratio)}<em> 分</em></b></div></div>
  <h3>每天的時間</h3><div class="bars">${ds.map((k,i)=>{const r=rec[i],t=new Date(k+'T12:00');return `<div class="bar"><span>${t.getMonth()+1}/${t.getDate()} 週${wd[t.getDay()]}</span><div class="tr" style="position:relative"><i style="width:${r.app/mx*100}%;background:var(--line);position:absolute;inset:0 auto 0 0;filter:brightness(.85)"></i><i style="width:${r.study/mx*100}%;background:var(--pri);position:relative"></i></div><span>${mm(r.study)} / ${mm(r.app)}</span></div>`}).join('')}</div>
  <p class="note">深色是學習時間，淺色是整體使用時間（分鐘）。</p>
- <h3>常錯的內容（全部紀錄）</h3>${top8.length?`<div class="tags">${top8.map(([k,n])=>`<span class="w">${esc(k)}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">目前沒有。</p>'}
+ <h3>常錯的內容（全部紀錄）</h3>${top8.length?`<div class="tags">${top8.map(([k,n])=>`<span class="w">${esc(itLab(k))}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">目前沒有。</p>'}
  ${gs||''}${logs.length?roundTable(logs,'最近 15 關',1):'<h3>最近玩了什麼</h3><p class="muted">還沒有紀錄。</p>'}`}
 function bookSet(p){const c=hzCfg(p);
  return `<div class="setrow"><b>生字課本版本 <small>（可以多選，混在一起練）</small></b><div class="chips">${PRESS.map(([k,n])=>`<button class="chip ${c.pubs.includes(k)?'on':''}" data-hzpub="${p.id}:${k}">${n}</button>`).join('')}</div>
