@@ -2104,7 +2104,10 @@ let subj=null,selGame=null;
 /* 我的單字書：英文單字答對過一次就收進來（像貼紙），依主題排；點收集到的字聽英文和中文 */
 const wbWords=()=>etAll().filter(w=>w[1]);
 function wbAdd(item){if(!G||G.subj!=='en')return;const k=ewKey(item);if(!k||k.startsWith('ph:'))return;const w=wbWords().find(x=>x[1].toLowerCase()===k);if(!w)return;const p=P();p.wb=p.wb||{};if(!p.wb[w[1]]){p.wb[w[1]]=dkey();p.wbNew=(p.wbNew||0)+1}}
-const wbCount=p=>{const wb=p.wb||{};return wbWords().filter(w=>wb[w[1]]).length};
+/* 第一次用：從以前的紀錄補收集（練過次數比答錯多 = 至少答對過一次） */
+function wbInit(p){if(p.wbInit)return;p.wbInit=1;p.wb=p.wb||{};const W=wbWords(),days=S.days[p.id]||{};
+ for(const [dk,d] of Object.entries(days)){for(const [it,n] of Object.entries(d.items||{})){if(n<=((d.wrongs||{})[it]||0))continue;const k=ewKey(it);if(!k||k.startsWith('ph:'))continue;const w=W.find(x=>x[1].toLowerCase()===k);if(w&&!p.wb[w[1]])p.wb[w[1]]=dk}}save()}
+const wbCount=p=>{wbInit(p);const wb=p.wb||{};return wbWords().filter(w=>wb[w[1]]).length};
 V.wbook=()=>{const p=P(),wb=p.wb||{},all=wbWords(),got=wbCount(p);p.wbNew=0;save();
  return `${top('我的單字書','subj')}
  <div class="wbhead">${emImg('📖','sm')}<div><b>收集到 ${got} / ${all.length} 個單字</b><small>英文遊戲答對一次，就會收進單字書。點收集到的字可以聽聽看。</small></div></div>
