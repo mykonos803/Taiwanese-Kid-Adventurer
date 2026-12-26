@@ -1330,7 +1330,7 @@ function genShape(){const L=LV(),pool=SHP.slice(0,L>=2?5:4),t=rnd(3),it=pick(poo
 function pencil(len,c){const w=40+len*52;return `<svg viewBox="0 0 ${w+30} 40" width="${w+30}" height="40" class="pcl" aria-hidden="true"><rect x="2" y="8" width="${w-18}" height="24" rx="5" fill="${c}"/><rect x="2" y="8" width="16" height="24" rx="5" fill="#f4a3b3"/><rect x="16" y="8" width="5" height="24" fill="#c9c9c9"/><polygon points="${w-16},8 ${w+14},20 ${w-16},32" fill="#f3d9a6"/><polygon points="${w+6},16.5 ${w+14},20 ${w+6},23.5" fill="#3b3b3b"/></svg>`}
 function genLen(){const L=LV(),n=L>=2?4:3,lens=shuffle([1,2,3,4,5,6,7].slice(0,7)).slice(0,n),longQ=Math.random()<.5,tgt=longQ?Math.max(...lens):Math.min(...lens),cols=shuffle(SHC).slice(0,n),w=longQ?'最長':'最短';
  const idx=lens.map((_,i)=>i),o=opts(lens.indexOf(tgt),idx.filter(i=>lens[i]!==tgt));
- return{item:'len'+w,col:1,say:[[`哪一枝鉛筆${w}？`]],ok:[[`這枝${w}`]],why:`這枝鉛筆${w}`,prompt:`<div class="ask big2">哪一枝鉛筆<b class="hl">${w}</b>？</div>`,opts:o.opts.map(String),ans:o.ans,labels:o.opts.map(i=>`<span class="pclw">${pencil(lens[i],cols[i])}</span>`)}}
+ return{item:'len'+w+lens.join(''),col:1,say:[[`哪一枝鉛筆${w}？`]],ok:[[`這枝${w}`]],why:`這枝鉛筆${w}`,prompt:`<div class="ask big2">哪一枝鉛筆<b class="hl">${w}</b>？</div>`,opts:o.opts.map(String),ans:o.ans,labels:o.opts.map(i=>`<span class="pclw">${pencil(lens[i],cols[i])}</span>`)}}
 /* 天氣與季節：認天氣、天氣要穿什麼帶什麼、四季 */
 const WEA=[['☀️','晴天','出太陽了'],['🌧️','下雨天','在下雨'],['☁️','陰天','雲好多，看不到太陽'],['❄️','下雪','在下雪'],['🌬️','颳大風','風好大'],['⛈️','打雷','在打雷']];
 const WEAR=[['🌧️','下雨了，出門要帶什麼？','☂️','雨傘','下雨要撐雨傘，才不會淋濕'],['❄️','好冷喔，要穿什麼？','🧥','外套','天氣冷要穿外套，才不會感冒'],['☀️','太陽好大，出門要戴什麼？','🧢','帽子','太陽大要戴帽子，也要多喝水'],
@@ -1486,7 +1486,7 @@ const GAMES={
  hz:[
   {id:'ha',n:'看動畫學寫字',ic:'@play',custom:'anim'},
   {id:'h1',n:'寫字練筆順',ic:'@pen',min:1,custom:'write'},
-  {id:'h3',n:'聽音選字',ic:'@spk',min:1,gen(){const c=pick(pool());const w=others(allChars(),c,2,v=>v[0]);return{ok:[[c[0]]],item:c[0],why:`<b>${c[0]}</b> 唸 ${c[1]}`,rep:[[c[0]]],say:[[c[0]],['是哪一個字？']],prompt:`<div class="big" style="font-size:44px">${c[1]}</div><div class="ask">是哪一個字？</div>`,...opts(c[0],w.map(v=>v[0]))}}},
+  {id:'h3',n:'聽音選字',ic:'@spk',min:1,gen(){const c=pick(pool());const w=others(allChars().filter(v=>zy1(v[1]).replace(/[ˊˇˋ˙]/g,'')!==zy1(c[1]).replace(/[ˊˇˋ˙]/g,'')),c,2,v=>v[0]);  /* 同音（不管聲調）的字不能當錯誤選項：他／她、在／再 聽起來一樣 */return{ok:[[c[0]]],item:c[0],why:`<b>${c[0]}</b> 唸 ${c[1]}`,rep:[[c[0]]],say:[[c[0]],['是哪一個字？']],prompt:`<div class="big" style="font-size:44px">${c[1]}</div><div class="ask">是哪一個字？</div>`,...opts(c[0],w.map(v=>v[0]))}}},
   {id:'h5',n:'看圖認詞',ic:'@pic',gen:genPicWord},
   {id:'h6',n:'句子排排看',ic:'@pen',min:1,gen:genSB},
   {id:'st',n:'讀故事',ic:'📚',story:1,gen(){return storyQ()}},
