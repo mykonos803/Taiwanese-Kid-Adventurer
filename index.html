@@ -842,7 +842,7 @@ function petSound(e){try{AC=getAC();const k=(window.PET3D&&PET3D.KIND[e])||'dog'
  else for(let i=0;i<n2+1;i++)tone(t0+i*.13,1300,1900,.09,'sine',.35)}catch(e){}}
 /* 一打開 App 還沒碰過螢幕時，iPad 不准自動出聲：先記著，小朋友第一次碰螢幕（還在選人畫面）就補說一次 */
 let GREETQ=false;
-const greet=()=>{try{const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)GREETQ=true}catch(e){}if(HAS.has('hi-'+hiIdx()))return playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);const w=magpie('chirp');setTimeout(()=>say([[`${hiWord()}！今天誰要跟我玩呀？`]],true),w)};
+const greet=()=>{try{const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)GREETQ=true}catch(e){}if(!S.players.length){setTimeout(()=>say([['你好！我是小藍。'],['請爸爸媽媽先幫你新增小朋友喔']]),300);return}if(HAS.has('hi-'+hiIdx()))return playClip('hi-'+hiIdx(),[[`${hiWord()}！今天誰要跟我玩呀？`]]);const w=magpie('chirp');setTimeout(()=>say([[`${hiWord()}！今天誰要跟我玩呀？`]],true),w)};
 
 /* 答對時：家長區可選「只有音效／音效＋語音／音效＋家長錄音」；之後都會再唸一次答案 */
 function praiseParts(q){const ap=ansParts(q),m=S.set.praise||'sfx';if(m==='voice')return [[pick(['答對了！','好棒！','太厲害了！'])],...ap];if(m==='rec'){const ks=['#ok-0','#ok-1'].filter(k=>CUST[k]);if(ks.length)return [[pick(ks)],...ap]}return ap}
@@ -1026,7 +1026,7 @@ V.who=()=>`<div class="entry"><button class="elock" data-lockpress aria-label="�
  <text class="t1" x="131" y="67"><tspan class="c1">台灣</tspan><tspan class="c2">小孩</tspan><tspan class="c3">冒險家</tspan></text>
  <text class="t2" x="134" y="104">Taiwanese Kid Adventurer</text>
 </svg></div>
- <div class="mo"><div class="bubble">${hiWord()}！<br>今天誰要跟我玩呀？<button class="spk2" data-hisay aria-label="再聽一次">${ic("spk")}</button></div><div class="mascot3d" data-mascot title="小藍"><svg viewBox="0 0 120 110"><use href="#mochi"/></svg></div></div>
+ <div class="mo"><div class="bubble">${S.players.length?`${hiWord()}！<br>今天誰要跟我玩呀？`:'你好！<br>請爸爸媽媽<br>新增小朋友'}<button class="spk2" data-hisay aria-label="再聽一次">${ic("spk")}</button></div><div class="mascot3d" data-mascot title="小藍"><svg viewBox="0 0 120 110"><use href="#mochi"/></svg></div></div>
  <div class="cards">${S.players.map(p=>cardHTML(p)).join('')}<button class="kc add" data-parent="new"><span>＋</span><b>新增小朋友</b><small>家長操作</small></button></div>${S.players.length?'':'<button class="linkbtn" data-bakrestore>之前有存檔？按這裡還原</button>'}</div>`;
 
 let draft={};
