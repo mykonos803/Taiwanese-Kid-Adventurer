@@ -98,13 +98,61 @@ def mark(t):
     return ''.join(f'他[:{SYM[ch]}{TONE.get(ch, 1)}]' if ch in SYM else '數[:ㄕㄨ3]' if ch == '數' and shu_verb(t, k) else ch for k, ch in enumerate(t))
 
 
+def stats(path):
+    """長度（秒）和平均音量（dB）"""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = re.search(r'mean_volume: ([-\d.]+)', r)
+    d = re.search(r'Duration: (\d+):(\d+):([\d.]+)', r)
+    return (int(d.group(2)) * 60 + float(d.group(3)) if d else 0), (float(m.group(1)) if m else -99)
+
+
+def good(path, t):
+    """不能是靜音，也不能短到不像唸完（一個字至少約 0.12 秒）"""
+    n = len(re.sub(r'[，。？！、：；\s]', '', clean(t)))
+    dur, mv = stats(path)
+    return mv > -40 and dur >= max(0.35, 0.12 * n)
+
+
+def first_part(wav, out):
+    """「出，出，出」只留第一次：找第一段夠長的停頓，切在停頓中間"""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-35dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', r)]
+    ends = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', r)]
+    cut = None
+    for a in starts:
+        if a > 0.2:  # 前面的是開頭的靜音
+            e = next((x for x in ends if x > a), a + 0.1)
+            cut = (a + e) / 2
+            break
+    if cut is None:
+        return False
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-t', f'{cut:.3f}', out], check=True)
+    return True
+
+
+def synth(t, wav):
+    # 只有一兩個字時，模型常唸不出來（變成靜音）：改唸三次，再切下第一次（家長回報單字沒聲音）
+    core = re.sub(r'[，。？！、\s]', '', clean(t))
+    if len(core) <= 2:
+        single_inference(PROMPT_WAV, f'{mark(core)}，{mark(core)}，{mark(core)}。', '/tmp/_rep.wav', model, conv, PROMPT_TEXT)
+        if first_part('/tmp/_rep.wav', wav):
+            return
+    single_inference(PROMPT_WAV, mark(t) + '。', wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，最後幾個字才不會被吞掉（家長回報語音不完整）
+
+
 t0 = time.time()
 for n, (i, t) in enumerate(todo, 1):
     wav = f'/tmp/{i}.wav'
     try:
-        single_inference(PROMPT_WAV, mark(t) + '。', wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，最後幾個字才不會被吞掉（家長回報語音不完整）
+        synth(t, wav)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7',
                         '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
+        if not good('/tmp/_a.wav', t):  # 再試一次直接唸；還是不行就不存，App 會改用 iPad 語音，不會播出空白
+            single_inference(PROMPT_WAV, mark(t) + '。', wav, model, conv, PROMPT_TEXT)
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,loudnorm=I=-15:TP=-1.2:LRA=7', '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
+            if not good('/tmp/_a.wav', t):
+                print(f'[{n}/{len(todo)}] 不合格（靜音或太短），不存 {t}', flush=True)
+                continue
         level(f'/tmp/_a.wav', os.path.join(vdir, i + '.mp3'))
         print(f'[{n}/{len(todo)}] {time.time() - t0:.0f}s  {t}', flush=True)
     except Exception as e:  # 單句失敗不影響其他句
