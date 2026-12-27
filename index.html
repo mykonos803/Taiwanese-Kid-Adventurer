@@ -863,10 +863,20 @@ document.body.addEventListener('click',e=>{const t=e.target.closest('#ov button'
 async function saveBackup(){const name=`台灣小孩冒險家-存檔-${dkey()}.json`,txt=JSON.stringify(S);let ok=false;
  try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'台灣小孩冒險家 存檔'});ok=true}}catch(e){if(e&&e.name==='AbortError'){toast('沒有存到，等一下再試',2000);return}}
  if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
- S.lastBak=Date.now();save();closeDlg();toast('存檔好了！',2200);if(cur==='parent')show('parent')}
+ S.lastBak=Date.now();S.bakSnooze=0;save();closeDlg();toast('存檔好了！',2200);if(cur==='parent')show('parent')}
 const bakDays=()=>S.set.bak===undefined?7:+S.set.bak;
 const bakAgo=()=>S.lastBak?Math.floor((Date.now()-S.lastBak)/864e5):null;
-function bakDue(){if(!bakDays()||S.bakAsk===dkey())return false;const since=S.lastBak||S.firstUse||Date.now();const prog=(S.log||[]).length>=5;return prog&&(Date.now()-since)/864e5>=bakDays()}
+/* ---- 一個月沒存檔：小藍擋住畫面，要家長密碼（沒設密碼就用難的乘法題）才能處理，小孩不能自己按掉 ----
+   家長處理後二選一：現在存檔，或 7 天後再提醒。「小藍提醒存檔」設成「不提醒」就不會鎖。 */
+const BAKLOCK=30;
+function bakLockDue(){if(!bakDays()||!S.cur)return false;if(S.bakSnooze&&Date.now()<S.bakSnooze)return false;const since=S.lastBak||S.firstUse||Date.now();return (S.log||[]).length>=5&&(Date.now()-since)/864e5>=BAKLOCK}
+const bakLockDays=()=>Math.floor((Date.now()-(S.lastBak||S.firstUse||Date.now()))/864e5);
+function gateStrict(ok){if(S.set.pin)return gatePin(ok);return gateMath(ok,true)}
+function bakLock(){dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2 data-baklock>要先存檔才能繼續玩喔</h2><p class="muted" style="margin:0">已經 ${bakLockDays()} 天沒有存檔了。<br>請爸爸或媽媽來，輸入家長密碼幫你存檔。</p><div class="row"><button class="btn" data-dlg="y">爸爸媽媽來了</button></div>`,{y:()=>gateStrict(bakLockPanel)});mountMascot(document.getElementById('ov'));xl([['已經很久沒有存檔了'],['請爸爸或媽媽來幫你存檔，才能繼續玩喔']])}
+function bakLockPanel(){dialog(`<h2>一個月沒有存檔了</h2><p class="muted" style="margin:0;text-align:left">星星、寵物和學習紀錄只存在這台 iPad 上，換機或清掉 Safari 資料就會不見。按「現在存檔」後選<b>「儲存到檔案」</b>→<b>「iCloud 雲碟」</b>。${S.lastBak?`<br>上次存檔：${bakAgo()} 天前`:'<br>還沒有存過檔。'}</p><div class="row"><button class="btn ghost" data-dlg="s">7 天後再提醒</button><button class="btn" data-dlg="b">☁️ 現在存檔</button></div>`,{s:()=>{S.bakSnooze=Date.now()+7*864e5;save();closeDlg();toast('好的，7 天後再提醒',2200)},b:()=>saveBackup()})}
+/* 看守：在首頁、科目、小屋、結果頁時，到期又沒有對話框就擋住（關掉、重開 App 都會再出現） */
+setInterval(()=>{try{if(['home','subj','pet','result','baby'].includes(cur)&&!document.getElementById('ov')&&bakLockDue())bakLock()}catch(e){}},1500);
+function bakDue(){if(!bakDays()||S.bakAsk===dkey()||bakLockDue())return false;const since=S.lastBak||S.firstUse||Date.now();const prog=(S.log||[]).length>=5;return prog&&(Date.now()-since)/864e5>=bakDays()}
 /* ---- 每週學習檢查：分科建議升級／降級（家長決定） ---- */
 function subjStats(p,from,to){const o={};(S.log||[]).filter(l=>l.pid===p.id&&l.t>=from&&l.t<to).forEach(l=>{const x=o[l.s]=o[l.s]||{c:0,r:0,n:0,sec:0,g:{}};x.c++;x.sec+=l.sec||0;if(l.n){x.r+=l.r;x.n+=l.n}x.g[l.gid]=1});for(const k in o)o[k].acc=o[k].n?o[k].r/o[k].n:null;return o}
 function suggestions(p){const now=Date.now(),st=subjStats(p,now-7*864e5,now+1);const out=[];
@@ -886,7 +896,7 @@ function weeklyPanel(){const p=P();if(!p)return bakPanel();const sg=suggestions(
  dialog(`<h2>${esc(p.name)} 這週的學習</h2><div class="wkl">${sg.map(row).join('')}</div><p class="note" style="text-align:left">升級後題目會變難一點，每個遊戲還是會依孩子的表現自動微調。完整紀錄在家長區「成長」。</p><div class="row"><button class="btn ghost" data-dlg="n">完成</button><button class="btn" data-dlg="b">☁️ 順便存檔</button></div>`,
   {u:t=>act(t,1),d:t=>act(t,-1),w:t=>{const r=t.closest('.wkr');if(r){r.classList.add('done');r.querySelector('.row').innerHTML='<span class="ok">下週再看看</span>'}},n:closeDlg,b:()=>saveBackup()})}
 /* 小藍請小朋友去找爸爸媽媽來存檔 */
-function bakCall(){S.bakAsk=dkey();save();dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>請去找爸爸或媽媽來！</h2><p class="muted" style="margin:0">${revDue(P())?'小藍要跟爸爸媽媽說你這週學得怎麼樣，<br>還要幫你把星星和寵物存起來。':'小藍要幫你把星星、寵物和學習紀錄存起來，<br>換 iPad 或不小心刪掉也不怕不見。'}</p><div class="row"><button class="btn ghost" data-dlg="n">明天再說</button><button class="btn" data-dlg="y">爸爸媽媽來了</button></div>`,{n:closeDlg,y:()=>gate(revDue(P())?weeklyPanel:bakPanel)});mountMascot(document.getElementById('ov'));xl([['小朋友，請去找爸爸或媽媽來一下'],[revDue(P())?'我們要看看你這週學得怎麼樣，還要存檔喔':'我們要幫你的星星和寵物存檔喔']])}
+function bakCall(){if(bakLockDue())return bakLock();S.bakAsk=dkey();save();dialog(`<div class="mascot3d xs" data-mascot><svg class="m" viewBox="0 0 120 110" aria-hidden="true"><use href="#mochi"/></svg></div><h2>請去找爸爸或媽媽來！</h2><p class="muted" style="margin:0">${revDue(P())?'小藍要跟爸爸媽媽說你這週學得怎麼樣，<br>還要幫你把星星和寵物存起來。':'小藍要幫你把星星、寵物和學習紀錄存起來，<br>換 iPad 或不小心刪掉也不怕不見。'}</p><div class="row"><button class="btn ghost" data-dlg="n">明天再說</button><button class="btn" data-dlg="y">爸爸媽媽來了</button></div>`,{n:closeDlg,y:()=>gate(revDue(P())?weeklyPanel:bakPanel)});mountMascot(document.getElementById('ov'));xl([['小朋友，請去找爸爸或媽媽來一下'],[revDue(P())?'我們要看看你這週學得怎麼樣，還要存檔喔':'我們要幫你的星星和寵物存檔喔']])}
 function bakPanel(){const ago=bakAgo();dialog(`<h2>存檔</h2><p class="muted" style="margin:0;text-align:left">按「存檔」後，選<b>「儲存到檔案」</b>→<b>「iCloud 雲碟」</b>，存檔就會放在雲端。換 iPad 時，在家長區按「從存檔還原」選這個檔案就好。${ago===null?'':`<br>上次存檔：${ago?ago+' 天前':'今天'}`}</p><div class="row"><button class="btn ghost" data-dlg="n">先不要</button><button class="btn" data-dlg="y">存檔</button></div>`,{n:closeDlg,y:()=>saveBackup()})}
 function bakRestore(){dialog(`<h2>從存檔還原</h2><p class="muted" style="margin:0">選之前存的「台灣小孩冒險家-存檔」檔案（在「檔案」App 的 iCloud 雲碟或下載項目）。</p><div class="row"><button class="btn ghost" data-dlg="n">取消</button><label class="btn" style="cursor:pointer">選擇存檔<input type="file" accept=".json,application/json" data-restore hidden></label></div>`,{n:closeDlg})}
 /* 家長門檻（家長區可選）：
@@ -3054,7 +3064,7 @@ function pSetAll(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?
  <div><span class="note">資料存在這台 iPad 上。按「存檔到 iCloud」選「儲存到檔案」→「iCloud 雲碟」，換 iPad 或重新加入主畫面時就能還原。</span>
  <div class="row"><button class="btn" data-backup>☁️ 存檔到 iCloud</button><label class="btn ghost" style="cursor:pointer">⬆️ 從存檔還原<input type="file" accept=".json,application/json" data-restore hidden></label></div>
  <div class="note" style="margin-top:6px">上次存檔：${bakAgo()===null?'還沒存過':bakAgo()?bakAgo()+' 天前':'今天'}</div>
- <div class="setrow" style="margin:10px 0 0"><b>小藍提醒存檔</b><div class="chips">${[[7,'每週'],[14,'每兩週'],[0,'不提醒']].map(([k,n])=>`<button class="chip ${bakDays()===k?'on':''}" data-bakset="${k}">${n}</button>`).join('')}</div><span class="note">時間到了，小藍會請小朋友去找爸爸媽媽來存檔。</span></div></div></div>
+ <div class="setrow" style="margin:10px 0 0"><b>小藍提醒存檔</b><div class="chips">${[[7,'每週'],[14,'每兩週'],[0,'不提醒']].map(([k,n])=>`<button class="chip ${bakDays()===k?'on':''}" data-bakset="${k}">${n}</button>`).join('')}</div><span class="note">時間到了，小藍會請小朋友去找爸爸媽媽來存檔。超過 30 天沒存檔，小藍會擋住畫面，要輸入家長密碼（沒設密碼就回答乘法題）才能存檔或延後，小朋友不能自己按掉。</span></div></div></div>
 </div></details>
 <details class="pgrp" data-pg="look" ${PGO.has('look')?'open':''}><summary><span class="pgi">🎨</span><span><b>畫面與家長</b><small>白天夜晚、家長進入方式、匿名統計</small></span></summary><div class="pgb">
  <div class="setrow"><b>畫面模式</b><div class="chips"><button class="chip ${skin()==='forest'?'on':''}" data-sk="forest">${ic("sun")}白天・森林</button><button class="chip ${skin()==='space'?'on':''}" data-sk="space">${ic("moon")}夜晚・星空</button></div></div>

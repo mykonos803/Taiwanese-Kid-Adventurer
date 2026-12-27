@@ -1,6 +1,7 @@
-"""家長區：有紀錄時報告正常顯示、設定改了會存起來
+"""家長區：有紀錄時報告正常顯示、設定改了會存起來、一個月沒存檔會鎖住
 """
 import json
+import re
 import time
 
 from kit import DK, Browser, baby, open_app, page_text_problems, player, saved
@@ -45,3 +46,36 @@ def run(r):
             pg.wait_for_timeout(400)
             r.check(json.dumps(saved(pg)['set'], sort_keys=True) != before, '改了語音設定卻沒有存起來')
         r.check(not pg.errs, f'設定：程式錯誤 {pg.errs[:3]}')
+        check_backup_lock(r, B)
+
+
+def check_backup_lock(r, B):
+    """一個月沒存檔：首頁被擋住、沒有關閉鈕；過了家長門檻選「7 天後再提醒」才解除。"""
+    now = int(time.time() * 1000)
+    log = [{"pid": "p1", "t": now - 3600000 * k, "g": "數數看", "gid": "ma-m1", "cu": "ma", "s": "ma", "r": 5, "n": 6, "e": 1, "sec": 60}
+           for k in range(6)]
+    pg = B.page()
+    open_app(pg, [player()], log=log, firstUse=now - 40 * 864e5, lastBak=now - 35 * 864e5)
+    pg.wait_for_timeout(2500)
+    r.check(pg.locator('[data-baklock]').count() == 1, '超過 30 天沒存檔，首頁沒有被擋住')
+    r.check(pg.locator('#ov [data-dlg="n"],#ov [data-dlg="x"]').count() == 0, '存檔鎖上面有小朋友可以按掉的按鈕')
+    pg.locator('#ov [data-dlg="y"]').click()
+    pg.wait_for_timeout(500)
+    pg.locator('#ov [data-dlg="x"]').click()           # 小孩在門檻按取消
+    pg.wait_for_timeout(2500)
+    r.check(pg.locator('[data-baklock]').count() == 1, '在家長門檻按取消後，存檔鎖沒有回來')
+    pg.locator('#ov [data-dlg="y"]').click()
+    pg.wait_for_timeout(500)
+    q = pg.inner_text('#ov')
+    m = re.search(r'(\d+) × (\d+)', q)
+    if r.check(m, '沒設密碼時，門檻不是乘法題'):
+        for ch in str(int(m.group(1)) * int(m.group(2))):
+            pg.locator(f'#ov [data-k="{ch}"]').click()
+        pg.locator('#ov [data-k="✓"]').click()
+        pg.wait_for_timeout(500)
+        pg.locator('#ov [data-dlg="s"]').click()
+        pg.wait_for_timeout(2500)
+        r.check(pg.locator('#ov').count() == 0, '家長選「7 天後再提醒」後，畫面還是被擋住')
+        r.check(saved(pg).get('bakSnooze', 0) > now, '延後提醒沒有存起來')
+    r.check(not pg.errs, f'存檔鎖：程式錯誤 {pg.errs[:3]}')
+    pg.close()
