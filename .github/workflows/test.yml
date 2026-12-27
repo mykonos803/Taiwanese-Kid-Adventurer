@@ -1,0 +1,51 @@
+name: 回歸測試
+
+# 改到程式或資料就自動跑快速版回歸測試（tests/run.py --quick）。
+# 也可以在 Actions 分頁手動按「Run workflow」，選完整版。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'pet3d.js'
+      - 'sw.js'
+      - 'data/**'
+      - 'stories/**'
+      - 'tests/**'
+      - 'offline.json'
+      - '.github/workflows/test.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '完整版（多了手機、橫拿、語音掃描，約 30 分鐘）'
+        type: boolean
+        default: false
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 安裝 Playwright 與 ffmpeg
+        run: |
+          pip install playwright
+          which google-chrome || python -m playwright install --with-deps chromium
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          sudo apt-get install -y fonts-noto-cjk || true
+      - name: 跑測試
+        run: |
+          if [ "${{ inputs.full }}" = "true" ]; then python tests/run.py; else python tests/run.py --quick; fi

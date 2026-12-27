@@ -2356,7 +2356,9 @@ function whack(h){if(!h.classList.contains('up'))return;act();if(h.textContent==
 
 /* ---- 寫字練筆順（大班以上） ---- */
 const hzLoader=(ch,ok,err)=>HZ[ch]?ok(HZ[ch]):fetch(/[\u3105-\u3129]/.test(ch)?`vendor/zhuyin/${encodeURIComponent(ch)}.json`:`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`).then(r=>r.json()).then(d=>{HZ[ch]=d;ok(d)}).catch(err);
-const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,strokeAnimationSpeed:1.6,delayBetweenStrokes:250,charDataLoader:hzLoader});
+const hzOpts=()=>({padding:14,showOutline:true,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(),radicalColor:'#ef5da8',outlineColor:skin()==='space'?'#3d3a78':'#e6dcc2',highlightColor:'#ffbf1f',drawingColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(),drawingWidth:24,showHintAfterMisses:2,strokeAnimationSpeed:1.6,delayBetweenStrokes:250,charDataLoader:hzLoader,onLoadCharDataError:hzFail});
+/* 筆順資料抓不到（沒網路、還沒下載離線資料）：提示家長，不讓錯誤丟出來 */
+let hzFailT=0;function hzFail(){if(Date.now()-hzFailT<4000)return;hzFailT=Date.now();toast(navigator.onLine?'筆順資料載入失敗，請稍後再試':'沒有網路：請先在設定「離線與存檔」下載離線資料',3200)}
 function hint3(n){if(G.hinting)return;G.hinting=1;const g0=G;let k=0;const go=()=>{if(G!==g0||!['write','trace'].includes(cur)||!writer){g0.hinting=0;return}writer.highlightStroke(n,{onComplete:()=>{if(++k<3)setTimeout(go,300);else g0.hinting=0}})};go()}
 V.write=()=>{G.chars=shuffle(strokePool()).slice(0,WN());G.total=G.chars.length;return wHTML()};
 /* ---- 生字小卡：解釋＋造詞（教育部《重編國語辭典修訂本》，見 tools/build_words.py） ---- */
