@@ -140,21 +140,53 @@ def synth(t, wav):
     single_inference(PROMPT_WAV, mark(t) + '。', wav, model, conv, PROMPT_TEXT)  # 句尾多一個停頓，最後幾個字才不會被吞掉（家長回報語音不完整）
 
 
+# 語音辨識把關：BreezyVoice 偶爾會亂唸（家長聽到「久聞」「像如」）。每句做完用 Whisper 聽一遍，
+# 拼音相似度不到 0.85 就重做，最多做 3 次留最好的；最好的也不到 0.75 就不存（App 改用 iPad 語音）。
+try:
+    sys.path.insert(0, os.path.join(repo, 'tools'))
+    from asr_zh import Judge
+    judge = Judge()
+except Exception as e:  # 沒裝 faster-whisper 也能照舊產生
+    print('沒有語音辨識，不做發音把關：', e, flush=True)
+    judge = None
+POST = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,'
+
+
+def make_once(t, out, first):
+    """做一次，處理成 out；回傳是否通過靜音／長度檢查"""
+    wav = '/tmp/_raw.wav'
+    if first:
+        synth(t, wav)
+        af = POST + 'acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7'
+    else:  # 重做時直接唸整句
+        single_inference(PROMPT_WAV, mark(t) + '。', wav, model, conv, PROMPT_TEXT)
+        af = POST + 'loudnorm=I=-15:TP=-1.2:LRA=7'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', af, '-ac', '1', '-ar', '24000', out], check=True)
+    return good(out, t)
+
+
 t0 = time.time()
 for n, (i, t) in enumerate(todo, 1):
-    wav = f'/tmp/{i}.wav'
     try:
-        synth(t, wav)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,acompressor=threshold=-26dB:ratio=4:attack=4:release=80:makeup=2,loudnorm=I=-15:TP=-1.2:LRA=7',
-                        '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
-        if not good('/tmp/_a.wav', t):  # 再試一次直接唸；還是不行就不存，App 會改用 iPad 語音，不會播出空白
-            single_inference(PROMPT_WAV, mark(t) + '。', wav, model, conv, PROMPT_TEXT)
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,loudnorm=I=-15:TP=-1.2:LRA=7', '-ac', '1', '-ar', '24000', '/tmp/_a.wav'], check=True)
-            if not good('/tmp/_a.wav', t):
-                print(f'[{n}/{len(todo)}] 不合格（靜音或太短），不存 {t}', flush=True)
+        best, best_r, heard, tries = None, -1, '', 0
+        for k in range(3):
+            tries += 1
+            out = f'/tmp/_try{k}.wav'
+            if not make_once(t, out, k == 0):
                 continue
-        level(f'/tmp/_a.wav', os.path.join(vdir, i + '.mp3'))
-        print(f'[{n}/{len(todo)}] {time.time() - t0:.0f}s  {t}', flush=True)
+            if judge is None:
+                best, best_r = out, 1.0
+                break
+            r, h = judge.score(out, t)
+            if r > best_r:
+                best, best_r, heard = out, r, h
+            if r >= 0.85:
+                break
+        if best is None or best_r < 0.75:
+            print(f'[{n}/{len(todo)}] 不合格（做了 {tries} 次，辨識分數 {best_r:.2f}，聽到：{heard}），不存 {t}', flush=True)
+            continue
+        level(best, os.path.join(vdir, i + '.mp3'))
+        print(f'[{n}/{len(todo)}] {time.time() - t0:.0f}s  {best_r:.2f}  {t}' + (f'  （做了 {tries} 次）' if tries > 1 else ''), flush=True)
     except Exception as e:  # 單句失敗不影響其他句
         print(f'[{n}/{len(todo)}] 失敗 {t}: {e}', flush=True)
     if n % 10 == 0:

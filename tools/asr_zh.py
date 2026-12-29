@@ -1,0 +1,37 @@
+"""中文語音「聽寫」檢查：用 Whisper 把音檔辨識成文字，轉成拼音（不分聲調）跟原文比，回傳 0～1 的相似度。
+BreezyVoice 偶爾會亂唸（家長聽到「久聞」「像如」），產生語音時用它把關，也用來全面體檢舊音檔。
+需要：pip install faster-whisper pypinyin
+"""
+import difflib
+import os
+import re
+
+from faster_whisper import WhisperModel
+from pypinyin import lazy_pinyin
+
+# 一兩個字的辨識不可靠（沒有上下文），只看三個字以上的句子
+MIN_HAN = 3
+
+
+class Judge:
+    def __init__(self, size=None):
+        self.model = WhisperModel(size or os.environ.get('ASR_MODEL', 'small'), device='cpu', compute_type='int8')
+
+    @staticmethod
+    def han(t):
+        return ''.join(re.findall(r'[\u4e00-\u9fff]', t))
+
+    def hear(self, path):
+        # 不給提示句：提示句有時會被模型當成聽到的內容（舊版檢查出現「以下為兒童故事」）
+        segs, _ = self.model.transcribe(path, language='zh', beam_size=5, condition_on_previous_text=False)
+        return ''.join(s.text for s in segs).strip()
+
+    def score(self, path, text):
+        """回傳（相似度, 聽到的文字）。太短的句子回傳 1.0（不判斷）。"""
+        want = self.han(text)
+        heard = self.hear(path)
+        if len(want) < MIN_HAN:
+            return 1.0, heard
+        h = heard.translate(str.maketrans('0123456789', '零一二三四五六七八九'))  # 辨識結果常把數字寫成阿拉伯數字
+        a, b = lazy_pinyin(want), lazy_pinyin(self.han(h))
+        return difflib.SequenceMatcher(None, a, b).ratio(), heard

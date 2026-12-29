@@ -67,6 +67,9 @@ jobs:
           pip install -r req-cpu.txt -c cons.txt 2>&1 | tail -40 | tee -a ../repo/voice/_build.log
           # ttsfrd 的資源檔讀不到，改用 WeTextProcessing 做文字正規化
           pip uninstall -y ttsfrd ttsfrd-dependency 2>&1 | tail -2 | tee -a ../repo/voice/_build.log
+          # 語音辨識把關用（失敗也沒關係，只是不做把關）
+          echo "onnxruntime==1.16.0" >> cons.txt
+          pip install faster-whisper pypinyin -c cons.txt 2>&1 | tail -3 | tee -a ../repo/voice/_build.log || true
 
       - name: 產生語音（第 ${{ matrix.shard }} 份）
         working-directory: bv
@@ -80,7 +83,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p ../repo/voice
-          cp ../repo/tools/build_voice.py ../repo/tools/add_lines.py .
+          cp ../repo/tools/build_voice.py ../repo/tools/add_lines.py ../repo/tools/asr_zh.py .
           python3 add_lines.py
           python build_voice.py ../repo 2>&1 | tee -a ../repo/voice/_build.log
           mkdir -p ../out && cp ../repo/voice/_build.log ../out/_build_${{ matrix.shard }}.log

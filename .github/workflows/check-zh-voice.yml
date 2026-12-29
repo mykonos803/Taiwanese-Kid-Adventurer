@@ -1,7 +1,9 @@
 name: 檢查中文發音（語音辨識）
 
-# 用 Whisper 語音辨識把每個故事中文句子「聽」一遍，找出可能唸錯的，結果存到 voice/_check_zh.txt。
-# 手動執行：Actions → 檢查中文發音 → Run workflow（大約 5～10 分鐘）。
+# 用 Whisper 語音辨識把中文音檔「聽」一遍，找出可能唸錯的，結果存到 voice/_check_zh.txt。
+# 手動執行：Actions → 檢查中文發音 → Run workflow。
+#   all=yes：檢查全部音檔（分 10 台一起做，大約 20 分鐘）；no：只檢查故事句子
+#   fix=yes：把分數低於 0.75 的音檔刪掉，再跑一次「產生自然語音」就會重做（重做時會再用語音辨識把關）
 
 on:
   workflow_dispatch:
@@ -9,13 +11,24 @@ on:
       all:
         description: "檢查全部中文音檔（yes／no）"
         default: "no"
+      fix:
+        description: "刪掉唸錯的音檔，讓下次產生語音時重做（yes／no）"
+        default: "no"
 
 permissions:
   contents: write
 
+concurrency:
+  group: make-voice
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,12 +41,56 @@ jobs:
       - name: 檢查
         env:
           ALL: ${{ inputs.all }}
-        run: python tools/check_zh.py 2>&1 | tee voice/_check_zh.log
+          SHARD: ${{ matrix.shard }}/10
+          PYTHONPATH: tools
+        run: python tools/check_zh.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check-${{ matrix.shard }}
+          path: voice/_check_zh_*.tsv
+
+  collect:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+          pattern: check-*
+          merge-multiple: true
+      - name: 合併結果
+        env:
+          FIX: ${{ inputs.fix }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os
+          rows = []
+          for f in glob.glob('art/_check_zh_*.tsv'):
+              rows += [l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8') if l.strip()]
+          rows.sort(key=lambda r: float(r[0]))
+          bad = [r for r in rows if float(r[0]) < 0.85]
+          with open('voice/_check_zh.txt', 'w', encoding='utf-8') as o:
+              o.write(f'中文語音辨識檢查：可疑 {len(bad)} 個（共 {len(rows)} 句，分數越低越可能唸錯）\n')
+              for r in bad:
+                  o.write(f'{r[0]}\t{r[1]}\t應該是：{r[2]}\t聽到：{r[3] if len(r) > 3 else ""}\n')
+          print('可疑', len(bad), '/', len(rows))
+          if os.environ.get('FIX') == 'yes':
+              drop = [r for r in rows if float(r[0]) < 0.75]
+              man = json.load(open('voice/manifest.json', encoding='utf-8'))
+              for r in drop:
+                  if os.path.exists(r[1]):
+                      os.remove(r[1])
+                  man.pop(r[2], None)
+              json.dump(man, open('voice/manifest.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+              print('刪掉', len(drop), '個，下次產生語音時會重做')
+          PY
       - name: 存回 repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add voice/_check_zh.txt voice/_check_zh.log
+          git add -A voice
           git diff --cached --quiet && exit 0
           git commit -m "檢查中文發音"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
