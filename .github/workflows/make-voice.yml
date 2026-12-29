@@ -80,6 +80,7 @@ jobs:
           BOOKS: ${{ github.event.inputs.books }}
           SHARD: ${{ matrix.shard }}/20
           REDO: ${{ github.event.inputs.redo }}
+          ASR_MODEL: medium
         run: |
           set -o pipefail
           mkdir -p ../repo/voice

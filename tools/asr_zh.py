@@ -11,6 +11,8 @@ from pypinyin import lazy_pinyin
 
 # 一兩個字的辨識不可靠（沒有上下文），只看三個字以上的句子
 MIN_HAN = 3
+# 原文和辨識結果都可能有阿拉伯數字（一共4個、4月）：一律換成國字再比
+DIG = str.maketrans('0123456789', '零一二三四五六七八九')
 
 
 class Judge:
@@ -28,10 +30,10 @@ class Judge:
 
     def score(self, path, text):
         """回傳（相似度, 聽到的文字）。太短的句子回傳 1.0（不判斷）。"""
-        want = self.han(text)
+        want = self.han(text.translate(DIG))
         heard = self.hear(path)
         if len(want) < MIN_HAN:
             return 1.0, heard
-        h = heard.translate(str.maketrans('0123456789', '零一二三四五六七八九'))  # 辨識結果常把數字寫成阿拉伯數字
+        h = heard.translate(DIG)
         a, b = lazy_pinyin(want), lazy_pinyin(self.han(h))
         return difflib.SequenceMatcher(None, a, b).ratio(), heard

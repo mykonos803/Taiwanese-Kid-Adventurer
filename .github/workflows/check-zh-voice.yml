@@ -3,7 +3,8 @@ name: 檢查中文發音（語音辨識）
 # 用 Whisper 語音辨識把中文音檔「聽」一遍，找出可能唸錯的，結果存到 voice/_check_zh.txt。
 # 手動執行：Actions → 檢查中文發音 → Run workflow。
 #   all=yes：檢查全部音檔（分 10 台一起做，大約 20 分鐘）；no：只檢查故事句子
-#   fix=yes：把分數低於 0.75 的音檔刪掉，再跑一次「產生自然語音」就會重做（重做時會再用語音辨識把關）
+#   suspect=yes + model=medium：只用比較準的模型重聽上次可疑的，結果在 voice/_check_zh_recheck.txt
+#   fix=yes：把分數低於 0.75、五個字以上的音檔刪掉，再跑一次「產生自然語音」就會重做（重做時會再用語音辨識把關）
 
 on:
   workflow_dispatch:
@@ -14,6 +15,12 @@ on:
       fix:
         description: "刪掉唸錯的音檔，讓下次產生語音時重做（yes／no）"
         default: "no"
+      suspect:
+        description: "只重聽上次可疑的（yes／no），搭配 model=medium 確認"
+        default: "no"
+      model:
+        description: "Whisper 模型：small（快）／medium（比較準）"
+        default: "small"
 
 permissions:
   contents: write
@@ -41,6 +48,8 @@ jobs:
       - name: 檢查
         env:
           ALL: ${{ inputs.all }}
+          SUSPECT: ${{ inputs.suspect }}
+          ASR_MODEL: ${{ inputs.model }}
           SHARD: ${{ matrix.shard }}/10
           PYTHONPATH: tools
         run: python tools/check_zh.py
@@ -63,6 +72,7 @@ jobs:
       - name: 合併結果
         env:
           FIX: ${{ inputs.fix }}
+          SUSPECT: ${{ inputs.suspect }}
         run: |
           python3 - <<'PY'
           import glob, json, os
@@ -71,13 +81,16 @@ jobs:
               rows += [l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8') if l.strip()]
           rows.sort(key=lambda r: float(r[0]))
           bad = [r for r in rows if float(r[0]) < 0.85]
-          with open('voice/_check_zh.txt', 'w', encoding='utf-8') as o:
+          name = 'voice/_check_zh_recheck.txt' if os.environ.get('SUSPECT') == 'yes' else 'voice/_check_zh.txt'
+          with open(name, 'w', encoding='utf-8') as o:
               o.write(f'中文語音辨識檢查：可疑 {len(bad)} 個（共 {len(rows)} 句，分數越低越可能唸錯）\n')
               for r in bad:
                   o.write(f'{r[0]}\t{r[1]}\t應該是：{r[2]}\t聽到：{r[3] if len(r) > 3 else ""}\n')
           print('可疑', len(bad), '/', len(rows))
           if os.environ.get('FIX') == 'yes':
-              drop = [r for r in rows if float(r[0]) < 0.75]
+              # 只刪五個字以上的（太短的句子辨識不可靠）
+              han = lambda t: sum('\u4e00' <= c <= '\u9fff' for c in t)
+              drop = [r for r in rows if float(r[0]) < 0.75 and han(r[2]) >= 5]
               man = json.load(open('voice/manifest.json', encoding='utf-8'))
               for r in drop:
                   if os.path.exists(r[1]):

@@ -141,7 +141,7 @@ def synth(t, wav):
 
 
 # 語音辨識把關：BreezyVoice 偶爾會亂唸（家長聽到「久聞」「像如」）。每句做完用 Whisper 聽一遍，
-# 拼音相似度不到 0.85 就重做，最多做 3 次留最好的；最好的也不到 0.75 就不存（App 改用 iPad 語音）。
+# 拼音相似度不到 0.85 就重做，最多做 3 次留最好的；五個字以上、最好的也不到 0.75 就不存（App 改用 iPad 語音）。
 try:
     sys.path.insert(0, os.path.join(repo, 'tools'))
     from asr_zh import Judge
@@ -182,7 +182,8 @@ for n, (i, t) in enumerate(todo, 1):
                 best, best_r, heard = out, r, h
             if r >= 0.85:
                 break
-        if best is None or best_r < 0.75:
+        # 五個字以下辨識不可靠：仍然重做幾次挑最好的，但不會因為分數低就不存
+        if best is None or (best_r < 0.75 and len(Judge.han(t)) >= 5):
             print(f'[{n}/{len(todo)}] 不合格（做了 {tries} 次，辨識分數 {best_r:.2f}，聽到：{heard}），不存 {t}', flush=True)
             continue
         level(best, os.path.join(vdir, i + '.mp3'))

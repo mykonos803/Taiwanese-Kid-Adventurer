@@ -3,6 +3,7 @@
 
 在 GitHub Actions 執行（.github/workflows/check-zh-voice.yml）：
     ALL=yes SHARD=3/10 python tools/check_zh.py    # 檢查全部音檔的第 3 份（共 10 份）
+    SUSPECT=yes ASR_MODEL=medium ...               # 只用比較準的模型重聽上次可疑的
 結果寫到 voice/_check_zh_<份>.tsv：分數、檔案、應該是、聽到（每一句都寫，收集時再挑出可疑的）。
 ALL 不是 yes 時只檢查故事的句子。
 """
@@ -24,6 +25,9 @@ if os.environ.get('ALL') != 'yes':
         for l in s['p']:
             want.update(x.strip() for x in re.findall(r'[^。！？]*[。！？]+[」』]?|[^。！？]+$', l) if x.strip())
     keys = [k for k in keys if k in want]
+if os.environ.get('SUSPECT') == 'yes':  # 只重聽上次可疑的（用比較準的模型再確認一次）
+    sus = {l.split('\t')[2][4:] for l in open('voice/_check_zh.txt', encoding='utf-8').readlines()[1:] if l.count('\t') >= 2}
+    keys = [k for k in keys if k in sus]
 k, n = (int(x) for x in os.environ.get('SHARD', '0/1').split('/'))
 keys = keys[k::n]
 judge = Judge()
