@@ -28,13 +28,14 @@ permissions:
 
 jobs:
   tts:
-    # 一台電腦一句要好幾分鐘：分給 20 台同時做，每台做自己那一份
+    # 一台電腦一句要好幾分鐘：分給 16 台同時做，每台做自己那一份
+    # （帳號同時最多 20 台：留 4 台給網站部署和測試，不然網站要等語音做完才會更新）
     runs-on: ubuntu-22.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,7 +79,7 @@ jobs:
           LIMIT: ${{ github.event.inputs.limit }}
           EXTRA: ${{ github.event.inputs.extra }}
           BOOKS: ${{ github.event.inputs.books }}
-          SHARD: ${{ matrix.shard }}/20
+          SHARD: ${{ matrix.shard }}/16
           REDO: ${{ github.event.inputs.redo }}
           ASR_MODEL: medium
         run: |
@@ -87,8 +88,14 @@ jobs:
           cp ../repo/tools/build_voice.py ../repo/tools/add_lines.py ../repo/tools/asr_zh.py .
           python3 add_lines.py
           python build_voice.py ../repo 2>&1 | tee -a ../repo/voice/_build.log
-          mkdir -p ../out && cp ../repo/voice/_build.log ../out/_build_${{ matrix.shard }}.log
-          cd ../repo && git status --porcelain voice | awk '{print $2}' | grep '\.mp3$' | xargs -r -I{} cp {} ../out/ || true
+
+      # 另外一步、一定會跑：做到一半被取消或超時，已經做好的音檔也會留下來
+      - name: 收集這台做好的音檔
+        if: always()
+        working-directory: repo
+        run: |
+          mkdir -p ../out && cp voice/_build.log ../out/_build_${{ matrix.shard }}.log 2>/dev/null || true
+          git status --porcelain voice | awk '{print $2}' | grep '\.mp3$' | xargs -r -I{} cp {} ../out/ || true
           ls ../out | wc -l
 
       - uses: actions/upload-artifact@v4
