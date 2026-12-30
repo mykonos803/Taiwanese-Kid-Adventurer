@@ -804,6 +804,8 @@ function zySplit(p){const [t,l]=p;if(l&&/^en/.test(l)||S.set.zymoe===false||type
  if(!out.length)return [p];out.push(buf);return out.map(f=>f.replace(/^[，。！？、：\s「」]+|[，。！？、：\s「」]+$/g,'')).filter(f=>f).map(f=>[f,l,1])}  /* 第三格 1：唸完停一下，「ㄔ，ㄨ，出」才不會連成一串（家長回報） */
 /* 長句沒有整句語音時，拆成一句一句找（長句語音容易吞字，產生時改成一句一句做） */
 function vSplit(p){const [t,l]=p;if(/^en/.test(l||'')||!VOICE||VOICE[t]||CUST[t])return [p];const ss=stSplit(t);return ss.length>1&&ss.some(x=>VOICE[x])?ss.map(x=>[x,l]):[p]}
+/* 測試用：這段話播放時每一小段有沒有自然語音（跟 say 的找檔規則一樣） */
+function vPlan(parts){return parts.flatMap(zySplit).flatMap(vSplit).map(([t0,l])=>{const zh=!/^en/.test(l||'zh-TW');if(!zh)return [t0,l,1];const t=speakText(t0),ks=/[\u3105-\u3129]/.test(t0)?symKey(t0):null;return [t0,'zh',zyMoe(t0)||CUST[t0]||(ks&&VOICE[ks])||VOICE[t0]||VOICE[t]?1:0]})}
 function say(parts,bird){parts=parts.flatMap(zySplit).flatMap(vSplit);BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
  const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l,gap]=parts[i++];const lang=l||'zh-TW';const go=gap&&i<parts.length?()=>setTimeout(next,380):next;const zh=!/^en/.test(lang);const lv=/^[A-Za-z]$/.test(t0)&&((S.set.lvar||{})[t0.toLowerCase()]||(realOn(t0.toLowerCase())?'L4':''));const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?(lv==='tts'?'_none':(lv||'L')+'-'+t0.toLowerCase()):/\s/.test(t0.trim())&&!ENV['W-'+t0.trim().toLowerCase()]?'S-'+djb(t0.trim()):'W-'+t0.trim().toLowerCase();
   const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const file=zh?(zyMoe(t0)||CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t0]||VOICE[t])):ENV[ek];/* 先用原文找（語音清單存的是原文，例：餅乾、單字「肺」），再用替換破音字後的文字找 */
@@ -1298,7 +1300,7 @@ async function loadBook(){const p=P();const c=hzCfg(p),sem=p?hzSem(p):0;const se
 const blIds=()=>{if(!BOOK)return[];const sel=(hzCfg().bl||[]).filter(i=>BOOK.lessons.some(l=>l.id===i));return sel.length?sel:BOOK.lessons.map(l=>l.id)};
 function pool(){if(!BOOK)return LESSONS.filter((_,i)=>S.set.lessons.includes(i)).flatMap(l=>l.c);
  const ids=blIds(),ns=new Set(BOOK.noStroke||[]),out=[];
- for(const l of BOOK.lessons)if(ids.includes(l.id))for(const c of l.chars){const q=BOOK.questions.find(q=>q.a===c&&q.l===l.id);out.push([c,(q&&q.z)||BOOK.zy[c]||'',q?q.s.replace('___','＿'):'＿',l.id,ns.has(c)])}
+ for(const l of BOOK.lessons)if(ids.includes(l.id))for(const c of l.chars){const q=BOOK.questions.find(q=>q.a===c&&q.l===l.id);out.push([c,(q&&q.z)||BOOK.zy[c]||'',q?q.s.replaceAll('___','＿'):'＿',l.id,ns.has(c)])}
  return out.length?out:LESSONS.flatMap(l=>l.c)}
 const strokePool=()=>{const p=pool().filter(c=>!c[4]);return p.length?p:LESSONS.flatMap(l=>l.c)};
 const allChars=()=>BOOK?BOOK.lessons.flatMap(l=>l.chars.map(c=>[c,BOOK.zy[c]||''])):LESSONS.flatMap(l=>l.c);
@@ -1503,7 +1505,7 @@ function genRad(){const L=LV(),known=new Set(allChars().map(v=>v[0]));
 
 /* 聽詞選詞語：唸一個課本裡的詞，從幾個詞裡找出寫對的那個（程度高時，錯的選項跟答案有一個字一樣，要兩個字都看清楚） */
 const W1='一起 我們 他們 你們 今天 明天 早上 晚上 下雨 上學 下課 老師 同學 朋友 喜歡 唱歌 開心 火車 汽車 小狗 小貓 花園 公園 蘋果 果汁 太陽 月亮 星星 天空 白雲 大家 爸爸 媽媽 哥哥 妹妹 學校 書包 大象 小鳥 草地'.split(' ');
-function hzWords(){if(!BOOK)return W1;const ids=blIds(),ws=BOOK.questions.filter(q=>ids.includes(q.l)).map(q=>q.s.replace('___',q.a)).filter(w=>/^[\u4e00-\u9fff]{2,3}$/.test(w));const u=[...new Set(ws)];return u.length>=6?u:W1}
+function hzWords(){if(!BOOK)return W1;const ids=blIds(),ws=BOOK.questions.filter(q=>ids.includes(q.l)).map(q=>q.s.replaceAll('___',q.a)).filter(w=>/^[\u4e00-\u9fff]{2,3}$/.test(w));const u=[...new Set(ws)];return u.length>=6?u:W1}
 function genHearWord(){const L=LV(),all=hzWords(),w=pick(all),n=L>=1?3:2;
  const same=all.filter(x=>x!==w&&x.length===w.length),near=same.filter(x=>[...x].some(c=>w.includes(c)));
  let ws=[];if(L>=1&&near.length)ws.push(pick(near));ws=ws.concat(others(same.filter(x=>!ws.includes(x)),w,n-ws.length));
@@ -1633,7 +1635,7 @@ const GAMES={
   {id:'h8',n:'聽詞選詞語',ic:'@spk',min:1,gen:genHearWord},
   {id:'h9',n:'短文閱讀',ic:'@book',min:1,gen:genRead},
   {id:'st',n:'讀故事',ic:'📚',story:1,gen(){return storyQ()}},
-  {id:'h2',n:'看詞語填空',ic:'字＿',min:2,gen(){if(BOOK){const q=bookQ(),z=(q.z||BOOK.zy[q.a]||'').replace(/\s/g,'');const s=esc(q.s).replace('___',blankZy(z));return{item:q.a,why:`要填「<b>${esc(q.a)}</b>」：${esc(q.s.replace('___',q.a))}`,say:[['空格裡要填哪一個字？']],ansSay:[q.s.replace('___',q.a)],prompt:`<div class="sent">${s}</div>`,...opts(q.a,q.d.slice(0,3))}}const c=pick(pool());const w=others(LESSONS.flatMap(l=>l.c),c,2,v=>v[0]);const s=esc(c[2]).replace('＿',blankZy(c[1]));return{item:c[0],why:`要填「<b>${c[0]}</b>」：${esc(c[2].replace('＿',c[0]))}`,say:[['空格裡要填哪一個字？']],ansSay:[c[2].replace('＿',c[0])],prompt:`<div class="sent">${s}</div>`,...opts(c[0],w.map(v=>v[0]))}}}]};
+  {id:'h2',n:'看詞語填空',ic:'字＿',min:2,gen(){if(BOOK){const q=bookQ(),z=(q.z||BOOK.zy[q.a]||'').replace(/\s/g,'');const s=esc(q.s).replaceAll('___',blankZy(z));return{item:q.a,why:`要填「<b>${esc(q.a)}</b>」：${esc(q.s.replaceAll('___',q.a))}`,say:[['空格裡要填哪一個字？']],ansSay:[q.s.replaceAll('___',q.a)],prompt:`<div class="sent">${s}</div>`,...opts(q.a,q.d.slice(0,3))}}const c=pick(pool());const w=others(LESSONS.flatMap(l=>l.c),c,2,v=>v[0]);const s=esc(c[2]).replace('＿',blankZy(c[1]));return{item:c[0],why:`要填「<b>${c[0]}</b>」：${esc(c[2].replace('＿',c[0]))}`,say:[['空格裡要填哪一個字？']],ansSay:[c[2].replace('＿',c[0])],prompt:`<div class="sent">${s}</div>`,...opts(c[0],w.map(v=>v[0]))}}}]};
 /* ====== 題型變化：同一個難度，換不同的問法（反過來問、判斷對不對、找錯、記憶、比較），每個遊戲都不會只有一種題目 ======
    每個遊戲原本的題型＋下面的變化題型一起輪流出，不會連續出同一種；t = 需要的階級（0～4，跟 pickFmt 一樣） */
 const OX=(truth)=>{const o=['對','不對'];return{opts:o,ans:truth?0:1,labels:['⭕ 對','❌ 不對']}};
@@ -1775,7 +1777,7 @@ const VAR={
   {t:1,f(){const c=pick(pool()),yes=Math.random()<.5,s=yes?c:pick(allChars().filter(v=>v[0]!==c[0]&&v[1]!==c[1]));
    return{item:c[0],rep:[[s[0]]],say:[['我唸'],[s[0]],['對不對？']],ok:[[yes?`對，是${c[0]}`:`不對，這是${c[0]}`]],prompt:`<div class="big" style="font-size:96px">${c[0]}</div><div class="ask">我唸的對不對？</div>`,why:yes?`對，<b>${c[0]}</b> 唸 ${c[1]}`:`剛剛唸的是「${s[0]}」，這個字是 <b>${c[0]}</b>，唸 ${c[1]}`,...OX(yes)}}}],
  h2:[
-  {t:0,f(){if(!BOOK)NOPE();const q=bookQ();const words=[q.a,...q.d.slice(0,NW())].map(x=>q.s.replace('___',x));const r=words[0];
+  {t:0,f(){if(!BOOK)NOPE();const q=bookQ();const words=[q.a,...q.d.slice(0,NW())].map(x=>q.s.replaceAll('___',x));const r=words[0];
    return{item:q.a,say:[['哪一個詞是對的？']],ansSay:[r],ok:[[r]],prompt:`<div class="ask big2">哪一個詞<b class="hl">寫對了</b>？</div>`,why:`是「<b>${r}</b>」`,...opts(r,words.slice(1))}}}]
 };
 /* 把變化題型接到遊戲上：原本的題型比重 1.5，其他各 1；大多不會連續兩題同一種，但也不是固定輪流 */
@@ -2416,7 +2418,7 @@ function mark(el,ok){el.classList.add(ok?'ok':'no',ok?'pop':'shake');el.insertAd
    第二次答錯 → 標出正確答案、說明為什麼，4 秒後才能按「下一題」，這題最後會再出一次。
    星星在整關結束才給：答對不到六成，這關沒有星星。 */
 const LOCK1=2500,LOCK2=4000,DWELL=3000;
-window.__shop=()=>SHOP;window.__amb=()=>AMB;window.__ambTap=(x,y)=>ambTap(x,y);window.__petNudge=()=>petNudge();window.__pets=n=>{if(n!==undefined)HOUSET=n;return HOUSET};/* 體檢用（tools/audit 的測試）：讀資料表、把播放和 iPad 語音換成記錄器 */window.__aud={g:()=>G,t:()=>({BABY,BNUM,GAMES,RULES,BTIPS,GLV,GEM,COVER,LEARN,ETH,P,say,VQ,RADG,RADX,RDS}),hook:(ps,tt)=>{playSrc=ps;tts=tt}};window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{const b=brkOf();if(n!==undefined){b.n=n;b.t=t}return b.n};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
+window.__shop=()=>SHOP;window.__amb=()=>AMB;window.__ambTap=(x,y)=>ambTap(x,y);window.__petNudge=()=>petNudge();window.__pets=n=>{if(n!==undefined)HOUSET=n;return HOUSET};/* 體檢用（tools/audit 的測試）：讀資料表、把播放和 iPad 語音換成記錄器 */window.__aud={g:()=>G,t:()=>({BABY,BNUM,GAMES,RULES,BTIPS,GLV,GEM,COVER,LEARN,ETH,P,say,VQ,RADG,RADX,RDS,vPlan}),hook:(ps,tt)=>{playSrc=ps;tts=tt}};window.__games=()=>GAMES;window.__var=()=>VAR;window.__rest=n=>{RESTT=n};window.__P=()=>P();window.__feed=e=>feed(P(),e);window.__brk=(n,t)=>{const b=brkOf();if(n!==undefined){b.n=n;b.t=t}return b.n};window.__lv=l=>{P().level=l;P().band=[0,3,4][l];P().sl={}};window.__tier=(id,t)=>{P().gt=P().gt||{};P().gt[id]=t};window.__q=()=>G&&G.q;window.__g=()=>G;
 function whyHTML(q){const a=q.labels?q.labels[q.ans]:q.lab?esc(q.lab(q.opts[q.ans])):esc(q.opts[q.ans]);return `<div class="why pop"><small>為什麼？</small><div class="wy">${q.why||`答案是 <b>${a}</b>`}</div>${q.whyAnim||''}</div>`}
 function lockOpts(ms){const os=[...app.querySelectorAll('.opt')];os.forEach(b=>b.classList.add('wait'));const card=app.querySelector('.card.q');if(card){card.classList.remove('think');void card.offsetWidth;card.style.setProperty('--wt',ms+'ms');card.classList.add('think')}
  const g0=G;setTimeout(()=>{if(G!==g0)return;os.forEach(b=>b.classList.remove('wait'));if(card)card.classList.remove('think')},ms)}

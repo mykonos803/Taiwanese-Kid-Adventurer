@@ -37,7 +37,7 @@ for i, t in enumerate(keys, 1):
     if not os.path.exists(f) or not judge.han(t):
         continue
     r, heard = judge.score(f, t)
-    out.write(f'{r:.2f}\t{f}\t{t}\t{heard}\n')
+    out.write(f'{r:.2f}\t{f}\t{t}\t{heard}\t{judge.tone(t, heard):.2f}\n')
     out.flush()
     print(f'[{i}/{len(keys)}] {"ok" if r >= 0.85 else "??"} {r:.2f}  {t}  聽到：{heard}', flush=True)
 out.close()

@@ -23,6 +23,7 @@ def run(r):
             pg = B.page(vp)
             open_app(pg, [player()], set={"limit": 600, "brk": False},
                      days={"p1": {DK: {"app": 1, "study": 1, "bonus": 0, "subj": {}, "items": {}, "wrongs": {}}}})
+            pg.evaluate("window.__vmiss=[]")  # 記錄沒有自然語音、改用 iPad 語音唸的句子
             table = pg.evaluate("Object.fromEntries(Object.entries(__aud.t().GAMES).map(([k,v])=>[k,v.filter(g=>!g.custom&&g.id!=='st').map(g=>g.id)]))")
             total = 0
             for sj, ids in table.items():
@@ -61,6 +62,10 @@ def run(r):
                             r.warn(f'{tag}：{len(items)} 題裡有重複 {items}')
                     except Exception as e:
                         r.fail(f'{tag}：{str(e)[:160]}')
+            miss = pg.evaluate("[...new Set((window.__vmiss||[]).map(x=>x[1]+'\\t'+x[0]))]")
+            if miss:
+                open(os.path.join(os.path.dirname(__file__), f'_vmiss_{vname}.txt'), 'w', encoding='utf-8').write('\n'.join(sorted(miss)) + '\n')
+                r.warn(f'{vname}：玩的過程有 {len(miss)} 句沒有自然語音、用 iPad 語音唸（清單在 tests/_vmiss_{vname}.txt）')
             r.check(total >= 50 or os.environ.get('TKA_ONLY'), f'{vname}：只找到 {total} 個遊戲')
             r.check(not pg.errs, f'{vname}：程式錯誤 {pg.errs[:3]}')
             pg.close()

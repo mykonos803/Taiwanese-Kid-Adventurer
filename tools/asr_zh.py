@@ -7,7 +7,7 @@ import os
 import re
 
 from faster_whisper import WhisperModel
-from pypinyin import lazy_pinyin
+from pypinyin import Style, lazy_pinyin
 
 # 一兩個字的辨識不可靠（沒有上下文），只看三個字以上的句子
 MIN_HAN = 3
@@ -37,3 +37,12 @@ class Judge:
         h = heard.translate(DIG)
         a, b = lazy_pinyin(want), lazy_pinyin(self.han(h))
         return difflib.SequenceMatcher(None, a, b).ratio(), heard
+
+    def tone(self, text, heard):
+        """帶聲調再比一次（只當參考）：音節對但聲調不同，可能是破音字唸錯（例如「長大」唸成ㄔㄤˊ）。"""
+        want = self.han(text.translate(DIG))
+        if len(want) < MIN_HAN:
+            return 1.0
+        a = lazy_pinyin(want, style=Style.TONE3, neutral_tone_with_five=True)
+        b = lazy_pinyin(self.han(heard.translate(DIG)), style=Style.TONE3, neutral_tone_with_five=True)
+        return difflib.SequenceMatcher(None, a, b).ratio()
