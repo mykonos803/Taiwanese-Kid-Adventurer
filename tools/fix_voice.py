@@ -29,7 +29,7 @@ def process(path, target, squeeze):
         af.append('silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-42dB:stop_silence=0.3,apad=pad_dur=0.15')
     cur = lufs(path)
     gain = 0 if cur is None or cur < -60 or target is None else max(-8, min(24, target - cur))
-    af.append(f'volume={gain:.1f}dB,alimiter=limit=0.84:level=false')
+    af.append(f'volume={gain:.1f}dB,alimiter=limit={os.environ.get("LIMIT", "0.84")}:level=false')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-af', ','.join(af),
                     '-ac', '1', '-ar', '24000', '-b:a', '48k', tmp], check=True)
     os.replace(tmp, path)

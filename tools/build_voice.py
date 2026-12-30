@@ -149,7 +149,8 @@ try:
 except Exception as e:  # 沒裝 faster-whisper 也能照舊產生
     print('沒有語音辨識，不做發音把關：', e, flush=True)
     judge = None
-POST = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,apad=pad_dur=0.15,'
+# 句中停頓超過 0.5 秒的縮成約 0.8 秒：BreezyVoice 常在逗號停 1～2 秒，聽起來卡住，語音辨識也常在那裡就停（誤判成漏唸）
+POST = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.3,areverse,silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-42dB:stop_silence=0.3,apad=pad_dur=0.15,'
 
 
 def make_once(t, out, first):

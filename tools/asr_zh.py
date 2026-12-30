@@ -25,7 +25,8 @@ class Judge:
 
     def hear(self, path):
         # 不給提示句：提示句有時會被模型當成聽到的內容（舊版檢查出現「以下為兒童故事」）
-        segs, _ = self.model.transcribe(path, language='zh', beam_size=5, condition_on_previous_text=False)
+        segs, _ = self.model.transcribe(path, language='zh', beam_size=5, condition_on_previous_text=False,
+                                         vad_filter=True, vad_parameters={'min_silence_duration_ms': 300})  # 跳過停頓，不會聽到一半就停
         return ''.join(s.text for s in segs).strip()
 
     def score(self, path, text):
