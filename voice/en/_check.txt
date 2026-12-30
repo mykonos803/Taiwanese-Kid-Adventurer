@@ -1,43 +1,48 @@
-語音辨識檢查：可疑 42 個（單字 312、句子 50）
-W-an	應該是：an	聽到：a single word for children
-W-at	應該是：at	聽到：a single word for a child is a word for that
+語音辨識檢查：可疑 47 個（單字 313、句子 50）
+W-am	應該是：am	聽到：m
+W-an	應該是：an	聽到：n
+W-at	應該是：at	聽到：a single word for a child
 W-ate	應該是：ate	聽到：
 W-ball	應該是：ball	聽到：bomb
 W-bear	應該是：bear	聽到：there
 W-bed	應該是：bed	聽到：that
 W-been	應該是：been	聽到：ben
+W-best	應該是：best	聽到：fast
+W-big	應該是：big	聽到：bic
+W-book	應該是：book	聽到：fuck
 W-bread	應該是：bread	聽到：brett
 W-but	應該是：but	聽到：butt
 W-did	應該是：did	聽到：dead
 W-dog	應該是：dog	聽到：doc
+W-duck	應該是：duck	聽到：doc
 W-eight	應該是：eight	聽到：
-W-far	應該是：far	聽到：fine
+W-far	應該是：far	聽到：fun
 W-five	應該是：five	聽到：
-W-full	應該是：full	聽到：fuck
-W-get	應該是：get	聽到：gat
-W-give	應該是：give	聽到：gef
-W-has	應該是：has	聽到：case
+W-full	應該是：full	聽到：fk
+W-get	應該是：get	聽到：gatt
+W-give	應該是：give	聽到：deaf
+W-he	應該是：he	聽到：here
+W-if	應該是：if	聽到：f
 W-know	應該是：know	聽到：now
+W-live	應該是：live	聽到：lie
 W-no	應該是：no	聽到：now
-W-of	應該是：of	聽到：love
 W-our	應該是：our	聽到：hour
 W-pick	應該是：pick	聽到：pec
 W-plane	應該是：plane	聽到：plain
-W-pull	應該是：pull	聽到：pop
-W-red	應該是：red	聽到：wret
+W-pull	應該是：pull	聽到：pump
+W-red	應該是：red	聽到：rhett
 W-said	應該是：said	聽到：sad
-W-saw	應該是：saw	聽到：suck
-W-shall	應該是：shall	聽到：a single english word for children is a single english word for child
+W-saw	應該是：saw	聽到：sare
+W-shall	應該是：shall	聽到：ciao
+W-shoe	應該是：shoe	聽到：shew
 W-sit	應該是：sit	聽到：set
 W-six	應該是：six	聽到：sex
-W-sun	應該是：sun	聽到：son
 W-ten	應該是：ten	聽到：
 W-the	應該是：the	聽到：bye
-W-too	應該是：too	聽到：a single english word for children
-W-two	應該是：two	聽到：a single english word for children
+W-up	應該是：up	聽到：of
+W-upon	應該是：upon	聽到：a pawn
 W-whale	應該是：whale	聽到：wail
 W-will	應該是：will	聽到：well
 W-would	應該是：would	聽到：what
-S-57e06870	應該是：Turn on the light.	聽到：it turned on the light	少了：turn
 S-6368a780	應該是：Come and play.	聽到：common play	少了：come and
 S-83701485	應該是：The leaf will fall.	聽到：a leaf will fall	少了：the
