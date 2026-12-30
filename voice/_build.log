@@ -1,248 +1,3 @@
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
-  warnings.warn(
-model /home/runner/.cache/huggingface/hub/models--MediaTek-Research--BreezyVoice-300M/snapshots/e33b502e0ac21c16b0ee0d00df66ac3fa737393d
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 听[:ㄊㄧㄥ1]音选[:ㄒㄩㄢ3]图[:ㄊㄨ2]、听[:ㄊㄧㄥ1]英文,点[:ㄉㄧㄢ3]出对[:ㄉㄨㄟ4]的图[:ㄊㄨ2]片、、
-Synthesizing: 听[:ㄊㄧㄥ1]音选[:ㄒㄩㄢ3]图[:ㄊㄨ2]、听[:ㄊㄧㄥ1]英文,点[:ㄉㄧㄢ3]出对[:ㄉㄨㄟ4]的图[:ㄊㄨ2]片、、
-Elapsed time: 390.8372993469238
-Generated audio length: 5.88625850340136 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 听[:ㄊㄧㄥ1]音选[:ㄒㄩㄢ3]图[:ㄊㄨ2]、听[:ㄊㄧㄥ1]英文,点[:ㄉㄧㄢ3]出对[:ㄉㄨㄟ4]的图[:ㄊㄨ2]片、、
-Synthesizing: 听[:ㄊㄧㄥ1]音选[:ㄒㄩㄢ3]图[:ㄊㄨ2]、听[:ㄊㄧㄥ1]英文,点[:ㄉㄧㄢ3]出对[:ㄉㄨㄟ4]的图[:ㄊㄨ2]片、、
-Elapsed time: 341.0348381996155
-Generated audio length: 5.445079365079365 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 听[:ㄊㄧㄥ1]音选[:ㄒㄩㄢ3]图[:ㄊㄨ2]、听[:ㄊㄧㄥ1]英文,点[:ㄉㄧㄢ3]出对[:ㄉㄨㄟ4]的图[:ㄊㄨ2]片、、
-Synthesizing: 听[:ㄊㄧㄥ1]音选[:ㄒㄩㄢ3]图[:ㄊㄨ2]、听[:ㄊㄧㄥ1]英文,点[:ㄉㄧㄢ3]出对[:ㄉㄨㄟ4]的图[:ㄊㄨ2]片、、
-Elapsed time: 393.3038237094879
-Generated audio length: 6.408707482993197 seconds
-Generated voice saved to /tmp/_raw.wav
-[1/22] 不合格（做了 3 次，辨識分數 0.50，聽到：听音选图使不闻），不存 聽音選圖。聽英文，點出對的圖片。
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 得,弟弟的得、
-Synthesizing: 得,弟弟的得、
-Elapsed time: 115.96840739250183
-Generated audio length: 1.2887074829931973 seconds
-Generated voice saved to /tmp/_raw.wav
-[2/22] 1270s  1.00  得，弟弟的得
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 这[:ㄓㄜ4]次的目标[:ㄅㄧㄠ1]是,鹅[:ㄜ2],肚子饿[:ㄜ4]的鹅[:ㄜ2]、、
-Synthesizing: 这[:ㄓㄜ4]次的目标[:ㄅㄧㄠ1]是,鹅[:ㄜ2],肚子饿[:ㄜ4]的鹅[:ㄜ2]、、
-Elapsed time: 224.21695733070374
-Generated audio length: 3.4017233560090703 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 这[:ㄓㄜ4]次的目标[:ㄅㄧㄠ1]是,鹅[:ㄜ2],肚子饿[:ㄜ4]的鹅[:ㄜ2]、、
-Synthesizing: 这[:ㄓㄜ4]次的目标[:ㄅㄧㄠ1]是,鹅[:ㄜ2],肚子饿[:ㄜ4]的鹅[:ㄜ2]、、
-Elapsed time: 421.90689992904663
-Generated audio length: 6.8382766439909295 seconds
-Generated voice saved to /tmp/_raw.wav
-[3/22] 1931s  0.86  這次的目標是：鵝，肚子餓的鵝。  （做了 2 次）
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 注音照笔[:ㄅㄧ3]顺[:ㄕㄨㄣ4]写[:ㄒㄧㄝ3]、先看一次怎么[:ㄧㄠ1]写[:ㄒㄧㄝ3],再照顺[:ㄕㄨㄣ4]序一笔[:ㄅㄧ3]一笔[:ㄅㄧ3]写[:ㄒㄧㄝ3]、写[:ㄒㄧㄝ3]错[:ㄘㄨㄛ4]会[:ㄏㄨㄟ4]出现[:ㄒㄧㄢ4]黄[:ㄏㄨㄤ2]色提示、、
-Synthesizing: 注音照笔[:ㄅㄧ3]顺[:ㄕㄨㄣ4]写[:ㄒㄧㄝ3]、先看一次怎么[:ㄧㄠ1]写[:ㄒㄧㄝ3],再照顺[:ㄕㄨㄣ4]序一笔[:ㄅㄧ3]一笔[:ㄅㄧ3]写[:ㄒㄧㄝ3]、写[:ㄒㄧㄝ3]错[:ㄘㄨㄛ4]会[:ㄏㄨㄟ4]出现[:ㄒㄧㄢ4]黄[:ㄏㄨㄤ2]色提示、、
-Elapsed time: 693.5507998466492
-Generated audio length: 10.541859410430838 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 注音照笔[:ㄅㄧ3]顺[:ㄕㄨㄣ4]写[:ㄒㄧㄝ3]、先看一次怎么[:ㄧㄠ1]写[:ㄒㄧㄝ3],再照顺[:ㄕㄨㄣ4]序一笔[:ㄅㄧ3]一笔[:ㄅㄧ3]写[:ㄒㄧㄝ3]、写[:ㄒㄧㄝ3]错[:ㄘㄨㄛ4]会[:ㄏㄨㄟ4]出现[:ㄒㄧㄢ4]黄[:ㄏㄨㄤ2]色提示、、
-Synthesizing: 注音照笔[:ㄅㄧ3]顺[:ㄕㄨㄣ4]写[:ㄒㄧㄝ3]、先看一次怎么[:ㄧㄠ1]写[:ㄒㄧㄝ3],再照顺[:ㄕㄨㄣ4]序一笔[:ㄅㄧ3]一笔[:ㄅㄧ3]写[:ㄒㄧㄝ3]、写[:ㄒㄧㄝ3]错[:ㄘㄨㄛ4]会[:ㄏㄨㄟ4]出现[:ㄒㄧㄢ4]黄[:ㄏㄨㄤ2]色提示、、
-Elapsed time: 728.4631736278534
-Generated audio length: 10.948208616780045 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 注音照笔[:ㄅㄧ3]顺[:ㄕㄨㄣ4]写[:ㄒㄧㄝ3]、先看一次怎么[:ㄧㄠ1]写[:ㄒㄧㄝ3],再照顺[:ㄕㄨㄣ4]序一笔[:ㄅㄧ3]一笔[:ㄅㄧ3]写[:ㄒㄧㄝ3]、写[:ㄒㄧㄝ3]错[:ㄘㄨㄛ4]会[:ㄏㄨㄟ4]出现[:ㄒㄧㄢ4]黄[:ㄏㄨㄤ2]色提示、、
-Synthesizing: 注音照笔[:ㄅㄧ3]顺[:ㄕㄨㄣ4]写[:ㄒㄧㄝ3]、先看一次怎么[:ㄧㄠ1]写[:ㄒㄧㄝ3],再照顺[:ㄕㄨㄣ4]序一笔[:ㄅㄧ3]一笔[:ㄅㄧ3]写[:ㄒㄧㄝ3]、写[:ㄒㄧㄝ3]错[:ㄘㄨㄛ4]会[:ㄏㄨㄟ4]出现[:ㄒㄧㄢ4]黄[:ㄏㄨㄤ2]色提示、、
-Elapsed time: 725.7255473136902
-Generated audio length: 10.95981859410431 seconds
-Generated voice saved to /tmp/_raw.wav
-[4/22] 不合格（做了 3 次，辨識分數 0.37，聽到：注音照逼順邪獸匹唯有分賽此主啊進到順序百順先克），不存 注音照筆順寫。先看一次怎麼寫，再照順序一筆一筆寫。寫錯會出現黃色提示。
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 他们[:ㄇㄣ5]跑呀跑,跑呀跑,跑了好多好多天、、
-Synthesizing: 他们[:ㄇㄣ5]跑呀跑,跑呀跑,跑了好多好多天、、
-Elapsed time: 218.50655674934387
-Generated audio length: 3.2043537414965986 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 他们[:ㄇㄣ5]跑呀跑,跑呀跑,跑了好多好多天、、
-Synthesizing: 他们[:ㄇㄣ5]跑呀跑,跑呀跑,跑了好多好多天、、
-Elapsed time: 290.59753012657166
-Generated audio length: 4.702040816326531 seconds
-Generated voice saved to /tmp/_raw.wav
-[5/22] 4628s  0.93  他們跑呀跑，跑呀跑，跑了好多好多天。  （做了 2 次）
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 读[:ㄉㄨ2]故事、选[:ㄒㄩㄢ3]一本故事书[:ㄕㄨ1],一页[:ㄧㄝ4]一页[:ㄧㄝ4]读[:ㄉㄨ2](会[:ㄏㄨㄟ4]念给[:ㄍㄟ3]你听[:ㄊㄧㄥ1]),读[:ㄉㄨ2]完回答问[:ㄨㄣ4]题[:ㄊㄧ2]、、
-Synthesizing: 读[:ㄉㄨ2]故事、选[:ㄒㄩㄢ3]一本故事书[:ㄕㄨ1],一页[:ㄧㄝ4]一页[:ㄧㄝ4]读[:ㄉㄨ2](会[:ㄏㄨㄟ4]念给[:ㄍㄟ3]你听[:ㄊㄧㄥ1]),读[:ㄉㄨ2]完回答问[:ㄨㄣ4]题[:ㄊㄧ2]、、
-Elapsed time: 530.4315686225891
-Generated audio length: 8.277913832199546 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 读[:ㄉㄨ2]故事、选[:ㄒㄩㄢ3]一本故事书[:ㄕㄨ1],一页[:ㄧㄝ4]一页[:ㄧㄝ4]读[:ㄉㄨ2](会[:ㄏㄨㄟ4]念给[:ㄍㄟ3]你听[:ㄊㄧㄥ1]),读[:ㄉㄨ2]完回答问[:ㄨㄣ4]题[:ㄊㄧ2]、、
-Synthesizing: 读[:ㄉㄨ2]故事、选[:ㄒㄩㄢ3]一本故事书[:ㄕㄨ1],一页[:ㄧㄝ4]一页[:ㄧㄝ4]读[:ㄉㄨ2](会[:ㄏㄨㄟ4]念给[:ㄍㄟ3]你听[:ㄊㄧㄥ1]),读[:ㄉㄨ2]完回答问[:ㄨㄣ4]题[:ㄊㄧ2]、、
-Elapsed time: 540.4712998867035
-Generated audio length: 8.579773242630386 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 读[:ㄉㄨ2]故事、选[:ㄒㄩㄢ3]一本故事书[:ㄕㄨ1],一页[:ㄧㄝ4]一页[:ㄧㄝ4]读[:ㄉㄨ2](会[:ㄏㄨㄟ4]念给[:ㄍㄟ3]你听[:ㄊㄧㄥ1]),读[:ㄉㄨ2]完回答问[:ㄨㄣ4]题[:ㄊㄧ2]、、
-Synthesizing: 读[:ㄉㄨ2]故事、选[:ㄒㄩㄢ3]一本故事书[:ㄕㄨ1],一页[:ㄧㄝ4]一页[:ㄧㄝ4]读[:ㄉㄨ2](会[:ㄏㄨㄟ4]念给[:ㄍㄟ3]你听[:ㄊㄧㄥ1]),读[:ㄉㄨ2]完回答问[:ㄨㄣ4]题[:ㄊㄧ2]、、
-Elapsed time: 524.3870565891266
-Generated audio length: 8.324353741496598 seconds
-Generated voice saved to /tmp/_raw.wav
-[6/22] 不合格（做了 3 次，辨識分數 0.63，聽到：读故事 选一本故事毕业一夜 读古 名丸），不存 讀故事。選一本故事書，一頁一頁讀（會唸給你聽），讀完回答問題。
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 为[:ㄨㄟ4]什么[:ㄧㄠ1]大人总[:ㄗㄨㄥ3]是说[:ㄕㄨㄛ1]等一下,等一下?、
-Synthesizing: 为[:ㄨㄟ4]什么[:ㄧㄠ1]大人总[:ㄗㄨㄥ3]是说[:ㄕㄨㄛ1]等一下,等一下?
-Synthesizing: 、
-Elapsed time: 266.6325464248657
-Generated audio length: 3.2043537414965986 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 为[:ㄨㄟ4]什么[:ㄧㄠ1]大人总[:ㄗㄨㄥ3]是说[:ㄕㄨㄛ1]等一下,等一下?、
-Synthesizing: 为[:ㄨㄟ4]什么[:ㄧㄠ1]大人总[:ㄗㄨㄥ3]是说[:ㄕㄨㄛ1]等一下,等一下?
-Synthesizing: 、
-Elapsed time: 269.83978271484375
-Generated audio length: 3.2275736961451247 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 为[:ㄨㄟ4]什么[:ㄧㄠ1]大人总[:ㄗㄨㄥ3]是说[:ㄕㄨㄛ1]等一下,等一下?、
-Synthesizing: 为[:ㄨㄟ4]什么[:ㄧㄠ1]大人总[:ㄗㄨㄥ3]是说[:ㄕㄨㄛ1]等一下,等一下?
-Synthesizing: 、
-Elapsed time: 296.9360899925232
-Generated audio length: 3.5294331065759637 seconds
-Generated voice saved to /tmp/_raw.wav
-[7/22] 不合格（做了 3 次，辨識分數 0.73，聽到：為什麼大人總是說），不存 為什麼大人總是說「等一下，等一下」？
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 看到点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]时[:ㄕ2],可以两[:ㄌㄧㄤ3]个[:ㄍㄜ4]两[:ㄌㄧㄤ3]个[:ㄍㄜ4]一起看、
-Synthesizing: 看到点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]时[:ㄕ2],可以两[:ㄌㄧㄤ3]个[:ㄍㄜ4]两[:ㄌㄧㄤ3]个[:ㄍㄜ4]一起看、
-Elapsed time: 308.7826671600342
-Generated audio length: 4.899410430839002 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 看到点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]时[:ㄕ2],可以两[:ㄌㄧㄤ3]个[:ㄍㄜ4]两[:ㄌㄧㄤ3]个[:ㄍㄜ4]一起看、
-Synthesizing: 看到点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]时[:ㄕ2],可以两[:ㄌㄧㄤ3]个[:ㄍㄜ4]两[:ㄌㄧㄤ3]个[:ㄍㄜ4]一起看、
-Elapsed time: 444.9410421848297
-Generated audio length: 7.244625850340136 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 看到点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]时[:ㄕ2],可以两[:ㄌㄧㄤ3]个[:ㄍㄜ4]两[:ㄌㄧㄤ3]个[:ㄍㄜ4]一起看、
-Synthesizing: 看到点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]时[:ㄕ2],可以两[:ㄌㄧㄤ3]个[:ㄍㄜ4]两[:ㄌㄧㄤ3]个[:ㄍㄜ4]一起看、
-Elapsed time: 283.5893454551697
-Generated audio length: 4.458231292517007 seconds
-Generated voice saved to /tmp/_raw.wav
-[8/22] 不合格（做了 3 次，辨識分數 0.67，聽到：看到 点点 时可以），不存 看到點點時，可以兩個兩個一起看
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二,就是整点[:ㄉㄧㄢ3]、
-Synthesizing: 长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二,就是整点[:ㄉㄧㄢ3]、
-Elapsed time: 170.42273688316345
-Generated audio length: 2.36843537414966 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二,就是整点[:ㄉㄧㄢ3]、
-Synthesizing: 长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二,就是整点[:ㄉㄧㄢ3]、
-Elapsed time: 175.76442623138428
-Generated audio length: 2.48453514739229 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二,就是整点[:ㄉㄧㄢ3]、
-Synthesizing: 长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二,就是整点[:ㄉㄧㄢ3]、
-Elapsed time: 167.0437216758728
-Generated audio length: 2.2987755102040817 seconds
-Generated voice saved to /tmp/_raw.wav
-[9/22] 不合格（做了 3 次，辨識分數 0.62，聽到：掌針指著12），不存 長針指著十二，就是整點
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 台东[:ㄉㄨㄥ1]县[:ㄒㄧㄢ4],热[:ㄖㄜ4]气[:ㄑㄧ4]球、
-Synthesizing: 台东[:ㄉㄨㄥ1]县[:ㄒㄧㄢ4],热[:ㄖㄜ4]气[:ㄑㄧ4]球、
-Elapsed time: 232.33538794517517
-Generated audio length: 3.622312925170068 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 台东[:ㄉㄨㄥ1]县[:ㄒㄧㄢ4],热[:ㄖㄜ4]气[:ㄑㄧ4]球、
-Synthesizing: 台东[:ㄉㄨㄥ1]县[:ㄒㄧㄢ4],热[:ㄖㄜ4]气[:ㄑㄧ4]球、
-Elapsed time: 218.93717050552368
-Generated audio length: 3.3436734693877552 seconds
-Generated voice saved to /tmp/_raw.wav
-[10/22] 9153s  1.00  台東縣，熱氣球  （做了 2 次）
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 对[:ㄉㄨㄟ4]了,是小鸟[:ㄋㄧㄠ3]!啾啾、
-Synthesizing: 对[:ㄉㄨㄟ4]了,是小鸟[:ㄋㄧㄠ3]!
-Synthesizing: 啾啾、
-Elapsed time: 250.05510449409485
-Generated audio length: 2.8792743764172335 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 对[:ㄉㄨㄟ4]了,是小鸟[:ㄋㄧㄠ3]!啾啾、
-Synthesizing: 对[:ㄉㄨㄟ4]了,是小鸟[:ㄋㄧㄠ3]!
-Synthesizing: 啾啾、
-Elapsed time: 233.75597500801086
-Generated audio length: 2.6238548752834467 seconds
-Generated voice saved to /tmp/_raw.wav
-[11/22] 9653s  1.00  對了，是小鳥！啾啾  （做了 2 次）
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 换[:ㄏㄨㄢ4]一个[:ㄍㄜ4]主题[:ㄊㄧ2],学[:ㄒㄩㄝ2]更多英文、
-Synthesizing: 换[:ㄏㄨㄢ4]一个[:ㄍㄜ4]主题[:ㄊㄧ2],学[:ㄒㄩㄝ2]更多英文、
-Elapsed time: 199.13422989845276
-Generated audio length: 2.8444444444444446 seconds
-Generated voice saved to /tmp/_raw.wav
-[12/22] 9859s  0.89  換一個主題，學更多英文
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 只[:ㄕㄨ3]甜甜圈,有几[:ㄐㄧ3]个[:ㄍㄜ4]?、
-Synthesizing: 只[:ㄕㄨ3]甜甜圈,有几[:ㄐㄧ3]个[:ㄍㄜ4]?
-Synthesizing: 、
-Elapsed time: 255.84113216400146
-Generated audio length: 3.0650340136054424 seconds
-Generated voice saved to /tmp/_raw.wav
-[13/22] 10122s  0.93  只數甜甜圈，有幾個？
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 数[:ㄕㄨ4]字和东[:ㄉㄨㄥ1]西,哪一边[:ㄅㄧㄢ1]比较[:ㄐㄧㄠ4]多?、
-Synthesizing: 数[:ㄕㄨ4]字和东[:ㄉㄨㄥ1]西,哪一边[:ㄅㄧㄢ1]比较[:ㄐㄧㄠ4]多?
-Synthesizing: 、
-Elapsed time: 331.5118842124939
-Generated audio length: 4.20281179138322 seconds
-Generated voice saved to /tmp/_raw.wav
-[14/22] 10460s  1.00  數字和東西，哪一邊比較多？
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 短针[:ㄓㄣ1]指著八和九中间[:ㄐㄧㄢ1],长[:ㄓㄤ3]针[:ㄓㄣ1]指著六、
-Synthesizing: 短针[:ㄓㄣ1]指著八和九中间[:ㄐㄧㄢ1],长[:ㄓㄤ3]针[:ㄓㄣ1]指著六、
-Elapsed time: 648.436883687973
-Generated audio length: 10.739229024943311 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 短针[:ㄓㄣ1]指著八和九中间[:ㄐㄧㄢ1],长[:ㄓㄤ3]针[:ㄓㄣ1]指著六、
-Synthesizing: 短针[:ㄓㄣ1]指著八和九中间[:ㄐㄧㄢ1],长[:ㄓㄤ3]针[:ㄓㄣ1]指著六、
-Elapsed time: 216.11340165138245
-Generated audio length: 3.308843537414966 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 短针[:ㄓㄣ1]指著八和九中间[:ㄐㄧㄢ1],长[:ㄓㄤ3]针[:ㄓㄣ1]指著六、
-Synthesizing: 短针[:ㄓㄣ1]指著八和九中间[:ㄐㄧㄢ1],长[:ㄓㄤ3]针[:ㄓㄣ1]指著六、
-Elapsed time: 248.36023807525635
-Generated audio length: 3.947392290249433 seconds
-Generated voice saved to /tmp/_raw.wav
-[15/22] 11595s  0.78  短針指著八和九中間，長針指著六  （做了 3 次）
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 自己冲[:ㄔㄨㄥ1]去捡[:ㄐㄧㄢ3]、
-Synthesizing: 自己冲[:ㄔㄨㄥ1]去捡[:ㄐㄧㄢ3]、
-Elapsed time: 139.50568413734436
-Generated audio length: 1.6486167800453515 seconds
-Generated voice saved to /tmp/_raw.wav
-[16/22] 11741s  1.00  自己衝去撿
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 左右看有没[:ㄇㄟ2]有车[:ㄔㄜ1]子、就算是绿[:ㄌㄩ4]灯[:ㄉㄥ1],还[:ㄏㄞ2]是可能有车[:ㄔㄜ1]子转[:ㄓㄨㄢ3]弯[:ㄨㄢ1]开[:ㄎㄞ1]过[:ㄍㄨㄛ4]来[:ㄌㄞ2],所以走斑马[:ㄇㄚ3]线[:ㄒㄧㄢ4]时[:ㄕ2]也要一直左右看、
-Synthesizing: 左右看有没[:ㄇㄟ2]有车[:ㄔㄜ1]子、就算是绿[:ㄌㄩ4]灯[:ㄉㄥ1],还[:ㄏㄞ2]是可能有车[:ㄔㄜ1]子转[:ㄓㄨㄢ3]弯[:ㄨㄢ1]开[:ㄎㄞ1]过[:ㄍㄨㄛ4]来[:ㄌㄞ2],所以走斑马[:ㄇㄚ3]线[:ㄒㄧㄢ4]时[:ㄕ2]也要一直左右看、
-Elapsed time: 631.9560992717743
-Generated audio length: 9.787210884353742 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 左右看有没[:ㄇㄟ2]有车[:ㄔㄜ1]子、就算是绿[:ㄌㄩ4]灯[:ㄉㄥ1],还[:ㄏㄞ2]是可能有车[:ㄔㄜ1]子转[:ㄓㄨㄢ3]弯[:ㄨㄢ1]开[:ㄎㄞ1]过[:ㄍㄨㄛ4]来[:ㄌㄞ2],所以走斑马[:ㄇㄚ3]线[:ㄒㄧㄢ4]时[:ㄕ2]也要一直左右看、
-Synthesizing: 左右看有没[:ㄇㄟ2]有车[:ㄔㄜ1]子、就算是绿[:ㄌㄩ4]灯[:ㄉㄥ1],还[:ㄏㄞ2]是可能有车[:ㄔㄜ1]子转[:ㄓㄨㄢ3]弯[:ㄨㄢ1]开[:ㄎㄞ1]过[:ㄍㄨㄛ4]来[:ㄌㄞ2],所以走斑马[:ㄇㄚ3]线[:ㄒㄧㄢ4]时[:ㄕ2]也要一直左右看、
-Elapsed time: 693.8989179134369
-Generated audio length: 10.379319727891156 seconds
-Generated voice saved to /tmp/_raw.wav
-Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
-Content to be synthesized: 左右看有没[:ㄇㄟ2]有车[:ㄔㄜ1]子、就算是绿[:ㄌㄩ4]灯[:ㄉㄥ1],还[:ㄏㄞ2]是可能有车[:ㄔㄜ1]子转[:ㄓㄨㄢ3]弯[:ㄨㄢ1]开[:ㄎㄞ1]过[:ㄍㄨㄛ4]来[:ㄌㄞ2],所以走斑马[:ㄇㄚ3]线[:ㄒㄧㄢ4]时[:ㄕ2]也要一直左右看、
-Synthesizing: 左右看有没[:ㄇㄟ2]有车[:ㄔㄜ1]子、就算是绿[:ㄌㄩ4]灯[:ㄉㄥ1],还[:ㄏㄞ2]是可能有车[:ㄔㄜ1]子转[:ㄓㄨㄢ3]弯[:ㄨㄢ1]开[:ㄎㄞ1]过[:ㄍㄨㄛ4]来[:ㄌㄞ2],所以走斑马[:ㄇㄚ3]线[:ㄒㄧㄢ4]时[:ㄕ2]也要一直左右看、
 Elapsed time: 694.6600244045258
 Generated audio length: 10.646349206349207 seconds
 Generated voice saved to /tmp/_raw.wav
@@ -297,4 +52,249 @@ Elapsed time: 336.4890694618225
 Generated audio length: 5.38702947845805 seconds
 Generated voice saved to /tmp/_raw.wav
 [22/22] 不合格（做了 3 次，辨識分數 0.62，聽到：小豬用磚頭蓋房子），不存 小豬用磚頭蓋房子，大野狼怎麼吹都吹不倒。
+完成
+Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchaudio
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 sympy-1.14.0 torch-2.3.1+cpu torchaudio-2.3.1+cpu typing-extensions-4.16.0
+Installing collected packages: wget, urllib3, triton, tqdm, regex, numpy, more-itertools, llvmlite, idna, charset_normalizer, certifi, requests, numba, tiktoken, openai-whisper
+
+Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.22 llvmlite-0.50.0 more-itertools-11.1.0 numba-0.68.1 numpy-2.2.6 openai-whisper-20231117 regex-2026.9.29 requests-2.34.2 tiktoken-0.14.0 tqdm-4.70.2 triton-2.3.1 urllib3-2.8.1 wget-3.2
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 142.3 MB/s  0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+Downloading pytorch_lightning-2.6.6-py3-none-any.whl (853 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 853.0/853.0 kB 127.0 MB/s  0:00:00
+Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+Downloading transformers-4.44.2-py3-none-any.whl (9.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 66.7 MB/s  0:00:00
+Downloading tokenizers-0.19.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 41.1 MB/s  0:00:00
+Downloading xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (459 kB)
+Building wheels for collected packages: antlr4-python3-runtime
+  Building wheel for antlr4-python3-runtime (pyproject.toml): started
+  Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=ab34b5e4670b5b0b59c12955f16be322c4f324abdf3a65efcd54db16d44e2efe
+  Stored in directory: /home/runner/.cache/pip/wheels/12/93/dd/1f6a127edc45659556564c5730f6d4e300888f4bca2d4c5a88
+Successfully built antlr4-python3-runtime
+Installing collected packages: ttsfrd-dependency, pytz, opencc-python-reimplemented, flatbuffers, antlr4-python3-runtime, zipp, xxhash, werkzeug, tzdata, typeguard, ttsfrd, threadpoolctl, tensorboard-data-server, soupsieve, six, safetensors, ruamel.yaml.clib, PyYAML, python-dotenv, PySocks, pyparsing, pygments, pydantic-core, pycparser, pyasn1, pyarrow, protobuf, propcache, platformdirs, Pillow, packaging, oauthlib, numpy, networkx, multidict, msgpack, mdurl, markdown, kiwisolver, importlib-resources, humanfriendly, h11, grpcio, fsspec, frozenlist, fonttools, exceptiongroup, einops, dill, decorator, Cython, cycler, cloudpickle, audioread, attrs, async-timeout, annotated-types, aiohappyeyeballs, absl-py, yarl, soxr, scipy, ruamel.yaml, requests-oauthlib, python-dateutil, pynini, pydantic, pyasn1-modules, pooch, omegaconf, multiprocess, markdown-it-py, lightning-utilities, lazy-loader, joblib, inflect, importlib-metadata, huggingface-hub, httpcore, grpcio-tools, contourpy, coloredlogs, cffi, beautifulsoup4, anyio, aiosignal, WeTextProcessing, torchmetrics, tokenizers, soundfile, scikit-learn, rich, pydantic-settings, pandas, onnxruntime, matplotlib, HyperPyYAML, hydra-core, httpx, gdown, diffusers, cryptography, conformer, aiohttp, transformers, librosa, google-auth, pytorch-lightning, google-auth-oauthlib, g2pw, datasets, tensorboard, lightning
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.4
+    Uninstalling packaging-26.4:
+      Successfully uninstalled packaging-26.4
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.2.6
+    Uninstalling numpy-2.2.6:
+      Successfully uninstalled numpy-2.2.6
+  Attempting uninstall: networkx
+    Found existing installation: networkx 3.4.2
+    Uninstalling networkx-3.4.2:
+      Successfully uninstalled networkx-3.4.2
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.9.0
+    Uninstalling fsspec-2026.9.0:
+      Successfully uninstalled fsspec-2026.9.0
+
+Successfully installed Cython-3.3.2 HyperPyYAML-1.2.2 Pillow-12.3.0 PySocks-1.7.1 PyYAML-6.0.5 WeTextProcessing-1.0.3 absl-py-2.5.1 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 antlr4-python3-runtime-4.9.3 anyio-4.16.0 async-timeout-5.0.1 attrs-26.1.0 audioread-3.1.0 beautifulsoup4-4.15.0 cffi-2.1.1 cloudpickle-3.1.3 coloredlogs-15.0.2 conformer-0.3.2 contourpy-1.3.2 cryptography-51.0.1 cycler-0.12.1 datasets-5.0.1 decorator-5.3.2 diffusers-0.32.0 dill-0.4.1 einops-0.8.2 exceptiongroup-1.3.2 flatbuffers-26.12.11 fonttools-4.65.0 frozenlist-1.8.0 fsspec-2024.12.0 g2pw-0.1.2 gdown-5.1.0 google-auth-2.63.7 google-auth-oauthlib-1.0.0 grpcio-1.57.0 grpcio-tools-1.57.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 huggingface-hub-0.26.5 humanfriendly-10.1 hydra-core-1.3.2 importlib-metadata-9.0.1 importlib-resources-7.1.0 inflect-7.3.1 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 librosa-0.10.2 lightning-2.2.4 lightning-utilities-0.15.3 markdown-3.10.3 markdown-it-py-4.4.0 matplotlib-3.7.5 mdurl-0.1.2 msgpack-1.2.4 multidict-7.1.0 multiprocess-0.70.19 networkx-3.1 numpy-1.26.4 oauthlib-4.0.1 omegaconf-2.3.0 onnxruntime-1.16.0 opencc-python-reimplemented-0.1.7 packaging-24.2 pandas-2.3.3 platformdirs-4.12.4 pooch-1.9.0 propcache-0.5.4 protobuf-4.25.0 pyarrow-25.0.1 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.11 pydantic-2.7.0 pydantic-core-2.18.1 pydantic-settings-2.7.0 pygments-2.21.1 pynini-2.1.5 pyparsing-3.3.4 python-dateutil-2.9.0.post0 python-dotenv-1.2.5 pytorch-lightning-2.6.6 pytz-2026.6 requests-oauthlib-2.0.0 rich-13.7.1 ruamel.yaml-0.17.40 ruamel.yaml.clib-0.2.15 safetensors-0.8.0 scikit-learn-1.7.2 scipy-1.15.3 six-1.17.0 soundfile-0.12.1 soupsieve-2.10 soxr-1.2.0 tensorboard-2.14.0 tensorboard-data-server-0.7.2 threadpoolctl-3.8.0 tokenizers-0.19.1 torchmetrics-1.9.0 transformers-4.44.2 ttsfrd-0.3.9 ttsfrd-dependency-0.1 typeguard-4.8.0 tzdata-2026.6 werkzeug-3.1.9 xxhash-4.1.0 yarl-1.25.1 zipp-4.1.2
+Uninstalling ttsfrd-dependency-0.1:
+  Successfully uninstalled ttsfrd-dependency-0.1
+Installing collected packages: pypinyin, ctranslate2, av, faster-whisper
+
+Successfully installed av-17.1.0 ctranslate2-4.9.5 faster-whisper-1.2.1 pypinyin-0.56.0
+failed to import ttsfrd, use WeTextProcessing instead
+共 4910 句，這次要做 11 句
+Fetching 154 files:   0%|          | 0/154 [00:00<?, ?it/s]Fetching 154 files:   5%|▌         | 8/154 [00:00<00:05, 27.51it/s]Fetching 154 files:  10%|█         | 16/154 [00:00<00:03, 37.02it/s]Fetching 154 files:  16%|█▌        | 24/154 [00:00<00:03, 38.77it/s]Fetching 154 files:  21%|██        | 32/154 [00:00<00:02, 41.58it/s]Fetching 154 files:  26%|██▌       | 40/154 [00:00<00:02, 44.07it/s]Fetching 154 files:  31%|███       | 48/154 [00:01<00:02, 45.58it/s]Fetching 154 files:  36%|███▋      | 56/154 [00:01<00:02, 46.66it/s]Fetching 154 files:  42%|████▏     | 64/154 [00:01<00:01, 47.29it/s]Fetching 154 files:  47%|████▋     | 72/154 [00:01<00:01, 48.24it/s]Fetching 154 files:  52%|█████▏    | 80/154 [00:01<00:01, 48.83it/s]Fetching 154 files:  57%|█████▋    | 88/154 [00:01<00:01, 49.32it/s]Fetching 154 files:  62%|██████▏   | 96/154 [00:01<00:01, 49.77it/s]Fetching 154 files:  68%|██████▊   | 104/154 [00:02<00:01, 49.36it/s]Fetching 154 files:  73%|███████▎  | 112/154 [00:02<00:00, 46.97it/s]Fetching 154 files:  78%|███████▊  | 120/154 [00:02<00:00, 44.99it/s]Fetching 154 files:  83%|████████▎ | 128/154 [00:02<00:00, 43.72it/s]Fetching 154 files:  88%|████████▊ | 136/154 [00:03<00:00, 43.07it/s]Fetching 154 files:  94%|█████████▎| 144/154 [00:03<00:00, 42.81it/s]Fetching 154 files:  99%|█████████▊| 152/154 [00:07<00:00, 20.61it/s]Fetching 154 files: 100%|██████████| 154/154 [00:15<00:00, 10.10it/s]
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/torch/_jit_internal.py:739: FutureWarning: ignore(True) has been deprecated. TorchScript will now drop the function call on compilation. Use torch.jit.unused now. {}
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+/home/runner/work/Taiwanese-Kid-Adventurer/Taiwanese-Kid-Adventurer/bv/cosyvoice/dataset/processor.py:24: UserWarning: torchaudio._backend.set_audio_backend has been deprecated. With dispatcher enabled, this function is no-op. You can remove the function call.
+  torchaudio.set_audio_backend('soundfile')
+2026-12-30 02:37:22,832 WETEXT INFO found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_tagger.fst
+INFO:wetext-zh_normalizer:found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_tagger.fst
+2026-12-30 02:37:22,833 WETEXT INFO                     /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_verbalizer.fst
+INFO:wetext-zh_normalizer:                    /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/zh_tn_verbalizer.fst
+2026-12-30 02:37:22,833 WETEXT INFO skip building fst for zh_normalizer ...
+INFO:wetext-zh_normalizer:skip building fst for zh_normalizer ...
+2026-12-30 02:37:23,132 WETEXT INFO found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_tagger.fst
+INFO:wetext-en_normalizer:found existing fst: /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_tagger.fst
+2026-12-30 02:37:23,132 WETEXT INFO                     /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_verbalizer.fst
+INFO:wetext-en_normalizer:                    /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/tn/en_tn_verbalizer.fst
+2026-12-30 02:37:23,132 WETEXT INFO skip building fst for en_normalizer ...
+INFO:wetext-en_normalizer:skip building fst for en_normalizer ...
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+model /home/runner/.cache/huggingface/hub/models--MediaTek-Research--BreezyVoice-300M/snapshots/e33b502e0ac21c16b0ee0d00df66ac3fa737393d
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 姊姊在打水、
+Synthesizing: 姊姊在打水、
+Elapsed time: 146.00144124031067
+Generated audio length: 1.4396371882086167 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 姊姊在打水、
+Synthesizing: 姊姊在打水、
+Elapsed time: 153.77927231788635
+Generated audio length: 1.822766439909297 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 姊姊在打水、
+Synthesizing: 姊姊在打水、
+Elapsed time: 163.9177951812744
+Generated audio length: 2.020136054421769 seconds
+Generated voice saved to /tmp/_raw.wav
+[1/11] 491s  0.60  姊姊在打水  （做了 3 次）
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: [:ㄕㄨ3]过[:ㄍㄨㄛ4]的可以记[:ㄐㄧ4]住位置,不要重复[:ㄕㄨ3]。
+Synthesizing: [:ㄕㄨ3]过[:ㄍㄨㄛ4]的可以记[:ㄐㄧ4]住位置,不要重复[:ㄕㄨ3]。
+Elapsed time: 208.23288226127625
+Generated audio length: 2.8212244897959184 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: [:ㄕㄨ3]过[:ㄍㄨㄛ4]的可以记[:ㄐㄧ4]住位置,不要重复[:ㄕㄨ3]。
+Synthesizing: [:ㄕㄨ3]过[:ㄍㄨㄛ4]的可以记[:ㄐㄧ4]住位置,不要重复[:ㄕㄨ3]。
+Elapsed time: 232.68527007102966
+Generated audio length: 3.308843537414966 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: [:ㄕㄨ3]过[:ㄍㄨㄛ4]的可以记[:ㄐㄧ4]住位置,不要重复[:ㄕㄨ3]。
+Synthesizing: [:ㄕㄨ3]过[:ㄍㄨㄛ4]的可以记[:ㄐㄧ4]住位置,不要重复[:ㄕㄨ3]。
+Elapsed time: 237.74364399909973
+Generated audio length: 3.4017233560090703 seconds
+Generated voice saved to /tmp/_raw.wav
+[2/11] 1199s  0.78  數過的可以記住位置，不要重複數  （做了 3 次）
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 短针[:ㄓㄣ1]指著十二,长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二、
+Synthesizing: 短针[:ㄓㄣ1]指著十二,长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二、
+Elapsed time: 264.27714705467224
+Generated audio length: 3.900952380952381 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 短针[:ㄓㄣ1]指著十二,长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二、
+Synthesizing: 短针[:ㄓㄣ1]指著十二,长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二、
+Elapsed time: 244.55681037902832
+Generated audio length: 3.541043083900227 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 短针[:ㄓㄣ1]指著十二,长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二、
+Synthesizing: 短针[:ㄓㄣ1]指著十二,长[:ㄓㄤ3]针[:ㄓㄣ1]指著十二、
+Elapsed time: 253.99842524528503
+Generated audio length: 3.7035827664399092 seconds
+Generated voice saved to /tmp/_raw.wav
+[3/11] 1991s  1.00  短針指著十二，長針指著十二  （做了 3 次）
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],是谁[:ㄕㄨㄟ2]在叫?、
+Synthesizing: 嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],是谁[:ㄕㄨㄟ2]在叫?
+Synthesizing: 、
+Elapsed time: 347.6617434024811
+Generated audio length: 4.20281179138322 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],是谁[:ㄕㄨㄟ2]在叫?、
+Synthesizing: 嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],是谁[:ㄕㄨㄟ2]在叫?
+Synthesizing: 、
+Elapsed time: 321.9143371582031
+Generated audio length: 3.657142857142857 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],是谁[:ㄕㄨㄟ2]在叫?、
+Synthesizing: 嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],嗡[:ㄨㄥ1]嗡[:ㄨㄥ1],是谁[:ㄕㄨㄟ2]在叫?
+Synthesizing: 、
+Elapsed time: 329.68174266815186
+Generated audio length: 3.889342403628118 seconds
+Generated voice saved to /tmp/_raw.wav
+[4/11] 3010s  0.62  嗡嗡，嗡嗡，是誰在叫？  （做了 3 次）
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 看图[:ㄊㄨ2]选[:ㄒㄩㄢ3]注音、、
+Synthesizing: 看图[:ㄊㄨ2]选[:ㄒㄩㄢ3]注音、、
+Elapsed time: 242.52932715415955
+Generated audio length: 3.541043083900227 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 看图[:ㄊㄨ2]选[:ㄒㄩㄢ3]注音、、
+Synthesizing: 看图[:ㄊㄨ2]选[:ㄒㄩㄢ3]注音、、
+Elapsed time: 184.55937099456787
+Generated audio length: 2.403265306122449 seconds
+Generated voice saved to /tmp/_raw.wav
+[5/11] 3455s  1.00  看圖選注音。  （做了 2 次）
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 认[:ㄖㄣ4]识[:ㄕ2]注音、、
+Synthesizing: 认[:ㄖㄣ4]识[:ㄕ2]注音、、
+Elapsed time: 210.79346990585327
+Generated audio length: 2.9257142857142857 seconds
+Generated voice saved to /tmp/_raw.wav
+[6/11] 3676s  1.00  認識注音。
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 三个[:ㄍㄜ4]、四个[:ㄍㄜ4]数[:ㄕㄨ4]字一起算,从[:ㄘㄨㄥ2]左边[:ㄅㄧㄢ1]开[:ㄎㄞ1]始,一步一步算、、
+Synthesizing: 三个[:ㄍㄜ4]、四个[:ㄍㄜ4]数[:ㄕㄨ4]字一起算,从[:ㄘㄨㄥ2]左边[:ㄅㄧㄢ1]开[:ㄎㄞ1]始,一步一步算、、
+Elapsed time: 302.73882246017456
+Generated audio length: 4.504671201814059 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 三个[:ㄍㄜ4]、四个[:ㄍㄜ4]数[:ㄕㄨ4]字一起算,从[:ㄘㄨㄥ2]左边[:ㄅㄧㄢ1]开[:ㄎㄞ1]始,一步一步算、、
+Synthesizing: 三个[:ㄍㄜ4]、四个[:ㄍㄜ4]数[:ㄕㄨ4]字一起算,从[:ㄘㄨㄥ2]左边[:ㄅㄧㄢ1]开[:ㄎㄞ1]始,一步一步算、、
+Elapsed time: 659.840717792511
+Generated audio length: 10.065850340136054 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 三个[:ㄍㄜ4]、四个[:ㄍㄜ4]数[:ㄕㄨ4]字一起算,从[:ㄘㄨㄥ2]左边[:ㄅㄧㄢ1]开[:ㄎㄞ1]始,一步一步算、、
+Synthesizing: 三个[:ㄍㄜ4]、四个[:ㄍㄜ4]数[:ㄕㄨ4]字一起算,从[:ㄘㄨㄥ2]左边[:ㄅㄧㄢ1]开[:ㄎㄞ1]始,一步一步算、、
+Elapsed time: 308.6567003726959
+Generated audio length: 4.597551020408163 seconds
+Generated voice saved to /tmp/_raw.wav
+[7/11] 不合格（做了 3 次，辨識分數 0.64，聽到：三个四个数字一起算），不存 三個、四個數字一起算，從左邊開始，一步一步算。
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 春天的晚上,马[:ㄇㄚ3]祖的海有时[:ㄕ2]候会[:ㄏㄨㄟ4]发[:ㄈㄚ1]出蓝[:ㄌㄢ2]色的光,叫做蓝[:ㄌㄢ2]眼泪[:ㄌㄟ4]、、
+Synthesizing: 春天的晚上,马[:ㄇㄚ3]祖的海有时[:ㄕ2]候会[:ㄏㄨㄟ4]发[:ㄈㄚ1]出蓝[:ㄌㄢ2]色的光,叫做蓝[:ㄌㄢ2]眼泪[:ㄌㄟ4]、、
+Elapsed time: 345.97312474250793
+Generated audio length: 5.201269841269841 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 春天的晚上,马[:ㄇㄚ3]祖的海有时[:ㄕ2]候会[:ㄏㄨㄟ4]发[:ㄈㄚ1]出蓝[:ㄌㄢ2]色的光,叫做蓝[:ㄌㄢ2]眼泪[:ㄌㄟ4]、、
+Synthesizing: 春天的晚上,马[:ㄇㄚ3]祖的海有时[:ㄕ2]候会[:ㄏㄨㄟ4]发[:ㄈㄚ1]出蓝[:ㄌㄢ2]色的光,叫做蓝[:ㄌㄢ2]眼泪[:ㄌㄟ4]、、
+Elapsed time: 438.8259742259979
+Generated audio length: 6.722176870748299 seconds
+Generated voice saved to /tmp/_raw.wav
+[8/11] 5783s  0.88  春天的晚上，馬祖的海有時候會發出藍色的光，叫做「藍眼淚」。  （做了 2 次）
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 听[:ㄊㄧㄥ1]一个[:ㄍㄜ4]字,说[:ㄕㄨㄛ1]说[:ㄕㄨㄛ1]它是第几[:ㄐㄧ3]声[:ㄕㄥ1]、、
+Synthesizing: 听[:ㄊㄧㄥ1]一个[:ㄍㄜ4]字,说[:ㄕㄨㄛ1]说[:ㄕㄨㄛ1]它是第几[:ㄐㄧ3]声[:ㄕㄥ1]、、
+Elapsed time: 360.16709423065186
+Generated audio length: 5.537959183673469 seconds
+Generated voice saved to /tmp/_raw.wav
+[9/11] 6153s  1.00  聽一個字，說說它是第幾聲。
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]只出现[:ㄒㄧㄢ4]一下下,一眼看出有几[:ㄐㄧ3]个[:ㄍㄜ4]!、
+Synthesizing: 点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]只出现[:ㄒㄧㄢ4]一下下,一眼看出有几[:ㄐㄧ3]个[:ㄍㄜ4]!
+Synthesizing: 、
+Elapsed time: 394.8294689655304
+Generated audio length: 5.00390022675737 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]只出现[:ㄒㄧㄢ4]一下下,一眼看出有几[:ㄐㄧ3]个[:ㄍㄜ4]!、
+Synthesizing: 点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]只出现[:ㄒㄧㄢ4]一下下,一眼看出有几[:ㄐㄧ3]个[:ㄍㄜ4]!
+Synthesizing: 、
+Elapsed time: 418.50013041496277
+Generated audio length: 5.456689342403628 seconds
+Generated voice saved to /tmp/_raw.wav
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]只出现[:ㄒㄧㄢ4]一下下,一眼看出有几[:ㄐㄧ3]个[:ㄍㄜ4]!、
+Synthesizing: 点[:ㄉㄧㄢ3]点[:ㄉㄧㄢ3]只出现[:ㄒㄧㄢ4]一下下,一眼看出有几[:ㄐㄧ3]个[:ㄍㄜ4]!
+Synthesizing: 、
+Elapsed time: 375.2271409034729
+Generated audio length: 4.6788208616780045 seconds
+Generated voice saved to /tmp/_raw.wav
+[10/11] 7371s  0.81  點點只出現一下下，一眼看出有幾個！  （做了 3 次）
+Speaker prompt audio transcription: 在密码[:ㄇㄚ3]学[:ㄒㄩㄝ2]中,加密是将[:ㄐㄧㄤ1]明文资[:ㄗ1]讯[:ㄒㄩㄣ4]改变[:ㄅㄧㄢ4]为[:ㄨㄟ4]难[:ㄋㄢ2]以读[:ㄉㄨ2]取的密文内[:ㄋㄟ4]容,使之不可读[:ㄉㄨ2]的方法、只有拥[:ㄩㄥ1]有解密方法的对[:ㄉㄨㄟ4]象,经[:ㄐㄧㄥ1]由解密过[:ㄍㄨㄛ4]程,才能将[:ㄐㄧㄤ1]密文还[:ㄏㄞ2]原为[:ㄨㄟ4]正常可读[:ㄉㄨ2]的内[:ㄋㄟ4]容、
+Content to be synthesized: 每一排(横[:ㄏㄥ2]的)、每一行(直的),每种[:ㄔㄨㄥ2]图[:ㄊㄨ2]都只能有一个[:ㄍㄜ4]、、
+Synthesizing: 每一排(横[:ㄏㄥ2]的)、每一行(直的),每种[:ㄔㄨㄥ2]图[:ㄊㄨ2]都只能有一个[:ㄍㄜ4]、、
+Elapsed time: 336.63346457481384
+Generated audio length: 5.143219954648526 seconds
+Generated voice saved to /tmp/_raw.wav
+[11/11] 7719s  0.89  每一排（橫的）、每一行（直的），每種圖都只能有一個。
 完成
