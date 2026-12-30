@@ -182,8 +182,10 @@ for n, (i, t) in enumerate(todo, 1):
                 best, best_r, heard = out, r, h
             if r >= 0.85:
                 break
-        # 五個字以下辨識不可靠：仍然重做幾次挑最好的，但不會因為分數低就不存
-        if best is None or (best_r < 0.75 and len(Judge.han(t)) >= 5):
+        # 語音辨識判斷不準的不擋（仍然重做幾次挑分數最好的）：不到 8 個字的短句、
+        # 狀聲詞（嗡嗡、哞哞）、含注音的句子——這些常常其實唸對了，是辨識聽不懂
+        trust = judge is not None and len(Judge.han(t)) >= 8 and not re.search(r'([\u4e00-\u9fff])\1', t) and not re.search(r'[\u3105-\u3129]', t)
+        if best is None or (best_r < 0.75 and trust):
             print(f'[{n}/{len(todo)}] 不合格（做了 {tries} 次，辨識分數 {best_r:.2f}，聽到：{heard}），不存 {t}', flush=True)
             continue
         level(best, os.path.join(vdir, i + '.mp3'))
