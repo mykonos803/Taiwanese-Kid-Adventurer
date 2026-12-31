@@ -2135,7 +2135,7 @@ const WKO=[1,2,3,4,5,6,0];
 const wkStrip=(t,tgt)=>`<div class="wkstrip">${WKO.map(i=>`<span class="${i===t?'today':''} ${i===tgt?'tgt':''} ${i===0||i===6?'off':''}">${WK[i]}${i===t?'<small>今天</small>':''}</span>`).join('')}</div>`;
 const wkL=x=>`星期${WK[x]}`;
 const MOS=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
-const HOLI=[['🧧','元旦（新年第一天）',1],['🧒','兒童節',4],['💐','母親節',5],['👨','父親節（八八節）',8],['🍎','教師節',9],['🎄','聖誕節',12]];
+const HOLI=[['🎆','元旦（新年第一天）',1],['🧒','兒童節',4],['💐','母親節',5],['👨','父親節（八八節）',8],['🧑‍🏫','教師節',9],['🎄','聖誕節',12]];
 function wkQ(item,ask,ans,pool,lab,why,prompt){const o=shuffle([ans,...shuffle(pool.filter(x=>x!==ans)).slice(0,LV()>=2?3:2)]);
  return{item,say:[[ask]],ok:[[lab(ans)]],prompt:prompt||`<div class="ask big2">${ask}</div>`,why,opts:o,ans:o.indexOf(ans),labels:o.map(lab)}}
 function genWeek(){const lv=LV(),real=Math.random()<.3,t=real?new Date().getDay():rnd(7);
