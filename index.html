@@ -496,7 +496,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .chipx{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border-radius:14px;padding:6px 12px;font-size:16px;font-weight:800;background:rgba(255,255,255,.75);color:#3b3222}
 [data-skin=space] .chipx{background:rgba(255,255,255,.14);color:#f3f0ff}
 .feedme{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border-radius:18px;padding:8px 10px 8px 14px;background:var(--star);color:#3a2600;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.18);animation:glow 1.8s ease-in-out infinite;flex-basis:100%}
-.feedme>.i{width:34px;height:34px;flex:none}.feedme span{flex:1;display:grid;line-height:1.25}.rvchip{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border-radius:18px;padding:8px 10px 8px 14px;background:#e3f1ff;color:#123a63;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.14);flex-basis:100%;border:2px solid #9cc8f2}
+.feedme>.i{width:34px;height:34px;flex:none}.feedme span{flex:1;display:grid;line-height:1.25}.vclist{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto;margin:4px 0 8px}.vcrow{display:flex;gap:8px;align-items:center}.vcplay{flex:1;display:flex;align-items:center;gap:10px;min-height:60px;border-radius:14px;padding:6px 14px;background:var(--card2,#fff7e6);text-align:left}.vcplay b{font-size:26px}.vcplay .i{width:24px;height:24px;flex:none}
+.vcbad{min-width:108px;min-height:60px;border-radius:14px;font-weight:800;background:#f3ead6;color:#6b5a3a}.vcrow.bad .vcbad{background:#d9534f;color:#fff}.vcrow.bad .vcplay{outline:3px solid #d9534f}
+.rvchip{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border-radius:18px;padding:8px 10px 8px 14px;background:#e3f1ff;color:#123a63;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.14);flex-basis:100%;border:2px solid #9cc8f2}
 .rvchip span{display:flex;flex-direction:column;flex:1;min-width:0}.rvchip b{font-size:19px}.rvchip small{font-size:15px;font-weight:700;opacity:.85}
 .rvchip .arr{width:44px;height:44px;border-radius:50%;background:#1d5f9e;color:#fff;display:grid;place-items:center;flex:none}.rvchip .arr .i{width:20px;height:20px}
 [data-skin=space] .rvchip{background:#1d3550;color:#e3f1ff;border-color:#3d6b99}
@@ -818,7 +820,7 @@ function vSplit(p){const [t,l]=p;if(/^en/.test(l||'')||!VOICE||VOICE[t]||CUST[t]
 function vPlan(parts){return parts.flatMap(zySplit).flatMap(vSplit).map(([t0,l])=>{const zh=!/^en/.test(l||'zh-TW');if(!zh)return [t0,l,1];const t=speakText(t0),ks=/[\u3105-\u3129]/.test(t0)?symKey(t0):null;return [t0,'zh',zyMoe(t0)||CUST[t0]||(ks&&VOICE[ks])||VOICE[t0]||VOICE[t]?1:0]})}
 function say(parts,bird){parts=parts.flatMap(zySplit).flatMap(vSplit);BIRD=!!bird;stopClip();try{speechSynthesis.cancel()}catch(e){}const id=VQ.id;VQ.busy=true;let i=0;
  const next=()=>{if(VQ.id!==id)return;if(i>=parts.length){VQ.busy=false;return}const [t0,l,gap]=parts[i++];const lang=l||'zh-TW';const go=gap&&i<parts.length?()=>setTimeout(next,gap===1?380:gap):next;const zh=!/^en/.test(lang);const lv=/^[A-Za-z]$/.test(t0)&&((S.set.lvar||{})[t0.toLowerCase()]||(realOn(t0.toLowerCase())?'L4':''));const ek=zh?null:/^\/[a-z]\/$/.test(t0)?'P-'+t0[1]:/^[A-Za-z]$/.test(t0)?(lv==='tts'?'_none':(lv||'L')+'-'+t0.toLowerCase()):/\s/.test(t0.trim())&&!ENV['W-'+t0.trim().toLowerCase()]?'S-'+djb(t0.trim()):'W-'+t0.trim().toLowerCase();
-  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const file=zh?(zyMoe(t0)||CUST[t0]||(!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t0]||VOICE[t])):ENV[ek];/* 先用原文找（語音清單存的是原文，例：餅乾、單字「肺」），再用替換破音字後的文字找 */
+  const t=zh?speakText(t0):/^\/[a-z]\/$/.test(t0)?PHT[t0[1]]:/^[A-Za-z]$/.test(t0)?LNAME[t0.toUpperCase()]:t0;const ks=zh&&/[\u3105-\u3129]/.test(t0)?symKey(t0):null;const vb=zh&&S.set.vbad&&(S.set.vbad[t0]||S.set.vbad[t]);/* 家長試聽標記怪怪的：改用 iPad 語音 */const file=zh?(zyMoe(t0)||CUST[t0]||(vb?null:!VOICE._tail&&/[嗎呢吧]\s*[？?！!。]?$/.test(t0)?null:(ks&&VOICE[ks])||VOICE[t0]||VOICE[t])):ENV[ek];/* 先用原文找（語音清單存的是原文，例：餅乾、單字「肺」），再用替換破音字後的文字找 */
   if(file){let used=false;playSrc(file,go,()=>{if(!used){used=true;tts(t,lang,go)}})}else{if(window.__vmiss)__vmiss.push([t0,lang]);tts(t,lang,go)}};
  next()}
 const idb=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tka-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -874,8 +876,22 @@ function toast(t,ms=1300){const d=document.createElement('div');d.className='toa
 /* ---- 對話框 ---- */
 let dlgCb={};
 function dialog(html,cbs){if(typeof RESTT!=='undefined'&&RESTT>0&&!/class="rest"/.test(html))return;closeDlg();dlgCb=cbs||{};const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="dlg pop">${html}</div>`;document.body.appendChild(o)}
+/* ---- 家長語音試聽：語音辨識判斷不了的短詞，一頁 20 個，點一下聽、怪怪的就勾起來 ---- */
+let VCHK=null;const VCP=20;
+async function vcheckOpen(pg){try{if(!VCHK)VCHK=await (await fetch('data/vcheck.json',{cache:'no-cache'})).json()}catch(e){return toast('沒有網路，試聽清單載不到',2400)}
+ const L=VCHK.list.filter(t=>VOICE[t]),np=Math.ceil(L.length/VCP);pg=Math.max(0,Math.min(pg,np-1));const bad=S.set.vbad=S.set.vbad||{};const nb=Object.keys(bad).length;
+ dialog(`<h2>語音試聽 <small>第 ${pg+1}／${np} 頁</small></h2><p class="muted" style="margin:0 0 6px;text-align:left">點詞語聽自然語音；聽起來怪怪的（唸錯、聽不清楚、沒聲音）就按「怪怪的」。前 ${Math.ceil(VCHK.used/VCP)} 頁是遊戲裡會聽到的。</p>
+ <div class="vclist">${L.slice(pg*VCP,pg*VCP+VCP).map(t=>`<div class="vcrow${bad[t]?' bad':''}"><button class="vcplay" data-vcp="${esc(t)}">${ic('spk')}<b>${esc(t)}</b></button><button class="vcbad" data-vcb="${esc(t)}">${bad[t]?'✓ 怪怪的':'怪怪的'}</button></div>`).join('')}</div>
+ <div class="row"><button class="btn ghost" data-vcheck="${pg-1}" ${pg?'':'disabled'}>上一頁</button><button class="btn ghost" data-vcheck="${pg+1}" ${pg<np-1?'':'disabled'}>下一頁</button></div>
+ <div class="row"><button class="btn ghost" data-dlg="x">關閉</button><button class="btn" data-vccopy ${nb?'':'disabled'}>複製 ${nb} 個</button></div>`,{x:()=>{closeDlg();show('parent')}});VCHK.pg=pg}
+function vcCopy(){const t='請重做這些語音（家長試聽標記）：'+Object.keys(S.set.vbad||{}).join('、');try{navigator.clipboard.writeText(t).then(()=>toast('已複製，貼給 Claude 就可以',2600),()=>prompt('複製這段文字',t))}catch(e){prompt('複製這段文字',t)}}
 function closeDlg(){const o=document.getElementById('ov');if(RESTT>0&&o&&o.classList.contains('restov'))return;if(o)o.remove();dlgCb={};if(typeof VW!=='undefined'&&VW){VW.destroy();VW=null}}
-document.body.addEventListener('click',e=>{const t=e.target.closest('#ov button');if(!t)return;const k=t.dataset.dlg;if(k&&dlgCb[k])dlgCb[k](t)});
+document.body.addEventListener('click',e=>{const t=e.target.closest('#ov button');if(!t)return;const k=t.dataset.dlg;if(k&&dlgCb[k])return dlgCb[k](t);
+ const d=t.dataset;/* 語音試聽對話框裡的按鈕 */
+ if(d.vcheck!==undefined)return vcheckOpen(+d.vcheck||0);
+ if(d.vcp){const f=VOICE[d.vcp];if(f){stopClip();playSrc(f,()=>{},()=>toast('這個音檔播不出來',2000))}return}
+ if(d.vcb){const b=S.set.vbad=S.set.vbad||{};if(b[d.vcb])delete b[d.vcb];else b[d.vcb]=1;save();return vcheckOpen(VCHK?VCHK.pg:0)}
+ if(d.vccopy!==undefined)return vcCopy()});
 /* ---- 存檔（備份）：iPad 上用「分享」存到 iCloud 雲碟；不支援就直接下載 ---- */
 async function saveBackup(){const name=`台灣小孩冒險家-存檔-${dkey()}.json`,txt=JSON.stringify(S);let ok=false;
  try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'台灣小孩冒險家 存檔'});ok=true}}catch(e){if(e&&e.name==='AbortError'){toast('沒有存到，等一下再試',2000);return}}
@@ -3202,7 +3218,8 @@ function pSetAll(){return `<details class="pgrp" data-pg="kid" ${PGO.has('kid')?
  <div class="setrow"><b>注音符號的唸法</b><div class="chips">${[[true,'教育部真人錄音'],[false,'合成語音']].map(([v,n])=>`<button class="chip sm ${(S.set.zymoe!==false)===v?'on':''}" data-zymoe="${v?1:0}">${n}</button>`).join('')}</div><span class="note">真人錄音來自教育部《國語注音符號手冊》（CC BY 4.0）。</span></div>
  <div class="setrow"><b>英文字母的唸法</b><div class="chips">${[['ahio','A、H、I、O 用真人錄音'],['all','全部字母用真人錄音'],['none','都用合成語音']].map(([v,n])=>`<button class="chip sm ${(S.set.lreal===true?'all':S.set.lreal===false?'none':(S.set.lreal||'ahio'))===v?'on':''}" data-lreal="${v}">${n}</button>`).join('')}</div><details class="sub"><summary>A、H、I、O 個別選聲音</summary><span class="note" style="display:block">這四個字母有幾種不同的聲音，點一下試聽，選聽起來最正確的（會套用到所有遊戲）</span>
  ${['a','h','i','o'].map(l=>`<div class="lvrow"><b class="lvl">${l.toUpperCase()}</b>${[['L4','真人錄音'],['L','聲音 1'],['L2','聲音 2'],['L3','聲音 3'],['tts','iPad 語音']].map(([v,n])=>`<button class="chip sm ${((S.set.lvar||{})[l]||(realOn(l)?'L4':'L'))===v?'on':''}" data-lvar="${l}:${v}" ${v!=='tts'&&!ENV[v+'-'+l]?'disabled':''}>${n}</button>`).join('')}</div>`).join('')}</details></div>
- <div class="setrow"><details class="sub"><summary>小藍的聲音（家長錄音）<small>${HAS.size?`已錄 ${HAS.size} 句`:'還沒錄'}</small></summary><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
+ <div class="setrow"><div class="setrow"><span><b>語音試聽</b><span class="note">電腦判斷不了的短詞（一兩個字），請家長幫忙聽；聽起來怪怪的勾起來，App 會先改用 iPad 語音，也可以把清單複製給 Claude 重做。${Object.keys(S.set.vbad||{}).length?`已標記 ${Object.keys(S.set.vbad).length} 個`:''}</span></span><button class="btn small" data-vcheck="0">開始試聽</button></div>
+<details class="sub"><summary>小藍的聲音（家長錄音）<small>${HAS.size?`已錄 ${HAS.size} 句`:'還沒錄'}</small></summary><span class="note">按「錄音」後照著唸，唸完按「停止」。錄好後每天聽到的就是你的聲音；沒錄的會用 iPad 內建語音。</span>
  ${recRows().map(([k,lab,txt])=>`<div class="prow"><b style="min-width:84px">${lab}</b><span style="flex:1;min-width:160px">「${esc(txt)}」</span><button class="chip ${REC&&REC.key===k?'on':''}" data-rec="${k}">${REC&&REC.key===k?'■ 停止':'● 錄音'}</button>${HAS.has(k)?`<button class="chip" data-play="${k}">▶ 聽</button><button class="chip" data-rdel="${k}">刪除</button>`:''}</div>`).join('')}
  <span class="note">想讓沒錄音的部分也更好聽：iPad「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣）」下載「美佳（增強版）」。</span></details></div>
 </div></details>
@@ -3391,6 +3408,7 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.lvar){const [l,v]=d.lvar.split(':');S.set.lvar=S.set.lvar||{};S.set.lvar[l]=v;save();say([[l.toUpperCase(),'en-US']]);return show('parent')}
  if(d.pg&&!FREEG.has(d.pg)&&sDone(subj))return sBlocked(subj);
  if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[g.n],['再點一次開始']]);return}
+ if(d.vcheck!==undefined)return vcheckOpen(+d.vcheck||0);
  if(d.game)return d.game==='rv'?startReview():startGame(d.game);
  if(d.review!==undefined)return startReview();
  if(d.opt)return answer(+d.opt,t);

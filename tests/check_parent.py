@@ -1,4 +1,4 @@
-"""家長區：有紀錄時報告正常顯示、設定改了會存起來、一個月沒存檔會鎖住
+"""家長區：有紀錄時報告正常顯示、設定改了會存起來、一個月沒存檔會鎖住、家長語音試聽
 """
 import json
 import re
@@ -47,6 +47,7 @@ def run(r):
             r.check(json.dumps(saved(pg)['set'], sort_keys=True) != before, '改了語音設定卻沒有存起來')
         r.check(not pg.errs, f'設定：程式錯誤 {pg.errs[:3]}')
         check_backup_lock(r, B)
+        check_vcheck(r, B)
 
 
 def check_backup_lock(r, B):
@@ -78,4 +79,33 @@ def check_backup_lock(r, B):
         r.check(pg.locator('#ov').count() == 0, '家長選「7 天後再提醒」後，畫面還是被擋住')
         r.check(saved(pg).get('bakSnooze', 0) > now, '延後提醒沒有存起來')
     r.check(not pg.errs, f'存檔鎖：程式錯誤 {pg.errs[:3]}')
+    pg.close()
+
+
+def check_vcheck(r, B):
+    """家長語音試聽：打得開、可以翻頁、標記怪怪的會存起來，標記的詞改用 iPad 語音。"""
+    pg = B.page()
+    open_app(pg, [player()], pick=False)
+    pg.evaluate("show('parent')")
+    pg.wait_for_timeout(300)
+    pg.locator('[data-ptab="set"]').first.click()
+    pg.wait_for_timeout(300)
+    pg.locator('[data-psec="snd"]').first.click()
+    pg.wait_for_timeout(400)
+    pg.locator('[data-vcheck]').first.click()
+    pg.wait_for_timeout(1500)
+    r.check(pg.locator('.vcrow').count() >= 10, '語音試聽清單沒有內容')
+    pg.locator('.vcbad').first.click()
+    pg.wait_for_timeout(400)
+    bad = saved(pg)['set'].get('vbad') or {}
+    r.check(len(bad) == 1, '按「怪怪的」沒有存起來')
+    pg.locator('#ov [data-vcheck="1"]').first.click()
+    pg.wait_for_timeout(600)
+    r.check('第 2' in pg.inner_text('#ov h2'), '語音試聽不能翻頁')
+    if bad:
+        pg.evaluate("window.__vmiss=[]")
+        pg.evaluate("w=>__aud.t().say([[w]])", list(bad)[0])
+        pg.wait_for_timeout(300)
+        r.check(pg.evaluate("window.__vmiss.length") == 1, '標記怪怪的詞還是播自然語音')
+    r.check(not pg.errs, f'語音試聽：程式錯誤 {pg.errs[:3]}')
     pg.close()
