@@ -1,748 +1,2305 @@
-中文語音辨識檢查：可疑 747 個（共 4857 句，分數越低越可能唸錯）
-0.00	voice/v81f3920446.mp3	應該是：公雞的	聽到：Consider
+中文語音辨識檢查：可疑 2304 個（共 5140 句，分數越低越可能唸錯）
+0.00	voice/vb61c626886.mp3	應該是：二月	聽到：傲倔傲倔傲倔
+0.00	voice/vf04045f934.mp3	應該是：你的	聽到：
+0.00	voice/vedf1acd5c6.mp3	應該是：八	聽到：
+0.00	voice/v273923ef2d.mp3	應該是：刷洗	聽到：三棚
+0.00	voice/v576c1129b0.mp3	應該是：問	聽到：混混混
+0.00	voice/v13889414c6.mp3	應該是：嗡嗡，嗡嗡，是誰在叫？	聽到：碰碰嗯碰碰
+0.00	voice/v617236abb9.mp3	應該是：奶子	聽到：night night night
+0.00	voice/v4d60a50709.mp3	應該是：姨	聽到：EEE
+0.00	voice/v88fcc551ad.mp3	應該是：屋子	聽到：骨骨骨骨
+0.00	voice/vbfde964498.mp3	應該是：希望	聽到：起起起
+0.00	voice/v5bee4818bc.mp3	應該是：年貨	聽到：
+0.00	voice/v25cc9b39c1.mp3	應該是：慌張	聽到：嘣嘣嘣
+0.00	voice/vf61fcf9ad5.mp3	應該是：搖頭	聽到：有圖
+0.00	voice/v943e6d3324.mp3	應該是：日常	聽到：智强
+0.00	voice/ve37a86d1a1.mp3	應該是：曹操	聽到：吵吵吵吵
+0.00	voice/vcc4ad2fd27.mp3	應該是：有	聽到：
+0.00	voice/v75767133ff.mp3	應該是：朋	聽到：曾
+0.00	voice/v8ca74101fa.mp3	應該是：椅子的	聽到：
+0.00	voice/vea92be1b44.mp3	應該是：然後	聽到：
+0.00	voice/v5090e44ef9.mp3	應該是：狗	聽到：靠靠靠
+0.00	voice/v891b65a1d1.mp3	應該是：王	聽到：哇哇哇
+0.00	voice/v18a90c7345.mp3	應該是：發放	聽到：
+0.00	voice/ve1e14bd3b8.mp3	應該是：紫色	聽到：
+0.00	voice/vdc1c9ab081.mp3	應該是：花粉	聽到：哇哇哇
+0.00	voice/v2c3c891256.mp3	應該是：豬	聽到：中
+0.00	voice/va6f692fa0f.mp3	應該是：車子	聽到：
+0.00	voice/v42dec2e25b.mp3	應該是：飛	聽到：誰
+0.00	voice/v4b839b3cf4.mp3	應該是：馬，三聲	聽到：
+0.00	voice/v31797b2477.mp3	應該是：企鵝	聽到：系爷 系爷 系爷
+0.00	voice/v8d0a990455.mp3	應該是：冷的	聽到：ㄌㄧㄣ ㄌㄧㄣ
+0.00	voice/vfa9c440316.mp3	應該是：呼	聽到：哼哼哼
+0.00	voice/v3fec01cf69.mp3	應該是：咩咩	聽到：妹妹
+0.00	voice/v57df27116d.mp3	應該是：喝	聽到：哼哼哼
+0.00	voice/v7cee70943e.mp3	應該是：愉快	聽到：咦
+0.00	voice/v330363dfc5.mp3	應該是：成功	聽到：陳
+0.00	voice/v18499ab937.mp3	應該是：拍	聽到：踩
+0.00	voice/v9d8788d0ad.mp3	應該是：氣球	聽到：細窮細窮細窮
+0.00	voice/va933ef6a9b.mp3	應該是：牛	聽到：哼哼哼
+0.00	voice/v5f024c07f4.mp3	應該是：猴子	聽到：好壞
+0.00	voice/vd66a826cb3.mp3	應該是：第一筆	聽到：屁屁屁屁屁屁
+0.00	voice/v8227e17a67.mp3	應該是：米	聽到：Me
+0.00	voice/v3ff6f46de2.mp3	應該是：腳	聽到：架 架 架
+0.00	voice/vd761a04df2.mp3	應該是：臣子	聽到：全日
+0.00	voice/v40b0feda9f.mp3	應該是：起司	聽到：cheats cheats cheats
+0.00	voice/v95433763b3.mp3	應該是：雨	聽到：嗯嗯嗯
+0.00	voice/va2f13283fd.mp3	應該是：雪梨	聽到：Shreddy
+0.00	voice/vee4a1ce61e.mp3	應該是：魚	聽到：咦 咦 咦 咦 咦
+0.00	voice/v608ed47e1d.mp3	應該是：乳牛	聽到：呜咛呜咛
+0.00	voice/v84f3602f49.mp3	應該是：住	聽到：中
 0.00	voice/vb351470ec6.mp3	應該是：冰很冷。	聽到：叮橫了
-0.00	voice/ve29385522c.mp3	應該是：物，四聲	聽到：不 似身
-0.00	voice/v145396729e.mp3	應該是：踢，提，體，替	聽到：T T T T
-0.00	voice/v9193a50fa4.mp3	應該是：第二筆	聽到：B.L.B.
-0.00	voice/v4b48ecefad.mp3	應該是：夫，福，斧，父	聽到：呼 封 车
-0.00	voice/v72bdf41db6.mp3	應該是：屋，無，五，物	聽到：嗯嗯嗯
-0.00	voice/vd5b076b4ed.mp3	應該是：這個，那個	聽到：ㄉㄧㄠㄋㄧㄠ
-0.00	voice/vd1cf8fccec.mp3	應該是：十二點	聽到：
-0.00	voice/v8bc018265b.mp3	應該是：我自己	聽到：
-0.00	voice/v576792e93e.mp3	應該是：替，四聲	聽到：氣 似身
+0.00	voice/v58f0210610.mp3	應該是：出	聽到：粗粗粗
+0.00	voice/vb75aa526b1.mp3	應該是：友	聽到：哟哟哟
+0.00	voice/v04c16ff7b1.mp3	應該是：啊	聽到：
+0.00	voice/v582cd9c5c2.mp3	應該是：國旗	聽到：火鸡
+0.00	voice/v79547c0d2a.mp3	應該是：姑	聽到：哼哼哼
+0.00	voice/v58d59df2f8.mp3	應該是：山坡	聽到：散步
+0.00	voice/v54eb809269.mp3	應該是：握手！	聽到：没错没错没错
+0.00	voice/vdb2d38f0ef.mp3	應該是：斑馬	聽到：翻满
+0.00	voice/va7511f5bb3.mp3	應該是：棉被	聽到：黏黏黏
+0.00	voice/va5f28e3b0f.mp3	應該是：樣子	聽到：Young Young Young
+0.00	voice/v0fcc0f772e.mp3	應該是：烏	聽到：嗯嗯嗯
+0.00	voice/v918024a677.mp3	應該是：第一	聽到：C-EC-EC-E
 0.00	voice/vc28154f75f.mp3	應該是：糖，二聲	聽到：藏 附身
-0.00	voice/v13889414c6.mp3	應該是：嗡嗡，嗡嗡，是誰在叫？	聽到：哼哼哼哼
-0.00	voice/vd66a826cb3.mp3	應該是：第一筆	聽到：
-0.00	voice/vdafe9e9f3a.mp3	應該是：拔，二聲	聽到：
-0.00	voice/va0dadcb586.mp3	應該是：漂亮的	聽到：
-0.00	voice/v1aef6503a9.mp3	應該是：紅蘿蔔	聽到：下部影片見
-0.00	voice/vd67d190ccc.mp3	應該是：西，習，洗，細	聽到：CCC
-0.00	voice/vd42a719779.mp3	應該是：朵，三聲	聽到：
-0.00	voice/v91aeae254d.mp3	應該是：無尾熊	聽到：再說一遍
-0.00	voice/v55fadb5307.mp3	應該是：襪子的	聽到：What's The
-0.00	voice/v56acf4943f.mp3	應該是：鱷魚的	聽到：哦哟,糟了
-0.00	voice/ved47937333.mp3	應該是：打滾滾！	聽到：炸馄馄
-0.15	voice/v69161c67f1.mp3	應該是：鋼琴的	聽到：還原為正常可讀的內容
-0.22	voice/v3d8c9ac1d4.mp3	應該是：ㄛ，喔喔叫的ㄛ	聽到：嗡嗡叫著他
-0.22	voice/v1f63ff54e7.mp3	應該是：歐，海鷗的歐	聽到：開 翁 得 翁
-0.25	voice/v8ee42f99e5.mp3	應該是：注音聽寫	聽到：祝英好英
-0.25	voice/v7350b3acdd.mp3	應該是：這是姊姊	聽到：就是姐姐
-0.29	voice/v6bd8966745.mp3	應該是：堆沙堡	聽到：做一下保
-0.29	voice/v47f4abbdea.mp3	應該是：果，三聲	聽到：5、3、2、1
-0.29	voice/vbf100a86fd.mp3	應該是：ㄊ，兔子的ㄊ	聽到：偷吃的他
-0.29	voice/v5ffd923493.mp3	應該是：ㄚ，阿姨的ㄚ	聽到：啊,現在打
-0.29	voice/v191adfc6b8.mp3	應該是：ㄤ，糖果的ㄤ	聽到：藏骨的他
-0.29	voice/v6bd0849cae.mp3	應該是：老虎的	聽到：然後獲得
-0.33	voice/vfbb9fa10ee.mp3	應該是：乾，一聲	聽到：肝一身
-0.33	voice/v555b0c6a24.mp3	應該是：兔，四聲	聽到：吐 似身
-0.33	voice/vb6a1aced26.mp3	應該是：星星的	聽到：欣欣的
-0.33	voice/v3085933526.mp3	應該是：漢，四聲	聽到：和四身
-0.33	voice/v665a54aa48.mp3	應該是：杯子的	聽到：非死的
-0.33	voice/v199aa8f8fc.mp3	應該是：大門的	聽到：大滿豆
-0.33	voice/vb734b52384.mp3	應該是：燙，四聲	聽到：燙 似身
-0.33	voice/v7b4a7da6c8.mp3	應該是：貓頭鷹	聽到：貓徒形
-0.33	voice/v36b7d8a239.mp3	應該是：乳，三聲	聽到：有三身
-0.33	voice/ve896f69ba5.mp3	應該是：企鵝的	聽到：稀有的
-0.33	voice/v57db70a3d8.mp3	應該是：對，是了	聽到：嘴 吃了
-0.33	voice/v3ddd2016f5.mp3	應該是：對，是不	聽到：對 翅膀
-0.33	voice/v4472006d0a.mp3	應該是：小星星	聽到：小心心
-0.33	voice/va654b67fb6.mp3	應該是：玉，四聲	聽到：玉似身
-0.33	voice/vec5ff4209c.mp3	應該是：茄，二聲	聽到：且二身
-0.33	voice/v5b564cb17f.mp3	應該是：詩，一聲	聽到：吃一身
-0.33	voice/v40def33e61.mp3	應該是：讀故事	聽到：狗狗屎
-0.33	voice/v13f62ca0f7.mp3	應該是：幾，三聲	聽到：即翻身
-0.33	voice/v28467e7baa.mp3	應該是：松，一聲	聽到：松你身
-0.33	voice/v98507045b3.mp3	應該是：福，二聲	聽到：福佛身
-0.33	voice/vd7e9a324fc.mp3	應該是：粉紅色	聽到：鄭鴻勝
-0.33	voice/v5c3e75b8ab.mp3	應該是：這是魚	聽到：再试试
-0.33	voice/v225ad53690.mp3	應該是：哥哥的	聽到：勾勾的
-0.33	voice/v57aaf35695.mp3	應該是：拼拼看。	聽到：评评看
-0.33	voice/v44a7f2ea9e.mp3	應該是：樹，四聲	聽到：樹自身
-0.33	voice/v4c31f63388.mp3	應該是：鯨，一聲	聽到：僅一身
-0.36	voice/vcefb2d823d.mp3	應該是：ㄋ，牛奶的ㄋ	聽到：能乃得他能乃得他
-0.40	voice/v93fddbcbc0.mp3	應該是：氣，四聲	聽到：棄身
-0.40	voice/v4e04f1a9c3.mp3	應該是：十一月	聽到：喜悅
-0.40	voice/v990ce1bc88.mp3	應該是：無，二聲	聽到：二身
-0.40	voice/v3ef516c4f9.mp3	應該是：鵝，二聲	聽到：二身
-0.40	voice/v068b81dca7.mp3	應該是：爺爺說：「現在可以一起玩球了。」	聽到：爷爷说
+0.00	voice/vb349d0afdd.mp3	應該是：背著	聽到：费着
+0.00	voice/v7041f2b55e.mp3	應該是：葉子	聽到：Yik Yik Yik
+0.00	voice/vf1ca3ad417.mp3	應該是：蛇的	聽到：小小小
+0.00	voice/v9ca5e31335.mp3	應該是：蛙	聽到：呱 呱 呱
+0.00	voice/vd1b14c6c30.mp3	應該是：讓	聽到：降 降 降
+0.00	voice/v004a2401d1.mp3	應該是：鈴鐺	聽到：鸣灯
+0.00	voice/v3a3b3fe3df.mp3	應該是：飯	聽到：FUN
+0.00	voice/v62e09a03d4.mp3	應該是：鳥	聽到：喵喵
+0.00	voice/v7941da94db.mp3	應該是：一	聽到：音音音
+0.00	voice/v800dfdd902.mp3	應該是：今天	聽到：精提精提精提
+0.00	voice/vfcdba379c3.mp3	應該是：但是	聽到：
+0.00	voice/v5f0c0bf32d.mp3	應該是：保持	聽到：好曲好曲好曲
+0.00	voice/vc821e52231.mp3	應該是：千	聽到：亲 亲 亲
+0.00	voice/v0f1ed4b978.mp3	應該是：大寫	聽到：罷血罷血罷血
+0.00	voice/v92f3ca76d5.mp3	應該是：她	聽到：餐 餐 餐
+0.00	voice/v72bdf41db6.mp3	應該是：屋，無，五，物	聽到：
+0.00	voice/v3c7d183f1b.mp3	應該是：手	聽到：show show show
+0.00	voice/v1fb1b04e20.mp3	應該是：才能	聽到：太難
+0.00	voice/vc7f7acf5b6.mp3	應該是：拿	聽到：啦 啦 啦
+0.00	voice/vcf73aacca8.mp3	應該是：搭	聽到：
+0.00	voice/v223cfd366f.mp3	應該是：改變	聽到：再再再
+0.00	voice/vedf3536469.mp3	應該是：服裝	聽到：保障保障保障
+0.00	voice/vd96561075f.mp3	應該是：洗	聽到：是是是
+0.00	voice/va0dadcb586.mp3	應該是：漂亮的	聽到：喵
+0.00	voice/v929b2a7c88.mp3	應該是：煙火	聽到：英国
+0.00	voice/vab10119e36.mp3	應該是：爸	聽到：
+0.00	voice/v68316c1b6d.mp3	應該是：爸，四聲	聽到：法 似 身
+0.00	voice/v043aaa7176.mp3	應該是：班	聽到：翻
+0.00	voice/v1b2527d8ae.mp3	應該是：球	聽到：
+0.00	voice/v08bb60c875.mp3	應該是：畫畫	聽到：下下下下下下
+0.00	voice/v12a6b2f40f.mp3	應該是：草木	聽到：掌握
+0.00	voice/v6369a5ded6.mp3	應該是：葡	聽到：此
+0.00	voice/v376d83d796.mp3	應該是：進	聽到：请
+0.00	voice/v8a33cae046.mp3	應該是：一個	聽到：
+0.00	voice/ve8a01dca93.mp3	應該是：上次	聽到：相似
+0.00	voice/v89be7bdf5d.mp3	應該是：乾飯	聽到：嘎 嘎 嘎
+0.00	voice/v465afe3c11.mp3	應該是：人	聽到：粉
+0.00	voice/v74eaee9656.mp3	應該是：冷	聽到：啷 啷 啷
+0.00	voice/vb4f10f1c15.mp3	應該是：切菜	聽到：鞋带鞋带鞋带
+0.00	voice/v76e8e095df.mp3	應該是：咚！	聽到：蹭!蹭!蹭!
+0.00	voice/v17f4f2d9fe.mp3	應該是：坡	聽到：噗 噗 噗
+0.00	voice/vf12e4aca66.mp3	應該是：如果	聽到：嚕嚕嚕
+0.00	voice/v033e1fb01c.mp3	應該是：姐姐	聽到：再见再见再见
+0.00	voice/vd6cb15b9a6.mp3	應該是：早	聽到：吵吵吵
+0.00	voice/v0a60ac8f02.mp3	應該是：是	聽到：
+0.00	voice/v883b81c855.mp3	應該是：時間	聽到：
+0.00	voice/v79a966e781.mp3	應該是：暖和	聽到：哪
+0.00	voice/ve29385522c.mp3	應該是：物，四聲	聽到：不 似身
+0.00	voice/vb4f965683f.mp3	應該是：玉	聽到：欸 欸 欸
+0.00	voice/v1e27ba790a.mp3	應該是：甜瓜	聽到：停停停
+0.00	voice/vb821e1640f.mp3	應該是：發給	聽到：叭开叭开叭开
+0.00	voice/va4b79795f7.mp3	應該是：筆	聽到：B B B
+0.00	voice/vffb5a83e8d.mp3	應該是：臉紅	聽到：灵 灵 灵
+0.00	voice/vff993dada4.mp3	應該是：蝦	聽到：箱箱箱
+0.00	voice/vc4fccd8dd1.mp3	應該是：雪	聽到：是是是
+0.00	voice/ve2eb289cc3.mp3	應該是：下午	聽到：恰恰恰恰
+0.00	voice/v0390840472.mp3	應該是：乳	聽到：嚕嚕嚕
+0.00	voice/v4440a52dbe.mp3	應該是：克己	聽到：各自各自各自
+0.00	voice/vd716f1e8a1.mp3	應該是：到	聽到：噹噹
+0.00	voice/v1689ddd7ff.mp3	應該是：又	聽到：哟哟哟
+0.00	voice/v39af35e7b7.mp3	應該是：哥哥	聽到：嘟嘟
+0.00	voice/vc7edc9b4ab.mp3	應該是：喔喔	聽到：哦哦
+0.00	voice/vace41f4057.mp3	應該是：意	聽到：嘀嘀嘀
+0.00	voice/v1681525453.mp3	應該是：我	聽到：哇哇哇
+0.00	voice/vadaa184c47.mp3	應該是：日光	聽到：至關
+0.00	voice/v7d6ee75d44.mp3	應該是：燙	聽到：他他他
+0.00	voice/v9b9a35c22a.mp3	應該是：白	聽到：乖乖乖
+0.00	voice/v2ad144af0d.mp3	應該是：紅蘿蔔的	聽到：onloader
+0.00	voice/v202547a7c7.mp3	應該是：給	聽到：非
+0.00	voice/va136f339af.mp3	應該是：羊	聽到：家
+0.00	voice/vdf8dbd6215.mp3	應該是：自在	聽到：哼哼哼
+0.00	voice/v37e76c8a41.mp3	應該是：蛇	聽到：咻 咻 咻
+0.00	voice/vf4e154f5db.mp3	應該是：蠟筆	聽到：Choppy
+0.00	voice/v4f6d0fbcac.mp3	應該是：記	聽到：
+0.00	voice/vcfc3dcfe1f.mp3	應該是：變化	聽到：病
+0.00	voice/v3c9fe78f06.mp3	應該是：這個	聽到：刺客刺客刺客
+0.00	voice/vc3a0ce2d24.mp3	應該是：雲	聽到：嗯嗯嗯
+0.00	voice/v56acf4943f.mp3	應該是：鱷魚的	聽到：哦哟哒哦哟哒哦哟哒
+0.00	voice/v9eba1ab697.mp3	應該是：不	聽到：富富富
+0.00	voice/v8af0f07638.mp3	應該是：乾草	聽到：n talksn talksn talks
+0.00	voice/v2d8be272c9.mp3	應該是：二	聽到：哦 哦 哦
+0.00	voice/v1fcc29d077.mp3	應該是：五	聽到：嗯嗯嗯
+0.00	voice/vf5e4551f74.mp3	應該是：句子	聽到：ちゅちゅちゅ
+0.00	voice/veaa9c5c2f1.mp3	應該是：可以	聽到：
+0.00	voice/va52b77dfc6.mp3	應該是：吃	聽到：小小小
+0.00	voice/vfa4136987b.mp3	應該是：哈啾！	聽到：牙齿
+0.00	voice/v1bf3878bd4.mp3	應該是：啪！	聽到：pass
+0.00	voice/v6a86313aea.mp3	應該是：忘記	聽到：1 1 1
+0.00	voice/vf31b55b867.mp3	應該是：捧花	聽到：
+0.00	voice/v919ec9c31f.mp3	應該是：摸	聽到：哞哞哞
+0.00	voice/v4868ff4534.mp3	應該是：沙畫	聽到：詞曲 李宗盛
+0.00	voice/v7d8e2314e8.mp3	應該是：物	聽到：嗯嗯嗯
+0.00	voice/vcfec36ed99.mp3	應該是：瓜	聽到：呱呱呱
+0.00	voice/v84302ebd5f.mp3	應該是：肥皂	聽到：悲惨
+0.00	voice/v84dd4e616e.mp3	應該是：花都	聽到：法律法律法律
+0.00	voice/v99c5f6b00f.mp3	應該是：茄子	聽到：前去前去前去
+0.00	voice/va868547e15.mp3	應該是：說話	聽到：咻 咻 咻
+0.00	voice/vbe3d0d329c.mp3	應該是：貓咪	聽到：
+0.00	voice/v7b385d0284.mp3	應該是：跑步	聽到：好 好 好
+0.00	voice/v71b5a4fda1.mp3	應該是：進步	聽到：幸福
+0.00	voice/v933defc128.mp3	應該是：下面	聽到：
+0.00	voice/vf54636433c.mp3	應該是：卡子	聽到：卡 卡 卡
+0.00	voice/v4d9c32c23d.mp3	應該是：右	聽到：哟
+0.00	voice/v4d44075b4c.mp3	應該是：吼叫	聽到：好
+0.00	voice/va2841d8a0e.mp3	應該是：咬住	聽到：唷唷唷
+0.00	voice/v9479e054b8.mp3	應該是：哪個	聽到：Nok Nok Nok
+0.00	voice/v2aa6d5f889.mp3	應該是：從	聽到：糖糖糖
+0.00	voice/v9e71cf606e.mp3	應該是：星期	聽到：心情心情心情
+0.00	voice/v0945faf7bf.mp3	應該是：替	聽到：屁屁屁
+0.00	voice/v088d9811e4.mp3	應該是：火車	聽到：我称
+0.00	voice/v723ba8f501.mp3	應該是：珍貴	聽到：
+0.00	voice/vbde383b755.mp3	應該是：琴	聽到：请
+0.00	voice/vfdf31ff3a8.mp3	應該是：秋	聽到：吵吵吵
+0.00	voice/v9bc4eb747d.mp3	應該是：竹子	聽到：啾啾啾
+0.00	voice/vaee8db7708.mp3	應該是：著火	聽到：操操操
+0.00	voice/v682635d6bd.mp3	應該是：襪子	聽到：畫紙
+0.00	voice/vd047a27f42.mp3	應該是：路	聽到：駱駱駱
+0.00	voice/v145396729e.mp3	應該是：踢，提，體，替	聽到：t-t-t-tt-t-t-tt-t-t-t
+0.00	voice/v11e3c70cbc.mp3	應該是：遠方	聽到：
+0.00	voice/vaf767b7e4a.mp3	應該是：上	聽到：像
+0.00	voice/v7bbc73646a.mp3	應該是：主	聽到：中文字幕组
+0.00	voice/vd3dbc7a7fd.mp3	應該是：今年	聽到：经验
+0.00	voice/v29988a1688.mp3	應該是：位子	聽到：wait
+0.00	voice/v95df39d9ec.mp3	應該是：包包	聽到：沙沙沙沙沙沙
+0.00	voice/v27ead3ff93.mp3	應該是：叫	聽到：敲
+0.00	voice/v0a4df2a5ba.mp3	應該是：找	聽到：Ciao
+0.00	voice/va37a9be784.mp3	應該是：把	聽到：啪啪啪
+0.00	voice/v4e195a21aa.mp3	應該是：拉	聽到：
+0.00	voice/v3b4329c835.mp3	應該是：挑，摘	聽到：
+0.00	voice/vcedaabc91c.mp3	應該是：放	聽到：爽爽爽
+0.00	voice/v570fd594db.mp3	應該是：日記	聽到：自欺
+0.00	voice/v02c1dff50b.mp3	應該是：暑假	聽到：熊熊熊熊
+0.00	voice/v9213c6fc89.mp3	應該是：梨	聽到：鱼鱼鱼
+0.00	voice/v82e1a89919.mp3	應該是：樹木	聽到：触摸
+0.00	voice/v5ac4e8d44b.mp3	應該是：機	聽到：GGG
+0.00	voice/vd1cb53852c.mp3	應該是：沙子	聽到：刷 刷 刷
+0.00	voice/v13c2add0ec.mp3	應該是：福	聽到：紫紫紫
+0.00	voice/v565a2c2686.mp3	應該是：胖子	聽到：
+0.00	voice/v7d4b3e1d44.mp3	應該是：茄	聽到：切切切
+0.00	voice/vd549a357c7.mp3	應該是：蛋，四聲	聽到：
+0.00	voice/v7b7aff089d.mp3	應該是：衣，姨，椅，意	聽到：E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E
+0.00	voice/vcfd18b6631.mp3	應該是：許多	聽到：去去去
+0.00	voice/vce3ecb85a6.mp3	應該是：買	聽到：奈
+0.00	voice/veef15e5143.mp3	應該是：這	聽到：去
+0.00	voice/v5ed450059c.mp3	應該是：邏輯	聽到：
+0.00	voice/v8521bd4ae4.mp3	應該是：那裡	聽到：啦啦啦
+0.00	voice/v94837f884b.mp3	應該是：門	聽到：麥麥麥
+0.00	voice/vc3631bb0ff.mp3	應該是：下坡	聽到：
+0.00	voice/v163773fb21.mp3	應該是：了	聽到：对对对
+0.00	voice/v5b8777f6c8.mp3	應該是：五日	聽到：哦哩哦哩哦哩
+0.00	voice/v2fbd21be64.mp3	應該是：友伴	聽到：哟
+0.00	voice/vab20cc42f3.mp3	應該是：和	聽到：哼哼哼
+0.00	voice/v49c4969261.mp3	應該是：嘩啦！	聽到：Voila
+0.00	voice/vb5c4526da0.mp3	應該是：大的	聽到：撒豆撒豆撒豆
+0.00	voice/vac2c8f13c6.mp3	應該是：好	聽到：哼 哼 哼
+0.00	voice/v52fe4506c9.mp3	應該是：寶貝	聽到：fuck fuck fuck
+0.00	voice/v9a117e2bf9.mp3	應該是：屋	聽到：嗯嗯
+0.00	voice/v605a2ab4cb.mp3	應該是：年紀	聽到：免禁 免禁
+0.00	voice/v3a6b379e6a.mp3	應該是：月光	聽到：YES
+0.00	voice/v7dcee9749e.mp3	應該是：果子	聽到：口 口 口
+0.00	voice/vf8ab5ffb7e.mp3	應該是：樹	聽到：咻咻咻
+0.00	voice/v634ca82bf8.mp3	應該是：水波	聽到：shape shape shape
+0.00	voice/v96dabbb9eb.mp3	應該是：蛋	聽到：讚
+0.00	voice/vc14ee526c0.mp3	應該是：讀	聽到：多多多
+0.00	voice/v81309b8457.mp3	應該是：踢	聽到：T T T
+0.00	voice/vd5b076b4ed.mp3	應該是：這個，那個	聽到：凸凸凹凸
+0.00	voice/vb9d79e04d7.mp3	應該是：過後	聽到：呼嚨
+0.00	voice/vc1461ef64c.mp3	應該是：長久	聽到：常住
+0.00	voice/va23740337b.mp3	應該是：隻	聽到：吃吃吃
+0.00	voice/v4296d7d293.mp3	應該是：高	聽到：鋼
+0.11	voice/v8bc018265b.mp3	應該是：我自己	聽到：剪輯由 Amara.org 社群提供的字幕
+0.12	voice/v7350b3acdd.mp3	應該是：這是姊姊	聽到：就是姐姐
+0.13	voice/v4b48ecefad.mp3	應該是：夫，福，斧，父	聽到：夫 凤 车
+0.14	voice/v34f71d3e60.mp3	應該是：滿的，飽的	聽到：馒头
+0.15	voice/v191adfc6b8.mp3	應該是：ㄤ，糖果的ㄤ	聽到：藏骨的它
+0.15	voice/v2de7ba6c1c.mp3	應該是：金黃色	聽到：金王餓死
+0.15	voice/v1a0799d769.mp3	應該是：餅，三聲	聽到：丁丹笙子
+0.15	voice/v69161c67f1.mp3	應該是：鋼琴的	聽到：還原為正常可讀的內容還原為正常可讀的內容還原為正常可讀的內容
+0.15	voice/va73b374283.mp3	應該是：瓢蟲比星星多幾個？	聽到：小偉欣欣多
+0.17	voice/v665a54aa48.mp3	應該是：杯子的	聽到：飛似的
+0.17	voice/v4b080478b1.mp3	應該是：蝴，二聲	聽到：五二身
+0.17	voice/v7b4a7da6c8.mp3	應該是：貓頭鷹	聽到：貓徒形
+0.17	voice/vfbb9fa10ee.mp3	應該是：乾，一聲	聽到：干一身
+0.17	voice/v04f6d5dbde.mp3	應該是：大樹的	聽到：罷术等
+0.17	voice/vf1afa7aaec.mp3	應該是：罵，四聲	聽到：罵 似神
+0.17	voice/vec5ff4209c.mp3	應該是：茄，二聲	聽到：且二申
+0.17	voice/v5f24998460.mp3	應該是：鼠，三聲	聽到：主三绅
+0.17	voice/v647a569f44.mp3	應該是：體，三聲	聽到：啟三身
+0.17	voice/v57a597710b.mp3	應該是：使，三聲	聽到：尺三深
+0.17	voice/v576792e93e.mp3	應該是：替，四聲	聽到：氣四身
+0.17	voice/v555b0c6a24.mp3	應該是：兔，四聲	聽到：吐 似神
+0.17	voice/v28467e7baa.mp3	應該是：松，一聲	聽到：松你身
+0.17	voice/v44a7f2ea9e.mp3	應該是：樹，四聲	聽到：树 自身
+0.17	voice/vdafe9e9f3a.mp3	應該是：拔，二聲	聽到：罚二申
+0.17	voice/v64052fd1df.mp3	應該是：鯨魚的	聽到：金鋁的
+0.17	voice/v36b7d8a239.mp3	應該是：乳，三聲	聽到：有三身
+0.17	voice/v225ad53690.mp3	應該是：哥哥的	聽到：够够的
+0.17	voice/v13f62ca0f7.mp3	應該是：幾，三聲	聽到：挤 翻身
+0.17	voice/v57db70a3d8.mp3	應該是：對，是了	聽到：贼 吃了
+0.17	voice/v34e60be82f.mp3	應該是：對，是這	聽到：得 去 这
+0.17	voice/v424a00ea69.mp3	應該是：對，是陪	聽到：对 指评
+0.17	voice/va654b67fb6.mp3	應該是：玉，四聲	聽到：遇似身
+0.17	voice/v6f67d5cb29.mp3	應該是：要上學	聽到：尿上水
+0.17	voice/v5b564cb17f.mp3	應該是：詩，一聲	聽到：吃一身
+0.18	voice/v4e04f1a9c3.mp3	應該是：十一月	聽到：齐悦
+0.18	voice/v92dc90d3ce.mp3	應該是：四點半	聽到：4.3
+0.18	voice/v56a29ddf8f.mp3	應該是：對，是麼	聽到：对 腰
+0.18	voice/v93fddbcbc0.mp3	應該是：氣，四聲	聽到：寄生
+0.18	voice/v8f9d9d0bf3.mp3	應該是：十一日	聽到：食欲
+0.22	voice/vfc2c1de75e.mp3	應該是：接著	聽到：接着的
+0.22	voice/v74dbd818c4.mp3	應該是：生還	聽到：升瓦陈
+0.22	voice/v117582945d.mp3	應該是：汽車	聽到：的 齊全
+0.22	voice/v1f63ff54e7.mp3	應該是：歐，海鷗的歐	聽到：開翁得翁
+0.24	voice/vb595fc07dc.mp3	應該是：顏色數字	聽到：颜色 事物质
+0.25	voice/veeb6190683.mp3	應該是：7比較小	聽到：吸比较响
+0.25	voice/vc361a98c4e.mp3	應該是：小鎮	聽到：小顺
+0.25	voice/v2316f56947.mp3	應該是：山神	聽到：商神
+0.25	voice/v7c446cc0aa.mp3	應該是：上升	聽到：上神
+0.25	voice/vd1f3e10abb.mp3	應該是：不久	聽到：不求
+0.25	voice/v3dbb5baae4.mp3	應該是：也，太	聽到：耶 嗨
+0.25	voice/v9db66f4801.mp3	應該是：充分	聽到：重奮
+0.25	voice/v2defd61bd4.mp3	應該是：切身	聽到：鐵身
+0.25	voice/v13c587d827.mp3	應該是：半夜	聽到：饭业
+0.25	voice/vab6596a4af.mp3	應該是：樂音	聽到：乐音
+0.25	voice/v8c8adc9902.mp3	應該是：瓢蟲	聽到：瓢灰
+0.25	voice/vd221006289.mp3	應該是：糖果	聽到：堂鼓
+0.25	voice/v76df9784d1.mp3	應該是：兒童	聽到：人同
+0.25	voice/v375ec8858f.mp3	應該是：好的	聽到：靠德
+0.25	voice/vb9dde3af2c.mp3	應該是：手臂	聽到：手背
+0.25	voice/v420195ca09.mp3	應該是：收發	聽到：梳发
+0.25	voice/v8130753d07.mp3	應該是：橘子	聽到：曲字
+0.25	voice/vde88eb4bde.mp3	應該是：禮物	聽到：迷雾
+0.25	voice/vf46e5239f4.mp3	應該是：記者	聽到：吉祥
+0.25	voice/vbc0a2627c1.mp3	應該是：馬路	聽到：马龙
+0.25	voice/v2b92ab482a.mp3	應該是：傍晚	聽到：翻碗
+0.25	voice/v4c16854a6f.mp3	應該是：兔子	聽到：豆子
+0.25	voice/v66efe7b969.mp3	應該是：坐著	聽到：作者
+0.25	voice/vc05a5190ba.mp3	應該是：恐龍	聽到：窮攏
+0.25	voice/v3b373249de.mp3	應該是：月亮	聽到：原諒
+0.25	voice/vc7e0f5e0c0.mp3	應該是：盒子	聽到：何致
+0.25	voice/vaf6db95642.mp3	應該是：睡覺	聽到：睡觉
+0.25	voice/vb9af3fd5d3.mp3	應該是：西瓜	聽到：习惯
+0.25	voice/v551692d24a.mp3	應該是：謝絕	聽到：戒绝
+0.25	voice/v85701c077b.mp3	應該是：長方	聽到：涨风
+0.25	voice/v63fb785a4d.mp3	應該是：鞋帶	聽到：期待
+0.25	voice/vf708839501.mp3	應該是：餅乾	聽到：饼干
+0.25	voice/v496443b942.mp3	應該是：去路	聽到：蓄露
+0.25	voice/vaeae38b8cb.mp3	應該是：山上	聽到：三上
+0.25	voice/vf7cfa3e9b4.mp3	應該是：慶祝	聽到：敬祝
+0.25	voice/v3b2e51b6f4.mp3	應該是：歡愉	聽到：翻语
+0.25	voice/v85c1aa35df.mp3	應該是：清潔	聽到：清几
+0.25	voice/v237e3d7780.mp3	應該是：綠草	聽到：略草
+0.25	voice/vccfef6c342.mp3	應該是：長的	聽到：正的
+0.25	voice/vc5f5245e61.mp3	應該是：不但	聽到：五蛋
+0.25	voice/vd9aeaafa9e.mp3	應該是：八點十分	聽到：8.10分
+0.25	voice/v0c02a7d48f.mp3	應該是：十點	聽到：迟点
+0.25	voice/vcad356ca9f.mp3	應該是：團聚	聽到：凡聚
+0.25	voice/vba120127ce.mp3	應該是：外公	聽到：圍攻
+0.25	voice/v8ed231e76f.mp3	應該是：大海	聽到：大汗
+0.25	voice/vf868d82442.mp3	應該是：張開	聽到：張胎
+0.25	voice/vf17240703c.mp3	應該是：拿著	聽到：拿着
+0.25	voice/v292c6834b7.mp3	應該是：放學	聽到：放虛
+0.25	voice/v1fd58c688e.mp3	應該是：水餃	聽到：水巧
+0.25	voice/vadbd46728d.mp3	應該是：河面	聽到：和面
+0.25	voice/v346e8ec8f5.mp3	應該是：站直	聽到：占据
+0.25	voice/v2111c29f28.mp3	應該是：落葉	聽到：诺业
+0.25	voice/v41b04815f0.mp3	應該是：過冬	聽到：河东
+0.25	voice/vd595463bd1.mp3	應該是：食物	聽到：池物
+0.25	voice/v37de0da6d3.mp3	應該是：以前	聽到：一圈
+0.25	voice/v0976ba90a0.mp3	應該是：印刷	聽到：硬刷
+0.25	voice/v9a018b21ab.mp3	應該是：工作	聽到：公主
+0.25	voice/vf2a578b97b.mp3	應該是：心急	聽到：星级
+0.25	voice/vb4644129c4.mp3	應該是：怎想	聽到：真相
+0.25	voice/vd527659111.mp3	應該是：打掃	聽到：打哨
+0.25	voice/ve5c28e92f8.mp3	應該是：是過	聽到：事故
+0.25	voice/ve6b783afc6.mp3	應該是：暑氣	聽到：熟悉
+0.25	voice/ve103e78a20.mp3	應該是：毛線	聽到：毛舌
+0.25	voice/v10f643d91e.mp3	應該是：漂白	聽到：狂摆
+0.25	voice/v73fab6c3d6.mp3	應該是：脖子	聽到：伯爵
+0.25	voice/v19a58a5c12.mp3	應該是：訴說	聽到：素霜
+0.25	voice/vcb70a76c86.mp3	應該是：認識	聽到：暂时
+0.25	voice/v1a674c87dc.mp3	應該是：金魚	聽到：鯨魚
+0.25	voice/v4e9b5360aa.mp3	應該是：電線	聽到：变现
+0.25	voice/vd55f9b9d86.mp3	應該是：只有	聽到：職業
+0.25	voice/v32c115dd84.mp3	應該是：問路	聽到：溫度
+0.25	voice/vcb43156867.mp3	應該是：四日	聽到：四郡
+0.25	voice/v626f6ae7d1.mp3	應該是：姊姊、妹妹	聽到：姐姐妹妹
+0.25	voice/v7d7518fb14.mp3	應該是：小草	聽到：小子
+0.25	voice/vf039f8ad02.mp3	應該是：抱著	聽到：抱着
+0.25	voice/v7cc6ba1442.mp3	應該是：搬，提	聽到：班 停
+0.25	voice/v94a755afe7.mp3	應該是：果汁	聽到：火汁
+0.25	voice/v8465f3d524.mp3	應該是：淨水	聽到：浸水
+0.25	voice/v7d04148d59.mp3	應該是：車子中間	聽到：秋辭中间
+0.25	voice/v51e3607b64.mp3	應該是：這是爺爺	聽到：這是演員
+0.25	voice/v93d46dc6ef.mp3	應該是：乾渴	聽到：丹克
+0.25	voice/v3e60831571.mp3	應該是：先湊成十	聽到：鮮臭蠢食
+0.25	voice/vd5dcf070c2.mp3	應該是：同等	聽到：同奔
+0.25	voice/v355877378d.mp3	應該是：木頭	聽到：梦头
+0.25	voice/v7a8172b9a1.mp3	應該是：游水	聽到：游泳
+0.25	voice/vd8cabec48a.mp3	應該是：聽常見字	聽到：隱藏箭子
+0.25	voice/v2181a1c79d.mp3	應該是：做了	聽到：住了
+0.25	voice/vbc05eda06f.mp3	應該是：公車	聽到：封车
+0.25	voice/v8b2ceebcd8.mp3	應該是：大妹	聽到：发妹
+0.25	voice/v5b494268c5.mp3	應該是：心臟	聽到：欣赏
+0.25	voice/v95e8cac6de.mp3	應該是：爬得	聽到：她的
+0.25	voice/v4bd2cd5278.mp3	應該是：發抖	聽到：發動
+0.25	voice/v27217f64ad.mp3	應該是：章魚	聽到：姜语
+0.25	voice/v5b2983bf4b.mp3	應該是：紙船	聽到：擠穿
+0.25	voice/vf841c9a6f8.mp3	應該是：裡子	聽到：被子
+0.27	voice/vbc3704d695.mp3	應該是：喔喔叫的	聽到：嗡叫的
+0.27	voice/v205d71d1e5.mp3	應該是：小小數獨。	聽到：小少读
+0.29	voice/vbda3401b76.mp3	應該是：想像	聽到：香
+0.29	voice/v158de96210.mp3	應該是：涼風	聽到：凉
+0.29	voice/vaa3e75a8ff.mp3	應該是：給，為了	聽到：慰勒 慰勒 慰勒 慰勒 慰勒 慰勒
+0.29	voice/v0dffe31248.mp3	應該是：海邊	聽到：嗨
+0.29	voice/vc6be50b134.mp3	應該是：想要	聽到：香
+0.29	voice/v1aef6503a9.mp3	應該是：紅蘿蔔	聽到：侯姆罗普侯姆罗普侯姆罗普
+0.29	voice/vd0cfabad42.mp3	應該是：大哭	聽到：大
+0.29	voice/ve8755eff0a.mp3	應該是：十日	聽到：时
+0.29	voice/v1611391737.mp3	應該是：錯字	聽到：錯
+0.29	voice/vd23e1423cc.mp3	應該是：港都	聽到：鋼
+0.29	voice/v6510d9ef16.mp3	應該是：緩慢	聽到：换
+0.29	voice/v680358fd20.mp3	應該是：兩枝	聽到：亮
+0.29	voice/v728528ea60.mp3	應該是：剪，切	聽到：剪
+0.29	voice/vf47c1e56d8.mp3	應該是：更換	聽到：更
+0.31	voice/v5ffd923493.mp3	應該是：ㄚ，阿姨的ㄚ	聽到：阿姨就打
+0.31	voice/v90d48f34e7.mp3	應該是：ㄌ，老虎的ㄌ	聽到：狼虎的他
+0.31	voice/v22c6df8336.mp3	應該是：ㄙ，四個的ㄙ	聽到：四狗的湯
+0.31	voice/vd89f481801.mp3	應該是：這是牛	聽到：这是你哟
+0.31	voice/vcefb2d823d.mp3	應該是：ㄋ，牛奶的ㄋ	聽到：能乃得他
+0.31	voice/v744803d64c.mp3	應該是：ㄩ，雨傘的ㄩ	聽到：雨闪的他
+0.31	voice/v581f9bb54d.mp3	應該是：對，是哇	聽到：對食汪毒
+0.31	voice/v9c1191e36e.mp3	應該是：兒童節在幾月？	聽到：同結背景的體驗
+0.33	voice/v70d807ce27.mp3	應該是：十六日	聽到：16日
+0.33	voice/vc520398c58.mp3	應該是：十點整	聽到：十點陣
+0.33	voice/vc09764a1f4.mp3	應該是：和一起	聽到：叛义气
+0.33	voice/v31aa5a29be.mp3	應該是：拿雨傘	聽到：拿鱼扇
+0.33	voice/vecc9c92688.mp3	應該是：數數看	聽到：数 气 看
+0.33	voice/vb6a1aced26.mp3	應該是：星星的	聽到：欣欣的欣欣的欣欣的
+0.33	voice/vd0b50642a6.mp3	應該是：漱漱口	聽到：叔叔孔
+0.33	voice/v603ab44bee.mp3	應該是：牛奶的	聽到：牛奶豆
+0.33	voice/v74d00d99d4.mp3	應該是：球，二聲	聽到：求二申
+0.33	voice/v949ed0bb8d.mp3	應該是：禮，三聲	聽到：李三申
+0.33	voice/v1d7a21f271.mp3	應該是：踢，一聲	聽到：踢一身
+0.33	voice/ve1aeb05d10.mp3	應該是：ㄆ，婆婆的ㄆ	聽到：潑我的
+0.33	voice/v16b014ccc9.mp3	應該是：十二分	聽到：12分
+0.33	voice/v33b8bcd4f8.mp3	應該是：對，是有	聽到：对 赤友
+0.33	voice/v2b718ed011.mp3	應該是：對，是沿	聽到：对 赤颜
+0.33	voice/v98507045b3.mp3	應該是：福，二聲	聽到：扶二身
+0.33	voice/va9c12e5c34.mp3	應該是：葡，二聲	聽到：普 二 身
+0.33	voice/vca105846d4.mp3	應該是：計程車	聽到：寄存車
+0.33	voice/v7b6e3ba889.mp3	應該是：車，一聲	聽到：車一神
+0.33	voice/va81ac7f1ea.mp3	應該是：零九分	聽到：零皺粉
+0.33	voice/vbede19063f.mp3	應該是：魚，二聲	聽到：余二申
+0.33	voice/v5a98f60ef4.mp3	應該是：鴨子的	聽到：压制的
+0.33	voice/ve896f69ba5.mp3	應該是：企鵝的	聽到：汽油的
+0.33	voice/vf694da9fee.mp3	應該是：十八日	聽到：18日
+0.33	voice/v07aa62815c.mp3	應該是：向日葵	聽到：降日葵
+0.33	voice/v3af42a66ce.mp3	應該是：對，是朵	聽到：蹲 试躲
+0.33	voice/v42bc19cf17.mp3	應該是：對，是頭	聽到：對 赤頭
+0.33	voice/vc86f3135b0.mp3	應該是：意，四聲	聽到：以 四身
+0.33	voice/v164b17dc2e.mp3	應該是：星，一聲	聽到：心一身心一身心一身
+0.33	voice/vc544c1ac8a.mp3	應該是：書，一聲	聽到：梳一身
+0.33	voice/vb734b52384.mp3	應該是：燙，四聲	聽到：燙四身
+0.33	voice/v3420a9cd70.mp3	應該是：這是雞	聽到：就是鸡
+0.33	voice/v5525a458eb.mp3	應該是：鑰，四聲	聽到：要 四身
+0.33	voice/v4d3bde87f4.mp3	應該是：十三分	聽到：13分
+0.33	voice/v9fc7522c09.mp3	應該是：十四分	聽到：14分
+0.33	voice/vb0312abd9f.mp3	應該是：可樂的	聽到：可恶的
+0.33	voice/v6bd8966745.mp3	應該是：堆沙堡	聽到：堆瑕宝
+0.33	voice/vb9832cbb79.mp3	應該是：夫，一聲	聽到：扶一身
+0.33	voice/vb6eed62ebf.mp3	應該是：對，是到	聽到：对 知道
+0.33	voice/v7a29ce6fa3.mp3	應該是：對，是和	聽到：对 吃喝
+0.33	voice/v5ce438210f.mp3	應該是：星期一	聽到：星晴一
+0.33	voice/v47f4abbdea.mp3	應該是：果，三聲	聽到：我三生
+0.33	voice/vcd5c84121d.mp3	應該是：條，二聲	聽到：调二声
+0.33	voice/v6c42fc1e2c.mp3	應該是：琴，二聲	聽到：情二生
+0.33	voice/v51a76bdae0.mp3	應該是：細	聽到：内容 细
+0.33	voice/v6bd0849cae.mp3	應該是：老虎的	聽到：恼乎得
+0.33	voice/vd806dba38f.mp3	應該是：草，三聲	聽到：曹三珍
+0.33	voice/v4981c3d25b.mp3	應該是：包，一聲	聽到：保一身
+0.33	voice/v4a33edfddd.mp3	應該是：十九日	聽到：19日
+0.33	voice/v19a872a953.mp3	應該是：地中海	聽到：避中海
+0.33	voice/v86febdca8f.mp3	應該是：對，是個	聽到：对 适可
+0.33	voice/va0b31f1285.mp3	應該是：對，是茄	聽到：對 是邪
+0.33	voice/v3aa642ccff.mp3	應該是：數積木。	聽到：数鸡梦
+0.33	voice/v711d996d87.mp3	應該是：星期三	聽到：驚奇三
+0.33	voice/v4bbd648ac3.mp3	應該是：梨，二聲	聽到：李二申
+0.33	voice/vb097e50d4d.mp3	應該是：洗，三聲	聽到：洗身 胜
+0.33	voice/v688fcf8ebc.mp3	應該是：火很熱。	聽到：伏很热
+0.33	voice/v1c452a0cf8.mp3	應該是：燈籠的	聽到：單隆的
+0.33	voice/vbf2342999a.mp3	應該是：生日卡	聽到：生具卡
+0.33	voice/v70ec95ff7e.mp3	應該是：習，二聲	聽到：习二神
+0.33	voice/v87b3587dd3.mp3	應該是：麻，二聲	聽到：麻 二身
+0.33	voice/v5a2726fdfc.mp3	應該是：ㄇ，媽媽的ㄇ	聽到：莫罵得
+0.33	voice/v32836dba5a.mp3	應該是：你幾歲？	聽到：已几岁?
+0.33	voice/v125be71452.mp3	應該是：棉花糖	聽到：銀花糖
+0.33	voice/v8b277f5493.mp3	應該是：背書包	聽到：廢書包
+0.33	voice/vea5c97388c.mp3	應該是：他很老。	聽到：还很老
+0.33	voice/v81f3920446.mp3	應該是：公雞的	聽到：共知的
+0.33	voice/v035d2aea0a.mp3	應該是：媽，一聲	聽到：妈一顺
+0.33	voice/vbf6b7c887c.mp3	應該是：對，是紅	聽到：對視同
+0.33	voice/ve48b0eed8a.mp3	應該是：對，是青	聽到：對視 親
+0.33	voice/v1a98b071af.mp3	應該是：想睡覺	聽到：想睡觉
+0.33	voice/v7666cfd376.mp3	應該是：提，二聲	聽到：提 二 身
+0.33	voice/vaf9bef6b59.mp3	應該是：斧，三聲	聽到：腐三身
+0.33	voice/v505acdc190.mp3	應該是：椰子的	聽到：一字的
+0.33	voice/v463120d686.mp3	應該是：獅子的	聽到：诗词的
+0.33	voice/v2a47e07bc6.mp3	應該是：飛機的	聽到：北极的
+0.33	voice/v8ad03d7a74.mp3	應該是：一點半	聽到：一遍半
+0.33	voice/vbf47b47bd4.mp3	應該是：八，一聲	聽到：啊 一聲
+0.33	voice/v3b640df7f6.mp3	應該是：十七日	聽到：17日
+0.33	voice/v9019141b71.mp3	應該是：姨，二聲	聽到：一二身
+0.33	voice/v268beebf26.mp3	應該是：對不對？	聽到：在不在在不在在不在
+0.33	voice/v0dd2d49ba4.mp3	應該是：找規律。	聽到：叫規律
+0.33	voice/v450ea3af46.mp3	應該是：星期五	聽到：清起舞
+0.33	voice/v1f8c7e453e.mp3	應該是：是，四聲	聽到：是 四神
+0.33	voice/vd4a5f31f99.mp3	應該是：條	聽到：调调调
+0.33	voice/va97d62dd9c.mp3	應該是：椅，三聲	聽到：以三孫
+0.33	voice/v9dd2dce5c0.mp3	應該是：毛毛蟲	聽到：毛毛會
+0.33	voice/v1bcfd82491.mp3	應該是：父，四聲	聽到：腹 四身
+0.33	voice/vd7e9a324fc.mp3	應該是：粉紅色	聽到：更紅色
+0.33	voice/ve9db6eaec4.mp3	應該是：蝶，二聲	聽到：叶二生
+0.33	voice/v81a05285e5.mp3	應該是：過馬路	聽到：鋪馬路
+0.33	voice/ve1fe879ff7.mp3	應該是：飯，四聲	聽到：反四身
+0.33	voice/v7091ae2a35.mp3	應該是：麵，四聲	聽到：面 四身
+0.33	voice/vf6ae530f08.mp3	應該是：一點整	聽到：一點診
+0.33	voice/va33665285a.mp3	應該是：七點整	聽到：起點診
+0.33	voice/vf206ce64d1.mp3	應該是：十三日	聽到：13日
+0.33	voice/v883980314c.mp3	應該是：十四日	聽到：学士日
+0.33	voice/v199aa8f8fc.mp3	應該是：大門的	聽到：大门豆
+0.33	voice/v9a4eda25fd.mp3	應該是：它會飛。	聽到：行会飞
+0.33	voice/vad21b33326.mp3	應該是：對，是從	聽到：對,是蟲
+0.33	voice/vc990c9b05b.mp3	應該是：從來不	聽到：总来不
+0.33	voice/v3ccc0732bb.mp3	應該是：海鷗的	聽到：海翁的
+0.33	voice/v34bd39f60a.mp3	應該是：牛，二聲	聽到：牛二身
+0.33	voice/vf1be44d5c6.mp3	應該是：狗，三聲	聽到：狗三神
+0.33	voice/v9193a50fa4.mp3	應該是：第二筆	聽到：地獄帝地獄帝地獄帝
+0.33	voice/v74d23dff44.mp3	應該是：十五分	聽到：15分
+0.33	voice/vb5f51508cb.mp3	應該是：十六分	聽到：16分
+0.33	voice/vce8d7c2eb1.mp3	應該是：對，是右	聽到：对 适用
+0.33	voice/vaeb2da76bd.mp3	應該是：對，是熊	聽到：對 指熊
+0.33	voice/v90e0a89798.mp3	應該是：日出的	聽到：月初的
+0.33	voice/v48c16910d1.mp3	應該是：桃，二聲	聽到：逃 二身
+0.33	voice/v3085933526.mp3	應該是：漢，四聲	聽到：和四聲
+0.33	voice/v491ecb74a7.mp3	應該是：綿，二聲	聽到：免二身
+0.33	voice/vcdbd773755.mp3	應該是：羊，二聲	聽到：楊二申
+0.33	voice/vba93ab2071.mp3	應該是：躺，三聲	聽到：躺 三身
+0.33	voice/v5cbe818e63.mp3	應該是：這是蛋	聽到：就是蛋
+0.35	voice/v455c1926a3.mp3	應該是：三點十分	聽到：3点10分
+0.36	voice/v1764a25a96.mp3	應該是：對，是千	聽到：对是
+0.36	voice/v04fd514f42.mp3	應該是：對，是啊	聽到：对是
+0.36	voice/v06e1765ab5.mp3	應該是：音樂會	聽到：乐会
+0.36	voice/v2abf850658.mp3	應該是：數數看。	聽到：属看
+0.36	voice/vb14a0db6da.mp3	應該是：一會兒	聽到：已会
+0.38	voice/v675e4d20d4.mp3	應該是：好多香蕉	聽到：好多香酒
+0.38	voice/v432c319562.mp3	應該是：老的，舊的	聽到：老的丘的
+0.38	voice/v709e9ce8bc.mp3	應該是：連加連減。	聽到：连加连浅
+0.38	voice/v7863c0396e.mp3	應該是：一共二筆	聽到：以空二比
+0.38	voice/v75995d191f.mp3	應該是：玩具樂器	聽到：玩具乐器
+0.38	voice/v5aef0e1080.mp3	應該是：這個最小	聽到：這個最少
+0.38	voice/ve375c49064.mp3	應該是：十二點整	聽到：12点整
+0.38	voice/v8a0d614e0f.mp3	應該是：對，是乳牛	聽到：對事如苗
+0.38	voice/v333f4a6e35.mp3	應該是：我想睡覺。	聽到：我想睡觉
+0.38	voice/v8ee42f99e5.mp3	應該是：注音聽寫	聽到：注音 好音
+0.38	voice/vc7a2ce0479.mp3	應該是：玩具熊的	聽到：玩智雄的
+0.38	voice/v65887a0405.mp3	應該是：認識時鐘。	聽到：任時失蹤
+0.38	voice/vdb3f1247ac.mp3	應該是：這是火車	聽到：这是后车
+0.38	voice/v6e6664dcdf.mp3	應該是：3比較小	聽到：3 比较少
+0.38	voice/vdf35d45f92.mp3	應該是：一共幾元？	聽到：一共几人?
+0.38	voice/vb490432d1b.mp3	應該是：對，是雞蛋	聽到：腿是雞蛋
+0.38	voice/vd8413fd00f.mp3	應該是：四聲寶寶。	聽到：四身飽飽
+0.38	voice/vb8dd79bfe9.mp3	應該是：現在幾點？	聽到：現在即便
+0.38	voice/va85e8ce3ef.mp3	應該是：聽音選圖。	聽到：听音选头
+0.38	voice/v0adafe49b3.mp3	應該是：袋鼠會跳。	聽到：代使会跳
+0.38	voice/v2a1f95ef8d.mp3	應該是：6比較大	聽到：6比较单
+0.38	voice/v1196df6e3a.mp3	應該是：對了，是魚！	聽到：对的是语
+0.38	voice/vd3ba967526.mp3	應該是：認識數字。	聽到：认识数据
+0.38	voice/veea8206887.mp3	應該是：這是藍色	聽到：就是藍色
+0.38	voice/vdce81c63e3.mp3	應該是：0比較小	聽到：零比较少
+0.38	voice/vdb2018ada9.mp3	應該是：4比較小	聽到：字比较小
+0.38	voice/vb6fdd86053.mp3	應該是：二十六日	聽到：二十六御
+0.38	voice/v7ab4b558c3.mp3	應該是：對了，是蛋！	聽到：对了 失怠
+0.38	voice/v780641a07f.mp3	應該是：用腳走路	聽到：用腳走入
+0.38	voice/vca233c8316.mp3	應該是：樹上摘的	聽到：樹上栽的
+0.38	voice/v91f5fee6ad.mp3	應該是：長頸鹿的	聽到：長津路的
+0.38	voice/v8c3888b525.mp3	應該是：4比較大	聽到：自比较大
+0.38	voice/v537f1f6677.mp3	應該是：對，是企鵝	聽到：对,是气哦
+0.38	voice/v0fc517b56a.mp3	應該是：對，是糖果	聽到：對是堂鼓
+0.38	voice/ve37a83e7a2.mp3	應該是：點點快閃。	聽到：点顶快闪
+0.38	voice/v85a6c06e9b.mp3	應該是：它非常快。	聽到：打非常快
+0.38	voice/v24f53fa236.mp3	應該是：注音聽寫。	聽到：注音 饮血
+0.38	voice/vb9080a266f.mp3	應該是：跟著球跑	聽到：跟着球跑
+0.38	voice/v81bb207da0.mp3	應該是：連加連減	聽到：廉价廉净
+0.40	voice/va112f71ee1.mp3	應該是：一起跳舞！	聽到：一起跳
+0.40	voice/v10da2fe165.mp3	應該是：三十三分	聽到：33分
+0.40	voice/v2df8c9c3b1.mp3	應該是：出外	聽到：蹦熔出外
+0.40	voice/v8c38befe44.mp3	應該是：好舒服喔	聽到：好舒服
+0.40	voice/v58488e70ba.mp3	應該是：著急	聽到：焦急地焦急地焦急地
+0.40	voice/v5914632e76.mp3	應該是：詩，十，使，是	聽到：诗诗诗
+0.40	voice/v5dd8f13295.mp3	應該是：二十四分	聽到：24分
+0.40	voice/v6fc525bdfc.mp3	應該是：吃了	聽到：迟早迟早
+0.40	voice/v662c956aaa.mp3	應該是：新奇	聽到：星期星期
 0.40	voice/veefef76618.mp3	應該是：疵，刺蝟的疵	聽到：滋 滋味的滋
-0.40	voice/vbca32eb457.mp3	應該是：細，四聲	聽到：细身
-0.40	voice/v2e02da3140.mp3	應該是：西，一聲	聽到：C. 以身
-0.40	voice/va1f54ee95a.mp3	應該是：大，四聲	聽到：四身
-0.40	voice/v505acdc190.mp3	應該是：椰子的	聽到：一字
-0.40	voice/v8f9d9d0bf3.mp3	應該是：十一日	聽到：食欲
-0.40	voice/v6fe7afc084.mp3	應該是：找到了！	聽到：小到
-0.40	voice/v56a29ddf8f.mp3	應該是：對，是麼	聽到：對 腰
-0.40	voice/v68316c1b6d.mp3	應該是：爸，四聲	聽到：四深
-0.43	voice/v4bb1935380.mp3	應該是：咩咩，咩咩，是誰在叫？	聽到：咩咩 哪咩 嗯 哪
-0.44	voice/v754f14edb7.mp3	應該是：貓咪的	聽到：貓咪等 貓咪等
+0.40	voice/vd26ee7fdd9.mp3	應該是：第二，吃飯	聽到：2. 吃饭
+0.40	voice/vbfbfed9ee1.mp3	應該是：公石	聽到：丰食丰食
+0.40	voice/vf5415970dc.mp3	應該是：四十六分	聽到：46分
+0.40	voice/v0c7cc84c02.mp3	應該是：水泡	聽到：水靠水靠
+0.40	voice/v8a31cd3a41.mp3	應該是：湯，糖，躺，燙	聽到：堂 堂 堂
+0.40	voice/v0e3d8aab56.mp3	應該是：三十二分	聽到：32分
+0.40	voice/v7578507889.mp3	應該是：二十三分	聽到：23分
+0.40	voice/v463adb3b9c.mp3	應該是：看清楚喔	聽到：看清楚
+0.40	voice/vc28587c974.mp3	應該是：一、二、三、四	聽到：1 2 3
+0.40	voice/vaf6c82260c.mp3	應該是：二十九分	聽到：29分
+0.40	voice/vf028b701e4.mp3	應該是：五十六分	聽到：56分
+0.40	voice/v9718579cbe.mp3	應該是：吐司	聽到：吐滋吐嘶
+0.40	voice/vbca32eb457.mp3	應該是：細，四聲	聽到：细身细身细身
+0.40	voice/v0b4f34acd6.mp3	應該是：三十四分	聽到：34分
+0.40	voice/v36bfacf098.mp3	應該是：二十二分	聽到：22分
+0.40	voice/v13b477fa51.mp3	應該是：模樣	聽到：母羊母羊
+0.40	voice/v068b81dca7.mp3	應該是：爺爺說：「現在可以一起玩球了。」	聽到：爺爺說
+0.40	voice/vf9077fa51e.mp3	應該是：生氣	聽到：内容 生气
+0.40	voice/vd67d190ccc.mp3	應該是：西，習，洗，細	聽到：西西西
+0.40	voice/v4fdec9ebb5.mp3	應該是：三十八分	聽到：38分
+0.40	voice/v90292f1aae.mp3	應該是：三十九分	聽到：39分
+0.40	voice/v78031c448c.mp3	應該是：彩筆	聽到：台鼻子鼻
+0.40	voice/v5207bf3498.mp3	應該是：三十五分	聽到：35分
+0.40	voice/vc6bce5ff4f.mp3	應該是：八，拔，把，爸	聽到：叭叭叭
+0.42	voice/v4fe8df1c6e.mp3	應該是：甜甜圈比瓢蟲多幾個？	聽到：點點圈,底條也會多幾個
+0.42	voice/v50d44ccaef.mp3	應該是：這是襪子	聽到：这是袜子 步步追
+0.43	voice/v1c190ee8a9.mp3	應該是：ㄐ，雞蛋的ㄐ	聽到：雞雞蛋的他
+0.43	voice/v1b651c31c4.mp3	應該是：雞蛋的	聽到：鸡蛋的 喷巧
+0.44	voice/vce726504aa.mp3	應該是：直升機的	聽到：直升機的 開啟
+0.44	voice/v11cdbb1b51.mp3	應該是：米飯	聽到：米饭 对
 0.44	voice/v66ed552843.mp3	應該是：兩條魚游過去，一條瘦瘦的，一條圓圓的。	聽到：兩條對魚絨兩條魚油過去
-0.44	voice/vb595fc07dc.mp3	應該是：顏色數字	聽到：顏色、事物質
+0.44	voice/v3d8c9ac1d4.mp3	應該是：ㄛ，喔喔叫的ㄛ	聽到：嗡嗡叫的他嗡嗡叫的他嗡嗡叫的他
+0.44	voice/v9bc4b3df90.mp3	應該是：上桌	聽到：向桌上
+0.44	voice/v9441a64864.mp3	應該是：知識	聽到：知识的
+0.44	voice/v4cf350692a.mp3	應該是：小明	聽到：小明省
 0.45	voice/v694a0396b0.mp3	應該是：看團團寫字，一筆一筆跟著看，看完按「下一個字」。	聽到：看团团写字公民看团团写字
-0.47	voice/vb4ac184f6d.mp3	應該是：你今天學了二十分鐘	聽到：米煎熟了20分鐘
-0.50	voice/v7d04148d59.mp3	應該是：車子中間	聽到：秋瓷中間
-0.50	voice/v626f6ae7d1.mp3	應該是：姊姊、妹妹	聽到：姐姐 妹妹
-0.50	voice/v24f53fa236.mp3	應該是：注音聽寫。	聽到：注音 饮血
-0.50	voice/vd6b89d9dd4.mp3	應該是：再找找看	聽到：再走走看
+0.46	voice/va7063d333f.mp3	應該是：ㄔ，吃飯的ㄔ	聽到：吃饭的他
+0.46	voice/vc28fd14156.mp3	應該是：ㄟ，杯子的ㄟ	聽到：杯子的咖
+0.46	voice/va9d1e3af98.mp3	應該是：ㄨ，烏龜的ㄨ	聽到：物歸的它
+0.46	voice/v6dab82eb6f.mp3	應該是：他們的	聽到：嗯,他们得
+0.46	voice/v37de0841d6.mp3	應該是：ㄒ，西瓜的ㄒ	聽到：西瓜的它
+0.46	voice/v30ec519f9f.mp3	應該是：ㄦ，耳朵的ㄦ	聽到：耳朵的它
+0.46	voice/v04f4617d4a.mp3	應該是：ㄖ，日出的ㄖ	聽到：日出的他
+0.46	voice/v5e64bcb2e2.mp3	應該是：ㄠ，貓咪的ㄠ	聽到：貓咪的啪
+0.46	voice/vdad6d4fc61.mp3	應該是：ㄏ，喝水的ㄏ	聽到：喝水的他
+0.46	voice/v6d7fd57b55.mp3	應該是：ㄣ，大門的ㄣ	聽到：大門的他
+0.46	voice/v9eb64d612d.mp3	應該是：機，一聲	聽到：鸡声一声
+0.46	voice/v68d703448b.mp3	應該是：ㄑ，汽車的ㄑ	聽到：汽車的他
+0.46	voice/vcb88f3fb7a.mp3	應該是：ㄥ，燈籠的ㄥ	聽到：燈籠的他
+0.46	voice/v294285d42a.mp3	應該是：ㄎ，可樂的ㄎ	聽到：可乐的他
+0.46	voice/v5cd9206b0f.mp3	應該是：ㄘ，刺蝟的ㄘ	聽到：刺蝟的他
+0.46	voice/v02593212af.mp3	應該是：ㄢ，安全的ㄢ	聽到：安全的他
+0.46	voice/v5009dff4df.mp3	應該是：ㄕ，獅子的ㄕ	聽到：柿子的他
+0.46	voice/vb0235dc6fb.mp3	應該是：ㄟ，椰子的ㄟ	聽到：椰子的他
+0.46	voice/vd8e7f3e9d0.mp3	應該是：對，是什	聽到：对是什么
+0.46	voice/v089da45501.mp3	應該是：ㄍ，哥哥的ㄍ	聽到：哥哥的他
+0.46	voice/vb6b8f6aeee.mp3	應該是：ㄗ，字典的ㄗ	聽到：字典的他
+0.46	voice/v60add4e328.mp3	應該是：ㄡ，海鷗的ㄡ	聽到：海鷗的他
+0.46	voice/v097819a0fb.mp3	應該是：ㄉ，弟弟的ㄉ	聽到：弟弟的他
+0.46	voice/v6e52b1569d.mp3	應該是：ㄓ，蜘蛛的ㄓ	聽到：蜘蛛的踏
+0.46	voice/v82c21d650a.mp3	應該是：ㄞ，愛心的ㄞ	聽到：愛心的他
+0.46	voice/v54e4527b4b.mp3	應該是：ㄧ，衣服的ㄧ	聽到：衣服的他
+0.47	voice/v4951baef8d.mp3	應該是：對，是鞋子	聽到：對是邪,是子
+0.47	voice/vf20a883ac6.mp3	應該是：ㄜ，肚子餓的ㄜ	聽到：肚子餓的他
+0.47	voice/v0407134b81.mp3	應該是：對，是橘子	聽到：对,对,是橘子
+0.47	voice/v7420872e1f.mp3	應該是：對，是大象	聽到：對 使大象 摸
+0.50	voice/vfa7362c7f2.mp3	應該是：2比較小	聽到：2 比较小
+0.50	voice/vcf4304df9f.mp3	應該是：一樣	聽到：一样
+0.50	voice/v1fcd4aee44.mp3	應該是：一點十分	聽到：一点十分
+0.50	voice/v919e5e8b35.mp3	應該是：七點二十分	聽到：7.20
+0.50	voice/veade91dc00.mp3	應該是：三月	聽到：三月
+0.50	voice/vc05ae1acc9.mp3	應該是：下雪了。	聽到：下雪了
+0.50	voice/veb91a668c8.mp3	應該是：不見	聽到：不见
+0.50	voice/v8591153c13.mp3	應該是：二十五日	聽到：二十五日
+0.50	voice/vcd474e4125.mp3	應該是：五月	聽到：五月
+0.50	voice/vce876ba2b6.mp3	應該是：什麼時候	聽到：什麼時候
+0.50	voice/v19366ba632.mp3	應該是：來玩足球	聽到：來玩足球
+0.50	voice/vea148a5025.mp3	應該是：健美	聽到：健美
+0.50	voice/va8b0c20416.mp3	應該是：全部	聽到：全方 全方 全方
+0.50	voice/v20e2c1d8a8.mp3	應該是：兩根	聽到：兩根
+0.50	voice/v357187971e.mp3	應該是：八點整	聽到：八點整
+0.50	voice/vcdb6ced2d7.mp3	應該是：動作	聽到：動作
+0.50	voice/vbc5675e9de.mp3	應該是：十七分	聽到：十七分
+0.50	voice/v1e913c887e.mp3	應該是：十五日	聽到：十五日
+0.50	voice/vbdc3e1fee4.mp3	應該是：友情	聽到：友情
+0.50	voice/v61860b7959.mp3	應該是：只是，剛剛	聽到：只是刚刚
+0.50	voice/v1ee7be8e93.mp3	應該是：吃的	聽到：吃的
+0.50	voice/v98c9f83e92.mp3	應該是：咬人	聽到：咬人
+0.50	voice/v94b44cacc7.mp3	應該是：哪一個是	聽到：哪一個是
+0.50	voice/v8c69df4cf1.mp3	應該是：嘴巴	聽到：嘴巴
+0.50	voice/v8f0157ee9f.mp3	應該是：四個的	聽到：四个的
+0.50	voice/v73efb52a4c.mp3	應該是：在上	聽到：在上
+0.50	voice/vb05a79742e.mp3	應該是：在裡面	聽到：在里面
+0.50	voice/v0f7738748f.mp3	應該是：外面	聽到：外面
+0.50	voice/vd976d4e077.mp3	應該是：大姐	聽到：大姐
 0.50	voice/vbb05abc5da.mp3	應該是：太陽餅圓圓的，像一個小太陽，是台中有名的點心。	聽到：太陽柄圓圓太陽埋杏石 易死
-0.50	voice/v83fc15aaf5.mp3	應該是：吼吼，吼吼，是誰在叫？	聽到：呵呵呵呵是誰在叫
+0.50	voice/v857f0be93b.mp3	應該是：安全帽	聽到：安全帽
+0.50	voice/v87ef0aecc4.mp3	應該是：家裡	聽到：家里
+0.50	voice/v6d3865ad37.mp3	應該是：寫對了！	聽到：写对了
+0.50	voice/vdce657d59c.mp3	應該是：將要	聽到：江耀
+0.50	voice/v6153f1a402.mp3	應該是：對了，是船！	聽到：对了,是船
+0.50	voice/v51829724c5.mp3	應該是：對的，右邊	聽到：對的 右邊
+0.50	voice/v55488d1452.mp3	應該是：對，是人	聽到：对,是人
+0.50	voice/vb68b447909.mp3	應該是：對，是同	聽到：对是同
+0.50	voice/vec749c1003.mp3	應該是：對，是小狗	聽到：对 是小狗
+0.50	voice/vd7775acd9c.mp3	應該是：對，是松鼠	聽到：对,是松鼠
+0.50	voice/v37ed47971e.mp3	應該是：對，是熊貓	聽到：对 是熊猫
+0.50	voice/v05689deb4d.mp3	應該是：對，是章魚	聽到：对,是章鱼
+0.50	voice/ve2e38e808a.mp3	應該是：對，是聚	聽到：對視距
+0.50	voice/v1858e73299.mp3	應該是：對，是說	聽到：对是说
+0.50	voice/vc26433c59f.mp3	應該是：對，是還	聽到：对 嗜嗨
+0.50	voice/v9cab0c5344.mp3	應該是：對，是隻	聽到：對是指
+0.50	voice/v5d6910ea6a.mp3	應該是：對，是麵包	聽到：对 是面包
+0.50	voice/v046022ee19.mp3	應該是：對，風好大	聽到：對 風好大
+0.50	voice/ve3b100cce4.mp3	應該是：彩	聽到：菜
+0.50	voice/v5e360de1b1.mp3	應該是：很	聽到：恨
+0.50	voice/v4b3160c8c0.mp3	應該是：愛心	聽到：愛心
+0.50	voice/vc2fda16e78.mp3	應該是：找規律	聽到：找规律
+0.50	voice/v5400b745cf.mp3	應該是：拍球	聽到：拍球
 0.50	voice/v702a1ab764.mp3	應該是：撥長針的時候，短針也會跟著慢慢走	聽到：撥掌針的時候我去啊
+0.50	voice/v336c26fed8.mp3	應該是：敬上	聽到：敬上
+0.50	voice/vf8cf9387d2.mp3	應該是：斑馬線	聽到：斑马线
+0.50	voice/v8c4f0c64d9.mp3	應該是：書	聽到：书
+0.50	voice/v9e2fde20b6.mp3	應該是：桌子	聽到：桌子
+0.50	voice/v59fc5e1995.mp3	應該是：樹上	聽到：樹上
+0.50	voice/v3564a4078a.mp3	應該是：橘子的	聽到：橘子的
+0.50	voice/v8c29ef07de.mp3	應該是：正確	聽到：正確
+0.50	voice/vd5095dc41c.mp3	應該是：氣球的	聽到：氣球的
+0.50	voice/vffeb3033f6.mp3	應該是：沒有	聽到：没用没用没用
+0.50	voice/vb6980a549a.mp3	應該是：海豚	聽到：嗨吞
+0.50	voice/vadd2d53c80.mp3	應該是：港口	聽到：港口
+0.50	voice/vc10ff90701.mp3	應該是：滿街	聽到：满街
+0.50	voice/v13d73223ee.mp3	應該是：烏黑	聽到：五黑
+0.50	voice/vff9536d357.mp3	應該是：獅子	聽到：狮子
+0.50	voice/v807d50595b.mp3	應該是：番茄醬	聽到：番茄酱
+0.50	voice/v2fc96b2704.mp3	應該是：白色	聽到：白色
+0.50	voice/vc066e2190c.mp3	應該是：看圖選字。	聽到：看图选字
+0.50	voice/va269e562b9.mp3	應該是：看東西	聽到：看东西
+0.50	voice/v1a6149a8e5.mp3	應該是：眼鏡的	聽到：眼镜的
+0.50	voice/v0b0127bc3f.mp3	應該是：種子	聽到：種子
+0.50	voice/v224e04e0ec.mp3	應該是：穿上王冠	聽到：穿上王冠
+0.50	voice/v4f51c62692.mp3	應該是：突然	聽到：突然
+0.50	voice/v7d4f1968cb.mp3	應該是：章魚的	聽到：章魚的
+0.50	voice/v74b086fcc8.mp3	應該是：米，三聲	聽到：米 三生
+0.50	voice/vca18449ebf.mp3	應該是：糰，二聲	聽到：團 二聲
+0.50	voice/v87f71be7f9.mp3	應該是：線穿過針	聽到：現穿過針
+0.50	voice/v65c7808c92.mp3	應該是：美夢	聽到：美梦
+0.50	voice/v6a3a1a2cb6.mp3	應該是：肚子	聽到：肚子
+0.50	voice/vd6b5bef95e.mp3	應該是：腳踏車	聽到：腳踏車
+0.50	voice/v2c6a1e75be.mp3	應該是：草地上	聽到：草地上
+0.50	voice/v60c6342901.mp3	應該是：蛋在哪裡？	聽到：但在哪裡?
+0.50	voice/v7411e1e361.mp3	應該是：蜘蛛的	聽到：蜘蛛的
+0.50	voice/v3de20a6652.mp3	應該是：衣服的	聽到：衣服的
+0.50	voice/v3b6b9c654b.mp3	應該是：褲子	聽到：褲子
+0.50	voice/v71fe0bc8f9.mp3	應該是：這是什麼？	聽到：这是什么?
+0.50	voice/v682bf3c395.mp3	應該是：這是嘴巴	聽到：这是嘴巴
+0.50	voice/vfd7794d4c3.mp3	應該是：這是小熊	聽到：這是小熊
+0.50	voice/v56a6391f7c.mp3	應該是：這是愛心	聽到：这是爱心
+0.50	voice/v4ba7eccfd5.mp3	應該是：這是橘子	聽到：这是橘子
+0.50	voice/v2f1b934d7a.mp3	應該是：這是爸爸	聽到：这是爸爸
+0.50	voice/v1307810b54.mp3	應該是：這是白飯	聽到：这是白饭
+0.50	voice/v15272e09c3.mp3	應該是：這是耳朵	聽到：这是耳朵
+0.50	voice/v13a7ff46da.mp3	應該是：這是蜜蜂	聽到：这是密封
+0.50	voice/vdcbd7ccf98.mp3	應該是：這是雨傘	聽到：這是雨傘
+0.50	voice/v8357e2b336.mp3	應該是：這是黃色	聽到：这是黄色
+0.50	voice/v5b98463b7e.mp3	應該是：過河	聽到：过河
+0.50	voice/v8a850515a6.mp3	應該是：遠	聽到：圓
+0.50	voice/v3e3a1f5f94.mp3	應該是：野生動物	聽到：野生動物
+0.50	voice/v34b6c7b4e9.mp3	應該是：長大	聽到：長大
+0.50	voice/v7f756edd2f.mp3	應該是：阿姨的	聽到：阿姨的
+0.50	voice/vb7db62da35.mp3	應該是：雙手	聽到：双手
+0.50	voice/v344cb156f9.mp3	應該是：雞，一聲	聽到：鸡 医生
+0.50	voice/vf5645799d3.mp3	應該是：雨水	聽到：雨水
+0.50	voice/v35332298ff.mp3	應該是：飯糰的	聽到：飯糰的
+0.50	voice/v4ae0979d38.mp3	應該是：香蕉甜點	聽到：香蕉甜点
+0.50	voice/ve55c748d0e.mp3	應該是：高山	聽到：高山
+0.50	voice/ve1bbb579a7.mp3	應該是：魚在哪裡？	聽到：雨在哪里?
+0.50	voice/vd1fbef8cb6.mp3	應該是：鯊，一聲	聽到：杀一生
+0.50	voice/v97bc6a7d90.mp3	應該是：鳥會飛。	聽到：鸟会飞
+0.50	voice/v4788f58a15.mp3	應該是：麵條的	聽到：面条的
+0.50	voice/v02549cc01a.mp3	應該是：1比較小	聽到：一笔较小
+0.50	voice/vc56b31f554.mp3	應該是：5比較小	聽到：無比較小
+0.50	voice/vd6fb28738b.mp3	應該是：一頭	聽到：一筒一筒一筒
+0.50	voice/v328dcec7ed.mp3	應該是：七月	聽到：七月
+0.50	voice/vd08d3e8574.mp3	應該是：三十分	聽到：三十分
+0.50	voice/v3d3ab5ecd1.mp3	應該是：三點	聽到：三點
+0.50	voice/v98c8323fbd.mp3	應該是：上游	聽到：上游
+0.50	voice/v0687f5f395.mp3	應該是：下雨了。	聽到：下雨了
+0.50	voice/vf272c26cdf.mp3	應該是：二十九日	聽到：二十九日
+0.50	voice/va7e3dd6728.mp3	應該是：五點半	聽到：5點半
+0.50	voice/v0add9a7264.mp3	應該是：人頭	聽到：人头
+0.50	voice/v5664768800.mp3	應該是：今天放假	聽到：今天放假
+0.50	voice/v0840bcae36.mp3	應該是：來玩吧。	聽到：來玩吧
+0.50	voice/v89bad9d5fd.mp3	應該是：假日	聽到：假日
+0.50	voice/v307330ddf0.mp3	應該是：停在這裡。	聽到：停在這裡
+0.50	voice/vf5015be5de.mp3	應該是：光亮	聽到：光亮
+0.50	voice/vae8e5b8e43.mp3	應該是：兩個月	聽到：两个月
+0.50	voice/vb6aef0e670.mp3	應該是：冬瓜	聽到：冬瓜
+0.50	voice/v5e28b4c193.mp3	應該是：刷牙齒	聽到：刷牙齒
+0.50	voice/v591af5edb4.mp3	應該是：剪刀的	聽到：剪刀的
+0.50	voice/v3d06fe2474.mp3	應該是：化妝	聽到：化妝
+0.50	voice/vc3d9b32591.mp3	應該是：十二點半	聽到：只有點半只有點半只有點半
+0.50	voice/v9e150716d2.mp3	應該是：去除	聽到：去除
+0.50	voice/va510ac9d05.mp3	應該是：向	聽到：像
+0.50	voice/v315ac3feb8.mp3	應該是：哪裡	聽到：哪里?
+0.50	voice/vec81f1d67d.mp3	應該是：圓的	聽到：圓的
+0.50	voice/veb71d194e5.mp3	應該是：在哪裡？	聽到：在哪里
+0.50	voice/v426898d9c7.mp3	應該是：外傷	聽到：外伤
+0.50	voice/vab18e30c0d.mp3	應該是：大	聽到：大
+0.50	voice/vac6cdd8664.mp3	應該是：大西洋	聽到：大西洋
+0.50	voice/ve961fc25dc.mp3	應該是：天上	聽到：天上
+0.50	voice/vecd353b7e4.mp3	應該是：好棒！	聽到：好棒
+0.50	voice/v1c097b12de.mp3	應該是：妹妹	聽到：美美
+0.50	voice/v3e98061446.mp3	應該是：媽，麻，馬，罵	聽到：妈妈妈妈
+0.50	voice/v397e7a3fe1.mp3	應該是：學筆順。	聽到：學筆順
+0.50	voice/v0e025345ec.mp3	應該是：害羞	聽到：害羞
+0.50	voice/v709e97085f.mp3	應該是：對了，是馬！	聽到：对了是吗?
+0.50	voice/v9242aacd7a.mp3	應該是：對，在下雨	聽到：对 再下雨
+0.50	voice/v3ddd2016f5.mp3	應該是：對，是不	聽到：对,是不
+0.50	voice/vc2a25e7596.mp3	應該是：對，是們	聽到：对是门
+0.50	voice/v56851bca79.mp3	應該是：對，是嘴	聽到：對視嘴
+0.50	voice/v59d23233e8.mp3	應該是：對，是房子	聽到：对是房子
+0.50	voice/v5cbc6c0e2f.mp3	應該是：對，是茄子	聽到：对 是茄子
+0.50	voice/v7dfd1f9dc6.mp3	應該是：對，是蝸牛	聽到：对 是蜗牛
+0.50	voice/v7ea072b83c.mp3	應該是：對，是鯨魚	聽到：对 是鲸鱼
+0.50	voice/v0080bba952.mp3	應該是：對，第二小	聽到：对 第二小
+0.50	voice/v112287b6c6.mp3	應該是：小豬的	聽到：小豬的
+0.50	voice/vc166c8f764.mp3	應該是：尾巴	聽到：尾巴
+0.50	voice/vaf545d2bb4.mp3	應該是：布置	聽到：佈置
+0.50	voice/v86388222e4.mp3	應該是：床的	聽到：床的
+0.50	voice/v42338cf4b3.mp3	應該是：張口	聽到：張口
+0.50	voice/vcef623b6a1.mp3	應該是：怎麼	聽到：怎么
+0.50	voice/ve04facf9c8.mp3	應該是：我吃飯。	聽到：我吃饭
+0.50	voice/ve6383ebba9.mp3	應該是：我會畫畫。	聽到：我會畫畫
+0.50	voice/v07b1811842.mp3	應該是：我的	聽到：我的
+0.50	voice/vaa0b4578dd.mp3	應該是：戴安全帽	聽到：戴安全帽
+0.50	voice/v80d9838200.mp3	應該是：把手弄濕	聽到：把手弄湿
+0.50	voice/v3739d99642.mp3	應該是：掉下來	聽到：掉下来
+0.50	voice/vb03ee2d0bf.mp3	應該是：收回	聽到：收回
+0.50	voice/v945937ba7a.mp3	應該是：放回箱子	聽到：放回箱子
+0.50	voice/v28c2fc3de8.mp3	應該是：教室	聽到：教室
+0.50	voice/va273409227.mp3	應該是：旅遊	聽到：旅遊
+0.50	voice/vc8c0ba481d.mp3	應該是：早上	聽到：早上
+0.50	voice/veab7be3cab.mp3	應該是：是媽媽！	聽到：是妈妈
+0.50	voice/v9182a1a70a.mp3	應該是：書本	聽到：书本
+0.50	voice/v562b494f97.mp3	應該是：松鼠的	聽到：松鼠的
+0.50	voice/v96a59d0c28.mp3	應該是：歡樂	聽到：歡樂
+0.50	voice/v64254630ba.mp3	應該是：水果	聽到：水果
+0.50	voice/v09cdb71a19.mp3	應該是：水面	聽到：水面
+0.50	voice/vce0573ce30.mp3	應該是：河邊	聽到：河边
+0.50	voice/v4403fca0c0.mp3	應該是：清除	聽到：清除
+0.50	voice/v0285617518.mp3	應該是：溫柔	聽到：温柔
+0.50	voice/v46123efddf.mp3	應該是：漢	聽到：汗
+0.50	voice/v2101db6635.mp3	應該是：火箭	聽到：火箭
+0.50	voice/v482fe076fc.mp3	應該是：烏，一聲	聽到：嗚一声
+0.50	voice/v6b5a6db9a9.mp3	應該是：燈，輕	聽到：灯 清
+0.50	voice/v238ec78e6b.mp3	應該是：爸爸的	聽到：芭芭的
+0.50	voice/vc271c13a75.mp3	應該是：玉米	聽到：玉米
+0.50	voice/v2e8bcbfe59.mp3	應該是：看家	聽到：看家
+0.50	voice/v90ac95268b.mp3	應該是：看門	聽到：看门
+0.50	voice/vf962885963.mp3	應該是：秋色	聽到：秋色
+0.50	voice/v0b42d6bdce.mp3	應該是：穿雨鞋	聽到：穿雨鞋
+0.50	voice/v9fddbf406d.mp3	應該是：笑聲	聽到：笑声
+0.50	voice/v42b0fe050c.mp3	應該是：筆直	聽到：鄙職
+0.50	voice/v21b51fd209.mp3	應該是：聽音選字	聽到：听音选字
+0.50	voice/v101c3d2c34.mp3	應該是：舉東西	聽到：举东西
+0.50	voice/v58333b483c.mp3	應該是：落下	聽到：落下
+0.50	voice/v0629a03450.mp3	應該是：虹，二聲	聽到：紅二聲
+0.50	voice/v645ba58549.mp3	應該是：螃蟹的	聽到：螃蟹的
+0.50	voice/v913e07e855.mp3	應該是：試穿	聽到：是船
+0.50	voice/v58227f4fff.mp3	應該是：認識形狀。	聽到：认识形状
+0.50	voice/v0154e79e14.mp3	應該是：走	聽到：走
+0.50	voice/v68d4c3ff3f.mp3	應該是：跟班	聽到：跟班
+0.50	voice/v8d6b93f7dc.mp3	應該是：跳遠	聽到：跳圓
+0.50	voice/v2ebf30c413.mp3	應該是：躺	聽到：堂
+0.50	voice/v9955a4bedf.mp3	應該是：這是公車	聽到：这是公车
+0.50	voice/vc8e733c146.mp3	應該是：這是媽媽	聽到：这是妈妈
+0.50	voice/vbda13e43ec.mp3	應該是：這是帽子	聽到：这是帽子
+0.50	voice/v65cbfd0d67.mp3	應該是：這是星星	聽到：这是猩猩
+0.50	voice/vce63252151.mp3	應該是：這是獅子	聽到：这是狮子
+0.50	voice/vc3d7587338.mp3	應該是：這是紫色	聽到：这是紫色
+0.50	voice/vdd64407bae.mp3	應該是：這是葡萄	聽到：這是葡萄
+0.50	voice/va5052d6821.mp3	應該是：這裡	聽到：这 里
+0.50	voice/vb491eed880.mp3	應該是：遊玩	聽到：遊玩
+0.50	voice/v8160010307.mp3	應該是：還是	聽到：还是
+0.50	voice/v53261f6fcf.mp3	應該是：鄰居	聽到：邻居
+0.50	voice/v28b319af5d.mp3	應該是：鑰匙	聽到：鑰匙
+0.50	voice/v969513d6a5.mp3	應該是：開頭的？	聽到：開頭的
+0.50	voice/vbcec032e0f.mp3	應該是：青色	聽到：青色
+0.50	voice/v58279f6da0.mp3	應該是：顆粒	聽到：颗粒
+0.50	voice/v59022c1cf9.mp3	應該是：飛，一聲	聽到：飞一声
+0.50	voice/v431ffc5f2a.mp3	應該是：香	聽到：香
+0.50	voice/vd1050fb3a9.mp3	應該是：馬的	聽到：马的
+0.50	voice/va4c67597c9.mp3	應該是：鱷魚	聽到：鱷鱼
+0.50	voice/ve6a3c12631.mp3	應該是：ㄈ，飛機的ㄈ	聽到：飞机的
+0.50	voice/vcc287c8cfc.mp3	應該是：一共十個	聽到：一共十个
+0.50	voice/v7b34f4946a.mp3	應該是：一點	聽到：一丁 一丁 一丁
+0.50	voice/v85f8f16658.mp3	應該是：三十日	聽到：三十日
+0.50	voice/v2cca621791.mp3	應該是：上廁所	聽到：上廁所
+0.50	voice/v06d0fa6894.mp3	應該是：上衣	聽到：上頤
+0.50	voice/v5e1267cc96.mp3	應該是：下去	聽到：下去
+0.50	voice/v1daf4f6d46.mp3	應該是：下雨出門	聽到：下雨出门
+0.50	voice/v7668fd3cee.mp3	應該是：不舒服	聽到：不舒服
+0.50	voice/v10ece520ca.mp3	應該是：二十二日	聽到：二十二日
+0.50	voice/va9da557b63.mp3	應該是：五十一分	聽到：五十一分
+0.50	voice/v3cc05bb6f0.mp3	應該是：五點整	聽到：五点整
+0.50	voice/v1541f820d3.mp3	應該是：他的	聽到：他得
+0.50	voice/v23b3e52000.mp3	應該是：你我他	聽到：你我他
+0.50	voice/v7105106a36.mp3	應該是：做	聽到：左
+0.50	voice/vc9f30d4a81.mp3	應該是：停車場	聽到：停車場
+0.50	voice/v5639f70ca4.mp3	應該是：入口	聽到：入口
+0.50	voice/v133d451c0b.mp3	應該是：兩點半	聽到：两点半
+0.50	voice/vdc71b73f68.mp3	應該是：六月	聽到：六月
+0.50	voice/v7d25c91c46.mp3	應該是：刷	聽到：刷
+0.50	voice/vd18b541041.mp3	應該是：刺蝟的	聽到：刺蝟的
+0.50	voice/v0b754e796a.mp3	應該是：勇氣	聽到：勇氣
+0.50	voice/vc83d3743c8.mp3	應該是：十一分	聽到：十一分
+0.50	voice/v5c28133800.mp3	應該是：十二月	聽到：十二月
+0.50	voice/ve3489111d8.mp3	應該是：十點半	聽到：十點半
+0.50	voice/v6ad53a0d92.mp3	應該是：吃早餐	聽到：吃早餐
+0.50	voice/v8e0a3466b2.mp3	應該是：吃飽	聽到：吃饱
+0.50	voice/vfb6c373913.mp3	應該是：哥哥、弟弟	聽到：哥哥弟弟
+0.50	voice/v53f2eef9cc.mp3	應該是：嚐味道	聽到：尝味道
+0.50	voice/v37cdce324c.mp3	應該是：土地	聽到：土地
+0.50	voice/v1f02f411cf.mp3	應該是：地球	聽到：地球
+0.50	voice/v025c1ff88c.mp3	應該是：垃圾分類。	聽到：垃圾分类
+0.50	voice/v5d9141eafd.mp3	應該是：外套	聽到：壞套壞套壞套
+0.50	voice/v1d161cc865.mp3	應該是：大地	聽到：大地
+0.50	voice/v5621b3adc0.mp3	應該是：大海裡	聽到：大海里
+0.50	voice/v4a6665cd0f.mp3	應該是：天亮	聽到：天亮
+0.50	voice/vb126c8e5ac.mp3	應該是：太陽的	聽到：太陽的
+0.50	voice/v4fd8a9c6fa.mp3	應該是：好嗎	聽到：好嗎?
+0.50	voice/ve1e33525b9.mp3	應該是：家人	聽到：佳人
+0.50	voice/v0caf56f369.mp3	應該是：對，在下面	聽到：对在下面
+0.50	voice/v4141fc4f76.mp3	應該是：對，是子	聽到：对,是子
+0.50	voice/v47f51d0467.mp3	應該是：對，是披薩	聽到：对,是披萨
+0.50	voice/vcb439febf1.mp3	應該是：對，是火車	聽到：對 是火車
+0.50	voice/v000fcde40d.mp3	應該是：對，是白雲	聽到：对是白云
+0.50	voice/vfe08f092da.mp3	應該是：對，是老虎	聽到：对,是老虎
+0.50	voice/v16f1dd1729.mp3	應該是：對，是草莓	聽到：对 是草莓
+0.50	voice/v250d53d0b9.mp3	應該是：對，是裡	聽到：对,是理
+0.50	voice/v8e3d1f155e.mp3	應該是：對，是開	聽到：对 使开
+0.50	voice/v0b3c1c7b24.mp3	應該是：對，是鳳梨	聽到：对是凤梨
+0.50	voice/v4472006d0a.mp3	應該是：小星星	聽到：小猩猩
+0.50	voice/v541167ce90.mp3	應該是：小狗	聽到：小狗
+0.50	voice/ve1cf2c7ec8.mp3	應該是：小的	聽到：晓得
+0.50	voice/v4f7ad3be75.mp3	應該是：居住	聽到：居住
+0.50	voice/vb609350672.mp3	應該是：年少	聽到：年少
+0.50	voice/v61e668d293.mp3	應該是：彈珠	聽到：蛋豬
+0.50	voice/va715579e63.mp3	應該是：思念	聽到：思念
+0.50	voice/v6c6e2117ee.mp3	應該是：愛心的	聽到：愛心的
+0.50	voice/vabf5910763.mp3	應該是：我不怕。	聽到：我不怕
+0.50	voice/va0d0125c66.mp3	應該是：我會跑。	聽到：我會跑
+0.50	voice/v712191b0a6.mp3	應該是：我說	聽到：我说
+0.50	voice/vdd23f9cb60.mp3	應該是：打開	聽到：打開
+0.50	voice/v6fe7afc084.mp3	應該是：找到了！	聽到：找到了
+0.50	voice/v57aaf35695.mp3	應該是：拼拼看。	聽到：拼拼看
+0.50	voice/v08386bbaea.mp3	應該是：教書	聽到：教书
+0.50	voice/v73f3b05524.mp3	應該是：會	聽到：會
+0.50	voice/v457bb7cb3c.mp3	應該是：有趣	聽到：有趣
+0.50	voice/v51baa713ed.mp3	應該是：杯子	聽到：杯子
+0.50	voice/v84941f0376.mp3	應該是：檸檬	聽到：檸檬
+0.50	voice/v949d9d0731.mp3	應該是：水餃的	聽到：水餃得
+0.50	voice/v220b899e73.mp3	應該是：泡泡	聽到：爆炮爆炮爆炮
+0.50	voice/v4c1401c9cf.mp3	應該是：海洋動物	聽到：海洋動物
+0.50	voice/v9476cf39a2.mp3	應該是：漢堡的	聽到：漢堡的
+0.50	voice/v91aeae254d.mp3	應該是：無尾熊	聽到：五位熊
+0.50	voice/vd1ef9eb3f5.mp3	應該是：熊貓	聽到：熊猫
+0.50	voice/v7a5794ace9.mp3	應該是：牛奶	聽到：牛奶
+0.50	voice/va949a99435.mp3	應該是：玉米的	聽到：玉米的
+0.50	voice/vd1f31a3eea.mp3	應該是：發	聽到：法
+0.50	voice/v4ed52bef83.mp3	應該是：白天	聽到：白天
+0.50	voice/vf4d5912666.mp3	應該是：看到下雨	聽到：看到下雨
+0.50	voice/v930cf0a3df.mp3	應該是：看圖認詞。	聽到：看图认词
+0.50	voice/v35bbdce25e.mp3	應該是：眼鏡	聽到：眼镜
+0.50	voice/v40bb9dde2c.mp3	應該是：磚頭	聽到：砖头
+0.50	voice/vfeb50bfe6c.mp3	應該是：空中	聽到：空中
+0.50	voice/vff78f11ae5.mp3	應該是：站著	聽到：站著
+0.50	voice/v2862ef8eed.mp3	應該是：第二個字	聽到：第二個字
+0.50	voice/v038a5e1334.mp3	應該是：給了	聽到：给了
+0.50	voice/v79a5ddeb10.mp3	應該是：聽聽看	聽到：聽聽看
+0.50	voice/v0c105e7ca0.mp3	應該是：自己	聽到：自己
+0.50	voice/vf9fb6a063d.mp3	應該是：英文	聽到：英文
+0.50	voice/va51c5bc8a8.mp3	應該是：藍色	聽到：蓝色
+0.50	voice/v7fc1143738.mp3	應該是：蝴蝶的	聽到：蝴蝶的
+0.50	voice/v9bf3fc13c5.mp3	應該是：裡	聽到：禮
+0.50	voice/v53b40bdac1.mp3	應該是：請幫我。	聽到：请帮我
+0.50	voice/v268cb2b3d0.mp3	應該是：走吧	聽到：走吧
+0.50	voice/ve3144f8980.mp3	應該是：躺平	聽到：糖瓶
+0.50	voice/vdb5d9ab2d6.mp3	應該是：輕快	聽到：清快
+0.50	voice/v475f0e798c.mp3	應該是：這是床	聽到：這是床
+0.50	voice/vf95a1690de.mp3	應該是：這是月亮	聽到：这是月亮
+0.50	voice/v37ececa671.mp3	應該是：這是蘋果	聽到：这是苹果
+0.50	voice/v38effb18eb.mp3	應該是：這是鴨子	聽到：这是鸭子
+0.50	voice/v0af7d86314.mp3	應該是：長長的	聽到：漲漲的
+0.50	voice/v3bc386f819.mp3	應該是：關於	聽到：關於
+0.50	voice/vd27d08a201.mp3	應該是：雞蛋	聽到：鸡干鸡干鸡干
+0.50	voice/v23823c9928.mp3	應該是：零五分	聽到：05分
+0.50	voice/v5fc061b2b1.mp3	應該是：青蛙	聽到：青蛙
+0.50	voice/va7c5a86ee5.mp3	應該是：8比較小	聽到：8比较小
+0.50	voice/vab651ffa36.mp3	應該是：一下子	聽到：一下子
+0.50	voice/v1ab5572210.mp3	應該是：一日	聽到：一致一致一致
+0.50	voice/v65fbdb8b56.mp3	應該是：下沉	聽到：下船下船下船
+0.50	voice/v259f542c09.mp3	應該是：中午	聽到：中午
+0.50	voice/ve3fdbd7aa1.mp3	應該是：乾淨	聽到：干净干净干净
+0.50	voice/v3869faec71.mp3	應該是：二十八日	聽到：二十八日
+0.50	voice/vbb6b6a299c.mp3	應該是：享受	聽到：享受
+0.50	voice/v50d3eaaf7e.mp3	應該是：他還很小	聽到：他還很小
+0.50	voice/v62cea74981.mp3	應該是：作者	聽到：作者
+0.50	voice/vd21ee1bc7f.mp3	應該是：停下來等	聽到：停下來瞪
+0.50	voice/vb7263939ac.mp3	應該是：八月	聽到：八月
+0.50	voice/v3d32d03ad5.mp3	應該是：公雞	聽到：公鸡
+0.50	voice/ve492a36a25.mp3	應該是：六點半	聽到：六點半
+0.50	voice/v042772f259.mp3	應該是：冒泡	聽到：冒泡
+0.50	voice/vdbd9892f59.mp3	應該是：冰淇淋的	聽到：冰淇淋的
+0.50	voice/v71a4bdbc8a.mp3	應該是：出門	聽到：出门
+0.50	voice/va3c9b5ade2.mp3	應該是：剛才	聽到：鋼鋼鋼鋼鋼鋼
+0.50	voice/vd87f215d9a.mp3	應該是：卡片	聽到：卡片
+0.50	voice/v4610b41c2c.mp3	應該是：去向	聽到：取向
+0.50	voice/ve815ebe6e9.mp3	應該是：受傷	聽到：受伤
+0.50	voice/vb2c56aded5.mp3	應該是：右手	聽到：右手
+0.50	voice/v83fc15aaf5.mp3	應該是：吼吼，吼吼，是誰在叫？	聽到：呵呵呵呵是誰在叫
+0.50	voice/vc7922bef13.mp3	應該是：咖啡色	聽到：咖啡色
+0.50	voice/v85075f7704.mp3	應該是：咬食物	聽到：咬食物
+0.50	voice/v3829675147.mp3	應該是：啪啦！	聽到：叭啦叭啦叭啦
+0.50	voice/v5178fda8e7.mp3	應該是：四月	聽到：四月
+0.50	voice/vbc92c37cff.mp3	應該是：回來	聽到：回來
+0.50	voice/ve55002e731.mp3	應該是：圍巾	聽到：围巾
+0.50	voice/va870b2ad34.mp3	應該是：在上面	聽到：在上面
+0.50	voice/v60be4b4d82.mp3	應該是：大門	聽到：大门
+0.50	voice/vfe69921288.mp3	應該是：好冷。	聽到：好冷
+0.50	voice/v6addbf3f55.mp3	應該是：好餓	聽到：好 愣好 愣好 愣
+0.50	voice/v32e0544382.mp3	應該是：婆婆的	聽到：婆婆的
+0.50	voice/vaa55bbe00d.mp3	應該是：它是新的。	聽到：它是新的
+0.50	voice/v769a489b6e.mp3	應該是：安全的	聽到：安全的
+0.50	voice/vf9423ac709.mp3	應該是：客人	聽到：客人
+0.50	voice/v059ba2bcd7.mp3	應該是：對，是大	聽到：对是大
+0.50	voice/v9228c79649.mp3	應該是：對，是帶	聽到：对 适 待
+0.50	voice/va062ac1339.mp3	應該是：對，是晚	聽到：对是玩
+0.50	voice/v3dfdca6ca5.mp3	應該是：對，是獅子	聽到：對是獅子
+0.50	voice/vd66a8a42e1.mp3	應該是：對，是看	聽到：对是看
+0.50	voice/v14fcd61e4c.mp3	應該是：對，是舞	聽到：对 事务
+0.50	voice/v93e16893cb.mp3	應該是：對，是蛋糕	聽到：对,是蛋糕
+0.50	voice/v19c2d2fbb0.mp3	應該是：對，是鄉	聽到：对是乡
+0.50	voice/va0104be276.mp3	應該是：小可愛	聽到：小可愛
+0.50	voice/va49c6756f3.mp3	應該是：小柔	聽到：小柔
+0.50	voice/vbf55bfbf9b.mp3	應該是：左看右看	聽到：左看右看
+0.50	voice/v5acfd68d01.mp3	應該是：微笑	聽到：微笑
+0.50	voice/vf3d7a0cd14.mp3	應該是：心跳	聽到：心跳
+0.50	voice/vb39ab1d18a.mp3	應該是：我們	聽到：我们
+0.50	voice/vad135fa0e5.mp3	應該是：我們會跳。	聽到：我們會跳
+0.50	voice/v0c2cf8ef64.mp3	應該是：我很生氣。	聽到：我很生气
+0.50	voice/v0136d61817.mp3	應該是：拔	聽到：吧
+0.50	voice/v8778e7250f.mp3	應該是：擠牙膏	聽到：挤牙膏
+0.50	voice/v3789618ba0.mp3	應該是：放開雙手	聽到：放開雙手
+0.50	voice/vbf98cc5e55.mp3	應該是：斑點	聽到：翻点翻点翻点
+0.50	voice/vddce91c3f9.mp3	應該是：新芽	聽到：心牙
+0.50	voice/v4ff1e74e43.mp3	應該是：日期	聽到：日期
+0.50	voice/v2cfccb4628.mp3	應該是：時段	聽到：时段
+0.50	voice/v83b1db83eb.mp3	應該是：東邊	聽到：東邊
+0.50	voice/ve9839fc66c.mp3	應該是：每次	聽到：每次
+0.50	voice/v4118348b92.mp3	應該是：水田	聽到：水田
+0.50	voice/vcb9e953ce7.mp3	應該是：注音	聽到：注音
+0.50	voice/v5ac500cfcc.mp3	應該是：洗澡	聽到：洗澡
+0.50	voice/ve34cb018b2.mp3	應該是：游	聽到：有
+0.50	voice/v38357202b9.mp3	應該是：澆花	聽到：浇滑
+0.50	voice/v3e4382b2e9.mp3	應該是：生命	聽到：生命
+0.50	voice/vde9fd441f3.mp3	應該是：發現	聽到：发现
+0.50	voice/v32a1aafd07.mp3	應該是：直線	聽到：直线
+0.50	voice/vd351444cd1.mp3	應該是：看見了	聽到：看见了
+0.50	voice/v946f5c8c69.mp3	應該是：眼睛	聽到：眼睛
+0.50	voice/v5dd93697ae.mp3	應該是：知道	聽到：知道
+0.50	voice/v2ef44ce764.mp3	應該是：秋千	聽到：秋千
+0.50	voice/v2c4c950110.mp3	應該是：窗子	聽到：窗子
+0.50	voice/v628a5ca508.mp3	應該是：竹林	聽到：竹林
+0.50	voice/v4fdcec88f2.mp3	應該是：第一，洗澡	聽到：第一 洗澡
+0.50	voice/v0188bfbf48.mp3	應該是：第三，洗手	聽到：第三 洗手
+0.50	voice/v774ed3c93b.mp3	應該是：答對了！	聽到：答對了
+0.50	voice/vc375f3bdf9.mp3	應該是：紅色	聽到：红色
+0.50	voice/v032a919573.mp3	應該是：總是	聽到：總是
+0.50	voice/v9ad551ae60.mp3	應該是：美妙	聽到：美尿美尿美尿
+0.50	voice/v1262597a43.mp3	應該是：腳踏車的	聽到：脚踏车的
+0.50	voice/v97233536b3.mp3	應該是：蛋糕的	聽到：蛋糕的
+0.50	voice/v5e11ea6c0f.mp3	應該是：蝸牛	聽到：蝸牛
+0.50	voice/v58ad2756ee.mp3	應該是：見面	聽到：见面
+0.50	voice/v3f1c4e6aeb.mp3	應該是：許可	聽到：许可
+0.50	voice/vccaeda0b76.mp3	應該是：說了	聽到：说了
+0.50	voice/v38a8bd3ad8.mp3	應該是：讀故事。	聽到：读故事
+0.50	voice/va315706916.mp3	應該是：走路	聽到：走路
+0.50	voice/v6259ed7925.mp3	應該是：輕輕	聽到：轻轻
+0.50	voice/v6a645eac87.mp3	應該是：送禮	聽到：送礼
+0.50	voice/v662c560efc.mp3	應該是：這是小羊	聽到：这是小羊
+0.50	voice/v8120e0a936.mp3	應該是：這是牙刷	聽到：这是牙刷
+0.50	voice/vc4b3ba3832.mp3	應該是：這是眼睛	聽到：这是眼睛
+0.50	voice/vdffb77f0c2.mp3	應該是：這是西瓜	聽到：这是西瓜
+0.50	voice/v123c6018a4.mp3	應該是：這是鞋子	聽到：这是鞋子
+0.50	voice/v4b2bc4e1a6.mp3	應該是：這是鼻子	聽到：这是鼻子
+0.50	voice/vca2b96e53c.mp3	應該是：那是什麼？	聽到：那是什么?
+0.50	voice/v4d5d252cc7.mp3	應該是：鋼琴	聽到：鋼琴
+0.50	voice/v964e4bfd5c.mp3	應該是：雙眼	聽到：双眼
+0.50	voice/v74c49e542b.mp3	應該是：零四分	聽到：零四分
+0.50	voice/v021b4c8c85.mp3	應該是：青蛙的	聽到：青蛙的
+0.50	voice/v4fae1e87e0.mp3	應該是：風乾	聽到：風乾
+0.50	voice/v16e4464fd2.mp3	應該是：魚缸	聽到：鱼缸
+0.50	voice/v6c66577797.mp3	應該是：鯨魚	聽到：鲸鱼
+0.50	voice/v2d96638190.mp3	應該是：鳳梨的	聽到：鳳梨的
+0.50	voice/vd3f6aa3b2d.mp3	應該是：麗人	聽到：禮人
+0.50	voice/vbdd8f7bb0d.mp3	應該是：黑板	聽到：太半太半太半
+0.50	voice/vfb44a5525e.mp3	應該是：1比較大	聽到：一筆較大
+0.50	voice/vc191c9caf3.mp3	應該是：5比較大	聽到：5 比较大
+0.50	voice/va0f729efac.mp3	應該是：一雙	聽到：一双
+0.50	voice/vba1bec1dc6.mp3	應該是：七日	聽到：七日
+0.50	voice/vf02397090c.mp3	應該是：三十六分	聽到：三十六分
+0.50	voice/v060e263e4b.mp3	應該是：下雨	聽到：下雨
+0.50	voice/va9f96115ab.mp3	應該是：不理	聽到：玻璃玻璃玻璃
+0.50	voice/vea7b595400.mp3	應該是：主題單字。	聽到：主題單字
+0.50	voice/vcd9559ebaf.mp3	應該是：九月	聽到：九月
+0.50	voice/va0976c6964.mp3	應該是：來人	聽到：來人
+0.50	voice/v1f8762717d.mp3	應該是：個子	聽到：个子
+0.50	voice/v5ab3d10ed8.mp3	應該是：兄妹	聽到：兄妹
+0.50	voice/v871faf56bc.mp3	應該是：兔子的	聽到：兔子的
+0.50	voice/v93ebea88c8.mp3	應該是：兩點	聽到：2 點 2 點 2 點
+0.50	voice/vc572b7eb7f.mp3	應該是：公園	聽到：公園
+0.50	voice/v0279379c92.mp3	應該是：公，一聲	聽到：拱一声
+0.50	voice/v7bd1b0b775.mp3	應該是：再一次	聽到：再一次
+0.50	voice/v7bdf19739c.mp3	應該是：剪刀	聽到：剪刀
+0.50	voice/vade2e82d67.mp3	應該是：十月	聽到：十月
 0.50	voice/v08de6fa404.mp3	應該是：哞哞，哞哞，是誰在叫？	聽到：毛毛毛毛是誰在叫
-0.50	voice/v19366ba632.mp3	應該是：來玩足球	聽到：來玩竹筒
-0.50	voice/vc3d9b32591.mp3	應該是：十二點半	聽到：吃肉点拌
-0.50	voice/vd8cabec48a.mp3	應該是：聽常見字	聽到：隱藏箭子
-0.55	voice/vedc8874519.mp3	應該是：仔細聽團團說的東西，點出對的圖片。	聽到：仔细听团团是 营养 帮文 点出对的
-0.55	voice/vd7f66d8253.mp3	應該是：目標是ㄇ，媽媽的ㄇ	聽到：目标是 冒冒
-0.55	voice/vf457419583.mp3	應該是：14比較大	聽到：尺寸是4比大
-0.55	voice/ve46d476bcc.mp3	應該是：一共三個草莓！	聽到：共三個糖尾
+0.50	voice/v713a058788.mp3	應該是：哪一個	聽到：哪一個
+0.50	voice/v787b950b37.mp3	應該是：喜歡	聽到：喜欢
+0.50	voice/v3b20a50ff4.mp3	應該是：四十二分	聽到：四十二分
+0.50	voice/vfb916b4ce7.mp3	應該是：回音	聽到：彗音
+0.50	voice/v0f034cd2d5.mp3	應該是：在旁邊	聽到：在旁邊
+0.50	voice/v0e0e0111aa.mp3	應該是：外	聽到：外
+0.50	voice/v8481798638.mp3	應該是：夢想	聽到：梦想
+0.50	voice/v249aba7632.mp3	應該是：天	聽到：天
+0.50	voice/v1667312395.mp3	應該是：天空	聽到：清空清空清空
+0.50	voice/vfb9f1c4cf1.mp3	應該是：太陽好大	聽到：太陽好大
+0.50	voice/v2144381ade.mp3	應該是：奶奶	聽到：奶奶
+0.50	voice/ve2ceb5002b.mp3	應該是：學校	聽到：学校
+0.50	voice/va69adf58e5.mp3	應該是：對，在上面	聽到：對,在上面
+0.50	voice/vb8c57ab8ab.mp3	應該是：對，是又	聽到：对是右
+0.50	voice/v9831fbb9e9.mp3	應該是：對，是太陽	聽到：对,是太阳
+0.50	voice/vc2b07925c4.mp3	應該是：對，是我	聽到：对 是我
+0.50	voice/v73fcf824c0.mp3	應該是：對，是汽車	聽到：对,是汽车
+0.50	voice/v5443aa3ca7.mp3	應該是：對，是禮物	聽到：对,是礼物
+0.50	voice/veea396e2dc.mp3	應該是：對，是蝴蝶	聽到：對是蝴蝶
+0.50	voice/v153bcb3973.mp3	應該是：對，是起	聽到：对 士气
+0.50	voice/vd5e1957c31.mp3	應該是：對，是鋼琴	聽到：对,是钢琴
+0.50	voice/v440bfe75e7.mp3	應該是：對，是青蛙	聽到：对,是青蛙
+0.50	voice/v5aa7167167.mp3	應該是：對，是鯊魚	聽到：对是鲨鱼
+0.50	voice/v32f08811b1.mp3	應該是：對，第二大	聽到：對第二大
+0.50	voice/v4c5491f9fc.mp3	應該是：小熊	聽到：小熊
+0.50	voice/v9c5fed4e5b.mp3	應該是：小羊	聽到：小羊
+0.50	voice/v154e6453db.mp3	應該是：布丁	聽到：布景布景布景
+0.50	voice/vca72fe601e.mp3	應該是：幫忙	聽到：帮忙
+0.50	voice/v6e15374271.mp3	應該是：床在哪裡？	聽到：床在哪里?
+0.50	voice/v069c47f64e.mp3	應該是：我喝牛奶。	聽到：我喝牛奶
+0.50	voice/vf2e62bdcf5.mp3	應該是：我放風箏。	聽到：我放風箏
+0.50	voice/v0147d99c85.mp3	應該是：我生病了。	聽到：我生病了
+0.50	voice/ved15606498.mp3	應該是：戲弄	聽到：戏弄
+0.50	voice/v72db2538c0.mp3	應該是：打掃房間。	聽到：打掃房間
+0.50	voice/v1d4926b418.mp3	應該是：拿書	聽到：拿书
+0.50	voice/vd2153d93ca.mp3	應該是：掃地	聽到：扫地
+0.50	voice/v34decb220c.mp3	應該是：數字規律	聽到：數字規律
+0.50	voice/v86a951c53d.mp3	應該是：書卡	聽到：书卡
+0.50	voice/v87faa0a7e9.mp3	應該是：樂得很	聽到：樂得很
+0.50	voice/v14d782efde.mp3	應該是：樹枝上	聽到：樹枝上
+0.50	voice/v7db6e01380.mp3	應該是：比大小	聽到：比大小
+0.50	voice/v47eebafa8a.mp3	應該是：水路	聽到：水路
+0.50	voice/v1c8d0201b5.mp3	應該是：河道	聽到：河道
+0.50	voice/v86957482e6.mp3	應該是：消防車	聽到：消防車
+0.50	voice/v5064c8e91c.mp3	應該是：湯	聽到：汤
+0.50	voice/va059d2ce02.mp3	應該是：溫暖的	聽到：溫暖的
+0.50	voice/v4c723aa470.mp3	應該是：演戲	聽到：演戏
+0.50	voice/v933e716e64.mp3	應該是：玩玩具	聽到：玩玩具
+0.50	voice/v4f972ed17f.mp3	應該是：當老師	聽到：当老师
+0.50	voice/vbb5d08dd06.mp3	應該是：看那顆球。	聽到：看那颗球
+0.50	voice/v0bfe07e4dd.mp3	應該是：種田	聽到：种田
+0.50	voice/v355af5326b.mp3	應該是：穿	聽到：穿
+0.50	voice/v6f912673d4.mp3	應該是：穿戴	聽到：穿戴
+0.50	voice/v66931b955d.mp3	應該是：笑容	聽到：笑容
+0.50	voice/v9df3bb57a7.mp3	應該是：箱子裡	聽到：箱子里
+0.50	voice/va0b763d871.mp3	應該是：糖	聽到：糖
+0.50	voice/v1b7f2789be.mp3	應該是：老鼠的	聽到：老鼠的
+0.50	voice/vb9c5f571b4.mp3	應該是：興趣	聽到：興趣
+0.50	voice/v88b1d5ced1.mp3	應該是：色彩	聽到：色彩
+0.50	voice/v76e33115df.mp3	應該是：花朵的	聽到：花朵的
+0.50	voice/v15c9b11173.mp3	應該是：花香	聽到：花香
+0.50	voice/v6dba6c227a.mp3	應該是：茄子的	聽到：茄子的
+0.50	voice/vd28e2cf66b.mp3	應該是：菱形	聽到：菱形
+0.50	voice/vba17a910ee.mp3	應該是：螃蟹	聽到：螃蟹
+0.50	voice/v7bb7655498.mp3	應該是：覺得	聽到：觉得
+0.50	voice/v2b1be352f5.mp3	應該是：試用	聽到：试用
+0.50	voice/ved9fec3945.mp3	應該是：請坐下。	聽到：请坐下
+0.50	voice/v2c68018db7.mp3	應該是：謝謝你。	聽到：谢谢你
+0.50	voice/v29eeb04d53.mp3	應該是：越南	聽到：越南
+0.50	voice/va69f4d39c8.mp3	應該是：跑道	聽到：跑道
+0.50	voice/vfad50bfdcb.mp3	應該是：跳舞	聽到：跳舞
+0.50	voice/v7f2533b8e7.mp3	應該是：農場動物	聽到：農場動物
+0.50	voice/va4164e9f61.mp3	應該是：這個最大	聽到：這個最大
+0.50	voice/vbec328d752.mp3	應該是：這是五元	聽到：这是五元
+0.50	voice/v412b7088a3.mp3	應該是：這是兔子	聽到：这是兔子
+0.50	voice/v000246370b.mp3	應該是：這是汽車	聽到：这是汽车
+0.50	voice/vfe862f07b4.mp3	應該是：這是牛奶	聽到：这是牛奶
+0.50	voice/vf8b22b7fd6.mp3	應該是：這是草莓	聽到：这是草莓
+0.50	voice/vd012e7b1c3.mp3	應該是：這是馬	聽到：这是马
+0.50	voice/v92d9f45b0b.mp3	應該是：這枝最長	聽到：这只 最长
+0.50	voice/vb2ee197698.mp3	應該是：郵差	聽到：油叉
+0.50	voice/v3277afbd44.mp3	應該是：開除	聽到：开除
+0.50	voice/v9d18f20212.mp3	應該是：陪伴	聽到：陪伴
+0.50	voice/vdf16ffceb3.mp3	應該是：需要	聽到：需要
+0.50	voice/v5909046050.mp3	應該是：飛行	聽到：飞行
+0.50	voice/ve33f35f361.mp3	應該是：馬在哪裡？	聽到：马在哪里?
+0.50	voice/v4c31f63388.mp3	應該是：鯨，一聲	聽到：警 医生
+0.50	voice/v26a5ccaa3c.mp3	應該是：麵包	聽到：面包
+0.50	voice/vd1d22828a7.mp3	應該是：鼓的	聽到：固的
+0.50	voice/v0106b52a18.mp3	應該是：一共五個	聽到：一共五个
+0.50	voice/v2c86c0f47a.mp3	應該是：三十一分	聽到：三十一分
+0.50	voice/v16e3c26d6e.mp3	應該是：上等	聽到：上等
+0.50	voice/v38f9286be2.mp3	應該是：不能	聽到：不能
+0.50	voice/vad9db7ce6e.mp3	應該是：二十四日	聽到：二十四日
+0.50	voice/v7169b9cef3.mp3	應該是：什麼	聽到：什么
+0.50	voice/v5a99b099cc.mp3	應該是：今天是	聽到：今天是
+0.50	voice/v397e6e5b60.mp3	應該是：假道學	聽到：假到血
+0.50	voice/v8edc36196a.mp3	應該是：充滿	聽到：充满
+0.50	voice/v92912d1d4d.mp3	應該是：六日	聽到：柳日
+0.50	voice/vf8a12d1b32.mp3	應該是：剪紙。	聽到：简直
+0.50	voice/v1a4d4a2783.mp3	應該是：勇敢	聽到：勇敢
+0.50	voice/v4688bcce09.mp3	應該是：十二日	聽到：十二日
+0.50	voice/vb2df8f69cb.mp3	應該是：十八分	聽到：十八分
+0.50	voice/vf53eb11045.mp3	應該是：呼吸空氣	聽到：呼吸空气
+0.50	voice/vd49c9b66f6.mp3	應該是：唱歌	聽到：唱歌
+0.50	voice/v2804a5ec2c.mp3	應該是：喝水的	聽到：喝水的
+0.50	voice/v6aa930e48f.mp3	應該是：國家	聽到：国家
+0.50	voice/vd73d0c2b97.mp3	應該是：地方	聽到：地方
+0.50	voice/ve33d101cae.mp3	應該是：大象	聽到：大象
+0.50	voice/vcb5fbaf245.mp3	應該是：好吧	聽到：好吧
+0.50	voice/v31b4a89cca.mp3	應該是：媽媽的	聽到：妈妈的
+0.50	voice/v925a236b56.mp3	應該是：孔雀	聽到：孔雀
+0.50	voice/vbbd89ca98b.mp3	應該是：完美	聽到：完美
+0.50	voice/v18912854bb.mp3	應該是：對，在下雪	聽到：对 再下雪
+0.50	voice/v524d44189b.mp3	應該是：對，是也	聽到：对视野
+0.50	voice/v7abf5b1af3.mp3	應該是：對，是好	聽到：对是好
+0.50	voice/v29f514e071.mp3	應該是：對，是找	聽到：对是找
+0.50	voice/vf37ecf2420.mp3	應該是：對，是白	聽到：对是白
+0.50	voice/v11f9217f04.mp3	應該是：對，是秋	聽到：对,是秋
+0.50	voice/vff0c21f47b.mp3	應該是：對，是綿羊	聽到：对是绵羊
+0.50	voice/v5c423f8a40.mp3	應該是：對，是足球	聽到：对是足球
+0.50	voice/vfbd4ff70a0.mp3	應該是：對，是鱷魚	聽到：对是俄语
+0.50	voice/v6f5dca3609.mp3	應該是：小動物	聽到：小动物
+0.50	voice/vf1d7376309.mp3	應該是：山下	聽到：山下
+0.50	voice/v4271dd9d94.mp3	應該是：康樂	聽到：康乐
+0.50	voice/va000a22979.mp3	應該是：後面	聽到：后面
+0.50	voice/v6e31ae8a75.mp3	應該是：心意	聽到：心意
+0.50	voice/vd2b33b1ae0.mp3	應該是：我好餓！	聽到：我好饿
+0.50	voice/veacc564ab0.mp3	應該是：我想是的。	聽到：我 想 试 的
+0.50	voice/vd0f703115e.mp3	應該是：找到了	聽到：找到了
+0.50	voice/v1b4a4ce842.mp3	應該是：抖開	聽到：抖開
+0.50	voice/vd6c4188014.mp3	應該是：拍手	聽到：拍手
+0.50	voice/v61bcda4d18.mp3	應該是：招手	聽到：招手
+0.50	voice/ve49b8ad3e3.mp3	應該是：掉落	聽到：掉落
+0.50	voice/v16db0644b6.mp3	應該是：換衣服	聽到：换衣服
+0.50	voice/v0ab9d23d55.mp3	應該是：收成	聽到：收成
+0.50	voice/va80cc5027a.mp3	應該是：晚上	聽到：晚上
+0.50	voice/v4eb88bd324.mp3	應該是：書桌	聽到：书桌
+0.50	voice/v6bdfe0af87.mp3	應該是：桃子	聽到：桃子
+0.50	voice/v3c5669187b.mp3	應該是：正方形	聽到：正方形
+0.50	voice/va2f8cf04d7.mp3	應該是：水池	聽到：水池
+0.50	voice/v0b34c3d3e7.mp3	應該是：汽車的	聽到：汽车的
+0.50	voice/v6a00c1ae99.mp3	應該是：海洋	聽到：海洋
+0.50	voice/vc2c9382f2c.mp3	應該是：減法	聽到：剪髮
+0.50	voice/v7f88d32eff.mp3	應該是：溫水	聽到：溫水
+0.50	voice/v562af0eb4a.mp3	應該是：漢堡	聽到：漢堡
+0.50	voice/v3102567284.mp3	應該是：火箭的	聽到：火箭的
+0.50	voice/v8dc386786d.mp3	應該是：牛在哪裡？	聽到：牛在哪里?
+0.50	voice/v33008a06e9.mp3	應該是：玩具熊	聽到：玩具熊
+0.50	voice/v227c7c3566.mp3	應該是：球是圓的。	聽到：球是圓的
+0.50	voice/ved827f38be.mp3	應該是：痛楚	聽到：痛楚
+0.50	voice/v1cc9828731.mp3	應該是：白，二聲	聽到：白 耳声
+0.50	voice/v5a7958d89e.mp3	應該是：真	聽到：珍
+0.50	voice/v5e0fade5e9.mp3	應該是：科	聽到：可
+0.50	voice/vde003fa918.mp3	應該是：穿鞋子	聽到：穿鞋子
+0.50	voice/v99660f72d0.mp3	應該是：笑臉	聽到：笑脸
+0.50	voice/v4d7ce37e39.mp3	應該是：米缸	聽到：米缸
+0.50	voice/vd57ec3fb5c.mp3	應該是：糖果的	聽到：糖果的
+0.50	voice/v71c22b7e6f.mp3	應該是：綿羊	聽到：棉杨
+0.50	voice/v3d5c04c981.mp3	應該是：老人	聽到：老人
+0.50	voice/vf1f25c5806.mp3	應該是：聽音選字。	聽到：听音选字
+0.50	voice/vdd10328c26.mp3	應該是：腳在哪裡？	聽到：脚在哪里
+0.50	voice/v27725c4b2c.mp3	應該是：舌頭	聽到：舌頭
+0.50	voice/v3496a52502.mp3	應該是：茶葉	聽到：茶叶
+0.50	voice/v1d2ff2e1cc.mp3	應該是：蕉，一聲	聽到：教一声
+0.50	voice/v4d192dbe97.mp3	應該是：蝴蝶	聽到：蝴蝶
+0.50	voice/v5f0548a8f4.mp3	應該是：被風吹走	聽到：被風吹走
+0.50	voice/vc98e0ddbc2.mp3	應該是：試試看	聽到：试试看
+0.50	voice/vcb5845e000.mp3	應該是：謝謝你！	聽到：谢谢你
+0.50	voice/vfcd857dce8.mp3	應該是：走到了！	聽到：走到了
+0.50	voice/v59b19552d6.mp3	應該是：起床	聽到：起床
+0.50	voice/ved05233ac8.mp3	應該是：足球	聽到：足球
+0.50	voice/vaffb515256.mp3	應該是：跳高	聽到：跳高
+0.50	voice/ve5cd273301.mp3	應該是：載三個人	聽到：再三个人
+0.50	voice/vf3f454264e.mp3	應該是：這是幾元？	聽到：这是几元?
+0.50	voice/va4c5466f50.mp3	應該是：這是書包	聽到：这是书包
+0.50	voice/v826155ca25.mp3	應該是：這是湯匙	聽到：这是汤食
+0.50	voice/v24d1a5df89.mp3	應該是：這是玉米	聽到：这是芋米
+0.50	voice/v5c3e75b8ab.mp3	應該是：這是魚	聽到：这是鱼
+0.50	voice/v51057bd9ab.mp3	應該是：釣魚	聽到：钓鱼
+0.50	voice/v3b2c6ca00a.mp3	應該是：鑰匙開鎖	聽到：钥匙开锁
+0.50	voice/vd4c8569552.mp3	應該是：關掉，離開	聽到：關掉 離開
+0.50	voice/v6b1f0e159e.mp3	應該是：雞會生蛋	聽到：机会生蛋
+0.50	voice/v5903113f3d.mp3	應該是：雨傘	聽到：雨伞
+0.50	voice/vc88b84ddb2.mp3	應該是：零二分	聽到：零二分
+0.50	voice/vb146fc1a15.mp3	應該是：青草	聽到：清炒清炒清炒
+0.50	voice/v03002ecc8c.mp3	應該是：面具	聽到：面具
+0.50	voice/va1bbe1d99d.mp3	應該是：風箏	聽到：封整
+0.50	voice/vb7c03bbf2b.mp3	應該是：香蕉	聽到：香蕉
+0.50	voice/v1add0d519e.mp3	應該是：麵包的	聽到：麵包的
+0.50	voice/ve6134a2993.mp3	應該是：鼻子	聽到：鼻子
+0.50	voice/v38ad733cd0.mp3	應該是：9比較小	聽到：酒比较小
+0.50	voice/v3fdadee42c.mp3	應該是：一、二、三	聽到：1、2、3
+0.50	voice/vf9754e46b6.mp3	應該是：一共一個	聽到：一共一個
+0.50	voice/v4d523a1a19.mp3	應該是：一共七個	聽到：一共七個
+0.50	voice/v0e773c4e25.mp3	應該是：一共二個	聽到：一共二个
+0.50	voice/v1edf873743.mp3	應該是：一共八個	聽到：一共八個
+0.50	voice/vd1fd9e7409.mp3	應該是：不止	聽到：不起不起不起
+0.50	voice/v631e9b30fe.mp3	應該是：九日	聽到：久日
+0.50	voice/v0e6407a35e.mp3	應該是：二十三日	聽到：二十三日
+0.50	voice/vf8152524ba.mp3	應該是：亮，四聲	聽到：亮 四生
+0.50	voice/v34d123d4fa.mp3	應該是：你們	聽到：你们
+0.50	voice/vbd0d6f04b3.mp3	應該是：來了	聽到：來了
+0.50	voice/va1d1ec67e3.mp3	應該是：個人	聽到：个人
+0.50	voice/vcd8f6cea1c.mp3	應該是：停在路邊	聽到：停在路邊
+0.50	voice/v2774eb215f.mp3	應該是：像	聽到：像
+0.50	voice/v1b1f6bfd13.mp3	應該是：兩人	聽到：兩人
+0.50	voice/v98b6a4e48a.mp3	應該是：六點整	聽到：六點整
+0.50	voice/vc67d5daa97.mp3	應該是：十九分	聽到：十九分
+0.50	voice/v365caf02cc.mp3	應該是：可是	聽到：可是
+0.50	voice/v21c1b482ce.mp3	應該是：吐口水	聽到：吐口水
+0.50	voice/v727f6d457e.mp3	應該是：地上	聽到：地上
+0.50	voice/vd4ba3ca169.mp3	應該是：好厲害！	聽到：好厲害
+0.50	voice/v4c0229fa34.mp3	應該是：好朋友	聽到：好朋友
+0.50	voice/vb2bc0f0bfe.mp3	應該是：媽媽	聽到：妈妈
+0.50	voice/v769d88e425.mp3	應該是：完成	聽到：完成
+0.50	voice/v6f16ba5020.mp3	應該是：害怕	聽到：害怕
+0.50	voice/v4c636cb260.mp3	應該是：對，一樣多！	聽到：對一樣多
+0.50	voice/v0d428e87ad.mp3	應該是：對，是你	聽到：对 是 你
+0.50	voice/v8b76155980.mp3	應該是：對，是心	聽到：对是心
+0.50	voice/v75314611b7.mp3	應該是：對，是書本	聽到：对,是书本
+0.50	voice/vfd373982b1.mp3	應該是：對，是氣球	聽到：對 是氣球
+0.50	voice/vd0eef2ee5f.mp3	應該是：對，是王	聽到：對,是王
+0.50	voice/ve89a78c70b.mp3	應該是：對，是蜜蜂	聽到：对,是蜜蜂
+0.50	voice/v0b2de6ae83.mp3	應該是：對，是走	聽到：對視走
+0.50	voice/v29678dfaca.mp3	應該是：對，是鉛筆	聽到：对是铅笔
+0.50	voice/v0cb3c029d3.mp3	應該是：對，是馬	聽到：对 施 骂
+0.50	voice/v9f96be3329.mp3	應該是：小綿羊	聽到：小绵羊
+0.50	voice/v1f7a04859e.mp3	應該是：小豬	聽到：小猪
+0.50	voice/v86fa9c82d8.mp3	應該是：山	聽到：山
+0.50	voice/v384d45de81.mp3	應該是：幫助	聽到：帮助
+0.50	voice/v1696a59602.mp3	應該是：床	聽到：床
+0.50	voice/va410dc4462.mp3	應該是：彩虹的	聽到：彩虹的
+0.50	voice/v4ccf9c07fd.mp3	應該是：慢跑	聽到：慢跑
+0.50	voice/v34f8f28612.mp3	應該是：我很難過。	聽到：我很难过
+0.50	voice/v6770bb0e8c.mp3	應該是：我會游泳。	聽到：我會游泳
+0.50	voice/v54f7397f98.mp3	應該是：手套	聽到：手套
+0.50	voice/v333b2005e0.mp3	應該是：找人	聽到：找人
+0.50	voice/veff9a4ec7b.mp3	應該是：把燈打開。	聽到：把灯打开
+0.50	voice/va3e7d0d3b1.mp3	應該是：拉車	聽到：拉车
+0.50	voice/v41248c6fb1.mp3	應該是：拿到	聽到：拿到
+0.50	voice/vdf961395c4.mp3	應該是：擺碗筷	聽到：百萬塊
+0.50	voice/ve8403b61f4.mp3	應該是：放假	聽到：放假
+0.50	voice/v545b752a21.mp3	應該是：故事書	聽到：故事書
+0.50	voice/v1ae72f6826.mp3	應該是：星期六	聽到：星期六
+0.50	voice/v3b1fbfc2e0.mp3	應該是：春節	聽到：春节
+0.50	voice/v9578bd37b9.mp3	應該是：是的	聽到：是的
+0.50	voice/v163d4637b1.mp3	應該是：書包的	聽到：书包的
+0.50	voice/v9a1874b149.mp3	應該是：最後	聽到：最后
+0.50	voice/v541a43da3b.mp3	應該是：松鼠	聽到：松鼠
+0.50	voice/vacc84f57f3.mp3	應該是：校園	聽到：校园
+0.50	voice/v12eda3af78.mp3	應該是：梨子	聽到：离字
+0.50	voice/v22d3ea48e0.mp3	應該是：樹林	聽到：树林
+0.50	voice/ve8fca0008c.mp3	應該是：每一個	聽到：每一個
+0.50	voice/vde42d9ad40.mp3	應該是：水井	聽到：水井
+0.50	voice/vf88b862eed.mp3	應該是：水裡	聽到：水里
+0.50	voice/v164b7b439c.mp3	應該是：汽油	聽到：汽油
+0.50	voice/v16d8f36917.mp3	應該是：為什麼	聽到：为什么
+0.50	voice/vfcfdc5e665.mp3	應該是：烏龜的	聽到：乌龟的
+0.50	voice/v027d6ea20f.mp3	應該是：燈泡	聽到：燈泡
+0.50	voice/vbd4165d11d.mp3	應該是：猜不著	聽到：猜不著
+0.50	voice/v684a6b4b93.mp3	應該是：現在	聽到：现在
+0.50	voice/v8483ed132b.mp3	應該是：生日	聽到：生日
+0.50	voice/v32a8d57717.mp3	應該是：用人	聽到：用人
+0.50	voice/va134efd2e6.mp3	應該是：當成	聽到：當成
+0.50	voice/v25539b7c6c.mp3	應該是：相反詞	聽到：相反词
+0.50	voice/vba812438b3.mp3	應該是：福地	聽到：福地
+0.50	voice/vcc14a207f1.mp3	應該是：笑一個！	聽到：笑一个
+0.50	voice/v8babb76aba.mp3	應該是：第二，刷牙	聽到：第二 刷牙
+0.50	voice/vcfe73496d1.mp3	應該是：第四筆	聽到：第四筆
+0.50	voice/vf29e81d8e8.mp3	應該是：紅花	聽到：紅花
+0.50	voice/v2901781b87.mp3	應該是：細雨	聽到：细语
+0.50	voice/v0b2305bd72.mp3	應該是：老鼠很小。	聽到：老鼠很小
+0.50	voice/v94418b93e2.mp3	應該是：聽常見字。	聽到：聽常見字
+0.50	voice/v1f3a3378b0.mp3	應該是：聽音選圖	聽到：聽音選圖
+0.50	voice/vbf4ac94bd0.mp3	應該是：興起	聽到：星期
+0.50	voice/v10d361a55a.mp3	應該是：船在哪裡？	聽到：船在哪裡?
+0.50	voice/v622c773a51.mp3	應該是：花朵	聽到：花朵
+0.50	voice/v5b915f2251.mp3	應該是：蘋，二聲	聽到：平 二聲
+0.50	voice/v6aa9639c7c.mp3	應該是：蜜蜂的	聽到：蜜蜂的
+0.50	voice/v4d4734b629.mp3	應該是：蝸牛的	聽到：蝸牛的
+0.50	voice/v0f60145efc.mp3	應該是：西瓜的	聽到：西瓜的
+0.50	voice/v2e550e54c4.mp3	應該是：親切的	聽到：亲切的
+0.50	voice/v8c6d607964.mp3	應該是：謝謝你	聽到：谢谢你
+0.50	voice/va1ac93b0f9.mp3	應該是：身體	聽到：身体
+0.50	voice/v93660d3012.mp3	應該是：這個是	聽到：这个是
+0.50	voice/vcbd696b002.mp3	應該是：這是奶奶	聽到：這是奶奶
+0.50	voice/v5cc4be0ec1.mp3	應該是：這是手	聽到：這是手
+0.50	voice/vc8f22c3e50.mp3	應該是：這是紅色	聽到：这是红色
+0.50	voice/v86860e9c88.mp3	應該是：這是船	聽到：這是船
+0.50	voice/v9e99f4cbbb.mp3	應該是：這是香蕉	聽到：这是香蕉
+0.50	voice/vb858ba2bef.mp3	應該是：這枝最短	聽到：這隻最短
+0.50	voice/v805417d02b.mp3	應該是：還不對喔	聽到：還不對哦
+0.50	voice/vf9776256f7.mp3	應該是：那些	聽到：那些
+0.50	voice/v7bc8d5b757.mp3	應該是：門外	聽到：门外
+0.50	voice/v4c34acca40.mp3	應該是：開門	聽到：开门
+0.50	voice/v30fd75b2c8.mp3	應該是：雞在哪裡？	聽到：鸡在哪里?
+0.50	voice/vb831b36bb4.mp3	應該是：雨，三聲	聽到：语三声
+0.50	voice/v18f73921ef.mp3	應該是：靜靜的	聽到：静静的
+0.50	voice/vc3ee621ba3.mp3	應該是：驚訝	聽到：惊讶
+0.50	voice/v0cd4be85af.mp3	應該是：魚會游泳。	聽到：魚會游泳
+0.50	voice/vbce60446dc.mp3	應該是：麵	聽到：面
+0.50	voice/va4a733518b.mp3	應該是：麻雀	聽到：麻雀
+0.50	voice/vc5df5e6092.mp3	應該是：3比較大	聽到：3比较大
+0.50	voice/v730e52c3b3.mp3	應該是：8比較大	聽到：拔比较大
+0.50	voice/v579cb6bd17.mp3	應該是：一共四筆	聽到：一共四筆
+0.50	voice/v06af55ea8d.mp3	應該是：一次	聽到：一次
+0.50	voice/vbd2085484e.mp3	應該是：一道	聽到：已到
+0.50	voice/v14f1282cbf.mp3	應該是：三點整	聽到：三點正
+0.50	voice/v2221389445.mp3	應該是：上面	聽到：上面
+0.50	voice/vc086b3008a.mp3	應該是：世界	聽到：世界
+0.50	voice/v1807177de8.mp3	應該是：九九乘法	聽到：九九惩罰
+0.50	voice/va245c52e0f.mp3	應該是：事情	聽到：是情
+0.50	voice/v4cf9fa722a.mp3	應該是：二十八分	聽到：二十八分
+0.50	voice/v3548478c01.mp3	應該是：交通工具	聽到：交通工具
+0.50	voice/v69724359e2.mp3	應該是：作品	聽到：作品
+0.50	voice/vc85f2a7e5a.mp3	應該是：來玩風箏	聽到：來玩風箏
+0.50	voice/v9a90e634cd.mp3	應該是：公車的	聽到：公車的
+0.50	voice/v5f6bbfced4.mp3	應該是：冒汗	聽到：冒汗
+0.50	voice/v98091f9a3e.mp3	應該是：出生	聽到：出神出神出神
+0.50	voice/vbf65a273f6.mp3	應該是：刷牙	聽到：刷牙
+0.50	voice/vc8a2447aa9.mp3	應該是：加入	聽到：加入
+0.50	voice/v3bb11443ba.mp3	應該是：動物	聽到：动物
+0.50	voice/vd1cf8fccec.mp3	應該是：十二點	聽到：十二点
+0.50	voice/v0e69e7fa6e.mp3	應該是：十，二聲	聽到：十二声
+0.50	voice/vb25d786533.mp3	應該是：叔叔	聽到：叔叔
+0.50	voice/v786e34092f.mp3	應該是：吃飯	聽到：吃饭
+0.50	voice/v7b55716f95.mp3	應該是：同學	聽到：同学
+0.50	voice/v1c773d8e89.mp3	應該是：坐下	聽到：坐下
+0.50	voice/vf40c127750.mp3	應該是：大家	聽到：大家
+0.50	voice/vf75e23f95d.mp3	應該是：大聲	聽到：大声
+0.50	voice/v4533dc8050.mp3	應該是：大象的	聽到：大象的
+0.50	voice/v36d4e9f90e.mp3	應該是：天氣很冷	聽到：天氣很冷
+0.50	voice/v17a99c61fd.mp3	應該是：太陽	聽到：太陽
+0.50	voice/vfd14c69611.mp3	應該是：奶油	聽到：奶油
+0.50	voice/vd169d98021.mp3	應該是：好像	聽到：好像
+0.50	voice/v69ba7886b9.mp3	應該是：好開心	聽到：好開心
+0.50	voice/v19e65d085d.mp3	應該是：字典的	聽到：字典得
+0.50	voice/v13624a67f7.mp3	應該是：它很燙。	聽到：他很燙
+0.50	voice/v84c0f63609.mp3	應該是：家裡用品	聽到：家里用品
+0.50	voice/v8ae06e94f3.mp3	應該是：對，在打雷	聽到：对 再打雷
+0.50	voice/v8d0857e904.mp3	應該是：對，是向	聽到：对 事项
+0.50	voice/v2bdb718b5d.mp3	應該是：對，是外	聽到：對 室外
+0.50	voice/ve6f4f0ceaf.mp3	應該是：對，是山	聽到：对 施衫
+0.50	voice/va61c7cd640.mp3	應該是：對，是星星	聽到：對食猩猩
+0.50	voice/v132e14132f.mp3	應該是：對，是猴子	聽到：對 是 猴子
+0.50	voice/vef7e5ade29.mp3	應該是：對，是蛇	聽到：对,是蛇
+0.50	voice/v2d5842de50.mp3	應該是：對，是課	聽到：對,是客
+0.50	voice/v9b32334754.mp3	應該是：對，是那	聽到：对是那
+0.50	voice/v15a41035c9.mp3	應該是：對，是飯糰	聽到：对,是饭团
+0.50	voice/vd864c30119.mp3	應該是：對，是麵條	聽到：对是面条
+0.50	voice/v391b8fa9c7.mp3	應該是：小	聽到：小
+0.50	voice/v6ee4b3b4ab.mp3	應該是：小雞	聽到：小鸡
+0.50	voice/v74945e5153.mp3	應該是：山谷	聽到：山谷
+0.50	voice/vfb45984c04.mp3	應該是：急，二聲	聽到：集 二声
+0.50	voice/ve0b665f23b.mp3	應該是：慢	聽到：慢
+0.50	voice/v357029c7c8.mp3	應該是：我唸	聽到：我念
+0.50	voice/v36eee1dfc4.mp3	應該是：我很害怕。	聽到：我很害怕
+0.50	voice/vf3b3088216.mp3	應該是：我會唱歌。	聽到：我会唱歌
+0.50	voice/v6693fb8112.mp3	應該是：我有五個。	聽到：我有五个
+0.50	voice/veac2124060.mp3	應該是：所以，好	聽到：所以 好
+0.50	voice/v83d0d6a78b.mp3	應該是：按下沖水	聽到：按下沖水
+0.50	voice/v0c7c036a16.mp3	應該是：操場	聽到：操场
+0.50	voice/v86cd9f8099.mp3	應該是：敬愛	聽到：敬爱
+0.50	voice/vb316397e8d.mp3	應該是：明亮	聽到：明亮
+0.50	voice/v2ca34a231c.mp3	應該是：晚安！	聽到：晚安
+0.50	voice/v8d8690bc55.mp3	應該是：書包	聽到：舒芳舒芳舒芳
+0.50	voice/v9d53230a95.mp3	應該是：朋友	聽到：朋友
+0.50	voice/vf024cfb473.mp3	應該是：正要去	聽到：正要去
+0.50	voice/v78623eaefc.mp3	應該是：每天	聽到：每天
+0.50	voice/v11b04a00cb.mp3	應該是：水珠	聽到：水珠
+0.50	voice/v6ea4496f08.mp3	應該是：池塘邊	聽到：池塘边
+0.50	voice/v3b74a2c5f2.mp3	應該是：海豚的	聽到：海豚的
+0.50	voice/vf4361d2cfe.mp3	應該是：漂亮	聽到：漂亮
+0.50	voice/v0f5eba382c.mp3	應該是：澆水	聽到：浇水
+0.50	voice/v95a825cd88.mp3	應該是：烏龜	聽到：烏龜
+0.50	voice/ve756404700.mp3	應該是：熊貓的	聽到：熊猫的
+0.50	voice/v7849651276.mp3	應該是：牙齒	聽到：牙齒
+0.50	voice/v75d80e662b.mp3	應該是：生病	聽到：生病
+0.50	voice/vb00d0ff187.mp3	應該是：皇冠	聽到：防灌 防灌 防灌
+0.50	voice/v05eb85bfd6.mp3	應該是：眼珠	聽到：眼珠
+0.50	voice/v1de4b27723.mp3	應該是：睡著了	聽到：睡著了
+0.50	voice/v569ade9f5a.mp3	應該是：第一，洗手	聽到：第一 洗手
+0.50	voice/vfdd95f9995.mp3	應該是：答對了	聽到：答对了
+0.50	voice/v986a9387ef.mp3	應該是：美好	聽到：美好
+0.50	voice/v38a3d1ca0b.mp3	應該是：老虎	聽到：老虎
+0.50	voice/vf5ebf98798.mp3	應該是：耳機	聽到：耳机
+0.50	voice/vc8b72b7bc3.mp3	應該是：花園	聽到：花園
+0.50	voice/v9979a61cdb.mp3	應該是：花草	聽到：花草
+0.50	voice/vdaa6cfa7e2.mp3	應該是：蛋糕	聽到：蛋糕
+0.50	voice/v7fb521ebc6.mp3	應該是：蜜蜂	聽到：蜜蜂
+0.50	voice/v4d09ad9873.mp3	應該是：衣裳	聽到：衣裳
+0.50	voice/vd145f908ae.mp3	應該是：西方	聽到：吸番 吸番 吸番
+0.50	voice/vb3fbfd757e.mp3	應該是：見聞	聽到：建文
+0.50	voice/v40def33e61.mp3	應該是：讀故事	聽到：读故事
+0.50	voice/v1444925417.mp3	應該是：貓，一聲	聽到：貓一聲
+0.50	voice/ve1be73b20e.mp3	應該是：走斑馬線	聽到：走斑馬線
+0.50	voice/ve911d910e4.mp3	應該是：退休	聽到：退休
+0.50	voice/v8499c1a29e.mp3	應該是：這是一元	聽到：这是亿元
+0.50	voice/vb96cc5491a.mp3	應該是：這是圓形	聽到：这是圆形
+0.50	voice/v61c579a59e.mp3	應該是：這是小狗	聽到：这是小狗
+0.50	voice/v053843ff5b.mp3	應該是：這是橘色	聽到：这是橘色
+0.50	voice/v11857afdf3.mp3	應該是：這是腳	聽到：这是脚
+0.50	voice/v166ef345aa.mp3	應該是：這是青蛙	聽到：这是青蛙
+0.50	voice/va9e764f928.mp3	應該是：這是黑色	聽到：这是黑色
+0.50	voice/v81dbebd17e.mp3	應該是：邊界	聽到：邊界
+0.50	voice/v82c002d9de.mp3	應該是：鉛筆的	聽到：签笔的
+0.50	voice/vbd2f4e3b1c.mp3	應該是：長巷	聽到：长相
+0.50	voice/v3af5c4bba2.mp3	應該是：開燈了	聽到：開燈了
+0.50	voice/vaa1a041589.mp3	應該是：零六分	聽到：零六分
+0.50	voice/v1f3c517a64.mp3	應該是：鞋子的	聽到：鞋子的
+0.50	voice/v0af2584dbe.mp3	應該是：顏面	聽到：颜面
+0.50	voice/v8ffb131d12.mp3	應該是：飛機	聽到：北極北極北極
+0.50	voice/v2788ec7a7a.mp3	應該是：香蕉的	聽到：香蕉的
+0.50	voice/v78b5677321.mp3	應該是：0比較大	聽到：零比較大
+0.50	voice/vba633ff94a.mp3	應該是：9比較大	聽到：9比较大
+0.50	voice/v83a7894172.mp3	應該是：一、二	聽到：一二
+0.50	voice/vfae65ac05d.mp3	應該是：一些	聽到：一些
+0.50	voice/v368a231d23.mp3	應該是：一共一筆	聽到：一共一筆
+0.50	voice/vf0715460f5.mp3	應該是：一共三個	聽到：一共三个
+0.50	voice/v6623be708a.mp3	應該是：一共九個	聽到：一共九個
+0.50	voice/v234a08830a.mp3	應該是：一共六個	聽到：一共六個
+0.50	voice/v29f12d8069.mp3	應該是：三角形	聽到：三角形
+0.50	voice/ve1edb57246.mp3	應該是：事物	聽到：事物
+0.50	voice/v66c1f516de.mp3	應該是：二十六分	聽到：二十六分
+0.50	voice/vb6afcbbb7f.mp3	應該是：五十五分	聽到：五十五分
+0.50	voice/vf1e0bd0861.mp3	應該是：來	聽到：來
+0.50	voice/vc97497883c.mp3	應該是：加法	聽到：加法
+0.50	voice/v6dabd8538d.mp3	應該是：升旗	聽到：升旗
+0.50	voice/vc1de069a28.mp3	應該是：卡車	聽到：卡车
+0.50	voice/vf8d28cd917.mp3	應該是：去撿球！	聽到：去撿球
+0.50	voice/vfe57927c50.mp3	應該是：吃飯的	聽到：吃饭的
+0.50	voice/vb1bce4569e.mp3	應該是：告訴	聽到：告诉
+0.50	voice/ve2d54ff16c.mp3	應該是：四十三分	聽到：四十三分
+0.50	voice/v7b894d7a03.mp3	應該是：回家	聽到：回家
+0.50	voice/v979e65e561.mp3	應該是：圓形	聽到：圓形
+0.50	voice/v5ce0ecbcc5.mp3	應該是：在下面	聽到：在下面
+0.50	voice/ve2c9e008dc.mp3	應該是：坐車	聽到：坐车
+0.50	voice/v22266fe1dd.mp3	應該是：多少	聽到：多少
+0.50	voice/v2108e4976d.mp3	應該是：天氣自然	聽到：天气自然
+0.50	voice/ve266693ac2.mp3	應該是：好黑喔！	聽到：好黑哦
+0.50	voice/va246e6ac97.mp3	應該是：季節	聽到：企劫 企劫 企劫
+0.50	voice/vbf8f50c791.mp3	應該是：室外	聽到：室外
+0.50	voice/v22460b8473.mp3	應該是：寒冷	聽到：寒冷
+0.50	voice/vff6056a7c0.mp3	應該是：對，一樣多	聽到：对,一样多
+0.50	voice/vc8d444bea8.mp3	應該是：對，是剪刀	聽到：对 是剪刀
+0.50	voice/v2c66d756b7.mp3	應該是：對，是大樹	聽到：对,是大树
+0.50	voice/vcce27ec130.mp3	應該是：對，是書包	聽到：对是书包
+0.50	voice/v7c31c079a9.mp3	應該是：對，是比	聽到：对是笔
+0.50	voice/v3d918e53b6.mp3	應該是：對，是玉米	聽到：对是玉米
+0.50	voice/v2344941d3a.mp3	應該是：對，是花	聽到：对是花
+0.50	voice/v15d3dea149.mp3	應該是：對，是蛙	聽到：对,是蛙
+0.50	voice/vdaa1e840f9.mp3	應該是：對，是貓咪	聽到：对 是猫咪
+0.50	voice/vead99893e9.mp3	應該是：對，是香蕉	聽到：对,是香蕉
+0.50	voice/v922e7d2976.mp3	應該是：對，是鼓	聽到：对,是股
+0.50	voice/v290d00e570.mp3	應該是：工人	聽到：工人
+0.50	voice/vabba427c35.mp3	應該是：帶來	聽到：再来再来再来
+0.50	voice/v279d6446d2.mp3	應該是：彩虹	聽到：彩虹
+0.50	voice/v5444d3fd9c.mp3	應該是：忍不住	聽到：忍不住
+0.50	voice/v5fdb14e2d0.mp3	應該是：忽然	聽到：忽然
+0.50	voice/v8b30d6f28d.mp3	應該是：恐龍的	聽到：恐龙的
+0.50	voice/v68aec2d968.mp3	應該是：我會幫忙！	聽到：我会帮忙
+0.50	voice/v4cdfb187d7.mp3	應該是：手在哪裡？	聽到：手在哪裡?
+0.50	voice/v6d788b839e.mp3	應該是：打人	聽到：打人
+0.50	voice/vbd856e12e0.mp3	應該是：拔河	聽到：拔盒
+0.50	voice/va014c4d5e5.mp3	應該是：故事	聽到：故事
+0.50	voice/v37a3506e18.mp3	應該是：新葉子	聽到：新叶子
+0.50	voice/v67b19578d0.mp3	應該是：星期日	聽到：星期日
+0.50	voice/ve94cec6602.mp3	應該是：是第幾聲？	聽到：是第幾聲?
+0.50	voice/vd705447020.mp3	應該是：時鐘	聽到：时钟
+0.50	voice/v161e45f0ce.mp3	應該是：松	聽到：松
+0.50	voice/va887c948df.mp3	應該是：枴杖	聽到：拐杖
+0.50	voice/v85351ef69b.mp3	應該是：每每	聽到：美美
+0.50	voice/vf1e29a1d0f.mp3	應該是：毛筆	聽到：毛笔
+0.50	voice/v0596824860.mp3	應該是：水紋	聽到：水文
+0.50	voice/v56346ef6e7.mp3	應該是：決定	聽到：决定
+0.50	voice/v1aea14b2a1.mp3	應該是：洗你的手。	聽到：洗你的手
+0.50	voice/vab7d1add2b.mp3	應該是：清楚	聽到：清楚
+0.50	voice/v5e72f8b91e.mp3	應該是：烏龜很慢。	聽到：烏龜很慢
+0.50	voice/v7d9eb42486.mp3	應該是：熱的	聽到：热的
+0.50	voice/v0d00c80f61.mp3	應該是：爸爸	聽到：爸爸
+0.50	voice/ve70bde13a2.mp3	應該是：爺爺	聽到：爷爷
+0.50	voice/v53b1c12a68.mp3	應該是：玩	聽到：玩
+0.50	voice/v8dfebefd64.mp3	應該是：瓢蟲比魚多幾個？	聽到：小會比魚多
+0.50	voice/vd0aff860d1.mp3	應該是：生字	聽到：生字
+0.50	voice/v2f7919916a.mp3	應該是：用	聽到：用
+0.50	voice/ve24d69225d.mp3	應該是：相反	聽到：相反
+0.50	voice/v1c0975ec6d.mp3	應該是：睡覺前	聽到：睡覺前
+0.50	voice/v1300f40cb6.mp3	應該是：笑	聽到：笑
+0.50	voice/v0b3c856b6c.mp3	應該是：答案是	聽到：答案是
+0.50	voice/va8837221e7.mp3	應該是：細小	聽到：细小
+0.50	voice/vc6f885142e.mp3	應該是：綠色	聽到：绿色
+0.50	voice/v611026285d.mp3	應該是：翅膀	聽到：翅膀
+0.50	voice/vbee2749d0e.mp3	應該是：老鼠	聽到：老鼠
+0.50	voice/v2962d68678.mp3	應該是：聞味道	聽到：闻味道
+0.50	voice/v5f9bbcb18c.mp3	應該是：聽見	聽到：听见
+0.50	voice/vc0c1715fe4.mp3	應該是：肚子餓的	聽到：肚子餓得
+0.50	voice/v0aaabc2254.mp3	應該是：自由	聽到：自由
+0.50	voice/v7def9ee0ca.mp3	應該是：船	聽到：船
+0.50	voice/v815b876f7b.mp3	應該是：花蜜	聽到：花蜜
+0.50	voice/v4e9244f80e.mp3	應該是：草莓	聽到：草莓
+0.50	voice/v3b478e304c.mp3	應該是：菜種	聽到：菜肿
+0.50	voice/v55fadb5307.mp3	應該是：襪子的	聽到：袜子的
+0.50	voice/vd631b741e5.mp3	應該是：認真	聽到：认真
+0.50	voice/vdb88ceeebf.mp3	應該是：說再見	聽到：说再见
+0.50	voice/vbf11149f59.mp3	應該是：謝謝	聽到：谢谢
+0.50	voice/va653225463.mp3	應該是：跑了	聽到：逃了逃了逃了
+0.50	voice/vfa868a7098.mp3	應該是：路燈	聽到：路灯
+0.50	voice/v0b81c0ab8b.mp3	應該是：轉圈圈！	聽到：轉圈圈
+0.50	voice/v4c2dfb3592.mp3	應該是：這是大象	聽到：这是大象
+0.50	voice/va454ba9a2e.mp3	應該是：這是小豬	聽到：这是小猪
+0.50	voice/vbca3d3b361.mp3	應該是：這是牙齒	聽到：這是牙齒
+0.50	voice/v09d8e76ae2.mp3	應該是：這是舌頭	聽到：这是舌头
+0.50	voice/vbbfd564e33.mp3	應該是：這是飛機	聽到：这是飞机
+0.50	voice/vd2539aeb76.mp3	應該是：進去	聽到：进去
+0.50	voice/v6c8c47fb96.mp3	應該是：院子	聽到：院子
+0.50	voice/v97cd26be4d.mp3	應該是：離開	聽到：离开
+0.50	voice/v3a4d7e33ef.mp3	應該是：雨鞋	聽到：余谁余谁余谁
+0.50	voice/v5c88427af0.mp3	應該是：餅乾好香	聽到：餅乾好香
+0.50	voice/vd5ce47164a.mp3	應該是：首字母	聽到：手字母
+0.50	voice/v08a2ce24a3.mp3	應該是：香，一聲	聽到：想一声
+0.50	voice/v72fbfedbc7.mp3	應該是：魚尾	聽到：余味
+0.50	voice/v76a4f1e7a4.mp3	應該是：魚船	聽到：鱼船
+0.50	voice/vbf438e944e.mp3	應該是：麻糬	聽到：麻糬
+0.50	voice/vef6fec7531.mp3	應該是：7比較大	聽到：7比较大
+0.50	voice/v38fd487ad8.mp3	應該是：三日	聽到：三日
+0.50	voice/vc1d37bdb06.mp3	應該是：上課	聽到：上课
+0.50	voice/v498957b3e3.mp3	應該是：不要	聽到：不要
+0.50	voice/vccbae1bf11.mp3	應該是：乳牛的	聽到：乳牛的
+0.50	voice/v2f75ef4701.mp3	應該是：二十一日	聽到：二十一日
+0.50	voice/vd84cbe3d17.mp3	應該是：五，三聲	聽到：五三生
+0.50	voice/v3a991a4ca5.mp3	應該是：休息	聽到：休息
+0.50	voice/v3b324ce117.mp3	應該是：住在	聽到：住在
+0.50	voice/vc9b3bae2ae.mp3	應該是：你猜猜看？	聽到：你猜猜看
+0.50	voice/v4e25ed6d1c.mp3	應該是：來玩火箭	聽到：来玩火箭
+0.50	voice/vfbc026c9fb.mp3	應該是：健康	聽到：健康
+0.50	voice/v72681d26fa.mp3	應該是：入場	聽到：入場
+0.50	voice/vd6b89d9dd4.mp3	應該是：再找找看	聽到：再走走看再走走看再走走看
+0.50	voice/v83f6c0da39.mp3	應該是：刀	聽到：到
+0.50	voice/v338b044cdf.mp3	應該是：原本	聽到：原本
+0.50	voice/va4be7d039b.mp3	應該是：只是	聽到：只是
+0.50	voice/v6a69ff7c75.mp3	應該是：四十分	聽到：四十分
+0.50	voice/v9de52db29a.mp3	應該是：外星人	聽到：外星人
+0.50	voice/va558b766e7.mp3	應該是：大象很大。	聽到：大象很大
+0.50	voice/v3022a8de7b.mp3	應該是：太厲害了！	聽到：太厲害了
+0.50	voice/vdd04e2742b.mp3	應該是：好笑的	聽到：好笑的
+0.50	voice/vb70ba665dd.mp3	應該是：它們	聽到：他们
+0.50	voice/vc4a08fd954.mp3	應該是：家家酒	聽到：加加酒
+0.50	voice/v0070aec5ff.mp3	應該是：對，在右邊	聽到：對 在右邊
+0.50	voice/v214731ae7c.mp3	應該是：對，是公車	聽到：對,是公車
+0.50	voice/v74d6c6f4c3.mp3	應該是：對，是的	聽到：对 是 的
+0.50	voice/v52561d8da7.mp3	應該是：對，是老鼠	聽到：对是老鼠
+0.50	voice/v1442b2ba90.mp3	應該是：對，是葡萄	聽到：对,是葡萄
+0.50	voice/vcc5398f7c4.mp3	應該是：對，是鴨子	聽到：对,是鸭子
+0.50	voice/v7a1e377ab4.mp3	應該是：小孩	聽到：小孩
+0.50	voice/vcdee2e2fd5.mp3	應該是：小朋友	聽到：小朋友
+0.50	voice/v0079d76c74.mp3	應該是：小路	聽到：小鹿
+0.50	voice/v2314a504bf.mp3	應該是：帆，一聲	聽到：凡一生
+0.50	voice/vf1e9eb2488.mp3	應該是：形狀	聽到：形状
+0.50	voice/v37ca835331.mp3	應該是：得到了	聽到：得到了
+0.50	voice/v484f34aa14.mp3	應該是：想事情	聽到：想事情
+0.50	voice/v7558401803.mp3	應該是：感謝	聽到：感谢
+0.50	voice/v649dff2888.mp3	應該是：我不怕！	聽到：我不怕
+0.50	voice/va2ecc90949.mp3	應該是：我和你	聽到：我和你
+0.50	voice/vb4a3f7b655.mp3	應該是：我會跳舞。	聽到：我会跳舞
+0.50	voice/v24480d10fa.mp3	應該是：房子的	聽到：房子的
+0.50	voice/v4856edb39f.mp3	應該是：打開門。	聽到：打开门
+0.50	voice/va12d4fa492.mp3	應該是：披薩的	聽到：皮萨德
+0.50	voice/vbed9ec1e84.mp3	應該是：拍照	聽到：拍照
+0.50	voice/v2dd6e3c1ef.mp3	應該是：搖動	聽到：咬洞
+0.50	voice/v8c737dd706.mp3	應該是：收碗盤	聽到：收碗盤
+0.50	voice/ve4bdce3b7c.mp3	應該是：散步	聽到：散步
+0.50	voice/v52006db85c.mp3	應該是：數字	聽到：数字
+0.50	voice/ve848c3ea10.mp3	應該是：數學	聽到：數學
+0.50	voice/vbc609f8a49.mp3	應該是：斑馬的	聽到：斑马的
+0.50	voice/v3df6af796b.mp3	應該是：星期四	聽到：星期四
+0.50	voice/v2465e02bc9.mp3	應該是：會場	聽到：会场
+0.50	voice/v528db9237c.mp3	應該是：有嗎	聽到：有嗎
+0.50	voice/vc035aefe40.mp3	應該是：有過	聽到：有过
+0.50	voice/v099fad1c62.mp3	應該是：次日	聽到：次日
+0.50	voice/vba5f77756f.mp3	應該是：比較好	聽到：比较好
+0.50	voice/vd331cf95d8.mp3	應該是：池塘	聽到：池塘
+0.50	voice/v3ab3a204ed.mp3	應該是：海港	聽到：海港
+0.50	voice/v725cce2873.mp3	應該是：涼快	聽到：凉快
+0.50	voice/vd40275dd72.mp3	應該是：狐狸	聽到：無禮無禮無禮
+0.50	voice/vbe1068b1e4.mp3	應該是：玩完玩具	聽到：玩玩玩具
+0.50	voice/vcd1037a400.mp3	應該是：球球	聽到：求求
+0.50	voice/vaefcbfca08.mp3	應該是：生活	聽到：生活
+0.50	voice/vaa86b35ece.mp3	應該是：白糖	聽到：白糖
+0.50	voice/v3d8778a8c7.mp3	應該是：看圖選字	聽到：看圖選字
+0.50	voice/vc1798dc8c5.mp3	應該是：真正	聽到：真正
+0.50	voice/v2c2cad9fec.mp3	應該是：祝你	聽到：祝你
+0.50	voice/v6c45df5056.mp3	應該是：禮物的	聽到：禮物的
+0.50	voice/v0a2bc51fbd.mp3	應該是：第一個字	聽到：第一个字
+0.50	voice/v70a8f11cae.mp3	應該是：米飯的	聽到：米饭的
+0.50	voice/vf1e030dd55.mp3	應該是：給看	聽到：给看
+0.50	voice/v656161e2ac.mp3	應該是：耳朵的	聽到：耳朵的
+0.50	voice/v49fd575737.mp3	應該是：聽聽看。	聽到：聽聽看
+0.50	voice/v1c52b545bc.mp3	應該是：自己亂跑	聽到：自己 亂跑
+0.50	voice/v8b0dedc218.mp3	應該是：花生油	聽到：花生油
+0.50	voice/vee20703410.mp3	應該是：草地	聽到：草地
+0.50	voice/v05bb0e937e.mp3	應該是：蛙，一聲	聽到：挖一声
+0.50	voice/v6e06060b48.mp3	應該是：衣服	聽到：衣服
+0.50	voice/v9f51076ffc.mp3	應該是：豆豆	聽到：豆豆
+0.50	voice/vccd88a97e9.mp3	應該是：這是哥哥	聽到：这是哥哥
+0.50	voice/v084cf20051.mp3	應該是：這是寶寶	聽到：這是寶寶
+0.50	voice/v1150115097.mp3	應該是：這是杯子	聽到：这是杯子
+0.50	voice/v14c8e425e2.mp3	應該是：這是白色	聽到：这是白色
+0.50	voice/v3320ff08db.mp3	應該是：這是綠色	聽到：这是绿色
+0.50	voice/v3c281f078d.mp3	應該是：這是麵包	聽到：這是麵包
+0.50	voice/vcccc6727aa.mp3	應該是：道路	聽到：道路
+0.50	voice/vf0d622e215.mp3	應該是：鉛筆	聽到：签笔
+0.50	voice/v537e7b2283.mp3	應該是：長頸鹿	聽到：長頸鹿
+0.50	voice/vc99b275e0b.mp3	應該是：關燈了	聽到：關燈了
+0.50	voice/v957a925a0c.mp3	應該是：雨傘的	聽到：雨散得
+0.50	voice/vf7b7f4df64.mp3	應該是：雲朵	聽到：雲朵
+0.50	voice/v820e83cbe0.mp3	應該是：鞋子	聽到：鞋子
+0.50	voice/v5cb740828a.mp3	應該是：飯糰	聽到：饭团
+0.50	voice/v07dc031c83.mp3	應該是：餅乾的	聽到：餅乾的
+0.50	voice/v2ede05b38b.mp3	應該是：馬車	聽到：马车
+0.50	voice/vb991f8d7d8.mp3	應該是：鯊魚的	聽到：鯊魚的
+0.50	voice/v2aa949d404.mp3	應該是：麵條	聽到：面条
+0.53	voice/va1f54ee95a.mp3	應該是：大，四聲	聽到：打四身打四身
 0.55	voice/v9e8b727db0.mp3	應該是：有一個長方形	聽到：圓圓長方形
+0.55	voice/v7dd69fe814.mp3	應該是：十一點十分	聽到：11点10分
+0.55	voice/v5c651b9f21.mp3	應該是：十二點十分	聽到：12点10分
+0.55	voice/v6b2b5af78e.mp3	應該是：十一點四十五分	聽到：11.45
+0.55	voice/vedc8874519.mp3	應該是：仔細聽團團說的東西，點出對的圖片。	聽到：仔细听团团是 营养 帮文 点出对的
+0.55	voice/ve46d476bcc.mp3	應該是：一共三個草莓！	聽到：共三個糖尾
+0.56	voice/ve2d0877243.mp3	應該是：父親節（八八節）在幾月？	聽到：母親節八八節母親節
 0.56	voice/v7a4efc202c.mp3	應該是：雞媽媽帶著小雞去找蟲吃。	聽到：雞媽媽蓋嘴小雞
-0.57	voice/v22c6df8336.mp3	應該是：ㄙ，四個的ㄙ	聽到：四狗的湯
-0.57	voice/v6d7fd57b55.mp3	應該是：ㄣ，大門的ㄣ	聽到：大滿的湯
-0.57	voice/v9e6378d556.mp3	應該是：十一點整	聽到：11.正
-0.57	voice/vd89f481801.mp3	應該是：這是牛	聽到：這是你喔
-0.57	voice/v90d48f34e7.mp3	應該是：ㄌ，老虎的ㄌ	聽到：狼狐的他
-0.57	voice/v9eb64d612d.mp3	應該是：機，一聲	聽到：機身一身
-0.57	voice/vbc3704d695.mp3	應該是：喔喔叫的	聽到：嗷叫的
-0.57	voice/vef01255b9a.mp3	應該是：對了，一樣是雨傘！	聽到：第二,一樣是魚仔
-0.57	voice/v5cd9206b0f.mp3	應該是：ㄘ，刺蝟的ㄘ	聽到：滋味的它
-0.57	voice/ve3489111d8.mp3	應該是：十點半	聽到：10點半
-0.57	voice/v205d71d1e5.mp3	應該是：小小數獨。	聽到：小少讀
-0.57	voice/vc990c9b05b.mp3	應該是：從來不	聽到：重來一步
-0.57	voice/vaa3e75a8ff.mp3	應該是：給，為了	聽到：為了為了
-0.58	voice/vd16230c8f0.mp3	應該是：台灣藍鵲會一家人一起照顧小寶寶	聽到：台丹蓝雀会一家人哼~~
-0.59	voice/v0b5f9bd6e4.mp3	應該是：牽著大人的手，這樣才安全	聽到：牽責大人的手
-0.60	voice/vcfa6a18166.mp3	應該是：對了，是姊姊！	聽到：对了是姐姐
-0.60	voice/v7bc9284740.mp3	應該是：姊姊在打水	聽到：集結在打水
-0.60	voice/v4babb878f6.mp3	應該是：一共4個牛！	聽到：一共四根油
-0.60	voice/v30854be34d.mp3	應該是：特，兔子的特	聽到：測 兔子的測
-0.60	voice/v3af5097cae.mp3	應該是：19比較大	聽到：尺轴比较大
+0.57	voice/vbf100a86fd.mp3	應該是：ㄊ，兔子的ㄊ	聽到：偷子的他偷子的他偷子的他
+0.57	voice/vef01255b9a.mp3	應該是：對了，一樣是雨傘！	聽到：这儿一样是鱼仔
+0.57	voice/va3c79bb528.mp3	應該是：車子比餅乾多幾個？	聽到：車子裡乾多了
+0.57	voice/v4bb1935380.mp3	應該是：咩咩，咩咩，是誰在叫？	聽到：咩咩 咩咩嗯 嘞
+0.57	voice/v040bbbecc0.mp3	應該是：看看哪一枝鉛筆最長、哪一枝最短。	聽到：看看那一隻千里
+0.57	voice/v1c608e2c73.mp3	應該是：瓢蟲的	聽到：瓢灰的瓢灰的瓢灰的瓢灰的
+0.57	voice/v698777a410.mp3	應該是：影子配對。看看黑黑的影子，猜猜是誰的影子？	聽到：影子配對,看看黑黑這隻
+0.58	voice/vef0344ab91.mp3	應該是：原來是大魚把兩條釣魚線綁在一起了！	聽到：原来是大鱼拔两条钓鱼线原来是大鱼拔两条钓鱼线
+0.60	voice/v54a37b4cd6.mp3	應該是：對，是虫字旁	聽到：對 是灰刺旁
+0.60	voice/v34c0067afe.mp3	應該是：兩點五十五分	聽到：2.55分
 0.60	voice/v0f633e0cf6.mp3	應該是：對了，是星星！	聽到：对了是心心
+0.60	voice/v30854be34d.mp3	應該是：特，兔子的特	聽到：測 兔子的測
+0.60	voice/v4babb878f6.mp3	應該是：一共4個牛！	聽到：一共四根油
+0.60	voice/v8acdfa9957.mp3	應該是：早上，然後中午，然後傍晚，然後晚上	聽到：早上、中午、晚上
+0.60	voice/vab1f49ef34.mp3	應該是：花比魚多幾個？	聽到：花與多情。
+0.60	voice/v638a4db1bf.mp3	應該是：兩點五十分	聽到：2點50分
 0.60	voice/v45b740da69.mp3	應該是：自己衝去撿	聽到：自己衝世界
+0.60	voice/vf457419583.mp3	應該是：14比較大	聽到：尺寸四比大
+0.60	voice/v3af5097cae.mp3	應該是：19比較大	聽到：尺轴比较大
+0.60	voice/v217e2d8f8b.mp3	應該是：哪一個是十一點四十分？	聽到：哪一个是11的10分
+0.60	voice/v7bc9284740.mp3	應該是：姊姊在打水	聽到：集結在打水
+0.60	voice/vcfa6a18166.mp3	應該是：對了，是姊姊！	聽到：对了是姐姐
+0.61	voice/vd16230c8f0.mp3	應該是：台灣藍鵲會一家人一起照顧小寶寶	聽到：台丹蓝雀会一家人
 0.62	voice/v10c48fb8cf.mp3	應該是：拼拼看。聽小藍唸一個字，選出它的注音。	聽到：聽聽看 聽小蘭唸一個字
-0.62	voice/v3cad4b0d3a.mp3	應該是：目標是歐，海鷗的歐	聽到：目標是O排O的O
+0.62	voice/v520c4a63c6.mp3	應該是：只數瓢蟲，有幾個？	聽到：薯條會有幾個
+0.62	voice/v1cf7e854df.mp3	應該是：蘋果比草莓多幾個？	聽到：英國比韓國多幾個
 0.63	voice/v5e4e24d9ea.mp3	應該是：媽媽買了一條魚，晚上要煮魚湯。	聽到：媽媽買了一條
-0.64	voice/vb95c307847.mp3	應該是：數數看有幾條、幾塊，就知道是多少。	聽到：数看有几条几块方
 0.64	voice/vf7ba3f4906.mp3	應該是：念慢一點，再慢慢加快，就會拼出來了	聽到：再慢慢加快就會
-0.67	voice/v76374a858e.mp3	應該是：一定要	聽到：一定是
-0.67	voice/vd84cbe3d17.mp3	應該是：五，三聲	聽到：五三身
-0.67	voice/v183ea0a584.mp3	應該是：剪，三聲	聽到：減三身
-0.67	voice/vc83d3743c8.mp3	應該是：十一分	聽到：11分
-0.67	voice/vf206ce64d1.mp3	應該是：十三日	聽到：13日
-0.67	voice/vb5f51508cb.mp3	應該是：十六分	聽到：16分
-0.67	voice/v04f6d5dbde.mp3	應該是：大樹的	聽到：罷束的
-0.67	voice/v06c3486472.mp3	應該是：對了，牛哞哞叫！	聽到：對了,牛媽媽叫
-0.67	voice/v3af42a66ce.mp3	應該是：對，是朵	聽到：對,適度
-0.67	voice/vc86f3135b0.mp3	應該是：意，四聲	聽到：一、四身
-0.67	voice/v90e0a89798.mp3	應該是：日出的	聽到：月初的
-0.67	voice/v1f8c7e453e.mp3	應該是：是，四聲	聽到：是四身
-0.67	voice/vb097e50d4d.mp3	應該是：洗，三聲	聽到：喜生生
-0.67	voice/v34bd39f60a.mp3	應該是：牛，二聲	聽到：牛 二身
-0.67	voice/v463120d686.mp3	應該是：獅子的	聽到：诗词的
-0.67	voice/ve222c41f67.mp3	應該是：足球的	聽到：獨酋的
-0.67	voice/vba93ab2071.mp3	應該是：躺，三聲	聽到：躺三伸
-0.67	voice/v2a47e07bc6.mp3	應該是：飛機的	聽到：北基德
-0.67	voice/vbede19063f.mp3	應該是：魚，二聲	聽到：于二身
-0.67	voice/v5a98f60ef4.mp3	應該是：鴨子的	聽到：压制的
-0.67	voice/v5a2726fdfc.mp3	應該是：ㄇ，媽媽的ㄇ	聽到：莫罵得
-0.67	voice/vcc287c8cfc.mp3	應該是：一共十個	聽到：一共10個
-0.67	voice/vd08d3e8574.mp3	應該是：三十分	聽到：30分
-0.67	voice/v4a33edfddd.mp3	應該是：十九日	聽到：19日
-0.67	voice/v1e913c887e.mp3	應該是：十五日	聽到：15日
-0.67	voice/v0df335e073.mp3	應該是：小，三聲	聽到：響三聲
-0.67	voice/v99ce6e46ca.mp3	應該是：目標是烏，烏龜的烏	聽到：目标是WUWU归
-0.67	voice/vfbca9fea48.mp3	應該是：西元二零三四年	聽到：十一月二零三四年
-0.67	voice/v85f8f16658.mp3	應該是：三十日	聽到：30日
-0.67	voice/vea5c97388c.mp3	應該是：他很老。	聽到：还很老
-0.67	voice/v2e40936b42.mp3	應該是：十一點	聽到：11点
-0.67	voice/v4688bcce09.mp3	應該是：十二日	聽到：12日
-0.67	voice/v883980314c.mp3	應該是：十四日	聽到：14日
-0.67	voice/v9019141b71.mp3	應該是：姨，二聲	聽到：一、二、三
-0.67	voice/v0dd2d49ba4.mp3	應該是：找規律。	聽到：叫規律
-0.67	voice/vecc9c92688.mp3	應該是：數數看	聽到：屬 氣 看
-0.67	voice/va97d62dd9c.mp3	應該是：椅，三聲	聽到：1.三孫
-0.67	voice/v1cc9828731.mp3	應該是：白，二聲	聽到：白 二身
-0.67	voice/v79a5ddeb10.mp3	應該是：聽聽看	聽到：請聽看
-0.67	voice/v49e4fdcc70.mp3	應該是：自己的	聽到：刺激的
-0.67	voice/v1444925417.mp3	應該是：貓，一聲	聽到：貓一身
-0.67	voice/vb831b36bb4.mp3	應該是：雨，三聲	聽到：玉三身
-0.67	voice/v32836dba5a.mp3	應該是：你幾歲？	聽到：已几岁
-0.67	voice/v368e1b6cdd.mp3	應該是：先聽完題目，再慢慢選喔	聽到：先聽完題目
-0.67	voice/vc09764a1f4.mp3	應該是：和一起	聽到：看一起
-0.67	voice/v5bde421c70.mp3	應該是：喵喵，喵喵，是誰在叫？	聽到：喵喵喵喵
-0.67	voice/v6a69ff7c75.mp3	應該是：四十分	聽到：40分
-0.67	voice/v42bc19cf17.mp3	應該是：對，是頭	聽到：對 赤頭
-0.67	voice/vcd5c84121d.mp3	應該是：條，二聲	聽到：调二声
-0.67	voice/v1c608e2c73.mp3	應該是：瓢蟲的	聽到：飄匯的
-0.67	voice/v1a6149a8e5.mp3	應該是：眼鏡的	聽到：眼鏡等
-0.67	voice/va170c45200.mp3	應該是：記，四聲	聽到：即四身
-0.67	voice/vced63eae90.mp3	應該是：一共兩個雞！	聽到：共2個雞
-0.67	voice/v16b014ccc9.mp3	應該是：十二分	聽到：12分
-0.67	voice/v9fc7522c09.mp3	應該是：十四分	聽到：14分
-0.67	voice/ve48b0eed8a.mp3	應該是：對，是青	聽到：對視 親
-0.67	voice/vc2fda16e78.mp3	應該是：找規律	聽到：小規律
-0.67	voice/v7666cfd376.mp3	應該是：提，二聲	聽到：提 二身
-0.67	voice/v379a4f1838.mp3	應該是：數一數，有幾個長方形？	聽到：有几个长方形
-0.67	voice/v48c16910d1.mp3	應該是：桃，二聲	聽到：逃 二身
-0.67	voice/vd0b50642a6.mp3	應該是：漱漱口	聽到：說漱口
-0.67	voice/v1c452a0cf8.mp3	應該是：燈籠的	聽到：丹龍的
-0.67	voice/vbf2342999a.mp3	應該是：生日卡	聽到：生具卡
-0.67	voice/v8b277f5493.mp3	應該是：背書包	聽到：廢書包
-0.67	voice/v53b40bdac1.mp3	應該是：請幫我。	聽到：请帮我请帮我
-0.67	voice/v7091ae2a35.mp3	應該是：麵，四聲	聽到：麵 四身
-0.67	voice/v80922d6a21.mp3	應該是：二十分	聽到：20分
-0.67	voice/v133d451c0b.mp3	應該是：兩點半	聽到：2點半
-0.67	voice/vbf47b47bd4.mp3	應該是：八，一聲	聽到：阿一聲
-0.67	voice/v3b640df7f6.mp3	應該是：十七日	聽到：17日
-0.67	voice/vb2df8f69cb.mp3	應該是：十八分	聽到：18分
-0.67	voice/vb6eed62ebf.mp3	應該是：對，是到	聽到：对 知道
-0.67	voice/v3aa642ccff.mp3	應該是：數積木。	聽到：数鸡梦
-0.67	voice/v688fcf8ebc.mp3	應該是：火很熱。	聽到：佛很熱
-0.67	voice/v1bcfd82491.mp3	應該是：父，四聲	聽到：復 四身
-0.67	voice/v491ecb74a7.mp3	應該是：綿，二聲	聽到：免二身
-0.67	voice/vcdbd773755.mp3	應該是：羊，二聲	聽到：楊二申
-0.67	voice/vd806dba38f.mp3	應該是：草，三聲	聽到：草三珍
-0.67	voice/vbc5675e9de.mp3	應該是：十七分	聽到：17分
-0.67	voice/v153bcb3973.mp3	應該是：對，是起	聽到：对事情
-0.67	voice/vaf9bef6b59.mp3	應該是：斧，三聲	聽到：腹 三身
-0.67	voice/v3ccc0732bb.mp3	應該是：海鷗的	聽到：海翁的
-0.67	voice/vde9c746e9e.mp3	應該是：溜滑梯	聽到：丟滑梯
-0.67	voice/vfcfdc5e665.mp3	應該是：烏龜的	聽到：不規的
-0.67	voice/v603ab44bee.mp3	應該是：牛奶的	聽到：牛奶豆
-0.67	voice/v6c42fc1e2c.mp3	應該是：琴，二聲	聽到：情二生
-0.67	voice/v5b915f2251.mp3	應該是：蘋，二聲	聽到：平二身
-0.67	voice/v6f67d5cb29.mp3	應該是：要上學	聽到：要上水
-0.67	voice/v81a05285e5.mp3	應該是：過馬路	聽到：護馬路
-0.67	voice/v1bc2611f5e.mp3	應該是：陪我玩好久囉！	聽到：陪我玩,好咒咯!
-0.67	voice/vb41785468c.mp3	應該是：一共3個葡萄！	聽到：一共三個骨頭
-0.67	voice/vf8152524ba.mp3	應該是：亮，四聲	聽到：亮 四胸
-0.67	voice/v5c28133800.mp3	應該是：十二月	聽到：12月
-0.67	voice/vdd7865c20d.mp3	應該是：在上方	聽到：在雙方
-0.67	voice/vb9832cbb79.mp3	應該是：夫，一聲	聽到：服一身
-0.67	voice/v9a4eda25fd.mp3	應該是：它會飛。	聽到：韓惠菲
-0.67	voice/vce8d7c2eb1.mp3	應該是：對，是右	聽到：對 適用
-0.67	voice/v059ba2bcd7.mp3	應該是：對，是大	聽到：对,吃大
-0.67	voice/vad21b33326.mp3	應該是：對，是從	聽到：對 視窗
-0.67	voice/vfb45984c04.mp3	應該是：急，二聲	聽到：即二身
-0.67	voice/vc544c1ac8a.mp3	應該是：書，一聲	聽到：疏一身
-0.67	voice/v6ec7f57d83.mp3	應該是：泰迪熊	聽到：泰弊兄
-0.67	voice/v949ed0bb8d.mp3	應該是：禮，三聲	聽到：李三申
-0.67	voice/vf1afa7aaec.mp3	應該是：罵，四聲	聽到：罵四身
-0.67	voice/va81ac7f1ea.mp3	應該是：零九分	聽到：零皺粉
+0.64	voice/vb95c307847.mp3	應該是：數數看有幾條、幾塊，就知道是多少。	聽到：数看有几条几块方
+0.67	voice/v0ef6dae7e8.mp3	應該是：太空	聽到：太 太 太
+0.67	voice/v55fbcc2922.mp3	應該是：對，是在	聽到：对时代对时代对时代
+0.67	voice/v0df335e073.mp3	應該是：小，三聲	聽到：响三声响三声响三声
+0.67	voice/v6ec7f57d83.mp3	應該是：泰迪熊	聽到：太避凶太避凶太避凶
+0.67	voice/v49e4fdcc70.mp3	應該是：自己的	聽到：刺激的 刺激的 刺激的
 0.67	voice/v0273d979bf.mp3	應該是：10比較小	聽到：石比较小
-0.67	voice/ve1aeb05d10.mp3	應該是：ㄆ，婆婆的ㄆ	聽到：破獲得
-0.67	voice/v8ad03d7a74.mp3	應該是：一點半	聽到：一遍半
-0.67	voice/v432157fae6.mp3	應該是：二十日	聽到：20日
-0.67	voice/v57a597710b.mp3	應該是：使，三聲	聽到：是三身
-0.67	voice/v0279379c92.mp3	應該是：公，一聲	聽到：共一身
-0.67	voice/vc67d5daa97.mp3	應該是：十九分	聽到：19分
-0.67	voice/v74d23dff44.mp3	應該是：十五分	聽到：15分
-0.67	voice/v70d807ce27.mp3	應該是：十六日	聽到：16日
-0.67	voice/v0e69e7fa6e.mp3	應該是：十，二聲	聽到：十二身
-0.67	voice/vf8d28cd917.mp3	應該是：去撿球！	聽到：去進球
+0.67	voice/v291837bd5b.mp3	應該是：想	聽到：想想想想想想
+0.67	voice/vfb255fe487.mp3	應該是：甜甜圈比氣球多幾個？	聽到：前点身比气球多几个
+0.67	voice/v183ea0a584.mp3	應該是：剪，三聲	聽到：剪三绅剪三绅剪三绅
+0.67	voice/v4ab38990a3.mp3	應該是：十一點四十分	聽到：11點40分
+0.67	voice/vc08e14eaad.mp3	應該是：是寶蓋頭，哪一個字也是寶蓋頭？	聽到：是寶蓋頭哪一個 哪一個字
+0.67	voice/vace916cb2f.mp3	應該是：消除	聽到：消除消除消除消除消除消除
+0.67	voice/v18c5718531.mp3	應該是：老師	聽到：老师老师老师老师老师老师
+0.67	voice/ve222c41f67.mp3	應該是：足球的	聽到：獨酋的獨酋的獨酋的
+0.67	voice/va9d6b17d8f.mp3	應該是：一點四十分	聽到：1.44分
+0.67	voice/v94c7df5f2f.mp3	應該是：小華	聽到：小小小
+0.67	voice/v3d77c509e3.mp3	應該是：熱	聽到：上热上热上热
+0.67	voice/v909ee7ea93.mp3	應該是：白花	聽到：白白白
+0.67	voice/v2a3d74aa90.mp3	應該是：神奇	聽到：神奇 神奇 神奇 神奇 神奇 神奇
+0.67	voice/vcd4de9b763.mp3	應該是：降低	聽到：將將將
+0.67	voice/ve662ff59a0.mp3	應該是：三	聽到：三八三八三八
+0.67	voice/v80922d6a21.mp3	應該是：二十分	聽到：20分 20分 20分
+0.67	voice/vc9832a7ac1.mp3	應該是：本，三聲	聽到：本,看到案,三聲本,看到案,三聲本,看到案,三聲
+0.67	voice/vd62cb2a2a1.mp3	應該是：西	聽到：西西 西西 西西
+0.67	voice/vd2ffcf12c5.mp3	應該是：一共有幾個瓢蟲？	聽到：一共有幾個標誌會。
+0.67	voice/v84294bb9fd.mp3	應該是：湯，一聲	聽到：脏 一声脏 一声脏 一声
+0.67	voice/vfdd23f1351.mp3	應該是：看到	聽到：看看看
+0.67	voice/v573219260a.mp3	應該是：花兒	聽到：嘩 嘩 嘩
+0.67	voice/v754f14edb7.mp3	應該是：貓咪的	聽到：貓咪的 貓咪的貓咪的 貓咪的貓咪的 貓咪的
+0.67	voice/vcdc0c48047.mp3	應該是：這是十元	聽到：这是10元这是10元这是10元
+0.67	voice/vd386ca5ecd.mp3	應該是：醒來了！	聽到：醒來啦 醒來啦 醒來啦
+0.67	voice/v1bc2611f5e.mp3	應該是：陪我玩好久囉！	聽到：陪我玩,好咒咯!
+0.67	voice/vaad6914f8f.mp3	應該是：七	聽到：起起 起起 起起
+0.67	voice/v8d82e6ab74.mp3	應該是：十一點十五分	聽到：11點15分
+0.67	voice/vcda814c5c8.mp3	應該是：十二點十五分	聽到：12点15分
 0.67	voice/v800fd55724.mp3	應該是：對，秋天葉子變黃變紅，慢慢掉下來	聽到：對秋天葉子變黃
-0.67	voice/v31aa5a29be.mp3	應該是：拿雨傘	聽到：拿鱼扇
-0.67	voice/v9dd2dce5c0.mp3	應該是：毛毛蟲	聽到：毛毛會
-0.67	voice/v84294bb9fd.mp3	應該是：湯，一聲	聽到：當一生
-0.67	voice/va9c12e5c34.mp3	應該是：葡，二聲	聽到：樸二身
-0.67	voice/v1d7a21f271.mp3	應該是：踢，一聲	聽到：踢一身
-0.67	voice/vcdc0c48047.mp3	應該是：這是十元	聽到：这是10元
-0.67	voice/va33665285a.mp3	應該是：七點整	聽到：起點診
-0.67	voice/v9e03f80e3c.mp3	應該是：五十分	聽到：50分
-0.67	voice/vb39556390e.mp3	應該是：兩點整	聽到：2點整
-0.67	voice/v4d3bde87f4.mp3	應該是：十三分	聽到：13分
-0.67	voice/vf694da9fee.mp3	應該是：十八日	聽到：18日
-0.67	voice/v19a872a953.mp3	應該是：地中海	聽到：避中海
-0.67	voice/vaeb2da76bd.mp3	應該是：對，是熊	聽到：對 指胸
-0.67	voice/vc9832a7ac1.mp3	應該是：本，三聲	聽到：本,看到案,三聲
-0.67	voice/v4bbd648ac3.mp3	應該是：梨，二聲	聽到：李二申
-0.67	voice/v0629a03450.mp3	應該是：虹，二聲	聽到：紅二身
-0.67	voice/v05bb0e937e.mp3	應該是：蛙，一聲	聽到：挖一身
+0.67	voice/v368e1b6cdd.mp3	應該是：先聽完題目，再慢慢選喔	聽到：先聽完題目
+0.67	voice/vdd7865c20d.mp3	應該是：在上方	聽到：在雙方在雙方在雙方
+0.67	voice/v9df0ba40d7.mp3	應該是：在睡覺	聽到：在睡觉在睡觉在睡觉
+0.67	voice/v06c3486472.mp3	應該是：對了，牛哞哞叫！	聽到：對了,牛媽媽叫
+0.67	voice/v036d6e7cc5.mp3	應該是：很多	聽到：很很很
+0.67	voice/v9fba6e4e51.mp3	應該是：足，二聲	聽到：读二声读二声读二声
+0.67	voice/v5ab4dc3f24.mp3	應該是：鳳梨	聽到：鳳梨嗯嗯鳳梨嗯嗯鳳梨嗯嗯
+0.67	voice/v6014e2719a.mp3	應該是：享樂	聽到：想想想
+0.67	voice/vc77df350a5.mp3	應該是：十一點五分	聽到：11.5分
+0.67	voice/v0f0c13670c.mp3	應該是：十二點五分	聽到：12.5分
+0.67	voice/v01915c520f.mp3	應該是：推開	聽到：推開 推開推開 推開推開 推開
+0.67	voice/vde9c746e9e.mp3	應該是：溜滑梯	聽到：丟滑梯丟滑梯丟滑梯
+0.67	voice/ve28fd88450.mp3	應該是：漂浮	聽到：飄飄飄
+0.67	voice/v67fab39630.mp3	應該是：音樂	聽到：樂樂樂
+0.67	voice/v58dd692988.mp3	應該是：風兒	聽到：风 风 风
+0.67	voice/vced63eae90.mp3	應該是：一共兩個雞！	聽到：共2個雞
+0.67	voice/vb39556390e.mp3	應該是：兩點整	聽到：2點整2點整2點整
+0.67	voice/v7625f0ae4b.mp3	應該是：十點四十五分	聽到：10點45分
+0.67	voice/v5bde421c70.mp3	應該是：喵喵，喵喵，是誰在叫？	聽到：喵喵喵喵
+0.67	voice/v241d47a3ee.mp3	應該是：在	聽到：再次再次再次
+0.67	voice/v990ce1bc88.mp3	應該是：無，二聲	聽到：五 二 身 五 二 身五 二 身
+0.67	voice/v0754c8f586.mp3	應該是：輕忽	聽到：轻轻轻
+0.67	voice/v4cb9417bbe.mp3	應該是：颱風	聽到：太 太 太
 0.69	voice/va2daad287e.mp3	應該是：有時候爸爸會說：「謝謝你，可是今天先不用幫我。」	聽到：有时候,爸爸会说,谢谢你。
-0.70	voice/vc5f587f954.mp3	應該是：行人紅燈要停下來，在路邊等	聽到：行圓紅燈要停下來
-0.70	voice/vc08e14eaad.mp3	應該是：是寶蓋頭，哪一個字也是寶蓋頭？	聽到：是宝蓋頭哪一個?
+0.69	voice/vdded91e356.mp3	應該是：暫時休息一下。現在不能操作，休息一分鐘。	聽到：暫時休息一下現在不能拋錄
+0.69	voice/veec63e9709.mp3	應該是：看看小動物在東西的上面、下面、左邊、右邊還是裡面。	聽到：看看小動物在東西的上面
+0.70	voice/v6dba410a2b.mp3	應該是：蛋，然後毛毛蟲，然後蛹，然後蝴蝶	聽到：蛋、毛毛虫、蛹、蝴蝶
 0.70	voice/vc1dc5cc05c.mp3	應該是：寫好按「對答案」，紅色的正確寫法會疊上來，比比看一不一樣。	聽到：寫好案對答案紅色的正確寫法對上方
-0.70	voice/v0f4a65fc4f.mp3	應該是：過馬路的時候，空格是哪一步？	聽到：波芒落實後 空格式哪一步
-0.71	voice/v3d570a79f7.mp3	應該是：站在黃線後面，這樣才安全	聽到：站在黃線後面
-0.71	voice/ve308050ebb.mp3	應該是：順序不太對，再試試看	聽到：順序不太對
-0.71	voice/v48651ec864.mp3	應該是：把時鐘撥到八點	聽到：髮絲中撥到八點
-0.71	voice/v4f1a0e474a.mp3	應該是：啾啾，啾啾，是誰在叫？	聽到：九珠,是誰在叫?
 0.71	voice/v73fced276a.mp3	應該是：西元二零三二年	聽到：新人2032年
+0.71	voice/v4f1a0e474a.mp3	應該是：啾啾，啾啾，是誰在叫？	聽到：九珠,是誰在叫?
+0.71	voice/va59327e22b.mp3	應該是：把，三聲	聽到：把三聲三聲把三聲
+0.71	voice/v4f3de5a5df.mp3	應該是：這次的目標是：歐，海鷗的歐。	聽到：这次的目标是欧 海鸥的高 没有特殊的高
 0.71	voice/v63e9e81567.mp3	應該是：釣竿為什麼斷了？	聽到：鑰鋼為什麼斷了
-0.71	voice/v5487f2fb5a.mp3	應該是：把時鐘撥到十二點半	聽到：把時鐘補到12點
+0.71	voice/v48651ec864.mp3	應該是：把時鐘撥到八點	聽到：把絲中撥到八扁
+0.71	voice/v22163979e3.mp3	應該是：脫下來了	聽到：拖下來了 麻煩拖下來了 麻煩拖下來了 麻煩拖下來了
+0.71	voice/ve308050ebb.mp3	應該是：順序不太對，再試試看	聽到：順序不太對
 0.71	voice/v62a64d3d68.mp3	應該是：ㄅ加ㄚ，快快念就變成ㄅㄚ	聽到：或快快麵就變成
-0.71	voice/ve34726fd89.mp3	應該是：目標是欸，椰子的欸	聽到：目標是A,也值得A
-0.73	voice/vd77fd7c321.mp3	應該是：一共有10個	聽到：一共有十个
+0.71	voice/v6f217113b8.mp3	應該是：十個一排，比較好數	聽到：10個一排,比較舒服
+0.71	voice/v8abe33e68c.mp3	應該是：哪一個是一點十分？	聽到：哪一個是1.10的分
+0.72	voice/ve88b151d1e.mp3	應該是：春天的時候，苗栗的山上開滿白色的油桐花，風一吹就像下雪一樣。	聽到：春天的時候就是苗栗的身上開滿白色的油桐花
 0.73	voice/vd463d54237.mp3	應該是：一共5個牛！	聽到：一共五格,嗯呦!
-0.73	voice/v63397f5478.mp3	應該是：換你寫寫看	聽到：不然你寫寫看
-0.73	voice/v50d44ccaef.mp3	應該是：這是襪子	聽到：這是襪子步步追
+0.73	voice/vfa9e2e4804.mp3	應該是：不對，這是打	聽到：不對,這是假的
+0.73	voice/v37fdf951c3.mp3	應該是：不對，這是遠	聽到：不对,这是语言
+0.73	voice/vad2d8beaf0.mp3	應該是：部首找朋友。看看這個字的部首，找出部首一樣的字。	聽到：看看這個字的副部首找出副首一樣的字128
+0.73	voice/vd77fd7c321.mp3	應該是：一共有10個	聽到：一共有十个
+0.73	voice/v03196b09cf.mp3	應該是：不對，這是棒	聽到：不對設施,是棒!
+0.73	voice/vd31926fecb.mp3	應該是：春天，然後夏天，然後秋天，然後冬天	聽到：春天,夏天,秋天,冬天
 0.73	voice/vb1d2ae90d0.mp3	應該是：一條是十個	聽到：一條是10個
-0.74	voice/v95d0dc89b8.mp3	應該是：寶特瓶要先倒乾淨，再回收	聽到：保特瓶要先倒干净
-0.75	voice/vf0ecdf6e42.mp3	應該是：10比較大	聽到：比较大
-0.75	voice/vfb44a5525e.mp3	應該是：1比較大	聽到：一筆較淡
-0.75	voice/v7863c0396e.mp3	應該是：一共二筆	聽到：以空耳臂
-0.75	voice/v37f36a2fbb.mp3	應該是：先說說看圖片是什麼，再想第一個音	聽到：先說說看圖片是什麼
-0.75	voice/ve375c49064.mp3	應該是：十二點整	聽到：12點整
+0.74	voice/vd46c54cdfe.mp3	應該是：常見字。看圖讀短句，找出空格裡的字，或選出句子的意思。	聽到：常見字 看圖讀 短致找出空格裡的字
+0.74	voice/vf622a47190.mp3	應該是：哪一個是十一點十五分？	聽到：哪一個是食業與食物
+0.75	voice/v3018d03716.mp3	應該是：兒，耳朵的兒	聽到：耳朵的
 0.75	voice/veeb992fdae.mp3	應該是：博士帽，12顆星星	聽到：我是貌 十二顆星星
-0.75	voice/v394f0534f3.mp3	應該是：哪兩個顏色混在一起，會變成粉紅色？	聽到：拿兩個顏色混在一起
-0.75	voice/v22163979e3.mp3	應該是：脫下來了	聽到：撥下來了
-0.75	voice/vb9080a266f.mp3	應該是：跟著球跑	聽到：跟著手炮
-0.75	voice/v5aef0e1080.mp3	應該是：這個最小	聽到：这个最少
-0.75	voice/vc3d7587338.mp3	應該是：這是紫色	聽到：就是紫色
-0.75	voice/v91f5fee6ad.mp3	應該是：長頸鹿的	聽到：常經路的
-0.75	voice/v2a1f95ef8d.mp3	應該是：6比較大	聽到：6比较高
-0.75	voice/vbca12003d9.mp3	應該是：句子排排看。聽一聽，把詞語卡片照順序點一點，排成一句話。	聽到：句子 排排看 聽一聽把辭日卡片照順序
-0.75	voice/vd8413fd00f.mp3	應該是：四聲寶寶。	聽到：四身飽飽
-0.75	voice/ve94cec6602.mp3	應該是：是第幾聲？	聽到：是第幾身?
-0.75	voice/va75d92a26f.mp3	應該是：欸，杯子的欸	聽到：A 杯子的A
-0.75	voice/v75995d191f.mp3	應該是：玩具樂器	聽到：玩具、乐器
-0.75	voice/vdc6bd317c8.mp3	應該是：瓢蟲有黑色的點點	聽到：瓢灰有黑色的扁點
-0.75	voice/vdb3f1247ac.mp3	應該是：這是火車	聽到：這是後車
-0.75	voice/v4dd225fe52.mp3	應該是：這次的目標是：ㄙ，四個的ㄙ。	聽到：这次的目标是买
-0.75	voice/v333620b2dd.mp3	應該是：2比較大	聽到：都比较大
-0.75	voice/v3c3acdbb8c.mp3	應該是：比多少。數一數，哪一邊的東西比較多、比較少？數字也可以比大小喔！	聽到：比多少一數哪一邊的東西文增數字也推比大小喔
-0.75	voice/vc7a2ce0479.mp3	應該是：玩具熊的	聽到：玩智雄的
-0.75	voice/v60f6ce390c.mp3	應該是：球滾到馬路上，要怎麼辦？	聽到：球滾到馬路上
-0.75	voice/v3be40cfb3f.mp3	應該是：目標是玻，爸爸的玻	聽到：目標是波 白白的波
-0.75	voice/v65887a0405.mp3	應該是：認識時鐘。	聽到：認識失蹤
-0.75	voice/v682bf3c395.mp3	應該是：這是嘴巴	聽到：正是嘴巴
-0.75	voice/vddca4b195e.mp3	應該是：一共三筆	聽到：以共三批
-0.75	voice/vdf35d45f92.mp3	應該是：一共幾元？	聽到：一共幾人?
-0.75	voice/vea7b595400.mp3	應該是：主題單字。	聽到：主題三字
-0.75	voice/va800ccbe5c.mp3	應該是：二十三就是兩個十和三個一	聽到：23就是2個10和3個1
-0.75	voice/v9f6d9e02bc.mp3	應該是：啊，阿姨的啊	聽到：阿姨的
-0.75	voice/v1196df6e3a.mp3	應該是：對了，是魚！	聽到：對的,是與
-0.75	voice/v10e7d2acad.mp3	應該是：蘋果，然後切開，然後做派	聽到：蘋果,然後切開
-0.75	voice/v2ee0b961f7.mp3	應該是：這是機車	聽到：這是雞胸
-0.75	voice/v7ab4b558c3.mp3	應該是：對了，是蛋！	聽到：对了,失败
-0.75	voice/v0080bba952.mp3	應該是：對，第二小	聽到：對 第二哨
 0.75	voice/veb10d4f771.mp3	應該是：我有三根香蕉。	聽到：我有三根香蕉 花 蚵 萍 蓬
-0.75	voice/v923ee83b98.mp3	應該是：時鐘上有十二個數字	聽到：時鐘上有12個
-0.75	voice/vca233c8316.mp3	應該是：樹上摘的	聽到：樹上栽的
-0.75	voice/v724270d0a1.mp3	應該是：欸，椰子的欸	聽到：A 椰子的A
-0.75	voice/v34f71d3e60.mp3	應該是：滿的，飽的	聽到：满的包裹
+0.75	voice/ve032a8b808.mp3	應該是：收起來了	聽到：收起来喽收起来喽收起来喽
+0.75	voice/va75d92a26f.mp3	應該是：欸，杯子的欸	聽到：A 杯子的A
 0.75	voice/v1c004c7c06.mp3	應該是：瓢蟲比氣球多幾個？	聽到：它會比氣球多幾個
-0.75	voice/v0adafe49b3.mp3	應該是：袋鼠會跳。	聽到：待使會跳
-0.75	voice/vd3ba967526.mp3	應該是：認識數字。	聽到：认识数据
-0.75	voice/v1150115097.mp3	應該是：這是杯子	聽到：就是杯子
-0.75	voice/v8c3888b525.mp3	應該是：4比較大	聽到：次比较大
-0.75	voice/v0472e067ed.mp3	應該是：哪兩個顏色混在一起，會變成淺藍色？	聽到：拿兩個顏色混在一起
-0.75	voice/v589d98ede4.mp3	應該是：目標是佛，飛機的佛	聽到：目標是否 飛機的否
-0.75	voice/v6e6664dcdf.mp3	應該是：3比較小	聽到：3.比较少
-0.75	voice/v960a37fc84.mp3	應該是：上下左右。看看小動物在東西的上面、下面、左邊、右邊還是裡面。	聽到：上下左右看看小動物在東西的上面
-0.75	voice/v61860b7959.mp3	應該是：只是，剛剛	聽到：这是刚刚
-0.75	voice/v432c319562.mp3	應該是：老的，舊的	聽到：老的 丘的
-0.75	voice/veeb6190683.mp3	應該是：7比較小	聽到：膝比较小
-0.75	voice/v4e60b0c939.mp3	應該是：十一點半	聽到：11點半
-0.75	voice/vc4a95fc71a.mp3	應該是：咪，咪咪的咪	聽到：咪咪咪
-0.75	voice/vebd84e2c93.mp3	應該是：天氣熱穿短褲，比較涼快	聽到：天氣熱穿 短褲
-0.75	voice/v61c579a59e.mp3	應該是：這是小狗	聽到：就是小狗
-0.75	voice/vc56b31f554.mp3	應該是：5比較小	聽到：谷比较小
-0.75	voice/v1c190ee8a9.mp3	應該是：ㄐ，雞蛋的ㄐ	聽到：雞雞蛋的它
-0.75	voice/vf02397090c.mp3	應該是：三十六分	聽到：3、16分
-0.75	voice/v85a6c06e9b.mp3	應該是：它非常快。	聽到：打非常快
-0.75	voice/v5a0e5789b1.mp3	應該是：對了，這是牙齒，要刷乾淨！	聽到：對了,這是牙齒
-0.75	voice/vea93f3c2eb.mp3	應該是：小鹿說：「喔，不要啦，不然石頭也會哭的。」鹿媽媽笑了，小鹿也笑了。	聽到：小鹿说,哦,不要啦,不然石头也会哭的
-0.75	voice/v846ffda89c.mp3	應該是：月亮的	聽到：越來越亮的
-0.75	voice/v3d5acaf625.mp3	應該是：目標是勒，老虎的勒	聽到：目標是了老虎的樂
 0.75	voice/vfc9c5623e4.mp3	應該是：跟著黃色的地方寫	聽到：跟着黄色的地方洗
-0.75	voice/veea8206887.mp3	應該是：這是藍色	聽到：就是藍色
-0.75	voice/vdce81c63e3.mp3	應該是：0比較小	聽到：零比較少
-0.75	voice/v38ad733cd0.mp3	應該是：9比較小	聽到：酒比較少
-0.75	voice/v339ec867d5.mp3	應該是：星星比餅乾多幾個？	聽到：欣欣避餅乾多幾個
-0.75	voice/v6c1dc4158d.mp3	應該是：目標是坡，婆婆的坡	聽到：目標是坡 普普的坡
-0.75	voice/v08b7ca00e0.mp3	應該是：看圖片說出英文，多說幾次就記住了	聽到：看圖片說出 英文多說
+0.75	voice/vc5fcd6a697.mp3	應該是：目標是骯，糖果的骯	聽到：目標是鞍 糖果的鞍
+0.75	voice/v3d570a79f7.mp3	應該是：站在黃線後面，這樣才安全	聽到：站在黃線後面這樣才黃線後面
+0.75	voice/va23292e111.mp3	應該是：哪個比較大？	聽到：比较大
+0.75	voice/v60f6ce390c.mp3	應該是：球滾到馬路上，要怎麼辦？	聽到：球滾到馬路上
+0.75	voice/vdc6bd317c8.mp3	應該是：瓢蟲有黑色的點點	聽到：瓢灰有黑色的扁點
 0.75	voice/vcdfdcf5f65.mp3	應該是：第二，抹肥皂搓一搓	聽到：第二 抹肥皂戳一戳
-0.75	voice/v1b651c31c4.mp3	應該是：雞蛋的	聽到：雞蛋的噴巧
-0.76	voice/v8c00245d07.mp3	應該是：接著來了第三條魚，是他們看過最大的一條。	聽到：接著來了第三條魚,是他們
-0.76	voice/v95907e31cd.mp3	應該是：要眼睛看車子，等車子停好再走，這樣才安全	聽到：要眼睛看車子 等車子停好
-0.76	voice/ve3bef6cd30.mp3	應該是：好！我們一起存星星買火箭	聽到：我們一起存心心買火箭
-0.76	voice/v1856cd9ec8.mp3	應該是：是國字框，哪一個字也是國字框？	聽到：是国字框 哪一个字
-0.76	voice/vdc02e8afb8.mp3	應該是：減法。拿走一些之後，還剩下幾個？	聽到：剪髮,拿走一些之後
-0.76	voice/vf2a68fb815.mp3	應該是：看看時鐘：紅色短針是幾點，藍色長針是幾分。	聽到：看看時鐘紅色短針是幾點
-0.76	voice/v9d7dc04a9c.mp3	應該是：這次的目標是：勒，老虎的勒。	聽到：这次的目标是勒勒 呃 勒
-0.76	voice/ve5505c5a82.mp3	應該是：先在主題單字聽過，再來考考看	聽到：先在主題單字聽過
-0.76	voice/v7e837dc50c.mp3	應該是：是絞絲旁，哪一個字也是絞絲旁？	聽到：是絞絲旁 哪一個字
-0.76	voice/v9b125705c0.mp3	應該是：長方形有兩條長邊、兩條短邊	聽到：長方形有兩條長邊呃 長方形有兩條長邊
-0.76	voice/v57dfa1e6cc.mp3	應該是：加法。把兩邊合起來，一共有幾個？	聽到：夾法把两边合起来
-0.76	voice/v1ba322849a.mp3	應該是：現在，胖國王變成瘦國王了！	聽到：現在胖骨王變成瘦骨王
-0.76	voice/vfc0f178012.mp3	應該是：今天是星期五，昨天是星期幾？	聽到：今天是星期五昨天那
-0.76	voice/v45ccaa5a08.mp3	應該是：好！我們一起存星星買王冠	聽到：好,我們一起存心心買望
-0.76	voice/vda64c56f3c.mp3	應該是：小豬用磚頭蓋房子，大野狼怎麼吹都吹不倒。	聽到：小豬 用磚頭蓋房子大野狼
-0.76	voice/ve482f0935e.mp3	應該是：我借給同學幾枝鉛筆？	聽到：我借给同学几之前,类文内容
-0.76	voice/v724b35083a.mp3	應該是：你今天拿到四十四顆星星	聽到：你今天拿到44顆薰薰
-0.76	voice/vc5b7292bd9.mp3	應該是：先後順序。事情有先後順序，空格裡是哪一個？	聽到：先後順序事情有先後順序
-0.76	voice/v001cfa442b.mp3	應該是：分類收納。看看這是什麼，放進對的籃子裡！	聽到：分类收纳看看这是什么放景
-0.76	voice/v1cbfa0cb12.mp3	應該是：是禾字旁，哪一個字也是禾字旁？	聽到：是何字旁哪一個字
-0.76	voice/v3977c19a56.mp3	應該是：認得常見字，看英文書會很快	聽到：證得常見字看英文書
-0.76	voice/v5ca7714129.mp3	應該是：走迷宮可以先從終點往回看	聽到：左迷宮可以先從終點
-0.76	voice/v52b2b79728.mp3	應該是：這次的目標是：喔，喔喔叫的喔。	聽到：随次的目标是 O O O 叫的哦
-0.76	voice/v451d9b5bfe.mp3	應該是：二的乘法就是兩個兩個數	聽到：2的成法就是2個2個
-0.76	voice/vb0e623125d.mp3	應該是：你今天拿到七十三顆星星	聽到：你今天拿到73克信心
-0.76	voice/v1b1ff08283.mp3	應該是：是門字框，哪一個字也是門字框？	聽到：是門字框哪一個字
-0.76	voice/ve2bcb07756.mp3	應該是：難過的時候，可以跟爸爸媽媽說	聽到：難過的時候,可以跟。
+0.75	voice/v4dd225fe52.mp3	應該是：這次的目標是：ㄙ，四個的ㄙ。	聽到：这次的目标是买
+0.75	voice/vddca4b195e.mp3	應該是：一共三筆	聽到：一共三匹一共三匹一共三匹
+0.75	voice/vebd84e2c93.mp3	應該是：天氣熱穿短褲，比較涼快	聽到：天氣熱穿短褲
+0.75	voice/v5a0e5789b1.mp3	應該是：對了，這是牙齒，要刷乾淨！	聽到：對了,這是牙齒
+0.75	voice/va2fcf67ce8.mp3	應該是：對，是餅乾	聽到：对是饼干对是饼干对是饼干
+0.75	voice/vab451cab0b.mp3	應該是：我打鼓。	聽到：我打鼓那羽我打鼓那羽我打鼓那羽
+0.75	voice/v6c1dc4158d.mp3	應該是：目標是坡，婆婆的坡	聽到：目標是坡 普普的坡
+0.75	voice/v755531f6de.mp3	應該是：肚子餓了	聽到：肚子餓的肚子餓的肚子餓的
+0.75	voice/v8a1daf2787.mp3	應該是：踢，踢球的踢	聽到：T 踢球的T
+0.75	voice/v2ee0b961f7.mp3	應該是：這是機車	聽到：这是鸡胸这是鸡胸这是鸡胸
+0.75	voice/vf0ecdf6e42.mp3	應該是：10比較大	聽到：比较大
+0.75	voice/v37f36a2fbb.mp3	應該是：先說說看圖片是什麼，再想第一個音	聽到：先說說看圖片是什麼
+0.75	voice/vbca12003d9.mp3	應該是：句子排排看。聽一聽，把詞語卡片照順序點一點，排成一句話。	聽到：句子 排排看 聽一聽把辭日卡片照順序
+0.75	voice/vb634d0e2e5.mp3	應該是：這是小鳥	聽到：这是小秒这是小秒这是小秒
+0.75	voice/v3be40cfb3f.mp3	應該是：目標是玻，爸爸的玻	聽到：目標是波 白白的波
+0.75	voice/vb21c263b72.mp3	應該是：看小藍寫字，一筆一筆跟著看，看完按「下一個字」。	聽到：看小兰鞋字,一笔一笔,跟着看一
+0.75	voice/v960a37fc84.mp3	應該是：上下左右。看看小動物在東西的上面、下面、左邊、右邊還是裡面。	聽到：上下左右看看小動物在東西的上面
+0.75	voice/v923ee83b98.mp3	應該是：時鐘上有十二個數字	聽到：時鐘上有12個
+0.75	voice/v3c3acdbb8c.mp3	應該是：比多少。數一數，哪一邊的東西比較多、比較少？數字也可以比大小喔！	聽到：比多少一數哪一邊的東西文增數字也推比大小喔
+0.75	voice/v3d5acaf625.mp3	應該是：目標是勒，老虎的勒	聽到：目標是了老虎的樂
+0.75	voice/v08b7ca00e0.mp3	應該是：看圖片說出英文，多說幾次就記住了	聽到：看圖片說出 英文多說
+0.75	voice/v724270d0a1.mp3	應該是：欸，椰子的欸	聽到：A 椰子的A
+0.75	voice/v589d98ede4.mp3	應該是：目標是佛，飛機的佛	聽到：目標是否 飛機的否
+0.75	voice/vfaea323732.mp3	應該是：短針指著九和十中間，長針指著六	聽到：短針指著九頭和十中間
+0.75	voice/va800ccbe5c.mp3	應該是：二十三就是兩個十和三個一	聽到：23就是2個10和3個1
+0.75	voice/v3c53af8e2f.mp3	應該是：他好喜歡。	聽到：啊,好喜欢啊,好喜欢啊,好喜欢
+0.75	voice/v394f0534f3.mp3	應該是：哪兩個顏色混在一起，會變成粉紅色？	聽到：拿兩個顏色混在一起
+0.75	voice/vbb33d266ca.mp3	應該是：照注音表的順序，一個一個認識注音，點喇叭可以再聽一次。	聽到：照注音表的順序,一個一個認識的注音
+0.75	voice/v10e7d2acad.mp3	應該是：蘋果，然後切開，然後做派	聽到：蘋果,然後切開
+0.75	voice/v333620b2dd.mp3	應該是：2比較大	聽到：豆比较大豆比较大豆比较大
+0.75	voice/vc4a95fc71a.mp3	應該是：咪，咪咪的咪	聽到：咪咪咪
+0.75	voice/v9f6d9e02bc.mp3	應該是：啊，阿姨的啊	聽到：阿姨的
+0.75	voice/vea93f3c2eb.mp3	應該是：小鹿說：「喔，不要啦，不然石頭也會哭的。」鹿媽媽笑了，小鹿也笑了。	聽到：小鹿說,哦,不要啦,不然石頭也會哭的
+0.75	voice/v339ec867d5.mp3	應該是：星星比餅乾多幾個？	聽到：欣欣避餅乾多幾個
 0.76	voice/v4f10993585.mp3	應該是：交通安全。過馬路、坐車要注意什麼？選出安全的做法。	聽到：交通安全過馬路選出安全的做法完場
-0.76	voice/v4d3e1e100f.mp3	應該是：哪一張是小動物在箱子的左邊？	聽到：哪一張是小動物在
-0.76	voice/v0a3c0e4d26.mp3	應該是：嘉義的雞肉飯很有名。從嘉義可以坐火車去阿里山。	聽到：嘉義的雞肉飯,很有名,從嘉義可以餐台
-0.76	voice/vd8648d1b2c.mp3	應該是：數字規律。數字每次多多少？找出下一個數字。	聽到：數字規律找出下一個數字
-0.76	voice/vb2836479ef.mp3	應該是：是四點火，哪一個字也是四點火？	聽到：是四點火 哪一個字?
+0.76	voice/v45ccaa5a08.mp3	應該是：好！我們一起存星星買王冠	聽到：好,我們一起存心心買望
+0.76	voice/ve482f0935e.mp3	應該是：我借給同學幾枝鉛筆？	聽到：我借给同学几之前,类文内容
+0.76	voice/v1ba322849a.mp3	應該是：現在，胖國王變成瘦國王了！	聽到：現在胖骨王變成瘦骨王
+0.76	voice/vb0e623125d.mp3	應該是：你今天拿到七十三顆星星	聽到：你今天拿到73克信心
+0.76	voice/ve5505c5a82.mp3	應該是：先在主題單字聽過，再來考考看	聽到：先在主題單字聽過
+0.76	voice/v451d9b5bfe.mp3	應該是：二的乘法就是兩個兩個數	聽到：2的成法就是2個2個
+0.76	voice/vc5b7292bd9.mp3	應該是：先後順序。事情有先後順序，空格裡是哪一個？	聽到：先後順序事情有先後順序
+0.76	voice/vb75636be58.mp3	應該是：挑東西，然後付錢，然後帶回家	聽到：飄東西然後付錢然後
+0.76	voice/v3977c19a56.mp3	應該是：認得常見字，看英文書會很快	聽到：證得常見字看英文書
+0.76	voice/v7e837dc50c.mp3	應該是：是絞絲旁，哪一個字也是絞絲旁？	聽到：是絞絲旁 哪一個字
 0.76	voice/vc538464bcc.mp3	應該是：認識天氣和四季，想想看天氣不一樣要穿什麼、帶什麼。	聽到：認識天氣,按四季想想看天氣不一樣
-0.77	voice/v92681f229e.mp3	應該是：好！我們一起存星星買小熊娃娃	聽到：好,我們一起存心心買手熊娃娃
-0.77	voice/v60ec71f4b2.mp3	應該是：對了，一樣是火車！	聽到：對的,樣式火車
-0.77	voice/v16a8e7d7c0.mp3	應該是：拼拼看。把字母的聲音一個一個連起來，聽聽看是哪一個？	聽到：拼拼看把字母的聲音一個一個連起來起油拼拼看
-0.77	voice/vc79f6e4ddd.mp3	應該是：只數蘋果，有幾個？	聽到：数拼过有几个
-0.77	voice/va66dd3590a.mp3	應該是：哪一個是十點？	聽到：哪一个是10点
-0.77	voice/vd7463c7e78.mp3	應該是：目標是ㄚ，阿姨的ㄚ	聽到：目標是挨疑的他
+0.76	voice/vc6d0a7043a.mp3	應該是：讀讀看這個詞，空格裡要填哪一個字？看空格旁邊的注音找找看。	聽到：讀讀看這個詞詞部看空格旁邊的注音找找看
+0.76	voice/ve2bcb07756.mp3	應該是：難過的時候，可以跟爸爸媽媽說	聽到：難過的時候,可以跟。
+0.76	voice/vd8648d1b2c.mp3	應該是：數字規律。數字每次多多少？找出下一個數字。	聽到：數字規律找出下一個數字
+0.76	voice/v001cfa442b.mp3	應該是：分類收納。看看這是什麼，放進對的籃子裡！	聽到：分类收纳看看这是什么放景
+0.76	voice/v57dfa1e6cc.mp3	應該是：加法。把兩邊合起來，一共有幾個？	聽到：夾法把两边合起来
+0.76	voice/v0a3c0e4d26.mp3	應該是：嘉義的雞肉飯很有名。從嘉義可以坐火車去阿里山。	聽到：嘉義的雞肉飯,很有名,從嘉義可以餐台
+0.76	voice/v5f9e5ec5c5.mp3	應該是：把字母的聲音一個一個連起來，聽聽看是哪一個？	聽到：把字母的聲音一個一個連起來好
+0.76	voice/v9b125705c0.mp3	應該是：長方形有兩條長邊、兩條短邊	聽到：長方形有兩條長邊呃 長方形有兩條長邊
+0.76	voice/v59053bc791.mp3	應該是：小雞和餅乾，一共有幾個？	聽到：小雞鵝雞鵝乾一共有幾個
+0.76	voice/vf2a68fb815.mp3	應該是：看看時鐘：紅色短針是幾點，藍色長針是幾分。	聽到：看看時鐘紅色短針是幾點
+0.76	voice/v52b2b79728.mp3	應該是：這次的目標是：喔，喔喔叫的喔。	聽到：随次的目标是 O O O 叫的哦
+0.76	voice/v99dd642055.mp3	應該是：他們沒有聽小米的話，直接往池塘走去。	聽到：他們沒有聽小米的話直接懵懂
+0.76	voice/v724b35083a.mp3	應該是：你今天拿到四十四顆星星	聽到：你今天拿到44顆薰薰
+0.76	voice/ve3bef6cd30.mp3	應該是：好！我們一起存星星買火箭	聽到：我們一起存心心買火箭
+0.77	voice/v398c80c0dc.mp3	應該是：國王為什麼變瘦了？	聽到：國王為什麼?
 0.77	voice/v5b4054bfd3.mp3	應該是：基隆有大大的港口，很多大船在這裡靠岸。廟口夜市有好多好吃的。	聽到：基隆有大大的港口很多大船在這裡靠岸Faustgang Fausti
-0.77	voice/v7c7744912f.mp3	應該是：聽音選注音。聽聲音，選出是哪一個注音。	聽到：聽音 選助音聽音 選助音
-0.77	voice/v6218ecce58.mp3	應該是：魚比餅乾多幾個？	聽到：與筆桿多幾個
-0.77	voice/va966da4038.mp3	應該是：只數氣球，有幾個？	聽到：持氣球有幾個
-0.77	voice/v37751c5c06.mp3	應該是：從車子後面衝出去	聽到：從車子後面
-0.77	voice/v127e0d4c6b.mp3	應該是：目標是知，蜘蛛的知	聽到：目标是蜘蛛
-0.77	voice/v9a176d902d.mp3	應該是：不對，這是火車	聽到：不對,對,這是虎車
-0.77	voice/v0b6866383b.mp3	應該是：停在路邊，然後左看右看，然後走斑馬線	聽到：停在路邊然後走斑馬線
-0.77	voice/v223fe3252e.mp3	應該是：只數車子，有幾個？	聽到：指车子,有几根?
-0.77	voice/v52945f2a32.mp3	應該是：目標是ㄛ，喔喔叫的ㄛ	聽到：目標是 O叫的他
-0.77	voice/v520c4a63c6.mp3	應該是：只數瓢蟲，有幾個？	聽到：鼠瓢會有幾個
-0.77	voice/v8749e85251.mp3	應該是：害羞沒關係，慢慢來	聽到：害羞沒關係
-0.77	voice/v32e8335599.mp3	應該是：一共5個紅蘿蔔！	聽到：一共五個紅爐
 0.77	voice/v5a7ed019be.mp3	應該是：目標是ㄋ，牛奶的ㄋ	聽到：目標呢?牛奶的呢?
-0.77	voice/v398c80c0dc.mp3	應該是：國王為什麼變瘦了？	聽到：國王 為什麼?
-0.77	voice/v93c15083f0.mp3	應該是：在賣場找不到媽媽，會有什麼感覺？	聽到：在賣場找不到媽媽會有什麼找不到媽媽
+0.77	voice/v6218ecce58.mp3	應該是：魚比餅乾多幾個？	聽到：與筆桿多幾個
+0.77	voice/v223fe3252e.mp3	應該是：只數車子，有幾個？	聽到：指车子,有几根?
 0.77	voice/v43d58d66d5.mp3	應該是：是草字頭，哪一個字也是草字頭？	聽到：製草製頭哪一個字也是草製頭
-0.77	voice/vbb33d266ca.mp3	應該是：照注音表的順序，一個一個認識注音，點喇叭可以再聽一次。	聽到：照注音表的順序,一個一個認識注音。
-0.77	voice/v860226c091.mp3	應該是：在平溪，大家會在天燈上寫願望，再放到天空。	聽到：在平息,大家會在偏燈上寫願望
+0.77	voice/v52945f2a32.mp3	應該是：目標是ㄛ，喔喔叫的ㄛ	聽到：目標是O叫的他
+0.77	voice/va66dd3590a.mp3	應該是：哪一個是十點？	聽到：哪一個是10點
+0.77	voice/v7c7744912f.mp3	應該是：聽音選注音。聽聲音，選出是哪一個注音。	聽到：聽音 選助音聽音 選助音
+0.77	voice/v32e8335599.mp3	應該是：一共5個紅蘿蔔！	聽到：一共五個紅爐
+0.77	voice/vace55ebcf4.mp3	應該是：十二點三十五分	聽到：12点35分
 0.77	voice/v3d7be965e1.mp3	應該是：對了，一樣是船！	聽到：對了 一樣是出來
+0.77	voice/v0b6866383b.mp3	應該是：停在路邊，然後左看右看，然後走斑馬線	聽到：停在路邊然後左看右看
+0.77	voice/vc79f6e4ddd.mp3	應該是：只數蘋果，有幾個？	聽到：数拼过有几个
+0.77	voice/va652ab6a99.mp3	應該是：十二點四十五分	聽到：12點45分
+0.77	voice/v92681f229e.mp3	應該是：好！我們一起存星星買小熊娃娃	聽到：好,我們一起存心心買手熊娃娃
+0.77	voice/v8749e85251.mp3	應該是：害羞沒關係，慢慢來	聽到：害羞沒關係
+0.77	voice/v5d9b823ef9.mp3	應該是：小貓為什麼叫？	聽到：小貓 為什麼這樣
+0.77	voice/vb416a8b59d.mp3	應該是：星期月份。星期一到星期日、一月到十二月：下一天、明天昨天、要不要上學，大一點還會看月曆和節日。	聽到：星期一到星期日一月到十二月下一天 明天 昨天要不要上學
 0.77	voice/vedc27120be.mp3	應該是：發生了什麼事？你猜猜看？原來是大魚把兩條釣魚線綁在一起了！	聽到：發生了什麼事?你猜猜看原來是大魚罰兩條釣魚線歡迎修齡亞
 0.77	voice/v4175632324.mp3	應該是：目標是ㄏ，喝水的ㄏ	聽到：目標是 喉水的它
-0.78	voice/v2f879e5283.mp3	應該是：你今天學了九十九分鐘	聽到：你今天舍99分鐘
-0.78	voice/v419f75dc2b.mp3	應該是：數過的可以記住位置，不要重複數	聽到：數過的可以記住位置
-0.78	voice/vde8f21a4b3.mp3	應該是：短針指著兩和三中間，長針指著六	聽到：短針指著兩和三中間
-0.78	voice/vf8b5e3d7a2.mp3	應該是：哪兩個顏色混在一起，會變成綠色？	聽到：哪两个颜色混在一起
-0.78	voice/v574eda348d.mp3	應該是：短針指著七和八中間，長針指著六	聽到：短針指著7和8中間
-0.78	voice/v260a13d0a4.mp3	應該是：短針指著八和九中間，長針指著六	聽到：短針指著八和九中間
-0.78	voice/vf0552502f8.mp3	應該是：你今天學了十九分鐘	聽到：你今天學的19分鐘
-0.78	voice/v4bf524812e.mp3	應該是：你今天學了四十三分鐘	聽到：你今天學了43分鐘 還有軟的
-0.78	voice/vf0a4abf8e5.mp3	應該是：對了，是救護車！喔咿喔咿	聽到：对的是救护车O1O1
-0.78	voice/v35f6ef6dea.mp3	應該是：這次的目標是：科，可樂的科。	聽到：這次的目標是刻
-0.78	voice/v7ab0fdc0b8.mp3	應該是：題目從你在主題單字選的主題出。	聽到：題目從你在主題單字
-0.78	voice/v3c768671be.mp3	應該是：下課了，同學們在操場上玩。	聽到：下課了 同學們在
-0.78	voice/v062c09933d.mp3	應該是：澎湖是好多小島組成的。有一座長長的跨海大橋，把兩個島連起來。	聽到：澎湖是好多小島組成的有一座長長的跨海大橋澎湖是好多小島
-0.78	voice/v11f5df43d5.mp3	應該是：生氣時先深呼吸，再說出來	聽到：生氣時先深呼吸
-0.78	voice/vfaea323732.mp3	應該是：短針指著九和十中間，長針指著六	聽到：短針指著九合十中間
-0.78	voice/v2ac109f231.mp3	應該是：這次的目標是：知，蜘蛛的知。	聽到：這次的目標是支
-0.78	voice/v0987488887.mp3	應該是：每個人都會生氣、難過，這是正常的	聽到：每個人都會生氣難過
-0.78	voice/vc52087e92c.mp3	應該是：為什麼大人總是說「等一下，等一下」？那天晚上，我氣呼呼地去睡覺。	聽到：為什麼大人總是說,的人想,那天晚上我氣乎乎得去睡覺。
-0.78	voice/vf24066bda2.mp3	應該是：短針指著五和六中間，長針指著六	聽到：短針指著5和6中間
-0.78	voice/v99f03dfabd.mp3	應該是：穿亮色衣服跟著大人，這樣才安全	聽到：穿亮色衣服 跟著大人
+0.77	voice/v9a176d902d.mp3	應該是：不對，這是火車	聽到：不對,對,這是虎車
+0.77	voice/v93c15083f0.mp3	應該是：在賣場找不到媽媽，會有什麼感覺？	聽到：在賣場找不到媽媽會有什麼找不到媽媽
+0.77	voice/v60ec71f4b2.mp3	應該是：對了，一樣是火車！	聽到：對的,樣式火車
+0.77	voice/v37751c5c06.mp3	應該是：從車子後面衝出去	聽到：從車子後面
+0.77	voice/va966da4038.mp3	應該是：只數氣球，有幾個？	聽到：持氣球有幾個
+0.77	voice/v16a8e7d7c0.mp3	應該是：拼拼看。把字母的聲音一個一個連起來，聽聽看是哪一個？	聽到：拼拼看把字母的聲音一個一個連起來起油拼拼看
 0.78	voice/v2481f44df5.mp3	應該是：哪兩個顏色混在一起，會變成橘色？	聽到：拿兩個顏色混在一起
-0.78	voice/v7923aaea17.mp3	應該是：穿亮色衣服跟著大人	聽到：穿亮色衣 服耕者大人
 0.78	voice/va10ded13d6.mp3	應該是：念念看每個字的開頭	聽到：面面 看每個字的開頭
 0.78	voice/v73124a114f.mp3	應該是：短針指著三，長針指著十二	聽到：短針指著三長針
-0.78	voice/vf836ff2d77.mp3	應該是：這次的目標是：哥，哥哥的哥。	聽到：这次的目标是隔
-0.78	voice/v32cc7cf600.mp3	應該是：這次的目標是：日，日出的日。	聽到：這次的目標是日
-0.78	voice/v6f71ecf2e0.mp3	應該是：從大的數字開始往後數，會比較快	聽到：从大的数字开始 王数
+0.78	voice/vb783941fa3.mp3	應該是：花和瓢蟲，一共有幾個？	聽到：花和鳥尾一共有幾個
 0.78	voice/v392d64dceb.mp3	應該是：短針指著四和五中間，長針指著六	聽到：短針指著四合五中間
-0.78	voice/v0e69eae49b.mp3	應該是：這次的目標是：特，兔子的特。	聽到：這次的目標是特...
-0.78	voice/vd8b486c07d.mp3	應該是：吃飯前、上廁所後都要洗手	聽到：吃飯前上廁所後
+0.78	voice/v0987488887.mp3	應該是：每個人都會生氣、難過，這是正常的	聽到：每個人都會生氣難過
+0.78	voice/v11f5df43d5.mp3	應該是：生氣時先深呼吸，再說出來	聽到：生氣時先深呼吸
 0.78	voice/v4126f4286b.mp3	應該是：哪兩個顏色混在一起，會變成灰色？	聽到：拿兩個顏色混在一起
+0.78	voice/vf0552502f8.mp3	應該是：你今天學了十九分鐘	聽到：你今天學的19分鐘
+0.78	voice/v4bf524812e.mp3	應該是：你今天學了四十三分鐘	聽到：你今天學了43分鐘 還有軟的
+0.78	voice/vf8b5e3d7a2.mp3	應該是：哪兩個顏色混在一起，會變成綠色？	聽到：哪两个颜色混在一起
+0.78	voice/vf0a4abf8e5.mp3	應該是：對了，是救護車！喔咿喔咿	聽到：对的是救护车O1O1
+0.78	voice/v6f71ecf2e0.mp3	應該是：從大的數字開始往後數，會比較快	聽到：从大的数字开始 王数
+0.78	voice/vc52087e92c.mp3	應該是：為什麼大人總是說「等一下，等一下」？那天晚上，我氣呼呼地去睡覺。	聽到：為什麼大人總是說的影響那天晚上我氣乎乎的去睡覺
+0.78	voice/vde8f21a4b3.mp3	應該是：短針指著兩和三中間，長針指著六	聽到：短針指著兩和三中間
 0.78	voice/v5f607d3ff2.mp3	應該是：把手弄濕，然後抹肥皂搓一搓，然後沖乾淨擦乾	聽到：把手弄濕然後抹肥皂搓一搓然後抹肥皂
-0.78	voice/v3459cae570.mp3	應該是：短針指著五，長針指著十二	聽到：短針 指著五 長針
+0.78	voice/v419f75dc2b.mp3	應該是：數過的可以記住位置，不要重複數	聽到：數過的可以記住位置
+0.78	voice/v574eda348d.mp3	應該是：短針指著七和八中間，長針指著六	聽到：短針指著七和八中間
+0.78	voice/v7ab0fdc0b8.mp3	應該是：題目從你在主題單字選的主題出。	聽到：題目從你在主題單字
+0.78	voice/v3c768671be.mp3	應該是：下課了，同學們在操場上玩。	聽到：下課了 同學們在
+0.78	voice/v2f879e5283.mp3	應該是：你今天學了九十九分鐘	聽到：你今天舍99分鐘
 0.78	voice/ve7fae3b8bd.mp3	應該是：要左右看看有沒有車，這樣才安全	聽到：要左右看看有沒有車
-0.78	voice/ve57affc658.mp3	應該是：這次的目標是：迂，雨傘的迂。	聽到：這次的目標是玉
-0.79	voice/vc941db5642.mp3	應該是：我的身體。認識身體的部位，和它們的用處。	聽到：我的身体认识身体的部位
-0.79	voice/vce6adddff0.mp3	應該是：台灣最南邊在屏東。墾丁有藍藍的大海和白白的沙灘。	聽到：台灣最南邊在屏東肯丁有藍藍的的人
-0.79	voice/v9809807950.mp3	應該是：常用的硬幣有一元、五元、十元、五十元	聽到：常用的硬幣有1元5元10元
-0.79	voice/v47b5b77cb9.mp3	應該是：九九乘法。乘法就是好幾個一樣多的合起來。每盤 3 個、4 盤，就是 3 乘 4。	聽到：久久成法 成法就是好幾個一樣多的每盤三個
+0.78	voice/vf836ff2d77.mp3	應該是：這次的目標是：哥，哥哥的哥。	聽到：這次的目標是割
+0.78	voice/vf7b07ab490.mp3	應該是：你今天拿到一顆星星	聽到：你今天拿到一顆信心
+0.78	voice/va903e411b1.mp3	應該是：小鳥在樹上唱歌，聲音很好聽。	聽到：小鳥在樹上 唱歌 聲音自己
+0.78	voice/v062c09933d.mp3	應該是：澎湖是好多小島組成的。有一座長長的跨海大橋，把兩個島連起來。	聽到：澎湖是好多小島組成的有一座長長的跨海大橋澎湖是好多小島
+0.78	voice/vf24066bda2.mp3	應該是：短針指著五和六中間，長針指著六	聽到：短針指著5和6中間
+0.78	voice/v7923aaea17.mp3	應該是：穿亮色衣服跟著大人	聽到：穿亮色衣 服耕者大人
+0.78	voice/vedd384a472.mp3	應該是：目標是喔，喔喔叫的喔	聽到：目标是哦哦哦叫的哦
+0.79	voice/v376b4193b5.mp3	應該是：眼睛看車子，等車子停好再走。小朋友個子小，司機不一定看得到。不要以為舉手就安全，最重要的是自己眼睛看清楚車子	聽到：眼睛看车子,等车子停好,再走,小朋友或者小司机不一定看得到不要以为举手就安全
 0.79	voice/v5e1415c672.mp3	應該是：比比看，哪一個比較大或比較小，點它！	聽到：看看哪一个比较大或比较小哇
-0.79	voice/vd46c54cdfe.mp3	應該是：常見字。看圖讀短句，找出空格裡的字，或選出句子的意思。	聽到：常見字 看圖讀 短句找出空格裡的字
-0.79	voice/vb540cc5fec.mp3	應該是：用手指拖拉時鐘上的兩根指針，轉到題目說的時間，再按撥好了。	聽到：用手指拖拉時鐘上的兩根轉到題目說的
-0.79	voice/v5fbbca3f4c.mp3	應該是：首字母。這個英文字是哪一個字母開頭的？	聽到：這個英文字是哪一個字母?
-0.79	voice/v8791b42af4.mp3	應該是：阿里山的小火車會在山裡繞來繞去，一路爬上山。	聽到：阿里山的小火車會在山裡繞來
-0.79	voice/v99dd642055.mp3	應該是：他們沒有聽小米的話，直接往池塘走去。	聽到：他们没有听小米的话直接量
+0.79	voice/v47b5b77cb9.mp3	應該是：九九乘法。乘法就是好幾個一樣多的合起來。每盤 3 個、4 盤，就是 3 乘 4。	聽到：九九成法 成法就是好幾個一樣多的每盤三個
+0.79	voice/vaec485eb81.mp3	應該是：小米看到他們扛著釣竿走過來。「我們要去池塘抓魚，小米，你要一起來嗎？」	聽到：小米看到他們扛著吊桿走過來我們要去吃湯
+0.79	voice/v9809807950.mp3	應該是：常用的硬幣有一元、五元、十元、五十元	聽到：常用的硬幣有1元5元10元
 0.79	voice/va94d2f2de7.mp3	應該是：回家的路上，突然吹來一陣好大的風，把我的帽子吹走了。	聽到：回家的路上突然吹來一陣好大的風
 0.79	voice/v459baa706d.mp3	應該是：秋天的時候，新竹新埔會曬滿一大片柿餅，橘橘的好漂亮。	聽到：秋天的時候,新竹、新埔會曬滿一大片
-0.79	voice/v4f3de5a5df.mp3	應該是：這次的目標是：歐，海鷗的歐。	聽到：這次的目標是歐,海鷗的高,沒有頭鷗的低
+0.79	voice/vc941db5642.mp3	應該是：我的身體。認識身體的部位，和它們的用處。	聽到：我的身体认识身体的部位
+0.79	voice/v1c605d4d1c.mp3	應該是：種子，然後發芽，然後長葉子，然後開花	聽到：種子子,然後發芽,然後長葉子子
+0.79	voice/vce6adddff0.mp3	應該是：台灣最南邊在屏東。墾丁有藍藍的大海和白白的沙灘。	聽到：台灣最南邊在屏東肯丁有藍藍的的人
+0.80	voice/v369a5c2f74.mp3	應該是：17比較小	聽到：时期比较小
+0.80	voice/vd21e9daeaf.mp3	應該是：一共1個雞！	聽到：一共一个字
+0.80	voice/v35ca2e929e.mp3	應該是：一共六個牛！	聽到：一共6個苗
+0.80	voice/vb89fa5c06f.mp3	應該是：一共十六個	聽到：一共16个
+0.80	voice/v1a6e6363b5.mp3	應該是：不對，這是有	聽到：不醉,這是有
+0.80	voice/v5cd574532a.mp3	應該是：九點二十分	聽到：9點20分
+0.80	voice/v1804109500.mp3	應該是：對，是日字旁	聽到：對食最自龐
+0.80	voice/v81604e40b4.mp3	應該是：左手	聽到：左手左手
+0.80	voice/v54e987b785.mp3	應該是：把時鐘撥到十點	聽到：把時鐘撥到10點
+0.80	voice/vd1de049881.mp3	應該是：星星和餅乾，一共有幾個？	聽到：星星和鱼干一共有几个
+0.80	voice/v92bae1b41b.mp3	應該是：第一，擠牙膏	聽到：第一 鲫鸭狗
+0.80	voice/vcf6347a6c2.mp3	應該是：講	聽到：降降
+0.80	voice/v636ef9365d.mp3	應該是：這次的目標是：ㄑ，汽車的ㄑ。	聽到：這次的目標是
+0.80	voice/v9b085c914f.mp3	應該是：15比較小	聽到：食物比较小
 0.80	voice/v39e8efc433.mp3	應該是：一共十二個	聽到：一共12個
-0.80	voice/v8088646007.mp3	應該是：喔，喔喔叫的喔	聽到：我叫的喔
+0.80	voice/vda47dd332b.mp3	應該是：不對，這是走	聽到：不對,這是縱
+0.80	voice/va6ae16e336.mp3	應該是：再想想看	聽到：再想想看再想想看
+0.80	voice/va39e9836bf.mp3	應該是：原來是姊姊在井邊打水！	聽到：原來是姐姐在井邊打水
+0.80	voice/v4cd08bd7f6.mp3	應該是：噓	聽到：嘘嘘
+0.80	voice/v8a44df6d16.mp3	應該是：地圖	聽到：地圖地圖
 0.80	voice/v350b35d06f.mp3	應該是：坡，婆婆的坡	聽到：潑 潑貨的潑
-0.80	voice/v1764a25a96.mp3	應該是：對，是千	聽到：對,是
-0.80	voice/vc65fb4f81c.mp3	應該是：打錯不會扣分，二十秒內，打越多越好！	聽到：打錯不會扣分20秒內打越多扣分
-0.80	voice/v8adefd232a.mp3	應該是：搭，搭車的搭	聽到：搭搭秋的搭
-0.80	voice/ve88b151d1e.mp3	應該是：春天的時候，苗栗的山上開滿白色的油桐花，風一吹就像下雪一樣。	聽到：春天的時候 苗栗的山上開滿白色的油桐花
-0.80	voice/v93bc53001c.mp3	應該是：是豎心旁，哪一個字也是豎心旁？	聽到：是數星旁 哪一個字也是數星
-0.80	voice/v98d83705b4.mp3	應該是：短針指著一和兩中間，長針指著六	聽到：短針指著一盒量中間,藏針
+0.80	voice/v87c2719df7.mp3	應該是：對，是女字旁	聽到：對,是你自旁
+0.80	voice/vaf7a075f76.mp3	應該是：對，是足字旁	聽到：對,是竹字旁
+0.80	voice/ved47937333.mp3	應該是：打滾滾！	聽到：打滚滚打滚滚
+0.80	voice/v1b1ff08283.mp3	應該是：是門字框，哪一個字也是門字框？	聽到：是门字光,哪一个字字也是门
+0.80	voice/vf3f8662583.mp3	應該是：樹皮	聽到：树皮 树皮
+0.80	voice/v4ed3cf13d1.mp3	應該是：紳士帽，10顆星星	聽到：身世茂 十顆星星
+0.80	voice/v22dbba75b9.mp3	應該是：花	聽到：花花
 0.80	voice/vf550fb673f.mp3	應該是：這是五十元	聽到：这是50元
 0.80	voice/v5632bb0f2b.mp3	應該是：這是長頸鹿	聽到：這是場景錄
 0.80	voice/ve9d428191b.mp3	應該是：這次的目標是：ㄗ，字典的ㄗ。	聽到：這次的目標是
-0.80	voice/vb3685770cb.mp3	應該是：這次的目標是：骯，糖果的骯。	聽到：這次的目標是 昂 丑 昂
-0.80	voice/v9f464740e5.mp3	應該是：阿文有紅色的球和藍色的球，他把紅色的球送給弟弟。	聽到：阿文有紅色的球和藍色的球他把紅色的球和藍色的球
-0.80	voice/v4364fa6869.mp3	應該是：一、二、三、四、五、六	聽到：1、2、3、4
-0.80	voice/vd595a5565d.mp3	應該是：對了，是牛！哞	聽到：對了,是牛毛
-0.80	voice/v1804109500.mp3	應該是：對，是日字旁	聽到：對食最自龐
-0.80	voice/v156419f405.mp3	應該是：小豬在哪裡？	聽到：小周在哪里?
-0.80	voice/v5e5a7a12c1.mp3	應該是：希，西瓜的希	聽到：西 西瓜的詩
-0.80	voice/v54e987b785.mp3	應該是：把時鐘撥到十點	聽到：把時鐘撥到10點
-0.80	voice/vbf01716ff0.mp3	應該是：第一個注音	聽到：第一个注意
-0.80	voice/vf45c9a0000.mp3	應該是：第二，換衣服	聽到：第二 緩音符
-0.80	voice/v41924dd8dc.mp3	應該是：這是給車子看的。車子停下來以後，我們還是要看清楚、等司機看到我們，再過馬路	聽到：這是給車子看的車子停下來以後我們還是要看清楚
-0.80	voice/v8ba672fef1.mp3	應該是：點卡片可以聽那個字怎麼唸	聽到：點卡片可以聽那個
-0.80	voice/v35ca2e929e.mp3	應該是：一共六個牛！	聽到：一共6個苗
-0.80	voice/vb89fa5c06f.mp3	應該是：一共十六個	聽到：一共16个
-0.80	voice/vda47dd332b.mp3	應該是：不對，這是走	聽到：不對,這是縱
-0.80	voice/v3213e84047.mp3	應該是：對了，是寶寶！	聽到：對的,是寶寶
-0.80	voice/v1352741069.mp3	應該是：對了，是消防車！喔咿喔咿	聽到：對了,是消防車歐一歐一
-0.80	voice/v50197a49f6.mp3	應該是：腳步聲是誰？	聽到：腳步山是誰
-0.80	voice/ve8335ff8a3.mp3	應該是：豬，一聲	聽到：醫生
-0.80	voice/v636ef9365d.mp3	應該是：這次的目標是：ㄑ，汽車的ㄑ。	聽到：這次的目標是
-0.80	voice/vbd41c95599.mp3	應該是：一共兩個牛！	聽到：一共2個牛
-0.80	voice/v0fbe850038.mp3	應該是：一共十一個	聽到：一共11个
-0.80	voice/vb9e7c1e75f.mp3	應該是：不對，這是下	聽到：不對,這剩下
-0.80	voice/v0c173124a2.mp3	應該是：五的乘法，答案的尾巴不是零就是五	聽到：我的懲罰,答案的一八,不是零,就是我
-0.80	voice/v885a398f12.mp3	應該是：兩顆骰子，一共幾個點？	聽到：兩顆骰子一共
-0.80	voice/v37a653d343.mp3	應該是：哪個比較小？	聽到：拿个比较凶
-0.80	voice/v26669bbcb3.mp3	應該是：我們用什麼吃東西、說話？	聽到：我们用什么吃东西生活
-0.80	voice/vb6a5908ff7.mp3	應該是：誰配誰。想一想，誰跟誰是一對？	聽到：誰配誰,想想誰跟誰
-0.80	voice/v3275cb7416.mp3	應該是：這次的目標是：ㄉ，弟弟的ㄉ。	聽到：這次的目標是
-0.80	voice/ve6a1703528.mp3	應該是：這次的目標是：ㄧ，衣服的ㄧ。	聽到：這次的目標是
-0.80	voice/v27d68a2692.mp3	應該是：長針指著十二，就是整點	聽到：掌針指著12就是針點
+0.80	voice/vee49d9e168.mp3	應該是：長針指著六，就是幾點半	聽到：下针指着6,就是几点半
 0.80	voice/v52221034b6.mp3	應該是：16比較小	聽到：16比较少
-0.80	voice/v70cfe225dc.mp3	應該是：一共三個香蕉！	聽到：一共三個
-0.80	voice/v6ddb58df1f.mp3	應該是：一共十八個	聽到：一共18個
-0.80	voice/v6b2fc75002.mp3	應該是：對了，小貓喵喵叫！	聽到：對了小貓喵喵對喲
-0.80	voice/v54a37b4cd6.mp3	應該是：對，是虫字旁	聽到：對,是回字旁
+0.80	voice/v76374a858e.mp3	應該是：一定要	聽到：一定一定一定
+0.80	voice/vd48be776fb.mp3	應該是：你今天拿到十六顆星星	聽到：你今天拿爆16顆星星
+0.80	voice/v8ab550f0bf.mp3	應該是：哪一個最大？	聽到：买一个最大
+0.80	voice/v3c1400fbc2.mp3	應該是：它	聽到：他他
+0.80	voice/v8b964d327e.mp3	應該是：對，是穴字頭	聽到：對,屎屑字頭
+0.80	voice/v7db390f8f7.mp3	應該是：小鳥	聽到：小鸟小鸟
+0.80	voice/vb979b3bdf2.mp3	應該是：得到	聽到：得到得到
 0.80	voice/v1f7ed00923.mp3	應該是：看句子填空	聽到：看句子 監控
-0.80	voice/v71a8833940.mp3	應該是：第二天，我很早就起床，走進廚房。奶奶說：「現在可以吃點心了。」	聽到：第二天,我很早就起床,走進廚房,奶奶說
-0.80	voice/v774ed3c93b.mp3	應該是：答對了！	聽到：答對
-0.80	voice/vfec74cb30e.mp3	應該是：舌頭在哪裡？	聽到：收頭在哪裡
-0.80	voice/vb7ef0ba481.mp3	應該是：一共十三個	聽到：一共13個
-0.80	voice/ve5d8177f38.mp3	應該是：一共有1個	聽到：提供有一個
-0.80	voice/v57eaefaca1.mp3	應該是：媽媽在做麵包	聽到：妈妈在做
-0.80	voice/vec24cc1958.mp3	應該是：對了，是爸爸！	聽到：對的是爸爸
-0.80	voice/vaf7a075f76.mp3	應該是：對，是足字旁	聽到：對,是竹字旁
-0.80	voice/va59327e22b.mp3	應該是：把，三聲	聽到：三生
-0.80	voice/v0ff363dcfa.mp3	應該是：聽聽看，把這個注音寫出來	聽到：听听看把这个支住音
-0.80	voice/v778a52c5bd.mp3	應該是：這次的目標是：ㄋ，牛奶的ㄋ。	聽到：這次的目標是
-0.80	voice/v50a56d9000.mp3	應該是：這次的目標是：ㄕ，獅子的ㄕ。	聽到：這次的目標是
-0.80	voice/v647a569f44.mp3	應該是：體，三聲	聽到：Key 三聲
-0.80	voice/vf3fdf42f7c.mp3	應該是：魚在水裡游	聽到：魚在水裡喲
+0.80	voice/v41924dd8dc.mp3	應該是：這是給車子看的。車子停下來以後，我們還是要看清楚、等司機看到我們，再過馬路	聽到：這是給車子看的車子停下來以後我們還是要看清楚
+0.80	voice/v34fa7f0658.mp3	應該是：雲下起雨來，亮晶晶的雨滴落了下來。	聽到：雲下起雨來 浪津津的雨滴落了下來
+0.80	voice/v3ef516c4f9.mp3	應該是：鵝，二聲	聽到：噩声噩声噩声
 0.80	voice/v226a747de6.mp3	應該是：13比較小	聽到：13比较少
 0.80	voice/v9ab398110a.mp3	應該是：一共1個牛！	聽到：一共一根牛
-0.80	voice/v87bd8b6795.mp3	應該是：一共十七個	聽到：一共17个
-0.80	voice/vd48be776fb.mp3	應該是：你今天拿到十六顆星星	聽到：你今天拿爆16顆星星
-0.80	voice/vc9c869276c.mp3	應該是：半點的時候，短針在兩個數字的中間	聽到：半點的時候短針在兩個數字都任難
-0.80	voice/v17ffbbde99.mp3	應該是：哪一個是驚訝的臉？	聽到：哪一個是金牙的?
-0.80	voice/vf9f805b161.mp3	應該是：對，是火字旁	聽到：對 是火刺旁
-0.80	voice/v8b964d327e.mp3	應該是：對，是穴字頭	聽到：對,屎屑字頭
-0.80	voice/vce726504aa.mp3	應該是：直升機的	聽到：直升機的開啟
-0.80	voice/vc3e4e93a6b.mp3	應該是：短針指著十二和一中間，長針指著六	聽到：短針指著十二和一中間
-0.80	voice/vaeb3bca8ae.mp3	應該是：種子發芽，然後長大，然後大樹	聽到：種子發芽然後長大
-0.80	voice/ve2f8594781.mp3	應該是：訥，牛奶的訥	聽到：那牛奶的呢
-0.80	voice/v024d47412a.mp3	應該是：這次的目標是：ㄟ，杯子的ㄟ。	聽到：這次的目標是
-0.80	voice/vb2561a9349.mp3	應該是：這次的目標是：ㄨ，烏龜的ㄨ。	聽到：這次的目標是
-0.80	voice/v34fa7f0658.mp3	應該是：雲下起雨來，亮晶晶的雨滴落了下來。	聽到：雲下起雨來 浪津津的雨滴落了下來
-0.80	voice/v369a5c2f74.mp3	應該是：17比較小	聽到：时期比较小
-0.80	voice/vd21e9daeaf.mp3	應該是：一共1個雞！	聽到：一共一个字
-0.80	voice/v91521a088c.mp3	應該是：一共一個魚！	聽到：一共一对余
-0.80	voice/v8a59c80c7b.mp3	應該是：一共十四個	聽到：一共14個
-0.80	voice/vb14a0db6da.mp3	應該是：一會兒	聽到：一會
-0.80	voice/v1a6e6363b5.mp3	應該是：不對，這是有	聽到：不醉,這是有
-0.80	voice/va39e9836bf.mp3	應該是：原來是姊姊在井邊打水！	聽到：原來是姐姐在井邊打水
-0.80	voice/vba968d649c.mp3	應該是：向日葵好高	聽到：嗆日葵好高
-0.80	voice/ve79b3c7fe7.mp3	應該是：把時鐘撥到八點半	聽到：把時鐘過到8點
-0.80	voice/v2abf850658.mp3	應該是：數數看。	聽到：屬看
-0.80	voice/v4ed3cf13d1.mp3	應該是：紳士帽，10顆星星	聽到：身世茂 十顆星星
-0.80	voice/vda7b7881cf.mp3	應該是：這個不是比較小的，再找找看	聽到：这个不是比较小的
-0.80	voice/v7fc5469f84.mp3	應該是：骨頭，3顆星星	聽到：三顆星星
-0.80	voice/vc9718e2dc2.mp3	應該是：鹿媽媽笑了，小鹿也笑了。	聽到：駱媽媽笑了小駱也笑了
-0.80	voice/v9b085c914f.mp3	應該是：15比較小	聽到：食物比较小
-0.80	voice/vb68a818d95.mp3	應該是：一共十五個	聽到：一共15個
-0.80	voice/ve8a54b4f51.mp3	應該是：哪一個是十點半？	聽到：哪一個是10點半
-0.80	voice/v8ab550f0bf.mp3	應該是：哪一個最大？	聽到：买一个最大
+0.80	voice/v9711166836.mp3	應該是：一共2個雞！	聽到：一共两个鸡
+0.80	voice/vbd41c95599.mp3	應該是：一共兩個牛！	聽到：一共2個牛
+0.80	voice/v0fbe850038.mp3	應該是：一共十一個	聽到：一共11个
+0.80	voice/v972e8ed240.mp3	應該是：七點四十分	聽到：7點40分
 0.80	voice/v4750155e0f.mp3	應該是：對了，是葡萄！	聽到：對的是葡萄
-0.80	voice/v185b740328.mp3	應該是：對，是直升機	聽到：對,是直三級
-0.80	voice/v389932b691.mp3	應該是：新竹市，風城	聽到：新竹市豐臣
-0.80	voice/v067a36e844.mp3	應該是：注音描一描。用手指把灰色的注音塗滿，塗滿就完成！	聽到：注音瞄一瞄,用手指把灰色的注音
-0.80	voice/v92bae1b41b.mp3	應該是：第一，擠牙膏	聽到：第一 鸡鸭狗
-0.80	voice/v5efe44f328.mp3	應該是：這次的目標是：凹，貓咪的凹。	聽到：這次的目標是好 貓咪
-0.80	voice/v06e1765ab5.mp3	應該是：音樂會	聽到：樂會
-0.80	voice/va88eaf7169.mp3	應該是：14比較小	聽到：14底較小
-0.80	voice/v9b22845a43.mp3	應該是：19比較小	聽到：吃久比较小
-0.80	voice/v9643b0d474.mp3	應該是：一共1個魚！	聽到：一共一個月
-0.80	voice/v42b7cae1eb.mp3	應該是：一共十九個	聽到：一共19個
-0.80	voice/v04fd514f42.mp3	應該是：對，是啊	聽到：对,是
-0.80	voice/v87c2719df7.mp3	應該是：對，是女字旁	聽到：對,是你自旁
-0.80	voice/v04c1b08ed6.mp3	應該是：注音打地鼠	聽到：注英打地鼠
 0.80	voice/vc064aebfe7.mp3	應該是：目標是訥，牛奶的訥	聽到：目標是牛奶的嫩
-0.80	voice/v760c93e42e.mp3	應該是：短針指著十和十一中間，長針指著六	聽到：短針指著十和十一中間 長針指著十和十一中間
+0.80	voice/vc3e4e93a6b.mp3	應該是：短針指著十二和一中間，長針指著六	聽到：短針指著十二和一中間
+0.80	voice/vaeb3bca8ae.mp3	應該是：種子發芽，然後長大，然後大樹	聽到：中子發芽然後長大
+0.80	voice/v71a8833940.mp3	應該是：第二天，我很早就起床，走進廚房。奶奶說：「現在可以吃點心了。」	聽到：第二天,我很早就起床,走進廚房,奶奶說
+0.80	voice/v0ff363dcfa.mp3	應該是：聽聽看，把這個注音寫出來	聽到：听听看把这个支住音
+0.80	voice/v2fad333940.mp3	應該是：舞者	聽到：舞者舞者
+0.80	voice/vca007b19fc.mp3	應該是：課	聽到：可 可
+0.80	voice/v3275cb7416.mp3	應該是：這次的目標是：ㄉ，弟弟的ㄉ。	聽到：這次的目標是
+0.80	voice/ve6a1703528.mp3	應該是：這次的目標是：ㄧ，衣服的ㄧ。	聽到：這次的目標是
+0.80	voice/v7c44c15103.mp3	應該是：雞，急，幾，記	聽到：鸡 鸡 鸡 鸡 鸡 鸡 鸡 鸡
+0.80	voice/v42b7cae1eb.mp3	應該是：一共十九個	聽到：一共19個
+0.80	voice/v2e009e3214.mp3	應該是：不對，這是餅	聽到：不對,這是零
+0.80	voice/v081ebfd0af.mp3	應該是：任何	聽到：任何任何
+0.80	voice/v57eaefaca1.mp3	應該是：媽媽在做麵包	聽到：妈妈在做
+0.80	voice/v3213e84047.mp3	應該是：對了，是寶寶！	聽到：對的,是寶寶
+0.80	voice/v1352741069.mp3	應該是：對了，是消防車！喔咿喔咿	聽到：對了,是消防車歐一歐一
+0.80	voice/v156419f405.mp3	應該是：小豬在哪裡？	聽到：小周在哪里?
+0.80	voice/v40ebe85c44.mp3	應該是：有六個圓形	聽到：有六合圓形
+0.80	voice/v98d83705b4.mp3	應該是：短針指著一和兩中間，長針指著六	聽到：短針指著一盒量中間 藏針
 0.80	voice/v3519d20594.mp3	應該是：這次的目標是：ㄖ，日出的ㄖ。	聽到：這次的目標是
 0.80	voice/v078a866455.mp3	應該是：這次的目標是：ㄠ，貓咪的ㄠ。	聽到：這次的目標是
-0.81	voice/v3826a32806.mp3	應該是：看詞語填空。讀讀看這個詞，空格裡要填哪一個字？看空格旁邊的注音找找看。	聽到：看詞與填空讀讀看這個看詞與填空看空格旁邊的注音找找看
-0.81	voice/v9cbd8fcfcd.mp3	應該是：日月潭是台灣最大的天然湖。南投是台灣唯一沒有靠海的縣。	聽到：日月潭是台灣最大的天然湖南投是台灣
-0.81	voice/va2804003d5.mp3	應該是：刷牙、洗手、起床…每件事都有順序，空格是哪一步？	聽到：刷牙、洗手、起床,每件事都有順序
-0.81	voice/v887500c4d1.mp3	應該是：短針指著三和四中間，長針指著六	聽到：短針指著三合四中間長針指著三合四中間
-0.81	voice/vcbfd57afd4.mp3	應該是：小米想了一下，說：「請不要抓魚，魚離開了水會死掉的。」	聽到：小米響了一笑 說 請不要抓魚 魚離開了
-0.81	voice/vc89d6cd8a1.mp3	應該是：用手指把灰色的注音塗滿，塗滿就完成！	聽到：用手指把灰色的注音塗滿
+0.80	voice/v7fc5469f84.mp3	應該是：骨頭，3顆星星	聽到：三顆星星
+0.80	voice/v4364fa6869.mp3	應該是：一、二、三、四、五、六	聽到：1、2、3、4
+0.80	voice/vb68a818d95.mp3	應該是：一共十五個	聽到：一共15个
+0.80	voice/v25562b9e79.mp3	應該是：上學	聽到：上学 上学
+0.80	voice/vb1b5b9176c.mp3	應該是：下雨要撐傘	聽到：下雨要撐返
+0.80	voice/v80b897387b.mp3	應該是：不對，這是蘋果	聽到：不對,這是蘋果的蘋果
+0.80	voice/vdfa34fca8b.mp3	應該是：不對，這是雖	聽到：不對,這是衰
+0.80	voice/vc9c869276c.mp3	應該是：半點的時候，短針在兩個數字的中間	聽到：半點的時候,短針在兩個數字都任難
+0.80	voice/ve8a54b4f51.mp3	應該是：哪一個是十點半？	聽到：哪一個是10點半
+0.80	voice/vf9f805b161.mp3	應該是：對，是火字旁	聽到：對 是火刺旁
+0.80	voice/vc65fb4f81c.mp3	應該是：打錯不會扣分，二十秒內，打越多越好！	聽到：打錯不會扣分20秒內打越多扣分
+0.80	voice/va0a4701dcb.mp3	應該是：瓢蟲和熊熊，一共有幾個？	聽到：條尾和胸胸一共有幾個
+0.80	voice/v5efe44f328.mp3	應該是：這次的目標是：凹，貓咪的凹。	聽到：這次的目標是好,貓咪
+0.80	voice/v27d68a2692.mp3	應該是：長針指著十二，就是整點	聽到：掌针指着十二,就是针点
+0.80	voice/va88eaf7169.mp3	應該是：14比較小	聽到：14底較小
+0.80	voice/v9b22845a43.mp3	應該是：19比較小	聽到：吃就比较小
+0.80	voice/v9643b0d474.mp3	應該是：一共1個魚！	聽到：一共一個月
+0.80	voice/vb7ef0ba481.mp3	應該是：一共十三個	聽到：一共13個
+0.80	voice/ve5d8177f38.mp3	應該是：一共有1個	聽到：提供有一個
+0.80	voice/vb9e7c1e75f.mp3	應該是：不對，這是下	聽到：不對,這剩下
+0.80	voice/v885a398f12.mp3	應該是：兩顆骰子，一共幾個點？	聽到：兩顆骰子一共
+0.80	voice/v17ffbbde99.mp3	應該是：哪一個是驚訝的臉？	聽到：哪一個是金牙的?
+0.80	voice/vee59918b1c.mp3	應該是：奇怪	聽到：奇怪奇怪
+0.80	voice/v2d35b91897.mp3	應該是：姐妹	聽到：姐妹姐妹
+0.80	voice/v6b2fc75002.mp3	應該是：對了，小貓喵喵叫！	聽到：對了小貓喵喵對喲
+0.80	voice/v0383104ea5.mp3	應該是：常常	聽到：嚐嚐嚐嚐
+0.80	voice/v57ae1d8f9c.mp3	應該是：星星比甜甜圈多幾個？	聽到：玩內容星星比天圈多幾個
+0.80	voice/va4fb8425cd.mp3	應該是：本	聽到：笨笨
+0.80	voice/v04c1b08ed6.mp3	應該是：注音打地鼠	聽到：駐英打地鼠
+0.80	voice/v696ace7ce3.mp3	應該是：草莓和瓢蟲，一共有幾個？	聽到：草莓和調味一共有幾個
+0.80	voice/vadef03a97c.mp3	應該是：蛋，然後小雞破殼，然後小雞長大，然後變成雞	聽到：然後小雞破殼然後小雞長大
+0.80	voice/v778a52c5bd.mp3	應該是：這次的目標是：ㄋ，牛奶的ㄋ。	聽到：這次的目標是
+0.80	voice/v50a56d9000.mp3	應該是：這次的目標是：ㄕ，獅子的ㄕ。	聽到：這次的目標是
+0.80	voice/vb3685770cb.mp3	應該是：這次的目標是：骯，糖果的骯。	聽到：這次的目標是 昂 丑 昂
+0.80	voice/v6a853ca999.mp3	應該是：馬	聽到：媽媽
+0.80	voice/v91521a088c.mp3	應該是：一共一個魚！	聽到：一共一对余
+0.80	voice/v8a59c80c7b.mp3	應該是：一共十四個	聽到：一共14個
+0.80	voice/v0906c17da6.mp3	應該是：六點二十分	聽到：6點20分
+0.80	voice/v185b740328.mp3	應該是：對，是直升機	聽到：對,是直三級
+0.80	voice/va62c8861c8.mp3	應該是：放心	聽到：放心放心
+0.80	voice/vce9b7d778b.mp3	應該是：熊熊和瓢蟲，一共有幾個？	聽到：胸胸和腳尾一共有幾個
+0.80	voice/v11b5c8a0ca.mp3	應該是：現金	聽到：现金现金
+0.80	voice/ve4ba92598b.mp3	應該是：窗外	聽到：窗外窗外
+0.80	voice/ve2f8594781.mp3	應該是：訥，牛奶的訥	聽到：那牛奶的呢
+0.80	voice/vb6a5908ff7.mp3	應該是：誰配誰。想一想，誰跟誰是一對？	聽到：誰配誰,想想誰跟誰
+0.80	voice/ve8335ff8a3.mp3	應該是：豬，一聲	聽到：醫生醫生醫生
+0.80	voice/vda7b7881cf.mp3	應該是：這個不是比較小的，再找找看	聽到：这个不是比较小的
+0.80	voice/v9f464740e5.mp3	應該是：阿文有紅色的球和藍色的球，他把紅色的球送給弟弟。	聽到：阿文有紅色的球和藍色的球他把紅色的球和藍色的球
+0.80	voice/vf3fdf42f7c.mp3	應該是：魚在水裡游	聽到：魚在水裡喲
+0.80	voice/vc9718e2dc2.mp3	應該是：鹿媽媽笑了，小鹿也笑了。	聽到：駱媽媽笑了小駱也笑了
+0.80	voice/v87bd8b6795.mp3	應該是：一共十七個	聽到：一共17个
+0.80	voice/v0c173124a2.mp3	應該是：五的乘法，答案的尾巴不是零就是五	聽到：我的懲罰,答案的一八,不是零,就是我
+0.80	voice/vfc0f178012.mp3	應該是：今天是星期五，昨天是星期幾？	聽到：今天是星期五昨天
+0.80	voice/vd26d967a22.mp3	應該是：六點四十分	聽到：6點40分
+0.80	voice/v8088646007.mp3	應該是：喔，喔喔叫的喔	聽到：我教的喔
+0.80	voice/vd595a5565d.mp3	應該是：對了，是牛！哞	聽到：對了,是牛毛
+0.80	voice/v26669bbcb3.mp3	應該是：我們用什麼吃東西、說話？	聽到：我们用什么吃东西生活
+0.80	voice/ve79b3c7fe7.mp3	應該是：把時鐘撥到八點半	聽到：把時鐘過到8點
+0.80	voice/v8adefd232a.mp3	應該是：搭，搭車的搭	聽到：搭搭秋的搭
+0.80	voice/vf984737f35.mp3	應該是：貓	聽到：貓貓
+0.80	voice/ve8b33c634b.mp3	應該是：身上	聽到：身上身上
+0.80	voice/v024d47412a.mp3	應該是：這次的目標是：ㄟ，杯子的ㄟ。	聽到：這次的目標是
+0.80	voice/vb2561a9349.mp3	應該是：這次的目標是：ㄨ，烏龜的ㄨ。	聽到：這次的目標是
+0.80	voice/v70cfe225dc.mp3	應該是：一共三個香蕉！	聽到：一共三個
+0.80	voice/v6ddb58df1f.mp3	應該是：一共十八個	聽到：一共18個
+0.80	voice/v34d5ea4312.mp3	應該是：一點五十分	聽到：1點50分
+0.80	voice/vba968d649c.mp3	應該是：向日葵好高	聽到：嗆日葵好高
+0.80	voice/v37a653d343.mp3	應該是：哪個比較小？	聽到：拿个比较凶
+0.80	voice/v180f90e27a.mp3	應該是：四點五十五分	聽到：4.55分
+0.80	voice/vec24cc1958.mp3	應該是：對了，是爸爸！	聽到：對的,是爸爸
+0.80	voice/v5ef716dc3b.mp3	應該是：對，是東	聽到：对是东对是东
+0.80	voice/v16b9e780ae.mp3	應該是：山洞	聽到：山洞山洞
+0.80	voice/v2aa794f523.mp3	應該是：採	聽到：猜猜
+0.80	voice/v389932b691.mp3	應該是：新竹市，風城	聽到：新竹市豐臣
+0.80	voice/v50197a49f6.mp3	應該是：腳步聲是誰？	聽到：腳步山是誰
+0.80	voice/vfec74cb30e.mp3	應該是：舌頭在哪裡？	聽到：收頭在哪裡
+0.80	voice/v2ee90531d8.mp3	應該是：認識注音。	聽到：认识注音皮外认识注音皮外认识注音皮外
+0.80	voice/v5ba96f45cf.mp3	應該是：魚比車子多幾個？	聽到：与比车子多几次更
 0.81	voice/v0a1425089c.mp3	應該是：同一個音可能有好幾個字，要想想意思	聽到：同一個音可能有好幾個字
-0.81	voice/vb416a8b59d.mp3	應該是：星期月份。星期一到星期日、一月到十二月：下一天、明天昨天、要不要上學，大一點還會看月曆和節日。	聽到：星期月份,星期一到星期日,一月到十二月那一天,明天,昨天,要不要上學?
-0.81	voice/v582dc0718c.mp3	應該是：讀故事的時候，可以想想接下來會發生什麼事	聽到：读故事的时候可以想想接下来
 0.81	voice/v3548afcc5d.mp3	應該是：上面選一個主題，聽聽看每個東西的英文。	聽到：上面選一個主題拼聽看每個東 德 美
 0.81	voice/vb8bf3c3b9d.mp3	應該是：點點只出現一下下，一眼看出有幾個！	聽到：點點子出現一下下一眼看出
-0.81	voice/vbceb6ddd36.mp3	應該是：等車子開走再過馬路，這樣才安全	聽到：等車子開走再過馬路這樣操作
 0.81	voice/v0e5e691698.mp3	應該是：一朵雲在天空中，開開心心地飄呀飄。	聽到：一朵雲在天空中開開心心的
-0.82	voice/v5a158a5d7e.mp3	應該是：二個五元，就是十元	聽到：2个5元,就是10元
-0.82	voice/vc4ed7015ed.mp3	應該是：戴安全帽，這樣才安全	聽到：戴安全帽 降彩安全
-0.82	voice/vd20574e4e9.mp3	應該是：這次的目標是：ㄍ，哥哥的ㄍ。	聽到：這次的目標歌哥哥
-0.82	voice/v3f02edf036.mp3	應該是：太陽眼鏡，10顆星星	聽到：太陽眼鏡 十顆星星
-0.82	voice/v19a3b0260e.mp3	應該是：小奇和小柔緊緊抓住釣竿。小奇大叫：「我的魚！」小柔也大叫：「不……是我的魚！」	聽到：小鰭 看小柔緊緊抓住釣竿小柔也大叫 不 是我的魚
-0.82	voice/vd8c8b3f45d.mp3	應該是：這次的目標是：疵，刺蝟的疵。	聽到：這次的目標是 撕 刺尾的撕
-0.82	voice/va65e736192.mp3	應該是：吃剩的飯，要丟到廚餘	聽到：吃剩的飯 要丟到市
-0.82	voice/v6bd4d93abc.mp3	應該是：小熊娃娃，10顆星星	聽到：小熊娃娃 十顆星星
-0.82	voice/v08955562ad.mp3	應該是：準備停下來，這樣才安全	聽到：准备停下来这样
-0.82	voice/v31b589636f.mp3	應該是：紅色加白色，會變成什麼顏色？	聽到：紅色加白色會變成白色
-0.82	voice/v9682107762.mp3	應該是：媽媽買給我一頂亮藍色的帽子。	聽到：媽媽買給我一定亮藍
-0.82	voice/v6a5e64b2a7.mp3	應該是：數字可以用手指頭一起數	聽到：嗯,數字可以用手指頭一切
-0.82	voice/vdc7a4eed88.mp3	應該是：爸爸買給哥哥一副酷酷的眼鏡。	聽到：爸爸買給哥哥一副褲
-0.82	voice/vca1c75cc40.mp3	應該是：藍色加黃色會變成綠色	聽到：藍色加黃色會變
-0.82	voice/v97c0ce4a93.mp3	應該是：我們排好隊，一個一個走上公車。	聽到：我們排好隊 一個一個
-0.82	voice/v24262cb1ed.mp3	應該是：把時鐘撥到十點半	聽到：把時鐘撥到10點半
-0.82	voice/v1875753068.mp3	應該是：短針指著十二，長針指著十二	聽到：短針指著12長針指著
-0.82	voice/v5f5c1d0a89.mp3	應該是：走錯了沒關係，退回來換一條路	聽到：走錯了沒關係退回來
-0.82	voice/ve7365083dc.mp3	應該是：這次的目標是：喝，喝水的喝。	聽到：這次的目標是喝水的內容
-0.82	voice/v0eca975f3f.mp3	應該是：亂七八糟的花，一共有幾個？	聽到：萬奇芭蕉的花一共有幾個
-0.82	voice/v2ba4697996.mp3	應該是：今天的學習時間結束囉	聽到：今天的學習時間
-0.82	voice/v7d5db55c98.mp3	應該是：好！我們一起存星星買風箏	聽到：好 我們一起存心心買風箏
-0.82	voice/v5fab398d08.mp3	應該是：爸爸開車帶我們去海邊玩沙。	聽到：大把,開車帶我們去海邊
-0.82	voice/v390c7f1b94.mp3	應該是：影子只看得到外面的形狀	聽到：因此只看得到外面的形狀
-0.82	voice/vc3ec96ca61.mp3	應該是：洗手，哪一個順序是對的？	聽到：洗手 哪一个顺势
-0.82	voice/vc22561f62a.mp3	應該是：再想想看，慢慢選	聽到：再想想看 慢慢選慢慢選
-0.82	voice/ve1131be465.mp3	應該是：紅色加黃色會變成橘色	聽到：紅色加黃色灰變
-0.82	voice/vb7edb4e229.mp3	應該是：綠燈亮了，過馬路前還要？	聽到：綠燈亮了 過馬路
-0.82	voice/va811743261.mp3	應該是：今天的學習時間，結束囉！	聽到：今天的學習時間
+0.81	voice/v6be2b765c5.mp3	應該是：新月，然後上弦月，然後滿月，然後下弦月	聽到：新月,然後上雪月,然後滿月,然後滿河月
+0.81	voice/v260a13d0a4.mp3	應該是：短針指著八和九中間，長針指著六	聽到：短針指著八和九中間長針指著八和九中間
+0.81	voice/v3826a32806.mp3	應該是：看詞語填空。讀讀看這個詞，空格裡要填哪一個字？看空格旁邊的注音找找看。	聽到：看詞與填空讀讀看這個看詞與填空看空格旁邊的注音找找看
+0.81	voice/vfe48bd2a4c.mp3	應該是：注音一共有三十七個，學會了就可以拼出好多字喔	聽到：朱雲一共有37個學會了就可以拼出
+0.81	voice/v582dc0718c.mp3	應該是：讀故事的時候，可以想想接下來會發生什麼事	聽到：读故事的时候可以想想接下来
+0.81	voice/v887500c4d1.mp3	應該是：短針指著三和四中間，長針指著六	聽到：短針指著三合四中間長針指著三合四中間
 0.82	voice/v1cffbd0b56.mp3	應該是：你今天學了十分鐘	聽到：你今天學了10分鐘
-0.83	voice/v1774614b46.mp3	應該是：一共兩個兔子！	聽到：一共2個兔子
-0.83	voice/v33994ffbb9.mp3	應該是：一共兩個葡萄！	聽到：一共2個葡萄
-0.83	voice/v919593768b.mp3	應該是：不對，這是小狗	聽到：不醉,這是小狗
-0.83	voice/va9510f835e.mp3	應該是：五個點常常排成骰子的樣子，一看就知道	聽到：五個點常常排成骰子的樣子
-0.83	voice/v18a8ffc3de.mp3	應該是：台中市，太陽餅	聽到：台中市 派洋餅
-0.83	voice/vd74d8b3ec8.mp3	應該是：四月有兒童節	聽到：4月有人同結
-0.83	voice/v3342deba8e.mp3	應該是：對，也是四點火	聽到：對 也是試點火
-0.83	voice/v3cbeb8272c.mp3	應該是：對，也是虫字旁	聽到：對,也是回字旁
-0.83	voice/v887d80a340.mp3	應該是：比長短。看看哪一枝鉛筆最長、哪一枝最短。	聽到：比長短 看看哪一支鉛筆最長
-0.83	voice/vcaebcd40cf.mp3	應該是：目標是ㄎ，可樂的ㄎ	聽到：目標可樂的他
-0.83	voice/v90988c4fbd.mp3	應該是：目標是ㄘ，刺蝟的ㄘ	聽到：目標是四位的
-0.83	voice/v0df2f9e825.mp3	應該是：目標是ㄢ，安全的ㄢ	聽到：目標安全的塔
-0.83	voice/v184a33ac83.mp3	應該是：穿上你的外套。	聽到：穿上你的外靠
-0.83	voice/v2d65110f15.mp3	應該是：一共2個大象！	聽到：一共兩個大象
-0.83	voice/v8dcf5f55d9.mp3	應該是：一共兩個小狗！	聽到：一共2個小狗
-0.83	voice/v65602bc3ac.mp3	應該是：一共兩個西瓜！	聽到：一共2個西瓜
-0.83	voice/vf62ef58f50.mp3	應該是：信要放進郵筒	聽到：杏要放進油桶
-0.83	voice/v42b8e8d792.mp3	應該是：台南市，擔仔麵	聽到：台南市 乾仔麵
-0.83	voice/v4c7c6570e7.mp3	應該是：對，也是言字旁	聽到：對,也是圓字旁
-0.83	voice/va4601c9722.mp3	應該是：小兔子愛吃紅蘿蔔，每天都吃兩根。	聽到：小兔子 爱吃红萝卜每天
-0.83	voice/vd7525b303b.mp3	應該是：摸摸你的耳朵。	聽到：我摸你的耳朵
-0.83	voice/ve2037ca58d.mp3	應該是：牙齒，可以咬食物	聽到：可以咬食物
-0.83	voice/vb581b308eb.mp3	應該是：目標是ㄐ，雞蛋的ㄐ	聽到：目標雞雞蛋的
-0.83	voice/v376b4193b5.mp3	應該是：眼睛看車子，等車子停好再走。小朋友個子小，司機不一定看得到。不要以為舉手就安全，最重要的是自己眼睛看清楚車子	聽到：眼睛看车子 等车子停好再走小朋友个子小 司机不一定看得到不要以为举手就安全
-0.83	voice/vf09d0bc6bc.mp3	應該是：開車和騎車的人。	聽到：开车和骑车
-0.83	voice/v66fe5bc855.mp3	應該是：餅乾，2顆星星	聽到：餅乾 兩顆星星
-0.83	voice/v01a6ebaa31.mp3	應該是：騎滑板車要戴？	聽到：奇花版特藥袋
+0.82	voice/vc3ec96ca61.mp3	應該是：洗手，哪一個順序是對的？	聽到：洗手 哪一个顺势
+0.82	voice/v08955562ad.mp3	應該是：準備停下來，這樣才安全	聽到：准备停下来这样
+0.82	voice/v5fab398d08.mp3	應該是：爸爸開車帶我們去海邊玩沙。	聽到：大把,開車帶我們去海邊
+0.82	voice/v88130de9cb.mp3	應該是：哪一個是七點二十分？	聽到：哪一个是7.20分
+0.82	voice/v163431411b.mp3	應該是：目標是特，兔子的特	聽到：目標是兔 兔子的特殊
+0.82	voice/vd20574e4e9.mp3	應該是：這次的目標是：ㄍ，哥哥的ㄍ。	聽到：這次的目標歌哥哥
+0.82	voice/v390c7f1b94.mp3	應該是：影子只看得到外面的形狀	聽到：因此只看得到外面的形狀
+0.82	voice/va2804003d5.mp3	應該是：刷牙、洗手、起床…每件事都有順序，空格是哪一步？	聽到：刷牙、洗手、洗爽蟲每件事都有順序碰格是哪一步
+0.82	voice/v4869200bf4.mp3	應該是：小雞和蘋果，一共有幾個？	聽到：小七和平和蘋果一共有幾個
+0.82	voice/vb7edb4e229.mp3	應該是：綠燈亮了，過馬路前還要？	聽到：綠燈亮了 過馬路
+0.82	voice/vca1c75cc40.mp3	應該是：藍色加黃色會變成綠色	聽到：藍色加黃色會變
+0.82	voice/v19a3b0260e.mp3	應該是：小奇和小柔緊緊抓住釣竿。小奇大叫：「我的魚！」小柔也大叫：「不……是我的魚！」	聽到：小鰭 看小柔緊緊抓住釣竿小柔也大叫不 是我的魚
+0.82	voice/v5a158a5d7e.mp3	應該是：二個五元，就是十元	聽到：2个5元,就是10元
+0.82	voice/v2ba4697996.mp3	應該是：今天的學習時間結束囉	聽到：今天的学习时间
+0.82	voice/vc22561f62a.mp3	應該是：再想想看，慢慢選	聽到：再想想看 慢慢選慢慢選
+0.82	voice/va65e736192.mp3	應該是：吃剩的飯，要丟到廚餘	聽到：吃剩的飯 要丟到市
+0.82	voice/vb2b596c683.mp3	應該是：哪一個是九點二十分？	聽到：哪一個是9.20分
+0.82	voice/v6bd4d93abc.mp3	應該是：小熊娃娃，10顆星星	聽到：小熊娃娃,十顆星星
+0.82	voice/vc4ed7015ed.mp3	應該是：戴安全帽，這樣才安全	聽到：戴安全帽 降彩安全
+0.82	voice/v0901779a5b.mp3	應該是：星星比蘋果多幾個？	聽到：星星比蘋果還多一個
+0.82	voice/v7d5db55c98.mp3	應該是：好！我們一起存星星買風箏	聽到：好,我們一起存心心買風箏
+0.82	voice/v31b589636f.mp3	應該是：紅色加白色，會變成什麼顏色？	聽到：紅色加白色會變成白色
+0.82	voice/v5f5c1d0a89.mp3	應該是：走錯了沒關係，退回來換一條路	聽到：走錯了沒關係退回來
+0.82	voice/ve7365083dc.mp3	應該是：這次的目標是：喝，喝水的喝。	聽到：這次的目標是 喝水的內容
+0.82	voice/v24262cb1ed.mp3	應該是：把時鐘撥到十點半	聽到：把時鐘撥到10點半
+0.82	voice/v6a5e64b2a7.mp3	應該是：數字可以用手指頭一起數	聽到：嗯,數字可以用手指頭一切
+0.82	voice/ve1131be465.mp3	應該是：紅色加黃色會變成橘色	聽到：紅色加黃色灰變
+0.82	voice/v35f6ef6dea.mp3	應該是：這次的目標是：科，可樂的科。	聽到：这次的目标是 蚵 可乐的蚵
+0.82	voice/v0eca975f3f.mp3	應該是：亂七八糟的花，一共有幾個？	聽到：萬奇芭蕉的花一共有幾個
+0.82	voice/v9682107762.mp3	應該是：媽媽買給我一頂亮藍色的帽子。	聽到：媽媽買給我一定亮藍
+0.82	voice/v1875753068.mp3	應該是：短針指著十二，長針指著十二	聽到：短針指著12長針指著
+0.82	voice/va811743261.mp3	應該是：今天的學習時間，結束囉！	聽到：今天的學習時間
+0.82	voice/v3f02edf036.mp3	應該是：太陽眼鏡，10顆星星	聽到：太陽眼鏡 十顆星星
+0.82	voice/vdc7a4eed88.mp3	應該是：爸爸買給哥哥一副酷酷的眼鏡。	聽到：爸爸買給哥哥一副褲
+0.82	voice/vd8c8b3f45d.mp3	應該是：這次的目標是：疵，刺蝟的疵。	聽到：這次的目標是撕 刺尾的撕
 0.83	voice/v808be09ddf.mp3	應該是：一共兩個小貓！	聽到：一共2個小貓
 0.83	voice/vb5a4a0fe33.mp3	應該是：再點一次開始	聽到：再頂一次開始
 0.83	voice/v61968ce6a9.mp3	應該是：哪一個是四聲？	聽到：哪一個是四神?
-0.83	voice/vfbb39d9451.mp3	應該是：哪一個比較小？	聽到：哪一個比較少
-0.83	voice/v93db05e93a.mp3	應該是：好！我們一起存星星買紳士帽	聽到：好,我們一起存心心買身世貿
+0.83	voice/v9d83a0603a.mp3	應該是：哪一個是手臂？	聽到：每一個是手臂
+0.83	voice/v0d40992c80.mp3	應該是：喔，原來只是水井。我不怕。	聽到：哦,原來,只是水井,我不怕,不愁憂鬱。
+0.83	voice/v887d80a340.mp3	應該是：比長短。看看哪一枝鉛筆最長、哪一枝最短。	聽到：比長短 看看哪一支鉛筆最長
+0.83	voice/v764e74b321.mp3	應該是：這次的目標是：思，四個的思。	聽到：這次的目標是44個的目標是
+0.83	voice/v66fe5bc855.mp3	應該是：餅乾，2顆星星	聽到：餅乾 兩顆星星
+0.83	voice/ve8d1ed17fa.mp3	應該是：一共1個小狗！	聽到：一共一個小果
+0.83	voice/ve0b8add4a0.mp3	應該是：一共2個兔子！	聽到：一共兩個兔子
+0.83	voice/v1774614b46.mp3	應該是：一共兩個兔子！	聽到：一共2個兔子
+0.83	voice/v33994ffbb9.mp3	應該是：一共兩個葡萄！	聽到：一共2個葡萄
+0.83	voice/vbe6b1287ab.mp3	應該是：哪一個是兩點？	聽到：哪一个是2点
+0.83	voice/v4f8298d501.mp3	應該是：對，也是兩點水	聽到：對 也是兩邊水
+0.83	voice/ve05a62b200.mp3	應該是：心情小偵探。看看表情、想想事情，猜猜是什麼心情。	聽到：心情 小偵探 看看表情 起猜是什麼心情
+0.83	voice/vf49652d979.mp3	應該是：用跑的衝過去	聽到：用好的沖過去
+0.83	voice/v184a33ac83.mp3	應該是：穿上你的外套。	聽到：穿上你的外靠
+0.83	voice/v2edbb50c9c.mp3	應該是：翻翻樂。一次翻兩張卡片，記住每張的位置，找出一樣的兩張！	聽到：翻翻了,一次翻兩張卡片記住每張的位置
+0.83	voice/v674d02f7bc.mp3	應該是：一共2個小狗！	聽到：一共2個小拱
+0.83	voice/v8dcf5f55d9.mp3	應該是：一共兩個小狗！	聽到：一共2個小狗
+0.83	voice/v65602bc3ac.mp3	應該是：一共兩個西瓜！	聽到：一共2個西瓜
+0.83	voice/vd43d3d8401.mp3	應該是：不對，這是公車	聽到：不對 致是公車
+0.83	voice/v19c0cbc791.mp3	應該是：對了，是紅蘿蔔！	聽到：醉了是紅蘿蔔
+0.83	voice/ve066ebac8c.mp3	應該是：行人綠燈亮了，走在斑馬線上，還要做什麼？	聽到：行人綠燈亮了走在斑馬線上
+0.83	voice/v8ae72d0ef8.mp3	應該是：這次的目標是：玻，爸爸的玻。	聽到：這一次的目標是 撥爸爸的髮型
+0.83	voice/v3f2b8fbfa2.mp3	應該是：一共4個小狗！	聽到：一共四個小拱
+0.83	voice/vbbbb03bd6a.mp3	應該是：一共八個獅子！	聽到：一共搭个狮子
+0.83	voice/v919593768b.mp3	應該是：不對，這是小狗	聽到：不醉,這是小狗
+0.83	voice/vb35837d92e.mp3	應該是：事情有先後順序，空格裡是哪一個？	聽到：事情有先後的順序和理由是哪一個?
+0.83	voice/v1331aa3456.mp3	應該是：對了，一樣是烏龜！	聽到：一樣是烏龜
+0.83	voice/va1c1fff65a.mp3	應該是：對了，是橢圓形！	聽到：對了,是圖圓形
+0.83	voice/vddb15d4777.mp3	應該是：我會幫別人的忙。	聽到：我會幫別人
+0.83	voice/vda008a5a02.mp3	應該是：書包上有什麼？	聽到：鼠膀上有什麼
+0.83	voice/vc1caa2bb4e.mp3	應該是：有七個正方形	聽到：有漆的正方形
+0.83	voice/v1fa12546ae.mp3	應該是：目標是ㄍ，哥哥的ㄍ	聽到：目標格格的他
+0.83	voice/v46778c53f9.mp3	應該是：蘋果，2顆星星	聽到：蘋果兩顆星星
+0.83	voice/vf9e83f48fc.mp3	應該是：這個字怎麼唸？	聽到：这个四怎么念
+0.83	voice/vfa7174595d.mp3	應該是：開車和騎車的人	聽到：开车和骑车
+0.83	voice/v01a6ebaa31.mp3	應該是：騎滑板車要戴？	聽到：奇花版特藥袋
+0.83	voice/v0b1b826046.mp3	應該是：一共兩個草莓！	聽到：一共2個草莓
+0.83	voice/v6933be3312.mp3	應該是：不對，這是糖果	聽到：不對,這是糖補
+0.83	voice/v42b8e8d792.mp3	應該是：台南市，擔仔麵	聽到：台南市 乾仔麵
+0.83	voice/vafd75bb6c0.mp3	應該是：哪一枝鉛筆最長？	聽到：拿一支鉛筆
 0.83	voice/v5d117928b9.mp3	應該是：對，也是寶蓋頭	聽到：對 也是寶蓋童
 0.83	voice/v57529fe1bc.mp3	應該是：對，也是穴字頭	聽到：對也是碎字頭
 0.83	voice/vd9d26a0d64.mp3	應該是：對，也是足字旁	聽到：對,也是竹字旁
-0.83	voice/vdded91e356.mp3	應該是：暫時休息一下。現在不能操作，休息一分鐘。	聽到：暫時休息一下 現在不能操作
-0.83	voice/vb1a5922fe2.mp3	應該是：請爸爸媽媽先幫你新增小朋友喔	聽到：請爸爸媽媽先幫你新增
-0.83	voice/vbc6a6c29fa.mp3	應該是：一共2個小鳥！	聽到：一共两个小鸟
-0.83	voice/vbbbb03bd6a.mp3	應該是：一共八個獅子！	聽到：一共搭个狮子
-0.83	voice/v3cab01f94b.mp3	應該是：哪一張是小動物在樹的裡面？	聽到：哪一張至少動物在鼠的裡面
-0.83	voice/vf6e2e54024.mp3	應該是：對，也是竹字頭	聽到：肺也是竹字頭
-0.83	voice/vfb225b2185.mp3	應該是：就算是綠燈，還是可能有車子轉彎開過來，所以走斑馬線時也要一直左右看	聽到：就算是綠燈,還是可能有車子轉彎開過所以走斑馬線
-0.83	voice/v0edb243195.mp3	應該是：短針指著十一，長針指著十二	聽到：短針,指著11,長針指著12
-0.83	voice/vf9e83f48fc.mp3	應該是：這個字怎麼唸？	聽到：这个四怎么念?
-0.83	voice/v239ce0ddf2.mp3	應該是：金門縣，風獅爺	聽到：基门县 封施业
-0.83	voice/v674d02f7bc.mp3	應該是：一共2個小狗！	聽到：一共2個小拱
-0.83	voice/v8a7b2819c5.mp3	應該是：一共七個青蛙！	聽到：一共7個蜻蜓
-0.83	voice/vbe6b1287ab.mp3	應該是：哪一個是兩點？	聽到：哪一个是2点
-0.83	voice/v9d83a0603a.mp3	應該是：哪一個是手臂？	聽到：每一個是手臂
-0.83	voice/v0b317e0c32.mp3	應該是：對了，是獅子！吼	聽到：對了,是十子,紅
-0.83	voice/va74dacd2e9.mp3	應該是：對，也是女字旁	聽到：对,也是语字旁
-0.83	voice/vd1e392ddec.mp3	應該是：對，也是豎心旁	聽到：對 也是樹星旁
-0.83	voice/v2edbb50c9c.mp3	應該是：翻翻樂。一次翻兩張卡片，記住每張的位置，找出一樣的兩張！	聽到：翻翻了,一次翻兩張卡片記住每張的位置
-0.83	voice/vbfb5bbe8d5.mp3	應該是：長方形在哪裡？	聽到：長方 琴在哪裡
-0.83	voice/vd43d3d8401.mp3	應該是：不對，這是公車	聽到：不對 致是公車
-0.83	voice/v8a072d1896.mp3	應該是：不對，這是太陽	聽到：不對姿勢太陽
-0.83	voice/v0611a31dd7.mp3	應該是：可是有時候媽媽會說：「拜託，不要幫我！」	聽到：可是有時候媽媽會說,拜託,不會嗎?
-0.83	voice/vafd75bb6c0.mp3	應該是：哪一枝鉛筆最長？	聽到：拿一支鉛筆
-0.83	voice/v188dddfaff.mp3	應該是：對了，是長頸鹿！	聽到：對 這是長頸鹿
-0.83	voice/v4232691c00.mp3	應該是：對，也是火字旁	聽到：對,也是火炙龐
-0.83	voice/v0872459cfc.mp3	應該是：對，也是絞絲旁	聽到：對 也是腳屍旁
-0.83	voice/v95ec22b757.mp3	應該是：小朋友去上學	聽到：小公友去上學
+0.83	voice/va4601c9722.mp3	應該是：小兔子愛吃紅蘿蔔，每天都吃兩根。	聽到：小兔子 爱吃红萝卜每天
 0.83	voice/ve6d7762fc0.mp3	應該是：我吃兩根香蕉。	聽到：5.吃两根香蕉
 0.83	voice/v33d684b282.mp3	應該是：手套戴在手上	聽到：手炮戴在手上
-0.83	voice/v3f2b8fbfa2.mp3	應該是：一共4個小狗！	聽到：一共四個小拱
-0.83	voice/v014e51a532.mp3	應該是：一共兩個麵包！	聽到：一共2個麵包
-0.83	voice/v3da71a2d63.mp3	應該是：一共有幾個小雞？	聽到：一共有幾個
-0.83	voice/vfd68d9d5c2.mp3	應該是：企鵝住在南極	聽到：汽油 住在南極
-0.83	voice/v0d40992c80.mp3	應該是：喔，原來只是水井。我不怕。	聽到：哦,原來,只是水井,我不怕,不愁憂鬱。
-0.83	voice/v4021285800.mp3	應該是：在椅子的裡面	聽到：在一直的里面
-0.83	voice/v19c0cbc791.mp3	應該是：對了，是紅蘿蔔！	聽到：醉了是紅蘿蔔
-0.83	voice/vc1caa2bb4e.mp3	應該是：有七個正方形	聽到：有漆的正方形
-0.83	voice/ve066ebac8c.mp3	應該是：行人綠燈亮了，走在斑馬線上，還要做什麼？	聽到：行人綠燈亮了走在斑馬線上
-0.83	voice/ve2d7a61058.mp3	應該是：連江縣，藍眼淚	聽到：連張線 藍眼淚
-0.83	voice/v4960f0dd10.mp3	應該是：一共兩個橘子！	聽到：一共2個橘子
-0.83	voice/va42211c088.mp3	應該是：一共兩個香蕉！	聽到：一共2個香蕉
-0.83	voice/v4df90aff93.mp3	應該是：不對，這是恐龍	聽到：不對,就是恐龍
-0.83	voice/v2fc3aa2e72.mp3	應該是：不對，這是獅子	聽到：不對,這是隻子
-0.83	voice/v2b097c5ca6.mp3	應該是：不對，這是飛機	聽到：不對,就是飛機
-0.83	voice/v78a36f771d.mp3	應該是：亂七八糟的瓢蟲，一共有幾個？	聽到：泛七八糟的票惠一共有几个
-0.83	voice/v4f8298d501.mp3	應該是：對，也是兩點水	聽到：對,也是兩邊水
-0.83	voice/vddb15d4777.mp3	應該是：我會幫別人的忙。	聽到：我會幫別人
-0.83	voice/vf49652d979.mp3	應該是：用跑的衝過去	聽到：用好的沖過去
-0.83	voice/va823004910.mp3	應該是：空格裡是多少？	聽到：共隔離是多少
-0.83	voice/v290c83e30d.mp3	應該是：舌頭，可以嚐味道	聽到：可以嘗味道
-0.83	voice/v46778c53f9.mp3	應該是：蘋果，2顆星星	聽到：蘋果兩顆星星
-0.83	voice/v17f27ef0c4.mp3	應該是：要用10顆星星買太陽眼鏡嗎？	聽到：要用十顆星星買太陽眼鏡
-0.83	voice/ve8d1ed17fa.mp3	應該是：一共1個小狗！	聽到：一共一個小果
-0.83	voice/ve0b8add4a0.mp3	應該是：一共2個兔子！	聽到：一共兩個兔子
+0.83	voice/vd7525b303b.mp3	應該是：摸摸你的耳朵。	聽到：我摸你的耳朵
+0.83	voice/v4f7c2c1d84.mp3	應該是：松鼠愛吃堅果	聽到：松鼠愛吃金果
+0.83	voice/ve2037ca58d.mp3	應該是：牙齒，可以咬食物	聽到：可以咬食物
+0.83	voice/vb581b308eb.mp3	應該是：目標是ㄐ，雞蛋的ㄐ	聽到：目標雞雞蛋的
+0.83	voice/v2d65110f15.mp3	應該是：一共2個大象！	聽到：一共兩個大象
 0.83	voice/v7eb8395659.mp3	應該是：一共一個小狗！	聽到：一共一個小粿
 0.83	voice/v3cff24aba3.mp3	應該是：一共兩個大象！	聽到：一共2個大象
 0.83	voice/v954274e780.mp3	應該是：一共兩個蘋果！	聽到：一共2個蘋果
 0.83	voice/v031854883f.mp3	應該是：一共四個小貓！	聽到：一棟四個小貓
-0.83	voice/v1331aa3456.mp3	應該是：對了，一樣是烏龜！	聽到：一樣是烏龜
-0.83	voice/va1c1fff65a.mp3	應該是：對了，是橢圓形！	聽到：對了,是圖圓形
-0.83	voice/ve05a62b200.mp3	應該是：心情小偵探。看看表情、想想事情，猜猜是什麼心情。	聽到：心情 小偵探 看看表情 起猜是什麼心情
-0.83	voice/vfa7174595d.mp3	應該是：開車和騎車的人	聽到：开车和骑车
-0.83	voice/v0b1b826046.mp3	應該是：一共兩個草莓！	聽到：一共2個草莓
-0.83	voice/v6933be3312.mp3	應該是：不對，這是糖果	聽到：不對,這是糖補
+0.83	voice/v4df90aff93.mp3	應該是：不對，這是恐龍	聽到：不對,就是恐龍
+0.83	voice/va9510f835e.mp3	應該是：五個點常常排成骰子的樣子，一看就知道	聽到：五個點常常排成骰子的樣子
+0.83	voice/vfd68d9d5c2.mp3	應該是：企鵝住在南極	聽到：企鵝 住在蘭吉
+0.83	voice/vf6e2e54024.mp3	應該是：對，也是竹字頭	聽到：肺也是竹字頭
+0.83	voice/v7b04268cf0.mp3	應該是：教師節在幾月？	聽到：小師姐在幾月
+0.83	voice/v17f27ef0c4.mp3	應該是：要用10顆星星買太陽眼鏡嗎？	聽到：要用十顆星星買太陽眼鏡
+0.83	voice/v2fc3aa2e72.mp3	應該是：不對，這是獅子	聽到：不對,這是隻子
+0.83	voice/v0b317e0c32.mp3	應該是：對了，是獅子！吼	聽到：對了,是十子,紅
+0.83	voice/va74dacd2e9.mp3	應該是：對，也是女字旁	聽到：对,也是语字旁
+0.83	voice/vd1e392ddec.mp3	應該是：對，也是豎心旁	聽到：對 也是樹星旁
+0.83	voice/vfb225b2185.mp3	應該是：就算是綠燈，還是可能有車子轉彎開過來，所以走斑馬線時也要一直左右看	聽到：就算是綠燈還是可能有車子轉彎開過所以走斑馬線
+0.83	voice/vbc6a6c29fa.mp3	應該是：一共2個小鳥！	聽到：一共两个小鸟
+0.83	voice/v4960f0dd10.mp3	應該是：一共兩個橘子！	聽到：一共2個橘子
+0.83	voice/va42211c088.mp3	應該是：一共兩個香蕉！	聽到：一共2個香蕉
+0.83	voice/v78a36f771d.mp3	應該是：亂七八糟的瓢蟲，一共有幾個？	聽到：泛七八糟的票汇一共有幾個
+0.83	voice/v0611a31dd7.mp3	應該是：可是有時候媽媽會說：「拜託，不要幫我！」	聽到：可是有時候媽媽會說,拜託,不會嗎?
 0.83	voice/vf1b314c34a.mp3	應該是：哪一個是二聲？	聽到：哪一個是二身
-0.83	voice/v8d18fec47f.mp3	應該是：對，也是王字旁	聽到：對,也是王自鵬
-0.83	voice/vda008a5a02.mp3	應該是：書包上有什麼？	聽到：鼠膀上有什麼
-0.83	voice/v4f7c2c1d84.mp3	應該是：松鼠愛吃堅果	聽到：松鼠愛吃金果
-0.83	voice/v1fa12546ae.mp3	應該是：目標是ㄍ，哥哥的ㄍ	聽到：目標格格的他
-0.83	voice/v5163f37b5d.mp3	應該是：跟著注音表的順序，看每個注音怎麼寫、一共幾筆。	聽到：跟着注音表的顺序看每个注音怎么写
-0.84	voice/vd41325479d.mp3	應該是：這次的目標是：烏，烏龜的烏。	聽到：這次的目標是污污
-0.84	voice/v3c4678471d.mp3	應該是：你今天學了二十二分鐘	聽到：你今天學的22分鐘
-0.84	voice/v5f7e8679d9.mp3	應該是：拼音的時候，先念前面，再接後面，快快連起來	聽到：拼音的时候,先念前面,再接后面。
-0.84	voice/v806a4104be.mp3	應該是：要用2顆星星買餅乾嗎？	聽到：要用2顆星星來餅乾
-0.84	voice/v0b86d5c756.mp3	應該是：太魯閣有很高很高的大理石峽谷，河水從山的中間流過去。	聽到：派儒閣有很高很高的大理石峽谷河水從山的中間
-0.84	voice/v88c9b3702c.mp3	應該是：睡覺前，哪一個順序是對的？	聽到：睡覺前哪一個順序
-0.84	voice/v17ae97ee2c.mp3	應該是：這次的目標是：ㄛ，喔喔叫的ㄛ。	聽到：這次的目標是歐角的
-0.84	voice/v1b856210d9.mp3	應該是：第一次上台表演，臉紅紅的，會有什麼感覺？	聽到：第一次上台表演臉紅紅的人會有
-0.84	voice/va0006b8b17.mp3	應該是：你今天學了五十二分鐘	聽到：已今天學了52分鐘
-0.84	voice/v4dd4e472a3.mp3	應該是：媽媽說：「過馬路要走斑馬線。」	聽到：媽媽說過馬路要走
-0.84	voice/v6e8013d089.mp3	應該是：過馬路，哪一個順序是對的？	聽到：过马路 哪一个顺序
-0.84	voice/vc9b64ff92f.mp3	應該是：你今天學了四十八分鐘	聽到：你今天學的48分鐘
-0.84	voice/v102a89570f.mp3	應該是：這次的目標是：資，字典的資。	聽到：這次的目標是資點
-0.84	voice/ve8d0e27f9a.mp3	應該是：這次的目標是：詩，獅子的詩。	聽到：這次的目標是食子
-0.84	voice/v4240777b15.mp3	應該是：要用2顆星星買蘋果嗎？	聽到：要用两颗星星买苹果
+0.83	voice/vfbb39d9451.mp3	應該是：哪一個比較小？	聽到：哪一個比較少
+0.83	voice/v93db05e93a.mp3	應該是：好！我們一起存星星買紳士帽	聽到：好,我們一起存心心買身世貿
+0.83	voice/v3342deba8e.mp3	應該是：對，也是四點火	聽到：對 也是試點火
+0.83	voice/v3cbeb8272c.mp3	應該是：對，也是虫字旁	聽到：對,也是回字旁
+0.83	voice/v95ec22b757.mp3	應該是：小朋友去上學	聽到：小公友去上學
+0.83	voice/v0edb243195.mp3	應該是：短針指著十一，長針指著十二	聽到：短針,指著11,長針指著12
+0.83	voice/va823004910.mp3	應該是：空格裡是多少？	聽到：共隔離是多少
+0.83	voice/v290c83e30d.mp3	應該是：舌頭，可以嚐味道	聽到：可以嘗味道
+0.83	voice/ve2d7a61058.mp3	應該是：連江縣，藍眼淚	聽到：連張線 藍眼淚
+0.83	voice/v014e51a532.mp3	應該是：一共兩個麵包！	聽到：一共2個麵包
+0.83	voice/v3da71a2d63.mp3	應該是：一共有幾個小雞？	聽到：一共有幾個
+0.83	voice/v2b097c5ca6.mp3	應該是：不對，這是飛機	聽到：不對,就是飛機
+0.83	voice/vf62ef58f50.mp3	應該是：信要放進郵筒	聽到：杏要放進油桶
+0.83	voice/v18a8ffc3de.mp3	應該是：台中市，太陽餅	聽到：台中市 派洋餅
+0.83	voice/v3cab01f94b.mp3	應該是：哪一張是小動物在樹的裡面？	聽到：哪一張至少動物在鼠的裡面
+0.83	voice/vd74d8b3ec8.mp3	應該是：四月有兒童節	聽到：4月有人同結
+0.83	voice/v4021285800.mp3	應該是：在椅子的裡面	聽到：在一直的里面
+0.83	voice/v4c7c6570e7.mp3	應該是：對，也是言字旁	聽到：對,也是圓字旁
+0.83	voice/vcaebcd40cf.mp3	應該是：目標是ㄎ，可樂的ㄎ	聽到：目標可樂的他
+0.83	voice/v90988c4fbd.mp3	應該是：目標是ㄘ，刺蝟的ㄘ	聽到：目標是四位的
+0.83	voice/v0df2f9e825.mp3	應該是：目標是ㄢ，安全的ㄢ	聽到：目標安全的塔
+0.83	voice/v239ce0ddf2.mp3	應該是：金門縣，風獅爺	聽到：基门县 封施业
+0.83	voice/vbfb5bbe8d5.mp3	應該是：長方形在哪裡？	聽到：長方 琴在哪裡
+0.83	voice/vf09d0bc6bc.mp3	應該是：開車和騎車的人。	聽到：开车和骑车
+0.83	voice/v8a7b2819c5.mp3	應該是：一共七個青蛙！	聽到：一共7個蜻蜓
+0.83	voice/v8a072d1896.mp3	應該是：不對，這是太陽	聽到：不對姿勢太陽
+0.83	voice/v188dddfaff.mp3	應該是：對了，是長頸鹿！	聽到：對 這是長頸鹿
+0.83	voice/v0872459cfc.mp3	應該是：對，也是絞絲旁	聽到：對 也是腳屍旁
+0.83	voice/vb1a5922fe2.mp3	應該是：請爸爸媽媽先幫你新增小朋友喔	聽到：請爸爸媽媽先幫你新增
 0.84	voice/vaeb6c15a3a.mp3	應該是：你今天學了七十二分鐘	聽到：你今天學的72分鐘
 0.84	voice/v1c4c2dbbee.mp3	應該是：你今天學了四十六分鐘	聽到：你今天學的46分鐘
 0.84	voice/v90ea953c27.mp3	應該是：你今天拿到十顆星星	聽到：你今天拿到10顆星星
+0.84	voice/v4dd4e472a3.mp3	應該是：媽媽說：「過馬路要走斑馬線。」	聽到：妈妈说过马路要走
+0.84	voice/v17ae97ee2c.mp3	應該是：這次的目標是：ㄛ，喔喔叫的ㄛ。	聽到：這次的目標是歐角的
+0.84	voice/v2ac109f231.mp3	應該是：這次的目標是：知，蜘蛛的知。	聽到：這次的目標是蜘蛛
+0.84	voice/v1426409ee6.mp3	應該是：哪一個是九點二十五分？	聽到：哪一个是9.25的分
+0.84	voice/v88c9b3702c.mp3	應該是：睡覺前，哪一個順序是對的？	聽到：睡覺前哪一個順序
+0.84	voice/v6e8013d089.mp3	應該是：過馬路，哪一個順序是對的？	聽到：过马路 哪一个顺序
+0.84	voice/v1b856210d9.mp3	應該是：第一次上台表演，臉紅紅的，會有什麼感覺？	聽到：第一次上台表演臉紅紅的人會有
+0.84	voice/v56746851e8.mp3	應該是：這次的目標是：佛，飛機的佛。	聽到：这次的目标是佛佛
+0.84	voice/v86e1b3c4e9.mp3	應該是：你今天學了四十二分鐘	聽到：已今天學了42分鐘
+0.84	voice/v860226c091.mp3	應該是：在平溪，大家會在天燈上寫願望，再放到天空。	聽到：在平息,大家會在天燈上寫願望
+0.84	voice/v95d0dc89b8.mp3	應該是：寶特瓶要先倒乾淨，再回收	聽到：保特瓶要先倒乾淨
+0.84	voice/va0006b8b17.mp3	應該是：你今天學了五十二分鐘	聽到：已今天學了52分鐘
+0.84	voice/v806a4104be.mp3	應該是：要用2顆星星買餅乾嗎？	聽到：要用2顆星星來餅乾
+0.84	voice/v0faff4261a.mp3	應該是：哪一個是四點二十五分？	聽到：哪一個是4.25平分
+0.84	voice/v0b86d5c756.mp3	應該是：太魯閣有很高很高的大理石峽谷，河水從山的中間流過去。	聽到：派儒閣有很高很高的大理石峽谷河水從山的中間
+0.84	voice/v5f7e8679d9.mp3	應該是：拼音的時候，先念前面，再接後面，快快連起來	聽到：拼音的时候,先念前面,再接后面
+0.84	voice/v3c4678471d.mp3	應該是：你今天學了二十二分鐘	聽到：你今天學的22分鐘
+0.84	voice/v4240777b15.mp3	應該是：要用2顆星星買蘋果嗎？	聽到：要用两颗星星买苹果
+0.84	voice/v52dea5e59b.mp3	應該是：過馬路的時候，怎樣才安全？	聽到：过马路的时候,怎样
+0.84	voice/vc9b64ff92f.mp3	應該是：你今天學了四十八分鐘	聽到：你今天學的48分鐘
 0.84	voice/v220dff8439.mp3	應該是：寫字要先橫後豎，先撇後捺	聽到：写字要先横 后竖先
-0.84	voice/vaec485eb81.mp3	應該是：小米看到他們扛著釣竿走過來。「我們要去池塘抓魚，小米，你要一起來嗎？」	聽到：小米看到他們扛著釣竿走過來我們要去池塘抓魚
-0.84	voice/v56746851e8.mp3	應該是：這次的目標是：佛，飛機的佛。	聽到：這次的目標是 佛佛
