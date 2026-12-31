@@ -2369,7 +2369,8 @@ function startGame(id){if(!FREEG.has(id)&&sDone(subj))return sBlocked(subj);if(s
  begin()}
 function begin(){const p=P();p.seen=p.seen||{};p.seen[G.g.id]=(p.seen[G.g.id]||0)+1;save();G.last=Date.now();
  if(G.g.custom)return show(G.g.custom);if(G.g.story){G.sid=null;G.sp=0;return show('story')}nextQ()}
-function introSay(){const r=RULES[G.g.id]||['',''];return G.g.id==='mole'?[[`這次的目標是：${zySay(G.target)}。`],['看到它從洞裡跳出來，就趕快打它！'],['打錯不會扣分，二十秒內，打越多越好！']]:[[`${G.g.n}。${r[0]}`]]}
+function introSay(){const r=RULES[G.g.id]||['',''];/* 打地鼠：注音本身用教育部真人錄音、例詞用兩三個字的詞，中間停一下（整句「這次的目標是：特，兔子的特」語音常唸壞，「兔子的」這種三字片段也常唸不清楚） */
+ return G.g.id==='mole'?[['這次的目標是',0,1],[G.target,0,1],[ZYEX[G.target]||'',0,1],[G.target,0,1],['看到它從洞裡跳出來，就趕快打它！'],['打錯不會扣分。'],['二十秒內，打越多越好！']].filter(x=>x[0]):[[`${G.g.n}。${r[0]}`]]}
 V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole=g.id==='mole';
  return `${top(g.n,'subj',0)}
  <div class="card intro" style="--hc:${s.c}">
