@@ -28,6 +28,9 @@ if os.environ.get('ALL') != 'yes':
 if os.environ.get('SUSPECT') == 'yes':  # 只重聽上次可疑的（用比較準的模型再確認一次）
     sus = {l.split('\t')[2][4:] for l in open('voice/_check_zh.txt', encoding='utf-8').readlines()[1:] if l.count('\t') >= 2}
     keys = [k for k in keys if k in sus]
+if os.environ.get('USED') == 'yes':  # 只聽 App 實際會播的片段（tests/check_voicecov.py 產生 voice/_used.txt）
+    used = set(open('voice/_used.txt', encoding='utf-8').read().split('\n'))
+    keys = [k for k in keys if k in used]
 k, n = (int(x) for x in os.environ.get('SHARD', '0/1').split('/'))
 keys = keys[k::n]
 judge = Judge()
@@ -36,7 +39,7 @@ for i, t in enumerate(keys, 1):
     f = man[t].split('?')[0]
     if not os.path.exists(f) or not judge.han(t):
         continue
-    r, heard = judge.score(f, t)
+    r, heard = judge.score(f, t, strict=True)
     out.write(f'{r:.2f}\t{f}\t{t}\t{heard}\t{judge.tone(t, heard):.2f}\n')
     out.flush()
     print(f'[{i}/{len(keys)}] {"ok" if r >= 0.85 else "??"} {r:.2f}  {t}  聽到：{heard}', flush=True)

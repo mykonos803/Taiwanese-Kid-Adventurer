@@ -133,7 +133,7 @@ def first_part(wav, out):
 def synth(t, wav):
     # 只有一兩個字時，模型常唸不出來（變成靜音）：改唸三次，再切下第一次（家長回報單字沒聲音）
     core = re.sub(r'[，。？！、\s]', '', clean(t))
-    if len(core) <= 2:
+    if len(core) <= 4:  # 三、四個字（兔子的、老虎的）也常唸不清楚，一樣唸三次切第一次
         single_inference(PROMPT_WAV, f'{mark(core)}，{mark(core)}，{mark(core)}。', '/tmp/_rep.wav', model, conv, PROMPT_TEXT)
         if first_part('/tmp/_rep.wav', wav):
             return
@@ -178,14 +178,14 @@ for n, (i, t) in enumerate(todo, 1):
             if judge is None:
                 best, best_r = out, 1.0
                 break
-            r, h = judge.score(out, t)
+            r, h = judge.score(out, t, strict=True)
             if r > best_r:
                 best, best_r, heard = out, r, h
             if r >= 0.85:
                 break
-        # 語音辨識判斷不準的不擋（仍然重做幾次挑分數最好的）：不到 8 個字的短句、
+        # 語音辨識判斷不準的不擋（仍然重做幾次挑分數最好的）：五到七個字的句子、
         # 狀聲詞（嗡嗡、哞哞）、含注音的句子——這些常常其實唸對了，是辨識聽不懂
-        trust = judge is not None and len(Judge.han(t)) >= 8 and not re.search(r'([\u4e00-\u9fff])\1', t) and not re.search(r'[\u3105-\u3129]', t)
+        trust = judge is not None and (len(Judge.han(t)) >= 8 or len(Judge.han(t)) <= 4) and not re.search(r'([\u4e00-\u9fff])\1', t) and not re.search(r'[\u3105-\u3129]', t)
         if best is None or (best_r < 0.75 and trust):
             print(f'[{n}/{len(todo)}] 不合格（做了 {tries} 次，辨識分數 {best_r:.2f}，聽到：{heard}），不存 {t}', flush=True)
             continue

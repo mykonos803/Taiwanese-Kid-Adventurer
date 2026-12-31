@@ -21,6 +21,9 @@ on:
       model:
         description: "Whisper 模型：small（快）／medium（比較準）"
         default: "small"
+      used:
+        description: "只聽 App 實際會播的片段（voice/_used.txt，yes／no）"
+        default: "no"
 
 permissions:
   contents: write
@@ -49,6 +52,7 @@ jobs:
         env:
           ALL: ${{ inputs.all }}
           SUSPECT: ${{ inputs.suspect }}
+          USED: ${{ inputs.used }}
           ASR_MODEL: ${{ inputs.model }}
           SHARD: ${{ matrix.shard }}/10
           PYTHONPATH: tools
@@ -97,7 +101,7 @@ jobs:
           if os.environ.get('FIX') == 'yes':
               # 只刪五個字以上的（太短的句子辨識不可靠）
               han = lambda t: sum('\u4e00' <= c <= '\u9fff' for c in t)
-              drop = [r for r in rows if float(r[0]) < 0.75 and han(r[2]) >= 5]
+              drop = [r for r in rows if float(r[0]) < 0.75 and (han(r[2]) >= 5 or han(r[2]) <= 4)]
               man = json.load(open('voice/manifest.json', encoding='utf-8'))
               for r in drop:
                   if os.path.exists(r[1]):

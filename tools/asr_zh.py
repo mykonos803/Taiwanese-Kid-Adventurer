@@ -5,6 +5,8 @@ BreezyVoice 偶爾會亂唸（家長聽到「久聞」「像如」），產生�
 import difflib
 import os
 import re
+import subprocess
+import tempfile
 
 from faster_whisper import WhisperModel
 from pypinyin import Style, lazy_pinyin
@@ -29,9 +31,19 @@ class Judge:
                                          vad_filter=True, vad_parameters={'min_silence_duration_ms': 300})  # 跳過停頓，不會聽到一半就停
         return ''.join(s.text for s in segs).strip()
 
-    def score(self, path, text):
-        """回傳（相似度, 聽到的文字）。太短的句子回傳 1.0（不判斷）。"""
+    def score(self, path, text, strict=False):
+        """回傳（相似度, 聽到的文字）。
+        短片段（四個字以下）單獨辨識不準：strict=True 時把同一段音檔重複三次、中間停一下再聽，
+        有上下文就準很多（「兔子的」「老虎的」這種片段之前就是這樣漏掉的）；不 strict 時短片段回傳 1.0。"""
         want = self.han(text.translate(DIG))
+        if strict and 1 <= len(want) <= 4:
+            with tempfile.TemporaryDirectory() as d:
+                rep = os.path.join(d, 'rep.wav')
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-filter_complex',
+                                '[0:a]apad=pad_dur=0.4,asplit=3[a][b][c];[a][b][c]concat=n=3:v=0:a=1', '-ar', '16000', rep], check=True)
+                heard = self.hear(rep)
+            a, b = lazy_pinyin(want * 3), lazy_pinyin(self.han(heard.translate(DIG)))
+            return difflib.SequenceMatcher(None, a, b).ratio(), heard
         heard = self.hear(path)
         if len(want) < MIN_HAN:
             return 1.0, heard
