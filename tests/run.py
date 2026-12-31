@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-CHECKS = ['static', 'ui', 'games', 'logic', 'baby', 'parent', 'contrast', 'offline', 'voice', 'voicecov']
+CHECKS = ['static', 'ui', 'games', 'logic', 'baby', 'parent', 'contrast', 'offline', 'voice', 'voicecov', 'review']
 
 
 class Report:

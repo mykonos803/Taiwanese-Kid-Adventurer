@@ -496,7 +496,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-o
 .chipx{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border-radius:14px;padding:6px 12px;font-size:16px;font-weight:800;background:rgba(255,255,255,.75);color:#3b3222}
 [data-skin=space] .chipx{background:rgba(255,255,255,.14);color:#f3f0ff}
 .feedme{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border-radius:18px;padding:8px 10px 8px 14px;background:var(--star);color:#3a2600;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.18);animation:glow 1.8s ease-in-out infinite;flex-basis:100%}
-.feedme>.i{width:34px;height:34px;flex:none}.feedme span{flex:1;display:grid;line-height:1.25}.feedme b{font-size:19px}.feedme small{font-size:15px;font-weight:700;opacity:.8}
+.feedme>.i{width:34px;height:34px;flex:none}.feedme span{flex:1;display:grid;line-height:1.25}.rvchip{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border-radius:18px;padding:8px 10px 8px 14px;background:#e3f1ff;color:#123a63;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.14);flex-basis:100%;border:2px solid #9cc8f2}
+.rvchip span{display:flex;flex-direction:column;flex:1;min-width:0}.rvchip b{font-size:19px}.rvchip small{font-size:15px;font-weight:700;opacity:.85}
+.rvchip .arr{width:44px;height:44px;border-radius:50%;background:#1d5f9e;color:#fff;display:grid;place-items:center;flex:none}.rvchip .arr .i{width:20px;height:20px}
+[data-skin=space] .rvchip{background:#1d3550;color:#e3f1ff;border-color:#3d6b99}
+.feedme b{font-size:19px}.feedme small{font-size:15px;font-weight:700;opacity:.8}
 .feedme .arr{width:44px;height:44px;border-radius:50%;background:#3a2600;color:var(--star);display:grid;place-items:center;flex:none;animation:nudge 1s ease-in-out infinite}.feedme .arr .i{width:20px;height:20px;margin-left:3px}
 .feedme:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
 @keyframes glow{50%{box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 6px rgba(255,191,31,.5)}}@keyframes nudge{50%{transform:translateX(4px)}}
@@ -2384,9 +2388,21 @@ V.intro=()=>{const g=G.g,r=RULES[g.id]||['',''],s=SUBJ.find(x=>x.id===subj),mole
 /* 錯題複習（間隔重複）：答錯的題目存起來，之後幾天的同一個遊戲裡會再出現；第一次就答對才移除 */
 /* 交通安全的錯題是以前存的（裡面還是表情符號圖），拿出來時換成畫的號誌 */
 function trfFix(q){if(q&&q.prompt&&/^交通/.test(q.item||''))q.prompt=q.prompt.replace(/<div class="pic">(🔴|🟢|🟡|🦓|🛑|🚸|🚶)<\/div>/,(m,e)=>`<div class="pic">${trfPic(e)}</div>`);return q}
-function revAdd(q){if(q.onShow||q.review)return;const p=P();p.rev=p.rev||{};const a=p.rev[G.g.id]=(p.rev[G.g.id]||[]).filter(x=>x.item!==q.item);const c=JSON.parse(JSON.stringify(Object.assign({},q,{tried:false,retry:false,review:false})));c.t=Date.now();a.push(c);if(a.length>8)a.shift();save()}
-function revDone(q){const p=P();if(!p.rev||!p.rev[G.g.id])return;p.rev[G.g.id]=p.rev[G.g.id].filter(x=>x.item!==q.item);save()}
-function revTake(){const p=P();const a=(p.rev||{})[G.g.id];G.revN=G.revN||0;if(!a||!a.length||G.revN>=2||G.seen.has('rv')||Math.random()>.35)return null;const old=a.filter(x=>Date.now()-x.t>20*3600e3);if(!old.length)return null;const r=pick(old);G.revN++;
+/* 間隔複習：答錯的題目隔 1 天再出現；複習時第一次就答對，隔 3 天、再隔 7 天；連續三次都對才算學會、移除。複習時又錯，從隔 1 天重來 */
+const RVINT=[1,3,7],RVMAX=12;
+const rvKey=q=>G.g.id==='rv'?(q.gid||''):G.g.id;
+const rvDueAt=x=>x.due||((x.t||0)+20*3600e3);
+function revAdd(q){if(q.onShow||q.sb||q.hideOpts||typeof q.lab==='function')return;const k=rvKey(q);if(!k)return;const p=P();p.rev=p.rev||{};const a=p.rev[k]=(p.rev[k]||[]).filter(x=>x.item!==q.item);const c=JSON.parse(JSON.stringify(Object.assign({},q,{tried:false,retry:false,review:false})));c.t=Date.now();c.b=0;c.due=Date.now()+20*3600e3;c.gid=k;c.sj=q.sj||G.subj;a.push(c);if(a.length>RVMAX)a.shift();save()}
+function revDone(q){const p=P(),k=rvKey(q);if(!p.rev||!p.rev[k])return;const a=p.rev[k],x=a.find(y=>y.item===q.item);if(!x)return;x.b=(x.b||0)+1;
+ if(x.b>=RVINT.length){p.rev[k]=a.filter(y=>y!==x);P().rvDone=(P().rvDone||0)+1}else{x.due=Date.now()+RVINT[x.b]*864e5-4*3600e3;x.t=Date.now()}save()}
+/* 今天到期的錯題（各科合在一起）；在原本遊戲裡已經出現過的也算 */
+function rvDueList(p){p=p||P();if(!p||!p.rev)return [];const now=Date.now(),out=[];for(const [k,a] of Object.entries(p.rev))for(const x of a||[]){if(rvDueAt(x)<=now&&x.opts&&x.prompt){out.push(Object.assign({gid:k},x))}}return out}
+/* 「今日複習」：一次最多 10 題，從今天到期的錯題裡挑，不同遊戲輪流出 */
+const RVG={id:'rv',n:'今日複習',ic:'@book',gen(){const r=G.rvq.length?(G.rvlast=G.rvq.shift()):G.rvlast;G.subj=r.sj||G.subj;const o=r.opts.map((x,i)=>[x,i]),sh=shuffle(o);return trfFix(Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),review:true,tried:false,retry:false}))}};
+function startReview(){const p=P(),all=shuffle(rvDueList(p));if(!all.length){toast('今天沒有要複習的題目，真棒！',2400);return show('home')}
+ const by={};for(const x of all)(by[x.gid]=by[x.gid]||[]).push(x);const q=[];while(q.length<10&&Object.values(by).some(a=>a.length))for(const a of Object.values(by))if(a.length&&q.length<10)q.push(a.shift());
+ const n=Date.now();G={g:RVG,subj:q[0].sj||'zy',i:0,right:0,earned:0,active:0,last:n,fast:0,res:[],total:q.length,rvq:q};gcHit('game/今日複習',1);say([['今日複習'],['之前錯過的題目，再來挑戰一次！']]);nextQ()}
+function revTake(){if(G.g.id==='rv')return null;const p=P();const a=(p.rev||{})[G.g.id];G.revN=G.revN||0;if(!a||!a.length||G.revN>=2||G.seen.has('rv')||Math.random()>.35)return null;const old=a.filter(x=>rvDueAt(x)<=Date.now());if(!old.length)return null;const r=pick(old);G.revN++;
  const o=r.opts.map((x,i)=>[x,i]),sh=shuffle(o);return trfFix(Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),review:true}))}
 /* 同一句說明（例如「這是誰的影子？」）每關只自動唸前 2 題，之後不再重複；喇叭按鈕隨時可以再聽。題目本身就是聲音的（聽音選圖等）每題內容不同，照常唸 */
 function autoSay(){const q=G.q;if(!q||!q.say)return;const k=JSON.stringify(q.say);G.sc=G.sc||{};G.sc[k]=(G.sc[k]||0)+1;if(S.set.rep==='all'||q.retry||G.sc[k]<=2)say(q.say)}
@@ -2394,7 +2410,7 @@ function nextQ(){G.seen=G.seen||new Set();
  if(G.i>=G.total){const r=(G.retry||[]).shift();if(!r)return finish();const o=r.opts.map((x,i)=>[x,i]);const sh=shuffle(o);G.q=Object.assign({},r,{opts:sh.map(x=>x[0]),labels:r.labels?sh.map(x=>r.labels[x[1]]):null,ans:sh.findIndex(x=>x[1]===r.ans),tried:false,retry:true})}
  else{let q;const rv=revTake();if(rv){q=rv}else{for(let k=0;k<12;k++){q=G.g.gen();if(!G.seen.has(q.item))break}}G.seen.add(q.item);G.q=q;G.q.tried=false}
  G.lock=false;G.shown=Date.now();show('play')}
-V.play=()=>{const q=G.q;const n=q.opts.length;return `${top(G.g.n,'subj',1)}
+V.play=()=>{const q=G.q;const n=q.opts.length;return `${top(G.g.n,G.g.id==='rv'?'home':'subj',1)}
  <div class="prog"><div style="width:${Math.min(1,G.i/G.total)*100}%"></div></div>
  <div class="card q">${q.review?'<div class="again rv">複習：之前錯過的題目</div>':''}${q.retry?'<div class="again">剛剛錯的，再試一次</div>':''}${q.prompt}<button class="spk" data-say aria-label="再聽一次">${ic("spk")}</button></div>
  <div class="opts${q.hideOpts?' gone':''}" style="grid-template-columns:repeat(${q.col?1:n===4?2:n},minmax(0,1fr))">${q.opts.map((o,i)=>`<button class="opt ${q.small?'sm':''}" data-opt="${i}" aria-label="${esc(o)}">${q.labels?q.labels[i]:q.lab?esc(q.lab(o)):esc(o)}</button>`).join('')}</div>${q.sb?(setTimeout(sbPaint,0),''):''}${padHTML()}`};
@@ -2441,7 +2457,7 @@ function answer(i,el){if(G.lock||el.disabled||el.classList.contains('wait'))retu
 function whyNext(g0){app.insertAdjacentHTML('beforeend',`<button class="btn next pop cd" data-next disabled style="--cd:${LOCK2}ms"><span>看清楚了，下一題 ▶</span></button>`);
  setTimeout(()=>{const b=app.querySelector('[data-next]');if(b&&document.body.classList.contains('hasbud')){const r=b.getBoundingClientRect();if(r.bottom>innerHeight-150)b.scrollIntoView({behavior:'smooth',block:'center'})}},350); // 按鈕不要被角落的小藍擋住
  const t0=Date.now(),en=()=>{if(G!==g0)return;let sp=VQ.busy;try{sp=sp||speechSynthesis.speaking}catch(e){}if((sp&&Date.now()-t0<15000)||Date.now()-t0<LOCK2)return setTimeout(en,250);const b=app.querySelector('[data-next]');if(b){b.disabled=false;b.classList.remove('cd')}};setTimeout(en,LOCK2)}
-function finish(){const tot=G.total||RN();if(G.g.story&&G.sid){const p=P();p.stRead=p.stRead||{};p.stRead[G.sid]=1}tierAdapt(G.g.id,G.right/tot);if(!G.g.custom){if(G.right===tot)G.earned+=2;if(G.right<Math.ceil(tot*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned}endRound();save();show('result');if(G.tierUp)setTimeout(()=>toast('太厲害了！下次挑戰更難的題目',2800),1400)}
+function finish(){const tot=G.total||RN();if(G.g.story&&G.sid){const p=P();p.stRead=p.stRead||{};p.stRead[G.sid]=1}if(G.g.id!=='rv')tierAdapt(G.g.id,G.right/tot);if(!G.g.custom){if(G.right===tot)G.earned+=2;if(G.right<Math.ceil(tot*.6)){G.lost=G.earned;G.earned=0}P().stars+=G.earned}endRound();save();show('result');if(G.tierUp)setTimeout(()=>toast('太厲害了！下次挑戰更難的題目',2800),1400)}
 V.result=()=>{const p=P(),tot=G.total||RN(),cu=G.g.custom,all=G.right===tot&&!cu,res=G.res||[],miss=[...new Set(res.filter(r=>!r.ok).map(r=>r.it))];
  const sec=Math.max(1,Math.round(G.active/1000)),tm=sec<60?`${sec} 秒`:`${Math.floor(sec/60)} 分 ${String(sec%60).padStart(2,'0')} 秒`;
  const title=all?'全部答對！':cu==='learn'||cu==='zlearn'?'學完了，好棒！':cu==='memo'||cu==='maze'?'完成了，好棒！':cu==='mole'?(G.right?'打得好！':'再來一次！'):cu==='anim'?'看完了！':G.right>=Math.ceil(tot*.6)?'完成了，好棒！':'完成了！';
@@ -2734,6 +2750,7 @@ let RECC=null;
 function recSubj(p){const d=day(p.id).subj||{};let ids=SUBJ.map(x=>x.id).filter(id=>id!=='hz'||band(p,'hz')>=2);const open=ids.filter(id=>!sDone(id,p));if(open.length)ids=open;const m=Math.min(...ids.map(id=>d[id]||0));const cand=ids.filter(k=>(d[k]||0)===m);
  const key=dkey()+p.id+cand.join();if(!RECC||RECC.key!==key)RECC={key,id:pick(cand)};return SUBJ.find(x=>x.id===RECC.id)}
 function homeChips(p){let h='';
+ const rn=rvDueList(p).length;if(rn>=2)h+=`<button class="rvchip" data-review aria-label="今日複習 ${Math.min(rn,10)} 題">${emImg('🔁','sm')}<span><b>今日複習</b><small>之前錯過的 ${Math.min(rn,10)} 題，再挑戰一次</small></span><i class="arr">${ic('play')}</i></button>`;
  if(!learned(p)){const r=recSubj(p);h+=`<button class="feedme learnme" data-subj="${r.id}" aria-label="今天先學${r.n}">${SEM[r.id]&&EMS&&EMS.has(emKey(SEM[r.id]))?emImg(SEM[r.id],'lm'):ic("play")}<span><b>今天先玩「${r.n}」</b><small>學完一關，再來餵${esc(p.petName)}</small></span><i class="arr">${ic("play")}</i></button>`}
  // 肚子餓了不再放大按鈕（小朋友一看到就忘了是來學習的）：改成小屋按鈕上的小紅點＋寵物卡片上一個小標籤
  if(p.goal){const it=SHOP.wear.concat(SHOP.toy).find(x=>x[0]===p.goal);if(it){const ok=p.stars>=it[2];h+=`<button class="chipx goal ${ok?'ready':''}" data-house="${SHOP.wear.includes(it)?'wear':'toy'}" data-sel="${it[0]}"><span>目標 ${it[0]} ${esc(it[1])}</span><i class="gb"><b style="width:${Math.min(100,p.stars/it[2]*100)}%"></b></i><span>${ok?'可以買了！':`${p.stars}/${it[2]} ★`}</span></button>`}}
@@ -3097,6 +3114,7 @@ function pReview(pl){const ds=[...Array(7)].map((_,i)=>{const t=new Date();t.set
  return `<div class="kpis"><div class="kpi"><small>最近 7 天學習</small><b>${mm(tot)}<em> 分</em></b></div><div class="kpi"><small>平均每天</small><b>${mm(tot/7)}<em> 分</em></b></div><div class="kpi"><small>可換平板（7 天）</small><b>${Math.floor(mm(tot)/S.set.ratio)}<em> 分</em></b></div></div>
  <h3>每天的時間</h3><div class="bars">${ds.map((k,i)=>{const r=rec[i],t=new Date(k+'T12:00');return `<div class="bar"><span>${t.getMonth()+1}/${t.getDate()} 週${wd[t.getDay()]}</span><div class="tr" style="position:relative"><i style="width:${r.app/mx*100}%;background:var(--line);position:absolute;inset:0 auto 0 0;filter:brightness(.85)"></i><i style="width:${r.study/mx*100}%;background:var(--pri);position:relative"></i></div><span>${mm(r.study)} / ${mm(r.app)}</span></div>`}).join('')}</div>
  <p class="note">深色是學習時間，淺色是整體使用時間（分鐘）。</p>
+ ${(()=>{const all=Object.values(pl.rev||{}).flat(),due=rvDueList(pl).length,bx=[0,1,2].map(b=>all.filter(x=>(x.b||0)===b).length);return `<h3>今日複習</h3><div class="kpis"><div class="kpi"><small>今天要複習</small><b>${due}<em> 題</em></b></div><div class="kpi"><small>還在練（隔 1／3／7 天）</small><b>${bx.join('／')}</b></div><div class="kpi"><small>已經學會</small><b>${pl.rvDone||0}<em> 題</em></b></div></div><p class="note">答錯的題目隔 1 天會出現在首頁「今日複習」；複習時答對，再隔 3 天、7 天各出現一次，三次都答對才算學會。</p>`})()}
  <h3>常錯的內容（全部紀錄）</h3>${top8.length?`<div class="tags">${top8.map(([k,n])=>`<span class="w">${esc(itLab(k))}<em>錯 ${n}</em></span>`).join('')}</div>`:'<p class="muted">目前沒有。</p>'}
  ${gs||''}${logs.length?roundTable(logs,'最近 15 關',1):'<h3>最近玩了什麼</h3><p class="muted">還沒有紀錄。</p>'}`}
 function bookSet(p){const c=hzCfg(p);
@@ -3367,7 +3385,8 @@ app.addEventListener('click',e=>{if(lpT==='fired'&&e.target.closest('[data-lockp
  if(d.lvar){const [l,v]=d.lvar.split(':');S.set.lvar=S.set.lvar||{};S.set.lvar[l]=v;save();say([[l.toUpperCase(),'en-US']]);return show('parent')}
  if(d.pg&&!FREEG.has(d.pg)&&sDone(subj))return sBlocked(subj);
  if(d.pg){const g=GAMES[subj].find(x=>x.id===d.pg);if(selGame===d.pg)return startGame(d.pg);selGame=d.pg;app.querySelectorAll('.gt').forEach(b=>b.classList.toggle('sel',b===t));say([[g.n],['再點一次開始']]);return}
- if(d.game)return startGame(d.game);
+ if(d.game)return d.game==='rv'?startReview():startGame(d.game);
+ if(d.review!==undefined)return startReview();
  if(d.opt)return answer(+d.opt,t);
  if(d.mc!==undefined)return memoTap(+d.mc);
  if(d.chand){G.hand=d.chand;return show('cset')}
